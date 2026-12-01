@@ -81,9 +81,9 @@ describe("isPublishedCourse", () => {
       "learn-javascript-beginners",
       "system-design-concepts",
       "system-design-apis-infra",
+      "system-design-senior-engineer",
     ]);
     expect(hidden).toEqual([
-      "system-design-senior-engineer",
       "become-great-engineering-manager",
     ]);
   });
