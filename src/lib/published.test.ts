@@ -82,6 +82,7 @@ describe("isPublishedCourse", () => {
       "system-design-concepts",
       "system-design-apis-infra",
       "system-design-senior-engineer",
+      "ai-agents-openclaw",
     ]);
     expect(hidden).toEqual([
       "become-great-engineering-manager",
