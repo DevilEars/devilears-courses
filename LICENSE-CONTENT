@@ -1,0 +1,50 @@
+Content licence (scoped)
+========================
+
+This repository has two licences.
+
+1. CODE: everything except the files listed in section 2 is covered by the
+   MIT License in the file LICENSE (copyright De Villiers Neethling, 2026).
+
+2. MIT OPENCOURSEWARE-DERIVED LESSON CONTENT: the following file(s) contain
+   text adapted from MIT OpenCourseWare and are licensed under the Creative
+   Commons Attribution-NonCommercial-ShareAlike 4.0 International licence
+   (CC BY-NC-SA 4.0), https://creativecommons.org/licenses/by-nc-sa/4.0/ , NOT
+   under the MIT License:
+
+   - public/courses/mit-18-01-unit-1-differentiation.json
+
+   Any future course file whose `source.kind` is "ocw" is covered the same
+   way, and must be added to this list.
+
+   The CC BY-NC-SA 4.0 notice applies only to the files above. It does not
+   change the licence status of the other course files (for example the
+   courses written from freeCodeCamp videos), and the MIT License in LICENSE
+   continues to apply to the code in this repository.
+
+Attribution for the MIT OpenCourseWare-derived content
+------------------------------------------------------
+
+- Original work: "18.01 Single Variable Calculus", Fall 2006 (lectures 1 to 7;
+  OCW's 18.01SC Scholar edition draws on the same lecture series), Prof. David
+  Jerison (lecture 4 given by Prof. Haynes Miller), MIT OpenCourseWare,
+  Massachusetts Institute of Technology.
+  https://ocw.mit.edu/courses/18-01-single-variable-calculus-fall-2006/
+  Related: https://ocw.mit.edu/courses/18-01sc-single-variable-calculus-fall-2010/
+- Licence: CC BY-NC-SA 4.0, https://creativecommons.org/licenses/by-nc-sa/4.0/
+- Changes made: the written lessons, summaries, quiz questions, exercises and
+  timestamps are new text written for this site, adapted from the lecture
+  transcripts published on ocw.mit.edu. They are a summary and re-explanation,
+  not a verbatim copy. The lecture videos are not copied or re-hosted: they are
+  embedded from YouTube (the copy that OCW itself embeds) and linked.
+- No endorsement: this adaptation is unofficial. MIT, MIT OpenCourseWare and
+  the instructors have not reviewed or endorsed it. MIT names and logos are
+  used only to attribute the source.
+- NonCommercial: reuse of the files listed in section 2 must not be for
+  commercial purposes. ShareAlike: adaptations of them must be shared under
+  CC BY-NC-SA 4.0 (or a compatible licence) with this attribution kept.
+- Third-party material on the OCW site (for example some images) can be under
+  other terms. None is copied into the lesson text. The course thumbnail is
+  hot-linked from ocw.mit.edu.
+
+This file is a licensing notice, not legal advice.

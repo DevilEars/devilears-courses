@@ -33,7 +33,7 @@ function Header() {
           </span>
           <span className="brand-text">
             <strong>DevilEars Courses</strong>
-            <span>Written lessons from freeCodeCamp videos</span>
+            <span>Written lessons from open video courses</span>
           </span>
         </Link>
         <ThemeToggle />
@@ -63,8 +63,10 @@ export default function App() {
       <footer className="site-footer">
         Written lessons you can study without watching. Videos stay on YouTube
         as an optional reference. This app does not re-host or download
-        freeCodeCamp videos. All course videos are created by freeCodeCamp.org
-        and their instructors.
+        videos. Each course credits its source: freeCodeCamp.org courses are
+        created by freeCodeCamp.org and their instructors; the MIT course is
+        from MIT OpenCourseWare and licensed CC BY-NC-SA 4.0 (not endorsed by
+        MIT).
       </footer>
     </div>
   );

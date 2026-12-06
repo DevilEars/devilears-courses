@@ -76,6 +76,7 @@ describe("course JSON", () => {
     for (const id of ids) {
       const course = loadCourse(id);
       const { source } = course;
+      if (source.kind === "ocw") continue;
       expect(source.name).toMatch(/freeCodeCamp/i);
       expect(source.channelUrl).toMatch(/^https:\/\/www\.youtube\.com\//);
       expect(source.creator.length).toBeGreaterThan(0);
@@ -84,6 +85,32 @@ describe("course JSON", () => {
       expect(source.videoUrl).toMatch(/^https:\/\/www\.youtube\.com\/watch\?v=/);
       expect(source.videoTitle.length).toBeGreaterThan(0);
       expect(source.durationSeconds).toBeGreaterThan(0);
+    }
+  });
+
+  it("credits MIT OpenCourseWare and CC BY-NC-SA 4.0 on OCW courses", () => {
+    const ocw = ids.map(loadCourse).filter((c) => c.source.kind === "ocw");
+    expect(ocw.length).toBeGreaterThan(0);
+    for (const course of ocw) {
+      const { source } = course;
+      expect(source.name, course.id).toBe("MIT OpenCourseWare");
+      expect(source.creator.length, course.id).toBeGreaterThan(0);
+      expect(source.courseUrl, course.id).toMatch(/^https:\/\/ocw\.mit\.edu\/courses\//);
+      expect(source.license?.name, course.id).toBe("CC BY-NC-SA 4.0");
+      expect(source.license?.url, course.id).toBe(
+        "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      );
+      expect(source.videoUrl).toMatch(/^https:\/\/www\.youtube\.com\/watch\?v=/);
+      for (const lesson of lessonsOf(course)) {
+        const label = `${course.id}/${lesson.id}`;
+        expect(lesson.videoId, `${label} videoId`).toMatch(/^[\w-]{11}$/);
+        expect(lesson.sourceUrl, `${label} sourceUrl`).toMatch(
+          /^https:\/\/ocw\.mit\.edu\/courses\/.+\/resources\//,
+        );
+        expect(lesson.quiz.length, `${label} quiz`).toBeGreaterThanOrEqual(2);
+        expect(lesson.exercise.prompt.length, `${label} exercise`).toBeGreaterThan(0);
+        expect(lesson.chapters.length, `${label} chapters`).toBeGreaterThan(0);
+      }
     }
   });
 

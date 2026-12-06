@@ -1,6 +1,6 @@
 # Lesson content format
 
-Each lesson is a **standalone written lesson**. A reader should be able to learn everything taught in that video segment without watching the video. The original freeCodeCamp video is an optional “Watch this part” link and embed, and must stay credited.
+Each lesson is a **standalone written lesson**. A reader should be able to learn everything taught in that video segment without watching the video. The original video (freeCodeCamp or MIT OpenCourseWare) is an optional “Watch this part” link and embed, and must stay credited.
 
 ## JSON fields
 

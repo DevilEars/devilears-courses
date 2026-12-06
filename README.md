@@ -1,8 +1,8 @@
 # DevilEars Courses
 
-A mobile-first web app that turns freeCodeCamp YouTube videos into structured courses: modules, standalone written lessons, timestamps, quizzes, and exercises.
+A mobile-first web app that turns open YouTube videos (freeCodeCamp, and MIT OpenCourseWare for the MIT course) into structured courses: modules, standalone written lessons, timestamps, quizzes, and exercises.
 
-You can learn each lesson from the written notes without watching the video. The original videos are an optional **Watch this part** embed or link on YouTube. This project does not re-host or download freeCodeCamp video files. Every course and lesson page credits freeCodeCamp and links back to the original video.
+You can learn each lesson from the written notes without watching the video. The original videos are an optional **Watch this part** embed or link on YouTube. This project does not re-host or download video files. Every course and lesson page credits its source (freeCodeCamp, or MIT OpenCourseWare with its CC BY-NC-SA 4.0 licence) and links back to the original video.
 
 ## How to run
 
@@ -27,7 +27,7 @@ Progress (completed lessons and quiz scores) is stored in your browser’s `loca
 
 ## Sample courses
 
-These courses are based on freeCodeCamp.org YouTube videos. Lessons written from an official transcript are full standalone notes. The Senior Engineer course is marked “Outline only — full notes pending transcript” until a transcript is available.
+Apart from the MIT course below, these courses are based on freeCodeCamp.org YouTube videos. Lessons written from an official transcript are full standalone notes. The Senior Engineer course is marked “Outline only — full notes pending transcript” until a transcript is available.
 
 1. **Learn JavaScript - Full Course for Beginners** by Beau Carnes  
    https://www.youtube.com/watch?v=PkZNo7MFNFg  
@@ -44,6 +44,8 @@ These courses are based on freeCodeCamp.org YouTube videos. Lessons written from
 4. **Design Software Systems Like a Senior Engineer – Complete Course** by Hayk Simonyan  
    https://www.youtube.com/watch?v=soTfFFIQQ8U  
    All 28 public description timestamps are included as lessons, grouped into modules.
+
+The MIT course, **Single Variable Calculus, Unit 1: Differentiation** (`mit-18-01-unit-1-differentiation`), covers seven lectures from MIT OpenCourseWare 18.01 (Fall 2006). It is licensed CC BY-NC-SA 4.0; see [Licence](#licence).
 
 ## How to add a course
 
@@ -62,7 +64,7 @@ These courses are based on freeCodeCamp.org YouTube videos. Lessons written from
    - `title`, `description`, `level`, `thumbnailUrl`
    - `category` — optional topic tag shown on the course card (for example `Leadership`, `JavaScript`, or `System Design`)
    - `summarySource` — `chapters-and-description` or `transcript`
-   - `source` — freeCodeCamp credit and YouTube metadata (`name`, `channelUrl`, `creator`, `videoTitle`, `videoId`, `videoUrl`, `duration`, `durationSeconds`)
+   - `source` — credit and YouTube metadata (`name`, `channelUrl`, `creator`, `videoTitle`, `videoId`, `videoUrl`, `duration`, `durationSeconds`). For an MIT OpenCourseWare course also set `kind: "ocw"`, `courseUrl` and `license` (`name`, `url`); each lesson then sets its own `videoId` (the id OCW embeds on that lecture page) and `sourceUrl` (the OCW lecture page), and optionally `speaker`. The credit shown on the page follows `kind`
    - `modules[]` — each with `id`, `title`, and `lessons[]`
    - each lesson: `id`, `title`, `startSeconds`, `endSeconds`, `chapters`, `summary`, `content` (Markdown), `contentStatus` (`full` or `outline-pending-transcript`), `quiz`, and `exercise`
 
@@ -74,7 +76,7 @@ Do not download or check in video files. Only store metadata, text, and YouTube 
 
 The interface uses a small design system (CSS variables for color, spacing, and type) and follows your system light or dark preference. A toggle in the header can pin light or dark mode; that choice is stored in `localStorage` under `devilears-courses-theme`. Motion is reduced when `prefers-reduced-motion` is set.
 
-Course cards use the official YouTube thumbnail (`https://i.ytimg.com/vi/VIDEO_ID/hqdefault.jpg`), plus level, optional category, and duration badges and a progress bar from `localStorage`.
+Course cards use the official YouTube thumbnail (the OCW course uses an image hot-linked from ocw.mit.edu) (`https://i.ytimg.com/vi/VIDEO_ID/hqdefault.jpg`), plus level, optional category, and duration badges and a progress bar from `localStorage`.
 
 ## Security
 
@@ -82,5 +84,15 @@ This repository has Dependabot alerts and Dependabot security updates enabled, p
 
 CI runs `npm audit --audit-level=high` on the lockfile, including devDependencies, and fails the build on high or critical findings. Do not use `npm audit fix --force`. Upgrade the offending package on its own branch and review breaking changes first. Gitleaks also runs on pushes and pull requests as a secret-scanning fallback.
 
-See [SECURITY.md](SECURITY.md) for how to report a vulnerability. The project is licensed under the MIT License (copyright De Villiers Neethling, 2026). Do not commit secrets, `.env` files, or private keys.
+See [SECURITY.md](SECURITY.md) for how to report a vulnerability. Do not commit secrets, `.env` files, or private keys.
 
+## Licence
+
+This repository is dual-licensed:
+
+| What | Licence | File |
+|---|---|---|
+| Code (everything except the files below) | MIT License, copyright De Villiers Neethling, 2026 | [LICENSE](LICENSE) |
+| Lesson text adapted from MIT OpenCourseWare (`public/courses/mit-18-01-unit-1-differentiation.json`) | [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/): attribution, non-commercial, share-alike | [LICENSE-CONTENT](LICENSE-CONTENT) |
+
+The MIT course is adapted from [MIT OpenCourseWare 18.01 Single Variable Calculus](https://ocw.mit.edu/courses/18-01-single-variable-calculus-fall-2006/) (Prof. David Jerison; lecture 4 by Prof. Haynes Miller). Changes were made (new written lessons, quizzes and exercises). It is not endorsed by MIT or MIT OpenCourseWare. The CC notice is scoped to the MIT-derived course file(s) only and does not change the status of the other course files. See [LICENSE-CONTENT](LICENSE-CONTENT) for the full attribution.

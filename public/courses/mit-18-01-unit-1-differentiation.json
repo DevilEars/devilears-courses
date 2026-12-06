@@ -1,0 +1,593 @@
+{
+  "id": "mit-18-01-unit-1-differentiation",
+  "title": "Single Variable Calculus, Unit 1: Differentiation (MIT 18.01)",
+  "description": "Unit 1 of MIT’s single variable calculus: the derivative as the slope of a tangent line, limits and continuity, derivatives of sine and cosine, the product, quotient and chain rules, implicit differentiation, inverse functions, exponentials and logarithms, and a review. Seven written lessons, one per lecture by Prof. David Jerison (lecture 4 by Prof. Haynes Miller) from MIT OpenCourseWare’s 18.01 Single Variable Calculus lecture series, which the 18.01SC Scholar edition draws on. Each lesson has notes, a quiz and an exercise, so you can learn without watching the video.",
+  "level": "Intermediate",
+  "category": "Mathematics",
+  "source": {
+    "name": "MIT OpenCourseWare",
+    "channelUrl": "https://www.youtube.com/@mitocw",
+    "creator": "Prof. David Jerison",
+    "videoTitle": "MIT 18.01 Single Variable Calculus (Fall 2006), lectures 1–7",
+    "videoId": "7K1sB05pE0A",
+    "videoUrl": "https://www.youtube.com/watch?v=7K1sB05pE0A",
+    "duration": "5:47:55",
+    "durationSeconds": 20875,
+    "kind": "ocw",
+    "courseUrl": "https://ocw.mit.edu/courses/18-01-single-variable-calculus-fall-2006/",
+    "license": {
+      "name": "CC BY-NC-SA 4.0",
+      "url": "https://creativecommons.org/licenses/by-nc-sa/4.0/"
+    }
+  },
+  "thumbnailUrl": "https://ocw.mit.edu/courses/18-01sc-single-variable-calculus-fall-2010/7b739fdc0a8fb0302fdbe037fbaa89a3_CHP_secant.jpg",
+  "modules": [
+    {
+      "id": "part-a-derivatives-and-basic-rules",
+      "title": "Part A: Derivatives and the basic rules",
+      "lessons": [
+        {
+          "id": "lecture-1-derivative-tangent-line",
+          "title": "Lecture 1: What a derivative is (tangent lines and difference quotients)",
+          "startSeconds": 0,
+          "endSeconds": 3092,
+          "chapters": [
+            {
+              "title": "Roadmap for Unit 1: differentiation",
+              "startSeconds": 0
+            },
+            {
+              "title": "The geometric problem: the tangent line",
+              "startSeconds": 241
+            },
+            {
+              "title": "Tangent line as a limit of secant lines",
+              "startSeconds": 619
+            },
+            {
+              "title": "The difference quotient formula",
+              "startSeconds": 905
+            },
+            {
+              "title": "Example 1: the derivative of 1/x",
+              "startSeconds": 1026
+            },
+            {
+              "title": "A harder problem: triangles under y = 1/x",
+              "startSeconds": 1556
+            },
+            {
+              "title": "Notation for derivatives",
+              "startSeconds": 2479
+            },
+            {
+              "title": "Example 2: the derivative of xⁿ",
+              "startSeconds": 2625
+            }
+          ],
+          "summary": "A derivative is the slope of a tangent line, and that slope is the limit of the slopes of secant lines. This lesson builds the difference-quotient formula, computes d/dx(1/x) = −1/x² and d/dx(xⁿ) = n·xⁿ⁻¹, and uses the tangent line to solve a triangle-area problem.",
+          "quiz": [
+            {
+              "question": "Which statement best describes the derivative f′(x₀) in this lecture?",
+              "choices": [
+                "The value of f at x₀",
+                "The slope of the tangent line to y = f(x) at the point (x₀, f(x₀))",
+                "The area under the curve up to x₀",
+                "The number of times the tangent line crosses the curve"
+              ],
+              "correctIndex": 1,
+              "explanation": "The lecture defines f′(x₀) as the slope of the tangent line at P, and then computes it as a limit of secant slopes."
+            },
+            {
+              "question": "Using the definition, what is the derivative of f(x) = 1/x at x₀ = 3?",
+              "choices": [
+                "−1/9",
+                "1/9",
+                "−1/3",
+                "−3"
+              ],
+              "correctIndex": 0,
+              "explanation": "The general result is f′(x₀) = −1/x₀². At x₀ = 3 that is −1/9, which is also what the quotient −1/[(3 + Δx)·3] approaches as Δx → 0."
+            }
+          ],
+          "exercise": {
+            "prompt": "Use the limit definition f′(x) = lim Δx→0 of [f(x + Δx) − f(x)]/Δx to differentiate f(x) = x² from scratch (expand (x + Δx)², cancel, then take the limit). Then write the equation of the tangent line to y = x² at x₀ = 2.",
+            "hint": "The difference quotient simplifies to 2x + Δx, so f′(x) = 2x. At x₀ = 2 the point is (2, 4) and the slope is 4, giving y − 4 = 4(x − 2), i.e. y = 4x − 4."
+          },
+          "content": "## Introduction: where Unit 1 is going\n\nThe first unit of single-variable calculus is about **differentiation**. The lecture promises three things. First, you will learn what a derivative *is*, starting with a geometric picture and then a physical one (rate of change). Second, you will see why derivatives matter: any quantity you can measure and want to see changing, in science, engineering, economics, polling and business, ends up needing one. Third, by the end of the unit you will be able to differentiate essentially any function you can write down, even a messy one such as eˣ·arctan x.\n\nThis first lesson does the foundation: the tangent line, the definition of the derivative as a limit, and two worked computations.\n\n## The geometric problem: finding a tangent line\n\nTake the graph of a function y = f(x) and a point P on it above the x-value x₀. The task is to find the **tangent line** to the graph at P. You can draw it by eye, but the goal of calculus is to find it *analytically*, with a procedure a machine could follow.\n\nAny non-vertical line through the point (x₀, y₀) has the equation\n\n```text\ny − y₀ = m (x − x₀)\n```\n\nTo pin down the tangent line you need two pieces of information:\n\n- **The point.** P = (x₀, y₀), where y₀ = f(x₀). This is not calculus, just evaluating the function.\n- **The slope m.** This is the calculus part. We give it a name:\n\n> The **derivative** f′(x₀) is the slope of the tangent line to y = f(x) at the point P.\n\nThat is only a naming step so far. The real question is how to compute that slope.\n\n## Tangent line as a limit of secant lines\n\nWhy is one line the tangent while another line through P is not? It is *not* about how many times the line crosses the curve, because a wiggly curve can cross a line many times. The right idea is this:\n\n1. Pick a second point Q on the curve. The line through P and Q is a **secant line**.\n2. Slide Q along the curve toward P, with P fixed.\n3. The secant lines settle down to one line. That limiting line is the tangent line.\n\nSo the slope of the tangent is the limit of the slopes of the secants as Q tends to P.\n\n## Turning the picture into a formula\n\nMeasure the secant with two changes:\n\n- **Δx** (the change in x): the horizontal distance from P to Q, so Q sits above x₀ + Δx.\n- **Δf** (the change in f): the vertical distance, f(x₀ + Δx) − f(x₀).\n\nThe slope of the secant is the ratio Δf/Δx. Taking the limit as Δx → 0 gives the slope of the tangent:\n\n```text\nf′(x₀) = lim (Δx → 0)  [ f(x₀ + Δx) − f(x₀) ] / Δx\n```\n\nThis is the most important formula of the lecture, because nearly every derivative rule in the course is derived from it. The fraction is called a **difference quotient**: there is a difference on top, and the denominator is also a difference in disguise (the gap between the x-values at Q and P).\n\n## Example 1: the derivative of f(x) = 1/x\n\nPlug f(x) = 1/x into the formula. The difference quotient is\n\n```text\n[ 1/(x₀ + Δx) − 1/x₀ ] / Δx\n```\n\nPutting the top over a common denominator, (x₀ + Δx)·x₀, gives a numerator of x₀ − (x₀ + Δx) = −Δx. The Δx in that numerator cancels the Δx in the denominator:\n\n```text\nΔf/Δx = −1 / [ (x₀ + Δx)·x₀ ]\n```\n\nBefore the cancellation you could not set Δx = 0, because you would get 0/0. After it, you can. Letting Δx → 0:\n\n```text\nf′(x₀) = −1 / x₀²\n```\n\n**Plausibility checks** (a good habit): the slope is negative, matching the downward-sloping graph, and as x₀ grows the curve flattens, matching the shrinking size of 1/x₀². With x₀ = 3, for instance, the quotient becomes −1/[(3 + Δx)·3] which tends to −1/9.\n\n## A harder problem: triangles under y = 1/x\n\n*Problem:* find the area of the triangle enclosed by the two axes and the tangent line to y = 1/x at a point in the first quadrant.\n\nThe only calculus step is the tangent line itself. At (x₀, y₀) with y₀ = 1/x₀ it is\n\n```text\ny − y₀ = −(1/x₀²)(x − x₀)\n```\n\nEverything after that is ordinary algebra and geometry:\n\n- **x-intercept:** set y = 0 (that is the horizontal axis) and solve. You get x = 2x₀.\n- **y-intercept:** by the symmetry of xy = 1 under swapping x and y, the intercept is 2y₀. (Setting x = 0 in the tangent equation gives the same result.)\n- **Area:** ½ · base · height = ½ · (2x₀)(2y₀) = 2x₀y₀ = 2, because x₀y₀ = 1.\n\nThe area is **2 no matter which point you choose**, a special property of the curve y = 1/x.\n\n### Two lessons about \"calculus made hard\"\n\n- Real calculus problems are rarely hard because of the derivative; they are hard because the derivative is one small step inside algebra, geometry and notation you already know.\n- Calculus uses a few variables at once (x, y, x₀, y₀ here). The notation is deliberately a little sloppy: the letter *y* meant \"the curve's height\" in one step and \"zero on the x-axis\" in another. Track what each letter means in each step, and do not substitute y = 1/x where the line, not the curve, is the thing you are describing.\n\n## Notation for derivatives\n\nWriting y = f(x), the change Δy means the same as Δf. The derivative has several equivalent notations:\n\n| Notation | Origin | Note |\n|---|---|---|\n| f′(x) | Newton | Also written f′(x₀) at a specific point |\n| df/dx, dy/dx | Leibniz | Same meaning |\n| d/dx f, d/dx y | Leibniz | Treat d/dx as an operation applied to a function |\n\nThe Leibniz forms omit the base point x₀, so you must fill that in from context.\n\n## Example 2: the derivative of xⁿ\n\nFor f(x) = xⁿ with n = 1, 2, 3, …, the difference quotient is [(x + Δx)ⁿ − xⁿ]/Δx. To simplify it you need only the first two terms of the **binomial theorem**:\n\n```text\n(x + Δx)ⁿ = xⁿ + n·xⁿ⁻¹·Δx + (terms with (Δx)² or higher)\n```\n\nThe leftover terms are written O((Δx)²), \"junk\" in the sense that they vanish in the limit. Subtract xⁿ, divide by Δx, and the quotient becomes\n\n```text\nn·xⁿ⁻¹ + O(Δx)\n```\n\nAs Δx → 0 the O(Δx) part goes to zero, so\n\n```text\nd/dx (xⁿ) = n·xⁿ⁻¹\n```\n\nThis extends straight to polynomials, term by term. For example:\n\n```text\nd/dx ( x³ + 5x¹⁰ ) = 3x² + 50x⁹\n```\n\n(The binomial expansion is exact for every Δx; you simply do not need its higher terms, because they disappear as Δx → 0.)\n\n## Common pitfalls\n\n- Setting Δx = 0 before simplifying: you get 0/0. Do the algebra first, then take the limit.\n- Mixing up the curve and the tangent line when substituting values (the y = 0 versus y = 1/x confusion above).\n- Forgetting that f′(x₀) is a *number* at a specific point, while f′(x) is a new function.\n\n## Key takeaways\n\n- The derivative f′(x₀) is the slope of the tangent line at (x₀, f(x₀)).\n- The tangent line is the limit of secant lines; algebraically, f′(x₀) = lim Δx→0 of [f(x₀ + Δx) − f(x₀)]/Δx.\n- d/dx(1/x) = −1/x² and d/dx(xⁿ) = n·xⁿ⁻¹; both come straight from the definition.\n- The tangent line at (x₀, y₀) is y − y₀ = f′(x₀)(x − x₀).\n- The notations f′, df/dx and dy/dx all mean the same thing.\n",
+          "contentStatus": "full",
+          "videoId": "7K1sB05pE0A",
+          "sourceUrl": "https://ocw.mit.edu/courses/18-01-single-variable-calculus-fall-2006/resources/lecture-1-derivatives/"
+        },
+        {
+          "id": "lecture-2-rates-limits-continuity",
+          "title": "Lecture 2: Rates of change, limits and continuity",
+          "startSeconds": 0,
+          "endSeconds": 3165,
+          "chapters": [
+            {
+              "title": "Recap of Lecture 1",
+              "startSeconds": 50
+            },
+            {
+              "title": "Derivative as rate of change",
+              "startSeconds": 143
+            },
+            {
+              "title": "Example: the pumpkin drop",
+              "startSeconds": 333
+            },
+            {
+              "title": "Sensitivity of measurements (flat-earth GPS)",
+              "startSeconds": 747
+            },
+            {
+              "title": "Limits and one-sided limits",
+              "startSeconds": 1082
+            },
+            {
+              "title": "Continuity",
+              "startSeconds": 1616
+            },
+            {
+              "title": "A tour of discontinuities",
+              "startSeconds": 1854
+            },
+            {
+              "title": "Differentiable implies continuous",
+              "startSeconds": 2680
+            }
+          ],
+          "summary": "The derivative is also an instantaneous rate of change, as the pumpkin-drop example shows (average speed 20 m/s, impact speed 40 m/s). The lesson then sets up one-sided limits and continuity, classifies jump, removable, infinite and oscillating discontinuities, and proves that a differentiable function is continuous.",
+          "quiz": [
+            {
+              "question": "A pumpkin's height is h(t) = 80 − 5t² metres and it lands at t = 4 s. Which statement is correct?",
+              "choices": [
+                "The average speed is 40 m/s and the impact speed is 20 m/s",
+                "The average speed is 20 m/s and the impact speed is 40 m/s",
+                "Both speeds are 20 m/s",
+                "Both speeds are 40 m/s"
+              ],
+              "correctIndex": 1,
+              "explanation": "The average is (0 − 80)/4 = −20 m/s, and h′(t) = −10t gives h′(4) = −40 m/s, twice the average."
+            },
+            {
+              "question": "Which type of discontinuity does sin x / x have at x = 0?",
+              "choices": [
+                "Jump",
+                "Infinite",
+                "Removable (the limit is 1, but the function is undefined at 0)",
+                "None; the function is continuous at 0"
+              ],
+              "correctIndex": 2,
+              "explanation": "Both one-sided limits equal 1, but sin x / x is undefined at 0, so redefining the value at 0 as 1 removes the hole."
+            }
+          ],
+          "exercise": {
+            "prompt": "A ball's height in metres after t seconds is h(t) = 45 − 5t². (a) When does it hit the ground? (b) Find its average speed over the whole fall and its instantaneous speed at impact. (c) Then say whether f(x) = x + 1 for x ≥ 0 and f(x) = x − 1 for x < 0 is continuous at 0, naming the type of discontinuity if not.",
+            "hint": "(a) 45 − 5t² = 0 gives t = 3. (b) Average: (0 − 45)/3 = −15 m/s, so 15 m/s; h′(t) = −10t gives −30 m/s at t = 3 (again twice the average). (c) The right-hand limit is 1 and the left-hand limit is −1, so it has a jump discontinuity at 0."
+          },
+          "content": "## Introduction\n\nLecture 1 defined the derivative geometrically, as the slope of a tangent line, and computed d/dx(1/x) = −1/x² and d/dx(xⁿ) = n·xⁿ⁻¹. This lesson finishes the story of *what a derivative is* with a second interpretation, **rate of change**, and then does the groundwork on **limits** and **continuity** that the later differentiation rules rely on.\n\n## The derivative as a rate of change\n\nKeep track of how y changes when x changes. The ratio Δy/Δx is the **average rate of change** of y over the interval of length Δx. If x stands for time, it is an average over that time interval. Taking the limit Δx → 0 gives dy/dx, the **instantaneous rate of change**.\n\nFamiliar examples of derivatives as rates:\n\n- Charge q, with dq/dt being **current**.\n- Distance s, with ds/dt being **speed**.\n- Temperature T, with dT/dx being the **temperature gradient** (the change of temperature across space), which drives air flows and matters for weather prediction. Note that this variable is *not* time.\n\n### Worked example: the pumpkin drop\n\nA pumpkin is dropped from the top of a building about 80 m tall (the lecture rounds a 300-foot building to 80 m so the numbers work out). Its height after t seconds, taken from physics, is\n\n```text\nh(t) = 80 − 5t²\n```\n\nAt t = 0 the height is 80 m; at t = 4 it is 80 − 5·16 = 0, so the pumpkin lands after 4 seconds.\n\n- **Average speed:** change in h over change in t is (0 − 80)/(4 − 0) = −20 m/s, so the average speed is 20 m/s.\n- **Instantaneous speed:** differentiate. Since d/dt(80) = 0 and d/dt(t²) = 2t,\n\n```text\nh′(t) = −10t        so        h′(4) = −40 m/s\n```\n\nAt impact the pumpkin is moving at 40 m/s, **twice its average speed**, which is roughly 90 miles per hour. (The lecture notes that a real building is a bit taller and air resistance matters.) The negative sign just means the height is decreasing.\n\nThe pumpkin example also shows that the power rule covers more cases than powers n = 1, 2, 3, …: for a constant (n = 0) the formula gives 0, which is right, and 1/x fits the pattern with n = −1.\n\n## Sensitivity of measurements\n\nA theme across science and engineering is how errors in a measured quantity feed into a computed one. In a simplified \"flat Earth\" model of GPS, a satellite sits above a known point, the device measures the distance h by radio signals and clocks, and the horizontal distance L is *deduced* from h. Since h is never known exactly, there is an error Δh (the ionosphere is the main source in real GPS). The resulting error in L is estimated by\n\n```text\nΔL / Δh ≈ dL/dh\n```\n\nso the derivative tells you how sensitive the answer is to measurement error. This kind of reasoning is used, for example, when landing aircraft. The lecture treats the calculus here as the easy part.\n\n## Limits, including one-sided limits\n\n**Easy limits** can be evaluated by plugging in the value, for example\n\n```text\nlim (x → 4) (x + 3)/(x² + 1) = 7/17\n```\n\n**Derivatives are always harder.** In the limit that defines f′(x₀), plugging in x = x₀ always gives 0/0, so some cancellation is always needed before you can take the limit.\n\nTo talk about limits cleanly, use one-sided versions:\n\n- **Right-hand limit** x → x₀⁺: x approaches x₀ from the larger side (to the right on the number line).\n- **Left-hand limit** x → x₀⁻: x approaches from the smaller side.\n\nExample: f(x) = x + 1 for x > 0 and f(x) = −x + 2 for x < 0. Then\n\n```text\nlim (x → 0⁺) f(x) = 1        lim (x → 0⁻) f(x) = 2\n```\n\nThe limit never uses the value f(0) itself; you could define f(0) to be 1 and it would not change either limit.\n\n## Continuity\n\nA function f is **continuous at x₀** when\n\n```text\nlim (x → x₀) f(x) = f(x₀)\n```\n\nThat statement bundles several requirements: the limit exists (the left and right limits exist and are equal), f(x₀) is defined, and the two numbers agree. The definition is not trivial because the limit is computed *avoiding* the point x₀, while f(x₀) is evaluated right at it. Continuity says those two procedures give the same answer. Continuous points are exactly the \"easy limit\" cases where you can just plug in.\n\n## A tour of discontinuities\n\n| Type | What happens | Example |\n|---|---|---|\n| **Jump** | Left and right limits both exist but differ | The x + 1 / −x + 2 function above (limits 1 and 2) |\n| **Removable** | Left and right limits agree, but f is undefined or has the wrong value there; redefine f(x₀) to fix it | sin x / x at 0 (limit 1); (1 − cos x)/x at 0 (limit 0) |\n| **Infinite** | The function blows up on one or both sides | 1/x at 0: right-hand limit +∞, left-hand limit −∞ |\n| **Other (ugly)** | No one-sided limit exists | sin(1/x) oscillates infinitely often as x → 0 |\n\nPoints worth remembering:\n\n- The limit sin x / x → 1 and (1 − cos x)/x → 0 are announced here as important and are **proved later**, not in this lecture.\n- For 1/x, saying lim (x→0) 1/x = ∞ is *wrong*, because the two sides disagree. State both one-sided limits: +∞ from the right and −∞ from the left.\n- Jumps matter in practice: the lecture mentions a Nobel-winning finance model that cared about whether stock prices are continuous from the left (the past) or from the right (the future).\n- The derivative −1/x² has graph that looks nothing like the graph of 1/x. Do not expect the derivative to resemble the function: it records *slope*. It is negative on both sides and tends to −∞ at 0. Also, 1/x is odd and its derivative −1/x² is even.\n\n## Theorem: differentiable implies continuous\n\nIf f′(x₀) exists, then f is continuous at x₀. This is a tool the product and quotient rules will need.\n\n**Proof (one line).** Continuity at x₀ is the same as lim (x → x₀) [f(x) − f(x₀)] = 0. Multiply and divide by (x − x₀):\n\n```text\nlim [ f(x) − f(x₀) ] = lim { [ f(x) − f(x₀) ] / (x − x₀) } · (x − x₀)\n                     = f′(x₀) · 0 = 0\n```\n\nThe first factor tends to f′(x₀), which exists by assumption; the second tends to 0.\n\nThis looks suspicious, since it seems to divide by zero. It is legitimate because a limit as x → x₀ never uses x = x₀ itself, so x − x₀ is always non-zero along the way.\n\n## Common pitfalls\n\n- Writing lim (x→0) 1/x = ∞. Specify the side.\n- Thinking the derivative's graph must go down when the function goes down.\n- Confusing \"the limit exists\" with \"the function is defined there\"; continuity needs both and they must match.\n\n## Key takeaways\n\n- dy/dx is the instantaneous rate of change; Δy/Δx is the average rate over an interval.\n- For h(t) = 80 − 5t², average speed over 4 s is 20 m/s but the impact speed is 40 m/s.\n- Derivative limits are always 0/0 at first, so cancellation comes before the limit.\n- Continuity means lim f(x) = f(x₀); the main failures are jump, removable, infinite and oscillating discontinuities.\n- Differentiable at x₀ implies continuous at x₀.\n",
+          "contentStatus": "full",
+          "videoId": "ryLdyDrBfvI",
+          "sourceUrl": "https://ocw.mit.edu/courses/18-01-single-variable-calculus-fall-2006/resources/lecture-2-limits/"
+        },
+        {
+          "id": "lecture-3-derivatives-of-sine-and-cosine",
+          "title": "Lecture 3: Derivatives of sine and cosine",
+          "startSeconds": 0,
+          "endSeconds": 2993,
+          "chapters": [
+            {
+              "title": "Specific formulas and general formulas",
+              "startSeconds": 0
+            },
+            {
+              "title": "The derivative of sin x",
+              "startSeconds": 188
+            },
+            {
+              "title": "The derivative of cos x",
+              "startSeconds": 514
+            },
+            {
+              "title": "Why one rate of change at x = 0 is enough",
+              "startSeconds": 704
+            },
+            {
+              "title": "Geometric proof that sin θ / θ → 1",
+              "startSeconds": 908
+            },
+            {
+              "title": "Geometric proof that (1 − cos θ) / θ → 0",
+              "startSeconds": 1203
+            },
+            {
+              "title": "Why angles must be in radians",
+              "startSeconds": 1683
+            },
+            {
+              "title": "A second geometric proof that d/dx sin = cos",
+              "startSeconds": 2076
+            },
+            {
+              "title": "Preview: product and quotient rules",
+              "startSeconds": 2837
+            }
+          ],
+          "summary": "The lecture derives d/dx sin x = cos x and d/dx cos x = −sin x from the angle-sum formulas, relying on two limits, (cos Δx − 1)/Δx → 0 and sin Δx/Δx → 1, which it then proves geometrically on the unit circle (in radians). It ends by announcing the product and quotient rules.",
+          "quiz": [
+            {
+              "question": "Which limit shows that the derivative of cos x at x = 0 is 0?",
+              "choices": [
+                "lim sin Δx / Δx = 1",
+                "lim (cos Δx − 1) / Δx = 0",
+                "lim (1 − sin Δx) / Δx = 0",
+                "lim cos Δx = 1"
+              ],
+              "correctIndex": 1,
+              "explanation": "At x = 0 the difference quotient for cos is [cos(0 + Δx) − cos 0]/Δx = (cos Δx − 1)/Δx, which tends to 0 (fact A)."
+            },
+            {
+              "question": "Why must θ be measured in radians for the result d/dx sin θ = cos θ?",
+              "choices": [
+                "Because degrees make sin θ negative",
+                "Because the proof compares the chord with the arc length, and arc length on the unit circle equals θ only in radians",
+                "Because radians are always integers",
+                "Because cos θ is undefined in degrees"
+              ],
+              "correctIndex": 1,
+              "explanation": "The proof of sin θ/θ → 1 uses arc length θ on the unit circle. In degrees that identification fails and the formula changes."
+            }
+          ],
+          "exercise": {
+            "prompt": "Starting from the difference quotient for cos x, write out the derivation of d/dx cos x = −sin x step by step. Then use the formulas to find the slope of the tangent line to y = sin x at x = π/3 (in radians), and write the tangent-line equation.",
+            "hint": "[cos(x + Δx) − cos x]/Δx = cos x·(cos Δx − 1)/Δx − sin x·(sin Δx)/Δx → −sin x. For the tangent: slope = cos(π/3) = 1/2 at the point (π/3, √3/2), so y − √3/2 = (1/2)(x − π/3)."
+          },
+          "content": "## Introduction: two flavours of derivative formula\n\nTo reach the goal of differentiating any function, you need two kinds of derivative formulas:\n\n- **Specific formulas** give the derivative of one particular function, such as xⁿ or 1/x (from Lecture 1), and, today, sin x and cos x.\n- **General formulas** say how derivatives behave under operations. Two examples: the derivative of a sum is the sum of the derivatives, and for a constant c, (c·u)′ = c·u′. A handful of specific formulas plus the general ones generate a huge number of derivatives; polynomials, for example, need both kinds.\n\nThis lesson derives the two trigonometric formulas and proves the two limits they depend on.\n\n## The derivative of sin x\n\nStart from the difference quotient and use the sum formula for sine, sin(a + b) = sin a cos b + cos a sin b, with a = x and b = Δx:\n\n```text\n[ sin(x + Δx) − sin x ] / Δx\n  = [ sin x cos Δx + cos x sin Δx − sin x ] / Δx\n```\n\n(Be sure to remember the \"− sin x\" and the Δx in the denominator.) The key technique for any tricky limit is to **group terms so that a 0 stays over a 0**. When Δx → 0, cos Δx → 1, so sin x cos Δx on its own does not cancel the − sin x; but combined with it, the factor sin x multiplies (cos Δx − 1), which does tend to 0. Grouping gives\n\n```text\nsin x · (cos Δx − 1)/Δx  +  cos x · (sin Δx)/Δx\n```\n\nThe lecture relies on two limit facts, labelled A and B (proved below):\n\n- **A:** lim (Δx → 0) (cos Δx − 1)/Δx = 0\n- **B:** lim (Δx → 0) (sin Δx)/Δx = 1\n\nSo the first term goes to sin x · 0 = 0 and the second to cos x · 1, giving\n\n```text\nd/dx sin x = cos x\n```\n\n## The derivative of cos x\n\nUse the cosine sum formula, cos(a + b) = cos a cos b − sin a sin b (careful: it is *not* cos²). Then\n\n```text\n[ cos(x + Δx) − cos x ] / Δx\n  = cos x · (cos Δx − 1)/Δx  −  sin x · (sin Δx)/Δx\n```\n\nBy A the first term tends to 0 and by B the second tends to −sin x · 1, so\n\n```text\nd/dx cos x = − sin x\n```\n\nThe only structural difference from the sine calculation is a crucial minus sign.\n\n## Why one rate of change at x = 0 is enough\n\nFacts A and B are exactly the derivatives of cosine and sine **at x = 0**:\n\n- d/dx cos x at x = 0 is the limit of [cos(0 + Δx) − cos 0]/Δx = (cos Δx − 1)/Δx, which is A (equal to 0).\n- d/dx sin x at x = 0 is the limit of [sin Δx − sin 0]/Δx = (sin Δx)/Δx, which is B (equal to 1).\n\nThe calculations above show that these two values at a single point determine the derivative at *every* point. So everything rests on proving A and B.\n\n## Proof of B: sin θ / θ → 1 (geometric)\n\nSine and cosine are defined geometrically, so the proof must be geometric. Rename Δx as θ, an angle. Draw the unit circle and an angle θ above the horizontal axis, then mirror it below so the picture looks like a bow and bowstring:\n\n- The vertical bowstring has length 2 sin θ.\n- The curved arc has length 2θ, because arc length on a unit circle measured in **radians** equals the angle.\n\nThe ratio is therefore 2 sin θ / 2θ = sin θ / θ. As θ gets small, the arc and its straight chord become nearly indistinguishable, so their lengths have ratio tending to 1. The principle used is: **short pieces of curves are nearly straight.**\n\n## Proof of A: (1 − cos θ)/θ → 0 (geometric)\n\nFlip the sign to work with a positive length, 1 − cos θ. On the same bow picture, the distance from the circle's centre to the bowstring is cos θ, so 1 − cos θ is the small *gap* between the bowstring and the arc. The lecture then enlarges the picture (equivalent to zooming in) to make the gap visible. The key observation is that this gap is much shorter than the 2θ arc: both go to 0, but the gap goes to 0 *faster*, so their ratio goes to 0. This is different from B, where both lengths shrink at essentially the same rate and the ratio tends to 1.\n\n## Radians are essential\n\nThe comparison \"arc length equals θ\" only holds when angles are measured in radians (length along the unit circle). In degrees the argument, and the formulas d/dx sin x = cos x and d/dx cos x = −sin x, are simply wrong. In this course, x in a trigonometric derivative is always in radians.\n\n## A second, direct geometric proof that (sin θ)′ = cos θ\n\nImagine a point moving around the unit circle, with height y = sin θ. Move it from P at angle θ to Q at angle θ + Δθ. The change in height Δy is the vertical gap from P up to a point R level with Q.\n\n1. The arc from P to Q has length Δθ, and a short arc is nearly its chord, so the chord PQ is about Δθ long.\n2. The chord PQ is almost perpendicular to the radius OP, and PR is vertical. Rotating the picture (horizontal → vertical, OP → PQ) by 90° shows that the angle QPR is approximately θ.\n3. In the right triangle PQR with hypotenuse about Δθ and angle about θ, the side PR ≈ Δθ · cos θ.\n\nSo Δy/Δθ ≈ cos θ, and in the limit Δθ → 0 the approximation becomes exact: dy/dθ = cos θ. This kind of reasoning with small Δx and Δy appears again later, for example in the theory of arc length.\n\n## Preview: the product and quotient rules\n\nTwo general rules are announced, to be proved in the next lecture:\n\n- **Product rule:** (uv)′ = u′v + uv′. Think of changing one factor at a time.\n- **Quotient rule:** (u/v)′ = (u′v − uv′)/v², valid where v ≠ 0.\n\n## Common pitfalls\n\n- Mixing up the sum formulas: sin(a + b) = sin a cos b + cos a sin b, but cos(a + b) = cos a cos b − sin a sin b.\n- Dropping the minus sign in d/dx cos x = −sin x.\n- Using degrees: all these limits and derivative formulas require radians.\n- Forgetting that A and B are about *0/0* limits. Group terms so zeros stay over zeros.\n\n## Key takeaways\n\n- d/dx sin x = cos x and d/dx cos x = −sin x.\n- They follow from the angle-sum formulas plus two limits: (cos Δx − 1)/Δx → 0 and sin Δx/Δx → 1.\n- Those limits are the derivatives of cos and sin at 0, and they are proved geometrically using \"short curves are nearly straight\".\n- Radians are required.\n- Product rule (uv)′ = u′v + uv′ and quotient rule (u/v)′ = (u′v − uv′)/v² are coming next.\n",
+          "contentStatus": "full",
+          "videoId": "kCPVBl953eY",
+          "sourceUrl": "https://ocw.mit.edu/courses/18-01-single-variable-calculus-fall-2006/resources/lecture-3-derivatives/"
+        },
+        {
+          "id": "lecture-4-product-quotient-chain-rules",
+          "title": "Lecture 4: Product, quotient and chain rules, and higher derivatives",
+          "startSeconds": 0,
+          "endSeconds": 2760,
+          "chapters": [
+            {
+              "title": "Rules so far and today's plan",
+              "startSeconds": 47
+            },
+            {
+              "title": "The product rule",
+              "startSeconds": 138
+            },
+            {
+              "title": "Proof of the product rule",
+              "startSeconds": 236
+            },
+            {
+              "title": "The quotient rule and its proof",
+              "startSeconds": 667
+            },
+            {
+              "title": "Negative powers from the quotient rule",
+              "startSeconds": 995
+            },
+            {
+              "title": "The chain rule",
+              "startSeconds": 1327
+            },
+            {
+              "title": "Chain rule examples: (sin t)¹⁰ and sin(10t)",
+              "startSeconds": 1608
+            },
+            {
+              "title": "Higher derivatives and notation",
+              "startSeconds": 1953
+            },
+            {
+              "title": "The n-th derivative of xⁿ",
+              "startSeconds": 2492
+            }
+          ],
+          "summary": "This lecture, given by Prof. Haynes Miller as a substitute, derives the product rule (uv)′ = u′v + uv′, the quotient rule (u/v)′ = (u′v − uv′)/v², and the chain rule dy/dt = (dy/dx)(dx/dt), then covers higher derivatives and notation, ending with Dⁿ(xⁿ) = n!.",
+          "quiz": [
+            {
+              "question": "What is d/dt [ sin(10t) ]?",
+              "choices": [
+                "cos(10t)",
+                "10 cos(10t)",
+                "cos(10)",
+                "−10 sin(10t)"
+              ],
+              "correctIndex": 1,
+              "explanation": "By the chain rule, differentiate the outside function (sin → cos, keeping 10t inside) and multiply by the derivative of the inside, 10."
+            },
+            {
+              "question": "Using the quotient rule with u = 1 and v = xⁿ, what is d/dx (1/xⁿ)?",
+              "choices": [
+                "n·x⁻ⁿ⁻¹",
+                "−n·x⁻ⁿ⁻¹",
+                "−n·xⁿ⁻¹",
+                "−1/(n·xⁿ)"
+              ],
+              "correctIndex": 1,
+              "explanation": "(1/v)′ = −v′/v² = −n·xⁿ⁻¹/x²ⁿ = −n·x⁻ⁿ⁻¹, which is the power rule with exponent −n."
+            }
+          ],
+          "exercise": {
+            "prompt": "Differentiate each of the following and state which rule(s) you used: (a) f(x) = x³ cos x, (b) g(x) = (x² + 1)/x, (c) h(x) = (cos x)⁵, (d) k(x) = sin(x²). Then find the third derivative of x⁵.",
+            "hint": "(a) product rule: 3x² cos x − x³ sin x. (b) quotient rule: [2x·x − (x² + 1)]/x² = (x² − 1)/x² = 1 − 1/x². (c) chain rule: 5(cos x)⁴·(−sin x) = −5 cos⁴x sin x. (d) chain rule: cos(x²)·2x. Third derivative of x⁵: 5·4·3·x² = 60x²."
+          },
+          "content": "## Introduction\n\nSo far you can differentiate xⁿ, sin x and cos x, and you know two simple rules: a constant factor comes out, (c·u)′ = c·u′, and sums split up, (u + v)′ = u′ + v′. This lecture (taught by Prof. Haynes Miller, who is substituting for Prof. Jerison that day) adds the three rules that handle products, quotients and compositions, then explains higher derivatives and their notation.\n\n## The product rule\n\n```text\n(uv)′ = u′v + uv′\n```\n\nIt is a little surprising that differentiating a *product* gives a *sum*. Example, differentiating xⁿ·sin x with u = xⁿ and v = sin x:\n\n```text\nd/dx ( xⁿ sin x ) = n·xⁿ⁻¹ · sin x + xⁿ · cos x\n```\n\nFor longer products, apply the rule one pair at a time.\n\n### Why it is true\n\nLook at how the product changes when x changes by Δx. The change in uv is\n\n```text\nΔ(uv) = u(x + Δx)·v(x + Δx) − u(x)·v(x)\n```\n\nAdd and subtract the same term, u(x)·v(x + Δx), so that the change in u and the change in v each appear on their own:\n\n```text\nΔ(uv) = [u(x + Δx) − u(x)] · v(x + Δx)  +  u(x) · [v(x + Δx) − v(x)]\n      = Δu · v(x + Δx) + u · Δv\n```\n\n(Multiply out the right side to check: the middle terms cancel.) Divide by Δx:\n\n```text\nΔ(uv)/Δx = (Δu/Δx) · v(x + Δx) + u · (Δv/Δx)\n```\n\nLet Δx → 0. Then Δu/Δx → u′ and Δv/Δx → v′. Also v(x + Δx) → v(x) **because v is continuous** (a differentiable function is continuous, from Lecture 2). The limit is u′v + uv′.\n\n## The quotient rule\n\n```text\n(u/v)′ = (u′v − uv′) / v²        (where v ≠ 0)\n```\n\nA way to keep u and v apart when writing: make the v's pointy.\n\n### Why it is true\n\nThe new value of the quotient is (u + Δu)/(v + Δv), and the old one is u/v. Subtract and cross-multiply:\n\n```text\nΔ(u/v) = (u + Δu)/(v + Δv) − u/v\n       = [ (uv + v·Δu) − (uv + u·Δv) ] / [ (v + Δv)·v ]\n       = [ v·Δu − u·Δv ] / [ (v + Δv)·v ]\n```\n\nThe uv terms cancel. Divide by Δx and let Δx → 0: Δu/Δx → u′, Δv/Δx → v′, and Δv → 0 (again by continuity), so the denominator tends to v·v. That gives the quotient rule.\n\n### Special case: the reciprocal\n\nTake u = 1 (a constant, so u′ = 0). Then\n\n```text\n(1/v)′ = −v′ / v²\n```\n\n### Negative powers of x\n\nPut v = xⁿ in the reciprocal formula. Then v² = x²ⁿ and v′ = n·xⁿ⁻¹, so\n\n```text\nd/dx ( x⁻ⁿ ) = −n · x⁻²ⁿ · xⁿ⁻¹ = −n · x⁻ⁿ⁻¹\n```\n\nThis is exactly the power rule \"d/dx xᵖ = p·xᵖ⁻¹\" with p = −n. So **the power rule also holds for negative exponents.**\n\n## The chain rule\n\nMany functions are compositions: do one operation, then another. For example y = (sin t)¹⁰. (The notation sin¹⁰ t means (sin t)¹⁰: take the sine, then the tenth power.) The trick is to introduce a new variable name for the inside function: let x = sin t, so y = x¹⁰.\n\nBecause y depends on t through x, write\n\n```text\nΔy/Δt = (Δy/Δx) · (Δx/Δt)\n```\n\n(the Δx cancels, just algebra), and let Δt → 0:\n\n```text\ndy/dt = (dy/dx) · (dx/dt)\n```\n\nThat is the **chain rule**: the derivative of a composition is the *product* of the derivatives. Remembering it as \"the dx's cancel\" is a good mental model.\n\n### Example 1: y = (sin t)¹⁰\n\n- Outside function: y = x¹⁰, so dy/dx = 10x⁹.\n- Inside function: x = sin t, so dx/dt = cos t.\n- Multiply and substitute x = sin t back:\n\n```text\ndy/dt = 10 (sin t)⁹ · cos t\n```\n\nAlways substitute back at the end, because x was a name we introduced.\n\n### Example 2: y = sin(10t)\n\nInside x = 10t (derivative 10), outside y = sin x (derivative cos x):\n\n```text\nd/dt sin(10t) = cos(10t) · 10\n```\n\nWith practice you do this without writing the middle variable: differentiate the outside function, leave the inside as it is, then multiply by the derivative of the inside.\n\n## Higher derivatives\n\n\"Higher\" just means differentiating again and again.\n\n- u′ is the first derivative, u″ the second, u‴ the third, u⁽⁴⁾ the fourth, and so on.\n- Example with u = sin x: u′ = cos x, u″ = −sin x, u‴ = −cos x, u⁽⁴⁾ = sin x. Four derivatives bring sine back to itself. That is special to sine and cosine, not a general fact.\n\n### Notation\n\nd/dx can be treated as an **operator** that takes a function to a new function. It is often abbreviated D. All of these mean the same thing:\n\n```text\nu″ = d/dx (du/dx) = (d/dx)² u = d²u/dx² = D²u\n```\n\nIn d²u/dx², the denominator means (dx)², not d(x²). Likewise u‴ = d³u/dx³ = D³u.\n\n### Example: the n-th derivative of xⁿ\n\nFor n = 1, 2, 3, …, differentiate repeatedly:\n\n```text\nD (xⁿ)  = n · xⁿ⁻¹\nD² (xⁿ) = n(n − 1) · xⁿ⁻²\nD³ (xⁿ) = n(n − 1)(n − 2) · xⁿ⁻³\n...\nDⁿ⁻¹ (xⁿ) = n(n − 1)···2 · x\nDⁿ (xⁿ)   = n(n − 1)···2·1 = n!\n```\n\nThe result, **n factorial**, is a constant (the lecture notes this is really an argument by induction). The very next derivative, Dⁿ⁺¹(xⁿ), is the derivative of a constant, so it is 0.\n\n## Common pitfalls\n\n- Writing (uv)′ = u′v′. Both terms of the product rule are needed.\n- Forgetting the square in the quotient rule's denominator, or mixing up the order u′v − uv′ (swapping it flips the sign).\n- Forgetting to multiply by the derivative of the inside function in the chain rule: d/dt sin(10t) is not cos(10t).\n- Reading d²u/dx² as the derivative of x².\n\n## Key takeaways\n\n- Product rule: (uv)′ = u′v + uv′. Quotient rule: (u/v)′ = (u′v − uv′)/v². Reciprocal: (1/v)′ = −v′/v².\n- Chain rule: dy/dt = (dy/dx)(dx/dt). Differentiate outside, keep the inside, multiply by the inside's derivative.\n- The power rule d/dx xᵖ = p·xᵖ⁻¹ also holds for negative integers p.\n- Higher derivatives are repeated differentiation, written u″, d²u/dx² or D²u. Dⁿ(xⁿ) = n!.\n",
+          "contentStatus": "full",
+          "videoId": "4sTKcvYMNxk",
+          "sourceUrl": "https://ocw.mit.edu/courses/18-01-single-variable-calculus-fall-2006/resources/lecture-4-chain-rule/",
+          "speaker": "Prof. Haynes Miller (substituting for Prof. David Jerison)"
+        }
+      ]
+    },
+    {
+      "id": "part-b-implicit-differentiation-and-exponentials",
+      "title": "Part B: Implicit differentiation, exponentials and logarithms",
+      "lessons": [
+        {
+          "id": "lecture-5-implicit-differentiation",
+          "title": "Lecture 5: Implicit differentiation and inverse functions",
+          "startSeconds": 0,
+          "endSeconds": 2938,
+          "chapters": [
+            {
+              "title": "Goal: rational powers and implicit differentiation",
+              "startSeconds": 45
+            },
+            {
+              "title": "Example 1: the power rule for xᵐ/ⁿ",
+              "startSeconds": 189
+            },
+            {
+              "title": "Example 2: the circle x² + y² = 1",
+              "startSeconds": 538
+            },
+            {
+              "title": "Explicit versus implicit",
+              "startSeconds": 821
+            },
+            {
+              "title": "Example 3: y⁴ + xy² − 2 = 0",
+              "startSeconds": 1187
+            },
+            {
+              "title": "What the implicit answer does and doesn't give you",
+              "startSeconds": 1423
+            },
+            {
+              "title": "Inverse functions and their graphs",
+              "startSeconds": 1760
+            },
+            {
+              "title": "The derivative of arctan x",
+              "startSeconds": 2153
+            },
+            {
+              "title": "The derivative of arcsin x",
+              "startSeconds": 2827
+            }
+          ],
+          "summary": "Implicit differentiation means differentiating an equation in x and y with the chain rule and then solving for y′. It proves the power rule for rational exponents, finds slopes on curves like x² + y² = 1 and y⁴ + xy² = 2, and gives the derivatives of inverse functions: (arctan x)′ = 1/(1 + x²) and (arcsin x)′ = 1/√(1 − x²).",
+          "quiz": [
+            {
+              "question": "For the curve x² + y² = 1, implicit differentiation gives which formula for y′?",
+              "choices": [
+                "y′ = x/y",
+                "y′ = −x/y",
+                "y′ = −y/x",
+                "y′ = −2x"
+              ],
+              "correctIndex": 1,
+              "explanation": "Differentiating gives 2x + 2y·y′ = 0, so y′ = −x/y. It works on both the upper and lower halves of the circle."
+            },
+            {
+              "question": "Why is d/dx arctan x equal to 1/(1 + x²)?",
+              "choices": [
+                "Because arctan is the reciprocal of tan",
+                "Because tan y = x gives y′ = cos² y, and in a right triangle with legs x and 1, cos² y = 1/(1 + x²)",
+                "Because the derivative of tan is 1 + x²",
+                "Because arctan x is a polynomial"
+              ],
+              "correctIndex": 1,
+              "explanation": "Differentiating tan y = x gives (1/cos² y)·y′ = 1, so y′ = cos² y. The triangle with opposite x, adjacent 1 and hypotenuse √(1 + x²) gives cos² y = 1/(1 + x²)."
+            }
+          ],
+          "exercise": {
+            "prompt": "Use implicit differentiation on x² + xy + y² = 7 to find dy/dx in terms of x and y, then compute the slope at the point (2, 1) (check first that it lies on the curve). Finally, use the same method on y = arccos x (so cos y = x) to find d/dx arccos x.",
+            "hint": "Differentiate: 2x + y + x·y′ + 2y·y′ = 0, so y′ = −(2x + y)/(x + 2y). Check (2, 1): 4 + 2 + 1 = 7 ✓. Slope there: −(4 + 1)/(2 + 2) = −5/4. For arccos: −sin y · y′ = 1, so y′ = −1/sin y = −1/√(1 − x²) (on the branch 0 ≤ y ≤ π, where sin y ≥ 0)."
+          },
+          "content": "## Introduction\n\nThe chain rule from the last lecture is the most powerful tool so far for extending the functions you can differentiate. This lecture uses it in a clever algebraic way: **implicit differentiation**. The idea is to differentiate an *equation* that links x and y, treat y as an unknown function of x (so the chain rule applies whenever you differentiate something containing y), and then solve for y′ = dy/dx.\n\nIt is used for three jobs here: extending the power rule to rational exponents, finding slopes on curves that are awkward to solve for y, and differentiating inverse functions.\n\n## Example 1: d/dx xᵃ = a·xᵃ⁻¹ for rational a = m/n\n\nSo far the power rule is established for integer exponents (positive from Lecture 1, negative from Lecture 4). Now let a = m/n with m and n integers; m = 1 covers n-th roots.\n\n1. Start with y = xᵐ/ⁿ. We cannot differentiate this directly yet.\n2. Raise both sides to the n-th power: yⁿ = xᵐ. Now both sides involve only integer powers, which we can differentiate.\n3. Apply d/dx to both sides. On the left y depends on x, so use the chain rule:\n\n```text\nn·yⁿ⁻¹ · y′ = m·xᵐ⁻¹\n```\n\n4. Solve for y′ and substitute y = xᵐ/ⁿ back in:\n\n```text\ny′ = (m/n) · xᵐ⁻¹ / yⁿ⁻¹ = (m/n) · xᵐ⁻¹ · x⁻(ᵐ/ⁿ)(ⁿ⁻¹)\n```\n\n5. The exponent of x simplifies: (m − 1) − m(n − 1)/n = m − 1 − m + m/n = m/n − 1.\n\nSo y′ = (m/n)·xᵐ/ⁿ⁻¹, which is the power rule with a = m/n. Everything after step 3 is just exponent arithmetic.\n\n## Example 2: the circle x² + y² = 1\n\nThis equation defines y as a function of x *implicitly*. (It is not really a single function: y = ±√(1 − x²), the two halves of a circle.)\n\n**Explicit method.** Take the top half y = (1 − x²)^½ and use the chain rule with the power rule at a = ½:\n\n```text\ny′ = ½ (1 − x²)^(−½) · (−2x) = −x / √(1 − x²)\n```\n\n**Implicit method.** Leave the equation alone and apply d/dx to both sides:\n\n```text\n2x + 2y·y′ = 0     so     y′ = −x/y\n```\n\nSince y = √(1 − x²) on the top half, the two answers agree. The implicit answer is actually better: it does not care which half you are on. On the lower half y is negative, so the slope −x/y flips sign, matching the picture (for x > 0 the lower half tilts upward, the upper half downward). The explicit method needs you to treat each branch separately.\n\n## Example 3: y⁴ + xy² − 2 = 0\n\nThis is a fourth-degree equation in y, but it is a quadratic in y², so you *could* solve it explicitly with the quadratic formula:\n\n```text\ny = ± √( (−x ± √(x² + 8)) / 2 )\n```\n\nThat has up to four branches, each of which would need separate treatment, and general quartics are far worse. The implicit method is much easier. Differentiate, using the product rule on xy²:\n\n```text\n4y³·y′ + y² + x·2y·y′ = 0\n(4y³ + 2xy)·y′ = −y²\ny′ = −y² / (4y³ + 2xy)\n```\n\n### What you get (and don't get)\n\nThe slope formula still involves both x and y, so it is not a complete solution. You must know a point on the curve. For example, (1, 1) lies on the curve because 1 + 1 − 2 = 0, and the slope there is\n\n```text\ny′ = −1 / (4 + 2) = −1/6\n```\n\nAt other values, such as x = 2, you would first have to find y from the original equation. Two philosophical points from the lecture: the promise \"we can differentiate any function you know\" is literal. If you cannot find the function, you cannot expect a magic derivative. And the big advantage here is that you never had to *differentiate* the messy explicit formula, only evaluate x and y at the point of interest.\n\n## Inverse functions and their graphs\n\nIf y = f(x) and g is defined by g(f(x)) = x, then g is the **inverse** of f (and f is the inverse of g). Example: f(x) = √x (for x ≥ 0) and g(y) = y².\n\nTo draw f and its inverse on the same axes, swap the roles of x and y. Every point (x, y) becomes (y, x), which is its mirror image across the diagonal line y = x. So the graph of the inverse is the **reflection of the graph across y = x**. (The inverse of √x is x²; the inverse of tan on (−π/2, π/2) is arctan.)\n\nImplicit differentiation can find the derivative of any inverse function, provided you know the derivative of the original function.\n\n## The derivative of arctan x\n\nLet y = arctan x (also written tan⁻¹ x). The tangent function on (−π/2, π/2) runs from −∞ to +∞; reflecting across y = x gives arctan, defined for all x, with horizontal asymptotes at y = π/2 and y = −π/2.\n\n1. Take the tangent of both sides: tan y = x.\n2. Differentiate with d/dx. You will need d/dy tan y = 1/cos² y = sec² y (this comes from the quotient rule applied to sin/cos). The chain rule gives\n\n```text\n(1 / cos² y) · y′ = 1     so     y′ = cos² y\n```\n\n3. This is correct but not in terms of x. Convert using a right triangle: tan y = x means opposite side x and adjacent side 1, so the hypotenuse is √(1 + x²) and cos y = 1/√(1 + x²). Therefore cos² y = 1/(1 + x²).\n\n```text\nd/dx arctan x = 1 / (1 + x²)\n```\n\nSkill to build: rewriting expressions like cos²(arctan x) in simplest form with a right-triangle diagram.\n\n## The derivative of arcsin x\n\nLet y = arcsin x, so sin y = x. Differentiate: cos y · y′ = 1, so y′ = 1/cos y. Since sin y = x and cos² y = 1 − sin² y = 1 − x², cos y = √(1 − x²), so\n\n```text\nd/dx arcsin x = 1 / √(1 − x²)\n```\n\nA warning: you must pick a **branch** of the sine function (a range where it is invertible), and draw the picture to see where the formula makes sense. The square root sign above relies on cos y ≥ 0 on that branch.\n\n## Common pitfalls\n\n- Forgetting the chain-rule factor y′ when differentiating a term containing y (the derivative of y² is 2y·y′, not 2y).\n- Leaving an answer in terms of cos²(arctan x) instead of simplifying it to 1/(1 + x²).\n- Quoting the slope formula without both coordinates of a point on the curve.\n- Ignoring branches when inverting sin, cos or tan.\n\n## Key takeaways\n\n- Implicit differentiation: differentiate the equation, use the chain rule for y, solve for y′.\n- It gives d/dx xᵃ = a·xᵃ⁻¹ for rational a, and slopes on curves such as x² + y² = 1 (y′ = −x/y).\n- For y⁴ + xy² − 2 = 0: y′ = −y²/(4y³ + 2xy), equal to −1/6 at (1, 1).\n- The graph of an inverse function is the reflection across y = x.\n- (arctan x)′ = 1/(1 + x²) and (arcsin x)′ = 1/√(1 − x²).\n",
+          "contentStatus": "full",
+          "videoId": "5q_3FDOkVRQ",
+          "sourceUrl": "https://ocw.mit.edu/courses/18-01-single-variable-calculus-fall-2006/resources/lecture-5-implicit-differentiation/"
+        },
+        {
+          "id": "lecture-6-exponentials-and-logarithms",
+          "title": "Lecture 6: Exponentials, logarithms and the number e",
+          "startSeconds": 0,
+          "endSeconds": 2876,
+          "chapters": [
+            {
+              "title": "Exponential functions aˣ",
+              "startSeconds": 49
+            },
+            {
+              "title": "Differentiating aˣ: the mystery number M(a)",
+              "startSeconds": 328
+            },
+            {
+              "title": "Defining e by M(e) = 1",
+              "startSeconds": 800
+            },
+            {
+              "title": "Why such an e exists (stretching the graph)",
+              "startSeconds": 937
+            },
+            {
+              "title": "The natural logarithm",
+              "startSeconds": 1271
+            },
+            {
+              "title": "The derivative of ln x",
+              "startSeconds": 1459
+            },
+            {
+              "title": "Differentiating aˣ by converting to base e",
+              "startSeconds": 1650
+            },
+            {
+              "title": "Logarithmic differentiation",
+              "startSeconds": 2045
+            },
+            {
+              "title": "Example: the derivative of xˣ",
+              "startSeconds": 2342
+            },
+            {
+              "title": "Closing the loop: e = lim (1 + 1/n)ⁿ",
+              "startSeconds": 2491
+            }
+          ],
+          "summary": "The derivative of aˣ is aˣ times a constant M(a), the slope at 0. Defining e by M(e) = 1 gives (eˣ)′ = eˣ, implicit differentiation gives (ln x)′ = 1/x, and so (aˣ)′ = (ln a)·aˣ. Logarithmic differentiation handles xˣ, and the limit (1 + 1/n)ⁿ → e shows how to compute e.",
+          "quiz": [
+            {
+              "question": "What is d/dx 10ˣ?",
+              "choices": [
+                "x·10ˣ⁻¹",
+                "10ˣ",
+                "(ln 10)·10ˣ",
+                "(log₁₀ e)·10ˣ"
+              ],
+              "correctIndex": 2,
+              "explanation": "Write 10ˣ = e^(x ln 10). The chain rule gives (ln 10)·e^(x ln 10) = (ln 10)·10ˣ."
+            },
+            {
+              "question": "Using logarithmic differentiation, what is d/dx xˣ for x > 0?",
+              "choices": [
+                "x·xˣ⁻¹",
+                "xˣ·ln x",
+                "xˣ(1 + ln x)",
+                "xˣ⁻¹ + ln x"
+              ],
+              "correctIndex": 2,
+              "explanation": "With v = xˣ, ln v = x ln x. Then v′/v = ln x + 1, so v′ = xˣ(1 + ln x)."
+            }
+          ],
+          "exercise": {
+            "prompt": "(a) Differentiate f(x) = 3ˣ and g(x) = e^(5x). (b) Use logarithmic differentiation to differentiate h(x) = x^(sin x) for x > 0. (c) Compute (1 + 1/n)ⁿ for n = 1, 10 and 100 on a calculator and compare with e ≈ 2.71828.",
+            "hint": "(a) f′ = (ln 3)·3ˣ; g′ = 5e^(5x). (b) ln h = sin x · ln x, so h′/h = cos x · ln x + sin x / x, giving h′ = x^(sin x)·(cos x · ln x + (sin x)/x). (c) 2, about 2.5937 and about 2.7048: the values rise toward e, slowly."
+          },
+          "content": "## Introduction\n\nExponentials and logarithms are the last standard functions to connect with calculus, and they are as fundamental as the trigonometric functions. The lecture takes a deliberately roundabout (the instructor says *circuitous*, not circular) route: first find what the derivative of aˣ looks like, then *define* the special base e from that, then use logarithms to settle all the details, and finally show how to calculate e numerically.\n\n## Exponential functions\n\nTake a positive **base** a. The exponential function aˣ satisfies:\n\n- a⁰ = 1 and a¹ = a,\n- aˣ¹⁺ˣ² = aˣ¹ · aˣ² (the basic exponent rule),\n- (aˣ¹)ˣ² = aˣ¹ˣ² (composition of exponentials).\n\nFor rational x = m/n, a^(m/n) is the n-th root of aᵐ. For all other x, aˣ is defined by \"filling in\" **by continuity** (this is what a calculator effectively does with a decimal expansion; a^√2 and aᵖⁱ do exist). The graph of y = 2ˣ passes through (−1, ½), (0, 1), (1, 2) and then grows very quickly.\n\n## Differentiating aˣ: the mystery number M(a)\n\nPlug into the definition of the derivative and use a^(x+Δx) = aˣ · a^(Δx) to factor out aˣ:\n\n```text\nd/dx aˣ = lim [ a^(x+Δx) − aˣ ] / Δx = lim aˣ · (a^(Δx) − 1)/Δx\n```\n\nHere x is fixed and Δx is the moving quantity, so the factor aˣ is a constant and can be pulled out of the limit:\n\n```text\nd/dx aˣ = aˣ · M(a)      where      M(a) = lim (Δx → 0) (a^(Δx) − 1)/Δx\n```\n\nSo the derivative of aˣ is aˣ times one unknown number. Putting x = 0 shows what that number is: **M(a) is the slope of the graph of aˣ at x = 0.** This repeats the pattern from sine and cosine: knowing the slope at one place gives the slope everywhere. But unlike sine and cosine (where radians let us compute the slope at 0 geometrically), we cannot yet compute M(2), say.\n\n## Defining e\n\nInstead of answering that question, \"beg the question\": **define e as the number with M(e) = 1**. Then\n\n```text\nd/dx eˣ = eˣ\n```\n\nThe function eˣ is its own derivative, and its graph has slope 1 at x = 0. This is the most important formula of the lecture. But we still owe an argument that such an e exists.\n\n### Why an e with M(e) = 1 exists\n\nStart with f(x) = 2ˣ, whose slope at 0 is f′(0) = M(2). Stretch the input by a factor k: f(kx) = 2ᵏˣ = (2ᵏ)ˣ, which is bˣ with base b = 2ᵏ. By the chain rule the slope of bˣ at 0 is k·f′(0) = k·M(2). Increasing k makes the graph steeper, so by choosing k = 1/M(2) you get a base b = 2ᵏ whose slope at 0 is exactly 1. That base is e. We still do not know its value, but we know it exists.\n\n(The same scaling idea explains radians: with degrees, sin would pick up a nasty factor of 180/π when differentiated; radians make the factor 1.)\n\n## The natural logarithm\n\nThe **natural logarithm** ln x is the inverse function of eˣ: w = ln x means eʷ = x. Its properties come from the exponential ones:\n\n- ln(x₁x₂) = ln x₁ + ln x₂,\n- ln 1 = 0 and ln e = 1.\n\nIts graph is the reflection of the graph of eˣ across y = x. It passes through (1, 0), has slope 1 there, and is defined only for x > 0 (because eˣ is always positive).\n\n### The derivative of ln x\n\nUse implicit differentiation, as for any inverse function. Let w = ln x, so eʷ = x. Differentiate both sides with respect to x, using the chain rule on the left:\n\n```text\neʷ · dw/dx = 1     so     dw/dx = 1/eʷ = 1/x\n```\n\n```text\nd/dx ln x = 1/x\n```\n\n## Differentiating aˣ for any base\n\n**Method 1: convert to base e.** Write aˣ = (e^(ln a))ˣ = e^(x ln a). Now ln a is just a constant, like the 3 in e³ˣ, so the chain rule gives\n\n```text\nd/dx aˣ = (ln a) · e^(x ln a) = (ln a) · aˣ\n```\n\nThe mystery number is M(a) = ln a. In particular d/dx 2ˣ = (ln 2)·2ˣ and d/dx 10ˣ = (ln 10)·10ˣ. Even if you insist on base 2 or base 10, natural logarithms still appear; that is one sense in which ln is \"natural\".\n\n**Method 2: logarithmic differentiation.** The chain rule applied to ln u gives the key identity\n\n```text\n(ln u)′ = u′ / u\n```\n\nTo differentiate u = aˣ: ln u = x ln a, whose derivative is the constant ln a. So u′/u = ln a, hence u′ = u·ln a = (ln a)·aˣ, the same answer with the same arithmetic. The method is useful when the logarithm of a function is easier to differentiate than the function itself.\n\n### Example: the derivative of xˣ\n\nThis has both a moving base and a moving exponent. Let v = xˣ. Then ln v = x ln x. Differentiate the right side with the product rule:\n\n```text\nv′ / v = ln x + x · (1/x) = ln x + 1\nv′ = xˣ (1 + ln x)\n```\n\nBoth methods always work for moving exponents.\n\n## Closing the loop: computing e\n\nEvaluate lim (n → ∞) (1 + 1/n)ⁿ. The exponent moves, so take logarithms. Let Δx = 1/n, so Δx → 0 as n → ∞:\n\n```text\nln (1 + 1/n)ⁿ = n · ln(1 + 1/n) = [ ln(1 + Δx) − ln 1 ] / Δx\n```\n\n(subtracting ln 1 = 0 changes nothing). This is the difference quotient for ln at the base point x = 1, so its limit is the derivative of ln at 1, which is 1/1 = 1. Since the limit of the log is the log of the limit, the original limit is e¹:\n\n```text\nlim (n → ∞) (1 + 1/n)ⁿ = e\n```\n\nThis gives a genuine way to compute e numerically (for example, (1 + 1/100)¹⁰⁰ is a decent approximation), and shows the whole family of exponential and logarithm functions is coherent and calculable.\n\n## Common pitfalls\n\n- Treating ln a as a variable. In d/dx aˣ it is just a constant, like 3.\n- Writing d/dx aˣ = x·aˣ⁻¹. That is the power rule, which does not apply when the *exponent* is the variable.\n- Forgetting the product rule when the logarithm is x ln x.\n- Mixing up (ln u)′ = u′/u with ln(u′).\n\n## Key takeaways\n\n- d/dx aˣ = aˣ·M(a), where M(a) is the slope at 0. Defining e by M(e) = 1 gives d/dx eˣ = eˣ.\n- ln x is the inverse of eˣ; d/dx ln x = 1/x (by implicit differentiation); (ln u)′ = u′/u.\n- d/dx aˣ = (ln a)·aˣ, by converting to base e or by logarithmic differentiation.\n- d/dx xˣ = xˣ(1 + ln x).\n- e = lim (1 + 1/n)ⁿ.\n",
+          "contentStatus": "full",
+          "videoId": "9v25gg2qJYE",
+          "sourceUrl": "https://ocw.mit.edu/courses/18-01-single-variable-calculus-fall-2006/resources/lecture-6-exponential-and-log/"
+        }
+      ]
+    },
+    {
+      "id": "unit-1-review",
+      "title": "Unit 1 review",
+      "lessons": [
+        {
+          "id": "lecture-7-exam-1-review",
+          "title": "Lecture 7: Exponent wrap-up and review of Unit 1",
+          "startSeconds": 0,
+          "endSeconds": 3051,
+          "chapters": [
+            {
+              "title": "Reading the limit e = lim (1 + 1/k)ᵏ both ways",
+              "startSeconds": 45
+            },
+            {
+              "title": "The power rule for every real exponent r",
+              "startSeconds": 325
+            },
+            {
+              "title": "Why the natural logarithm is natural",
+              "startSeconds": 616
+            },
+            {
+              "title": "Review: general and specific derivative formulas",
+              "startSeconds": 854
+            },
+            {
+              "title": "Why the chain rule works",
+              "startSeconds": 1186
+            },
+            {
+              "title": "Quotient rule from the chain and product rules",
+              "startSeconds": 1290
+            },
+            {
+              "title": "Examples: sec x and ln(sec x)",
+              "startSeconds": 1479
+            },
+            {
+              "title": "Examples: (x¹⁰ + 8x)⁶ and what counts as an answer",
+              "startSeconds": 1718
+            },
+            {
+              "title": "The example promised in Lecture 1: e^(x arctan x)",
+              "startSeconds": 1995
+            },
+            {
+              "title": "The definition of the derivative, read backwards",
+              "startSeconds": 2140
+            },
+            {
+              "title": "Tangent lines, graphing y′, and differentiability",
+              "startSeconds": 2606
+            },
+            {
+              "title": "Recap: deriving (arctan x)′",
+              "startSeconds": 2900
+            }
+          ],
+          "summary": "This review lecture finishes the power rule for all real exponents (d/dx xʳ = r·xʳ⁻¹) and explains why ln is the natural logarithm (it measures relative change p′/p). It then reviews the Unit 1 toolkit: definition, general rules, specific formulas, tangent lines and graphing y′, with worked examples such as sec x, ln(sec x), (x¹⁰ + 8x)⁶ and e^(x arctan x).",
+          "quiz": [
+            {
+              "question": "Why is (ln p)′ = p′/p important for modelling prices?",
+              "choices": [
+                "Because it gives the absolute change in price",
+                "Because it gives the relative (percentage-style) rate of change, which is what matters for prices",
+                "Because it only works for stocks",
+                "Because it equals 1 for every price"
+              ],
+              "correctIndex": 1,
+              "explanation": "An absolute change is meaningless without the price level. p′/p measures change relative to p, and it equals (ln p)′ with the natural logarithm."
+            },
+            {
+              "question": "Differentiate (x¹⁰ + 8x)⁶ using the chain rule. What is the result?",
+              "choices": [
+                "6(x¹⁰ + 8x)⁵",
+                "6(x¹⁰ + 8x)⁵(10x⁹ + 8)",
+                "(10x⁹ + 8)⁶",
+                "6(10x⁹ + 8)⁵"
+              ],
+              "correctIndex": 1,
+              "explanation": "Differentiate the outer power (6·box⁵) and multiply by the derivative of the inside, 10x⁹ + 8."
+            }
+          ],
+          "exercise": {
+            "prompt": "Differentiate each function, naming the rules: (a) y = ln(cos x), (b) y = x^π, (c) y = e^(x²)·arcsin x, (d) y = sec x · tan x (use (tan x)′ = sec² x). Then find the tangent line to y = ln x at x = e.",
+            "hint": "(a) (−sin x)/cos x = −tan x. (b) π·x^(π−1). (c) product and chain rules: e^(x²)·2x·arcsin x + e^(x²)/√(1 − x²). (d) sec x tan x·tan x + sec x·sec² x = sec x tan² x + sec³ x. Tangent: at x = e the point is (e, 1) and the slope is 1/e, so y − 1 = (1/e)(x − e), i.e. y = x/e."
+          },
+          "content": "## Introduction\n\nThis is the last lecture of Unit 1 and the one just before the first exam, so it does two jobs. It ties off loose ends about exponents, and it reviews everything in the unit: the definition of the derivative, the general rules, the specific formulas, and the kinds of problems you should be able to do. (Where the instructor says what the exam will or will not ask, this lesson ignores it; only the mathematics is covered.)\n\n## Reading the limit for e in both directions\n\nLast time we showed that a(k) = (1 + 1/k)ᵏ has limit e as k → ∞. The proof is easiest to see in two steps:\n\n1. Take the logarithm first (the usual move when there is an exponent). ln a(k) = k·ln(1 + 1/k). This is a \"0 times ∞\" situation (the ln factor tends to 0 and k tends to ∞), which is why the earlier argument needed some cleverness with derivatives. It turns out to tend to **1**, not 0.\n2. Exponentiate: e^(ln a(k)) = a(k) tends to e¹ = e.\n\nThe key fact is eˡⁿ ᵃ = a, because ln is the inverse of exp. Equations work in both directions, so you can also read the result as a formula: **e = lim (1 + 1/k)ᵏ**, a number you can compute on a calculator for increasing k. The same idea, reading a limit as a derivative and vice versa, comes back below.\n\n## The power rule for every real exponent\n\nThe formula d/dx xʳ = r·xʳ⁻¹ was proved for rational r. Now it holds for **all real r**, including irrational ones, using the tools from Lecture 6.\n\n**Method 1: base e.** Write xʳ = (e^(ln x))ʳ = e^(r ln x). By the chain rule, the derivative of e^(…) is itself times the derivative of the exponent:\n\n```text\nd/dx xʳ = e^(r ln x) · (r/x) = xʳ · r/x = r·xʳ⁻¹\n```\n\n(r is a constant, so (r ln x)′ = r/x.)\n\n**Method 2: logarithmic differentiation.** Let u = xʳ. Then ln u = r ln x, and (ln u)′ = u′/u = r/x. Multiply through: u′ = xʳ · r/x = r·xʳ⁻¹.\n\nBoth methods involve the same arithmetic. Conversion to base e or logarithmic differentiation always works for exponent-type problems; just introduce a new symbol if you need one.\n\n## Why the natural logarithm is natural\n\nAn absolute change in a price means little: \"down by a dollar\" says nothing without the price. What matters is the ratio of the change to the price. The lecture's example: a stock index fell 27.9 points when it stood at 6,432, a relative change of 27.9/6432 ≈ 0.43%.\n\nIn the infinitesimal sense, the relative rate of change of a price p is **p′/p**, which is exactly **(ln p)′**. That is why economists and people modelling prices use the *natural* log: using log base 10 or base 2 would multiply the formula by an extra constant (a factor like ln 10), complicating everything. Whenever ratios are involved, logarithms appear.\n\n## Review: the toolkit for differentiating\n\n**General formulas**\n\n- Sum: (u + v)′ = u′ + v′; constant multiple: (cu)′ = c·u′\n- Product rule: (uv)′ = u′v + uv′\n- Quotient rule: (u/v)′ = (u′v − uv′)/v²\n- Chain rule, in either form: d/dx u(v(x)) = u′(v)·v′(x), or dy/dx = (dy/du)(du/dx)\n- **Implicit differentiation**: differentiate an equation without solving for the unknown function. This is the key method for inverse functions. Logarithmic differentiation is a relative of it: transform the equation by taking its logarithm, then differentiate.\n\n**Specific formulas**\n\n| Function | Derivative |\n|---|---|\n| xʳ (any real r) | r·xʳ⁻¹ |\n| sin x | cos x |\n| cos x | −sin x |\n| tan x | sec² x |\n| sec x | sec x tan x |\n| eˣ | eˣ |\n| ln x | 1/x |\n| aˣ | (ln a)·aˣ |\n| arctan x | 1/(1 + x²) |\n| arcsin x | 1/√(1 − x²) |\n\n(The lecture suggests memorising these; cosecant and cotangent are not needed because everything can be written with sine and cosine.)\n\n## Why the chain rule works\n\nThe chain rule just says that rates multiply. If y = 10x + b, then y changes 10 times as fast as x. If x = 5t + a, then x changes 5 times as fast as t. So y changes 50 times as fast as t. Algebraically, substituting gives y = 10(5t + a) + b = 50t + 10a + b, and the constants do not affect the rate, so dy/dt = 10 · 5 = 50.\n\n## Quotient rule from simpler rules\n\nYou can avoid memorising the quotient rule. For a reciprocal use the chain rule with the power −1:\n\n```text\n(1/v)′ = (v⁻¹)′ = −v⁻² · v′\n```\n\nFor a general quotient write u/v = u·v⁻¹ and use the product rule:\n\n```text\n(u/v)′ = u′·v⁻¹ + u·(−v⁻²·v′) = (u′v − uv′)/v²\n```\n\n(Putting this over the common denominator v² produces the usual formula and also explains its minus sign.)\n\n## Worked examples\n\n**sec x.** Write sec x = (cos x)⁻¹. By the reciprocal formula,\n\n```text\n(sec x)′ = −(cos x)⁻² · (−sin x) = sin x / cos² x = (1/cos x)(sin x / cos x) = sec x tan x\n```\n\nTrig derivatives can be written in several equivalent ways; sec x tan x is the standard textbook form.\n\n**ln(sec x).** Use (ln u)′ = u′/u:\n\n```text\nd/dx ln(sec x) = (sec x tan x) / sec x = tan x\n```\n\n(Napier invented logarithms, before exponents were understood, to turn products of sines and cosines in navigation into sums.)\n\n**(x¹⁰ + 8x)⁶.** Expanding the sixth power would be long and pointless. Use the chain rule, treating the bracket as the \"box\":\n\n```text\nd/dx (x¹⁰ + 8x)⁶ = 6 (x¹⁰ + 8x)⁵ · (10x⁹ + 8)\n```\n\nThat is a perfectly good final answer. In general do not simplify unless asked, and show derivation steps only when the question asks you to derive something. In real life the *form* of an answer matters (a printout of 500 million terms is useless), but any correct form is acceptable here.\n\n**e^(x arctan x)** (the example promised in Lecture 1). Chain rule first, then product rule on the exponent:\n\n```text\nd/dx e^(x arctan x) = e^(x arctan x) · ( arctan x + x/(1 + x²) )\n```\n\nThis used four formulas: the chain rule, the product rule, the derivative of eˣ and the derivative of arctan x.\n\n## The definition and reading limits backwards\n\nThe central formula remains\n\n```text\nf′(x) = lim (Δx → 0) [ f(x + Δx) − f(x) ] / Δx\n```\n\nFrom it we derived directly: 1/x, xⁿ, aˣ, and (using the derivative at 0 plus the sum formulas) sin x and cos x. The product and quotient rules were derived from the same quotient with Δu and Δv.\n\nYou can also **read the formula in reverse**: a difference-quotient limit is a derivative, so if you know the derivative you know the limit. For example,\n\n```text\nlim (u → 0) (eᵘ − 1)/u = d/du eᵘ at u = 0 = 1\n```\n\nAnother derivation skill is implicit differentiation: for y = arcsin x, switch to the simpler equation sin y = x and differentiate that.\n\n## Tangent lines, graphing y′ and differentiability\n\n- **Tangent line:** at (x₀, f(x₀)), use y − f(x₀) = f′(x₀)(x − x₀).\n- **Graphing y′:** sketch tangent lines at a few points and plot their slopes below the graph. If the tangents all have positive slope, the derivative graph is above the x-axis; where the graph gets steeper, the derivative is larger. Do not expect the derivative to look like the function. Example: ln x rises and flattens, and its derivative 1/x is positive and decreasing.\n- **Recognising differentiable functions:** a function is differentiable at a point only if the left and right tangent lines exist and are equal. Corners and jumps fail this test.\n\n## Recap: deriving (arctan x)′\n\nFrom y = arctan x, rewrite as tan y = x. Differentiate: (sec² y)·y′ = 1, so y′ = cos² y. In a right triangle with opposite side x and adjacent side 1 (so tan y = x), the hypotenuse is √(1 + x²) and cos y = 1/√(1 + x²). Hence y′ = 1/(1 + x²). (The lecture briefly writes 1/(1 + y²) for the derivative of tan y, then corrects it: the correct derivative is d/dy tan y = sec² y.)\n\n## Common pitfalls\n\n- Using d/dy tan y = 1/(1 + y²) (that is the derivative of *arctan*, not tan).\n- Expanding powers before differentiating instead of using the chain rule.\n- Forgetting that, with an exponent, the logarithm is usually the way in.\n- Confusing a function with its derivative when sketching graphs.\n\n## Key takeaways\n\n- d/dx xʳ = r·xʳ⁻¹ for every real r; e = lim (1 + 1/k)ᵏ.\n- (ln p)′ = p′/p is the relative rate of change, which is why ln is called natural.\n- The Unit 1 toolkit is the definition, sum/product/quotient/chain/implicit rules, and about ten specific derivatives.\n- Chain rule means rates multiply; the quotient rule follows from the product and chain rules.\n- Tangent lines, derivative graphs and left/right tangents make up the geometric side of differentiation.\n",
+          "contentStatus": "full",
+          "videoId": "eHJuAByQf5A",
+          "sourceUrl": "https://ocw.mit.edu/courses/18-01-single-variable-calculus-fall-2006/resources/lecture-7-exam-1-review/"
+        }
+      ]
+    }
+  ],
+  "summarySource": "transcript"
+}
