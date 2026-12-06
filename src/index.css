@@ -284,10 +284,12 @@ a:hover {
   place-items: center;
   background: var(--accent);
   color: var(--on-accent);
-  font-family: var(--font-display);
-  font-weight: 700;
-  font-size: 0.8rem;
-  letter-spacing: 0.02em;
+}
+
+.brand-mark-icon {
+  display: block;
+  width: 1.2rem;
+  height: 1.2rem;
 }
 
 .brand-text {
