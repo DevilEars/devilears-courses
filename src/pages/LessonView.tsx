@@ -85,11 +85,24 @@ export default function LessonView() {
 
   return (
     <div className="lesson-page is-reading">
+      <div className="lesson-shell">
       <header className="lesson-heading">
         <p className="page-kicker">
           {module.title} · {positionLabel}
         </p>
         <h1>{lesson.title}</h1>
+        {index >= 0 ? (
+          <div className="lesson-step" aria-hidden="true">
+            <div className="progress-track">
+              <div
+                className="progress-fill"
+                style={{
+                  width: `${((index + 1) / sequence.length) * 100}%`,
+                }}
+              />
+            </div>
+          </div>
+        ) : null}
         {isOutline ? (
           <div className="outline-banner" role="status">
             <strong>Outline only — full notes pending transcript</strong>
@@ -106,6 +119,7 @@ export default function LessonView() {
 
       {lesson.content ? <LessonBody markdown={lesson.content} /> : null}
 
+      <div className="lesson-after">
       <div className="actions reading-complete">
         <button
           type="button"
@@ -177,6 +191,8 @@ export default function LessonView() {
           </Link>
         )}
       </nav>
+      </div>
+      </div>
     </div>
   );
 }
