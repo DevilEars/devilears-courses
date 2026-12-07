@@ -33,7 +33,7 @@ export function applyTheme(pref: ThemePref): ResolvedTheme {
   root.style.colorScheme = resolved;
   const meta = document.querySelector('meta[name="theme-color"]');
   if (meta) {
-    meta.setAttribute("content", resolved === "dark" ? "#13110f" : "#f4efe6");
+    meta.setAttribute("content", resolved === "dark" ? "#101413" : "#f2f3ef");
   }
   return resolved;
 }
