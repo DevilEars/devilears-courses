@@ -55,14 +55,16 @@ export default function CourseList() {
 
   return (
     <div>
-      <p className="page-kicker">Course library</p>
-      <h1>Read the lesson. Then practice.</h1>
-      <p className="lede">
-        Each course turns a freeCodeCamp YouTube video into standalone written
-        lessons, with quizzes and exercises. You can learn the material without
-        watching the video. The original video stays on YouTube as an optional
-        “Watch this part” link, and is credited on every course and lesson page.
-      </p>
+      <header className="page-intro">
+        <p className="page-kicker">Course library</p>
+        <h1>Read the lesson. Then practice.</h1>
+        <p className="lede">
+          Each course turns a freeCodeCamp YouTube video into standalone written
+          lessons, with quizzes and exercises. You can learn the material without
+          watching the video. The original video stays on YouTube as an optional
+          “Watch this part” link, and is credited on every course and lesson page.
+        </p>
+      </header>
       <div className="course-grid">
         {courses.map((course) => {
           const total = lessonCount(course);

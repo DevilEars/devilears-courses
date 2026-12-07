@@ -72,12 +72,14 @@ export default function LessonBody({ markdown }: Props) {
       <p className="lesson-meta">
         {minutes} min read · {words.toLocaleString()} words
       </p>
-      {rendered.toc.length > 0 ? <LessonToc items={rendered.toc} /> : null}
-      <article
-        ref={articleRef}
-        className="lesson-article"
-        dangerouslySetInnerHTML={{ __html: cleanHtml }}
-      />
+      <div className="lesson-reading-layout">
+        {rendered.toc.length > 0 ? <LessonToc items={rendered.toc} /> : null}
+        <article
+          ref={articleRef}
+          className="lesson-article"
+          dangerouslySetInnerHTML={{ __html: cleanHtml }}
+        />
+      </div>
     </div>
   );
 }

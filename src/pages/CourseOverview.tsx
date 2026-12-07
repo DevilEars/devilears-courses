@@ -132,6 +132,23 @@ export default function CourseOverview() {
                   <span className="progress-label">
                     {doneInModule} of {module.lessons.length} lessons complete
                   </span>
+                  <span
+                    className="progress-track module-progress"
+                    aria-hidden="true"
+                  >
+                    <span
+                      className="progress-fill"
+                      style={{
+                        width: `${
+                          module.lessons.length === 0
+                            ? 0
+                            : Math.round(
+                                (doneInModule / module.lessons.length) * 100,
+                              )
+                        }%`,
+                      }}
+                    />
+                  </span>
                 </span>
               </summary>
               <ol>
