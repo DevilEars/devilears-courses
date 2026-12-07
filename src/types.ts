@@ -34,6 +34,16 @@ export type Lesson = {
   contentStatus: LessonContentStatus;
   quiz: QuizQuestion[];
   exercise: Exercise;
+  /**
+   * Optional per-lesson video, for courses made of separate videos
+   * (for example one OpenCourseWare lecture per lesson). Falls back to
+   * `course.source.videoId`.
+   */
+  videoId?: string;
+  /** Optional page for this lesson at the original publisher, e.g. an OCW lecture page. */
+  sourceUrl?: string;
+  /** Optional note when someone other than the course instructor teaches this lesson. */
+  speaker?: string;
 };
 
 export type Module = {
@@ -51,6 +61,15 @@ export type CourseSource = {
   videoUrl: string;
   duration: string;
   durationSeconds: number;
+  /**
+   * `youtube` (default) is a single YouTube video credited to a channel such
+   * as freeCodeCamp. `ocw` is an openly licensed MIT OpenCourseWare course.
+   */
+  kind?: "youtube" | "ocw";
+  /** Course page at the original publisher (used for `ocw` credits). */
+  courseUrl?: string;
+  /** Content licence shown in the credit, e.g. CC BY-NC-SA 4.0. */
+  license?: { name: string; url: string };
 };
 
 export type SummarySource = "chapters-and-description" | "transcript";

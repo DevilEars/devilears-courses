@@ -70,15 +70,10 @@ export default function LessonView() {
   const completed = Boolean(
     state[courseId]?.completedLessons.includes(lesson.id),
   );
-  const embed = youtubeEmbedUrl(
-    course.source.videoId,
-    lesson.startSeconds,
-    lesson.endSeconds,
-  );
-  const watchUrl = youtubeWatchUrl(
-    course.source.videoId,
-    lesson.startSeconds,
-  );
+  const videoId = lesson.videoId ?? course.source.videoId;
+  const isOcw = course.source.kind === "ocw";
+  const embed = youtubeEmbedUrl(videoId, lesson.startSeconds, lesson.endSeconds);
+  const watchUrl = youtubeWatchUrl(videoId, lesson.startSeconds);
   const positionLabel =
     index >= 0 ? `Lesson ${index + 1} of ${sequence.length}` : "Lesson";
   const isOutline = lesson.contentStatus === "outline-pending-transcript";
@@ -140,10 +135,14 @@ export default function LessonView() {
       />
       <Exercise exercise={lesson.exercise} />
 
+      {isOcw ? (
+        <Credit course={course} startSeconds={lesson.startSeconds} lesson={lesson} />
+      ) : null}
+
       <details className="watch-optional">
         <summary>Watch this part (optional)</summary>
         <p className="progress-label">
-          The original freeCodeCamp video is optional. This embed starts at{" "}
+          {isOcw ? "The original lecture video is optional." : "The original freeCodeCamp video is optional."} This embed starts at{" "}
           {formatTimestamp(lesson.startSeconds)} and stops at{" "}
           {formatTimestamp(lesson.endSeconds)}. You can also{" "}
           <a href={watchUrl} target="_blank" rel="noreferrer">
@@ -161,7 +160,9 @@ export default function LessonView() {
             referrerPolicy="strict-origin-when-cross-origin"
           />
         </div>
-        <Credit course={course} startSeconds={lesson.startSeconds} />
+        {isOcw ? null : (
+          <Credit course={course} startSeconds={lesson.startSeconds} lesson={lesson} />
+        )}
       </details>
 
       <nav className="lesson-nav" aria-label="Lesson">
