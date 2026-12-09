@@ -1,0 +1,65 @@
+{
+  "id": "mathematics",
+  "title": "MIT Mathematics syllabus",
+  "description": "Six MIT OpenCourseWare maths courses in study order: calculus, linear algebra, differential equations, discrete maths and probability.",
+  "topic": "mathematics",
+  "courses": [
+    {
+      "code": "18.01",
+      "title": "Single Variable Calculus",
+      "instructor": "Prof. David Jerison",
+      "status": "built",
+      "units": [
+        { "courseId": "mit-18-01-unit-1-differentiation", "label": "Unit 1: Differentiation" },
+        { "courseId": "mit-18-01-unit-2-applications", "label": "Unit 2: Applications of Differentiation" },
+        { "courseId": "mit-18-01-unit-3-integration", "label": "Unit 3: Integration" },
+        { "courseId": "mit-18-01-unit-4-techniques", "label": "Unit 4: Techniques of Integration" },
+        { "courseId": "mit-18-01-unit-5-infinite", "label": "Unit 5: Exploring the Infinite" }
+      ]
+    },
+    {
+      "code": "18.02",
+      "title": "Multivariable Calculus",
+      "instructor": "Prof. Denis Auroux",
+      "status": "built",
+      "units": [
+        { "courseId": "mit-18-02-unit-1-vectors-matrices", "label": "Unit 1: Vectors and Matrices" },
+        { "courseId": "mit-18-02-unit-2-partial-derivatives", "label": "Unit 2: Partial Derivatives" },
+        { "courseId": "mit-18-02-unit-3-double-integrals-line-integrals", "label": "Unit 3: Double Integrals and Line Integrals in the Plane" },
+        { "courseId": "mit-18-02-unit-4-triple-integrals-surface-integrals", "label": "Unit 4: Triple Integrals and Surface Integrals in 3-Space" }
+      ]
+    },
+    {
+      "code": "18.06",
+      "title": "Linear Algebra",
+      "instructor": "Prof. Gilbert Strang",
+      "status": "built",
+      "units": [
+        { "courseId": "mit-18-06-unit-1-ax-b-four-subspaces", "label": "Unit 1: Ax = b and the Four Subspaces" },
+        { "courseId": "mit-18-06-unit-2-least-squares-determinants-eigenvalues", "label": "Unit 2: Least Squares, Determinants and Eigenvalues" },
+        { "courseId": "mit-18-06-unit-3-positive-definite-matrices-and-applications", "label": "Unit 3: Positive Definite Matrices and Applications" }
+      ]
+    },
+    {
+      "code": "18.03",
+      "title": "Differential Equations",
+      "instructor": "Prof. Arthur Mattuck",
+      "status": "next",
+      "units": []
+    },
+    {
+      "code": "6.042",
+      "title": "Mathematics for Computer Science",
+      "instructor": "Prof. F. Thomson Leighton",
+      "status": "coming-later",
+      "units": []
+    },
+    {
+      "code": "6.041",
+      "title": "Probabilistic Systems Analysis and Applied Probability",
+      "instructor": "Prof. John Tsitsiklis",
+      "status": "coming-later",
+      "units": []
+    }
+  ]
+}

@@ -98,3 +98,31 @@ export type CourseProgress = {
 };
 
 export type ProgressState = Record<string, CourseProgress>;
+
+/** Where a course in a syllabus is: `built` has units, `next` is queued, `coming-later` is planned. */
+export type SyllabusStatus = "built" | "next" | "coming-later";
+
+/** One unit course (a normal course in index.json) inside a syllabus course. */
+export type SyllabusUnit = {
+  courseId: string;
+  label: string;
+};
+
+export type SyllabusCourse = {
+  /** Course number at the publisher, e.g. 18.01. */
+  code: string;
+  title: string;
+  instructor: string;
+  status: SyllabusStatus;
+  units: SyllabusUnit[];
+};
+
+/** An ordered series of parent courses, grouping existing unit courses. */
+export type Syllabus = {
+  id: string;
+  title: string;
+  description: string;
+  /** Landing page topic id this syllabus is shown under. */
+  topic: string;
+  courses: SyllabusCourse[];
+};
