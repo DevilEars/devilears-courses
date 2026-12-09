@@ -1179,10 +1179,12 @@ html[data-theme="dark"] .feedback.is-wrong {
 
 .lesson-reading-layout {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: var(--space-5);
 }
 
 .lesson-toc {
+  min-width: 0;
   background: var(--surface);
   border: 1px solid var(--line);
   border-radius: var(--radius-md);
@@ -1213,7 +1215,12 @@ html[data-theme="dark"] .feedback.is-wrong {
   gap: 0.35rem;
 }
 
+.lesson-toc li {
+  min-width: 0;
+}
+
 .lesson-toc a {
+  overflow-wrap: anywhere;
   text-decoration: none;
   color: var(--ink);
   font-size: var(--text-sm);
@@ -1360,6 +1367,12 @@ html[data-theme="dark"] .feedback.is-wrong {
 .watch-optional .player-wrap,
 .watch-optional .credit {
   margin-top: var(--space-4);
+}
+
+/* Keep the licence box clear of the button or card directly above it. */
+.actions + .credit,
+.exercise-card + .credit {
+  margin-top: var(--space-5);
 }
 
 @media (max-width: 420px) {

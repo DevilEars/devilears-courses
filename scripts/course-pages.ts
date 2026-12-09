@@ -9,6 +9,34 @@ const distDir = join(root, "dist");
 const coursesDir = join(root, "public/courses");
 const indexPath = join(distDir, "index.html");
 
+/** Shorten text for a meta description, cutting at a word boundary. */
+export function shorten(text: string, max = 160): string {
+  const clean = text.replace(/\s+/g, " ").trim();
+  if (clean.length <= max) return clean;
+  const cut = clean.slice(0, max - 1);
+  const space = cut.lastIndexOf(" ");
+  return `${(space > max * 0.6 ? cut.slice(0, space) : cut).replace(/[\s,;:.]+$/, "")}…`;
+}
+
+export function pageHtml(
+  indexHtml: string,
+  title: string,
+  description?: string,
+): string {
+  let html = indexHtml.replace(
+    /<title>[^<]*<\/title>/,
+    () => `<title>${escapeHtml(title)}</title>`,
+  );
+  if (description) {
+    html = html.replace(
+      /(<meta\s+name="description"\s+content=")[^"]*(")/,
+      (_m, open: string, close: string) =>
+        `${open}${escapeHtml(shorten(description))}${close}`,
+    );
+  }
+  return html;
+}
+
 function escapeHtml(text: string): string {
   return text
     .replaceAll("&", "&amp;")
@@ -18,7 +46,14 @@ function escapeHtml(text: string): string {
     .replaceAll("'", "&#39;");
 }
 
-const indexHtml = readFileSync(indexPath, "utf8");
+const isMain =
+  process.argv[1] !== undefined &&
+  fileURLToPath(import.meta.url) === process.argv[1];
+
+const indexHtml = isMain ? readFileSync(indexPath, "utf8") : "";
+if (isMain) main();
+
+function main() {
 cpSync(indexPath, join(distDir, "404.html"));
 
 const index = JSON.parse(
@@ -34,10 +69,26 @@ for (const id of index.courses) {
   if (!isPublishedCourse(course)) {
     continue;
   }
-  const title = escapeHtml(course.title);
-  const html = indexHtml.replace(
-    /<title>[^<]*<\/title>/,
-    () => `<title>${title}</title>`,
+  writeFileSync(
+    join(distDir, "courses", `${id}.html`),
+    pageHtml(indexHtml, course.title),
   );
-  writeFileSync(join(distDir, "courses", `${id}.html`), html);
+
+  // GitHub Pages serves courses/<id>/lessons/<lesson>.html at the
+  // extensionless lesson URL /courses/<id>/lessons/<lesson>.
+  const lessonsDir = join(distDir, "courses", id, "lessons");
+  mkdirSync(lessonsDir, { recursive: true });
+  for (const module of course.modules) {
+    for (const lesson of module.lessons) {
+      writeFileSync(
+        join(lessonsDir, `${lesson.id}.html`),
+        pageHtml(
+          indexHtml,
+          `${lesson.title} · ${course.title}`,
+          lesson.summary || course.description,
+        ),
+      );
+    }
+  }
+}
 }
