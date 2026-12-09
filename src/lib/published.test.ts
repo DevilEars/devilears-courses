@@ -94,6 +94,7 @@ describe("isPublishedCourse", () => {
       "mit-18-02-unit-4-triple-integrals-surface-integrals",
       "mit-18-06-unit-1-ax-b-four-subspaces",
       "mit-18-06-unit-2-least-squares-determinants-eigenvalues",
+      "mit-18-06-unit-3-positive-definite-matrices-and-applications",
     ]);
     expect(hidden).toEqual([
       "become-great-engineering-manager",

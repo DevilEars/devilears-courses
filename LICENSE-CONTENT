@@ -23,6 +23,7 @@ This repository has two licences.
    - public/courses/mit-18-02-unit-4-triple-integrals-surface-integrals.json
    - public/courses/mit-18-06-unit-1-ax-b-four-subspaces.json
    - public/courses/mit-18-06-unit-2-least-squares-determinants-eigenvalues.json
+   - public/courses/mit-18-06-unit-3-positive-definite-matrices-and-applications.json
 
    Any future course file whose `source.kind` is "ocw" is covered the same
    way, and must be added to this list.
@@ -50,7 +51,7 @@ Attribution for the MIT OpenCourseWare-derived content
   OpenCourseWare, Massachusetts Institute of Technology.
   https://ocw.mit.edu/courses/18-02-multivariable-calculus-fall-2007/
 - Original work: "18.06 Linear Algebra", Spring 2010 (video lectures 1 to
-  12 for Unit 1 and 14 to 24 for Unit 2; units follow OCW's 18.06SC
+  12 for Unit 1, 14 to 24 for Unit 2 and 25 to 31 and 33 for Unit 3; units follow OCW's 18.06SC
   Scholar edition, which uses the same lecture series), Prof. Gilbert Strang, MIT OpenCourseWare,
   Massachusetts Institute of Technology.
   https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/
