@@ -1,0 +1,672 @@
+{
+  "id": "mit-18-01-unit-4-techniques",
+  "title": "Single Variable Calculus, Unit 4: Techniques of Integration (MIT 18.01)",
+  "description": "Unit 4 of MIT’s single variable calculus: trigonometric integrals, inverse (trig) substitution and completing the square, partial fractions, integration by parts and reduction formulas, arc length and surface area, parametric curves and polar coordinates including polar area, plus an exam review. Seven written lessons, one per lecture from MIT OpenCourseWare’s 18.01 Single Variable Calculus (Fall 2006) lecture series by Prof. David Jerison (lectures 27 and 28 given by Prof. Haynes Miller), which the 18.01SC Scholar edition draws on. Each lesson has notes, a quiz and an exercise, so you can learn without watching the video.",
+  "level": "Intermediate",
+  "category": "Mathematics",
+  "source": {
+    "name": "MIT OpenCourseWare",
+    "channelUrl": "https://www.youtube.com/@mitocw",
+    "creator": "Prof. David Jerison",
+    "videoTitle": "MIT 18.01 Single Variable Calculus (Fall 2006), lectures 27–33",
+    "videoId": "Bv9kVDcj7yo",
+    "videoUrl": "https://www.youtube.com/watch?v=Bv9kVDcj7yo",
+    "duration": "5:38:56",
+    "durationSeconds": 20336,
+    "kind": "ocw",
+    "courseUrl": "https://ocw.mit.edu/courses/18-01-single-variable-calculus-fall-2006/",
+    "license": {
+      "name": "CC BY-NC-SA 4.0",
+      "url": "https://creativecommons.org/licenses/by-nc-sa/4.0/"
+    }
+  },
+  "thumbnailUrl": "https://ocw.mit.edu/courses/18-01sc-single-variable-calculus-fall-2010/7b739fdc0a8fb0302fdbe037fbaa89a3_CHP_secant.jpg",
+  "modules": [
+    {
+      "id": "part-a-trigonometric-integrals-and-substitution",
+      "title": "Part A: Trigonometric integrals and inverse substitution",
+      "lessons": [
+        {
+          "id": "lecture-27-trig-integrals",
+          "title": "Lecture 27: Trigonometric integrals and trig substitution",
+          "startSeconds": 0,
+          "endSeconds": 2803,
+          "chapters": [
+            {
+              "title": "Trig identities on the unit circle",
+              "startSeconds": 8
+            },
+            {
+              "title": "The half-angle formulas",
+              "startSeconds": 246
+            },
+            {
+              "title": "Basic trig integrals",
+              "startSeconds": 307
+            },
+            {
+              "title": "Easy case: an odd power",
+              "startSeconds": 429
+            },
+            {
+              "title": "Example: sin³x cos²x",
+              "startSeconds": 671
+            },
+            {
+              "title": "Example: sin³x",
+              "startSeconds": 978
+            },
+            {
+              "title": "Hard case: only even powers",
+              "startSeconds": 1099
+            },
+            {
+              "title": "Example: sin²x cos²x",
+              "startSeconds": 1284
+            },
+            {
+              "title": "An alternative using sin 2x",
+              "startSeconds": 1605
+            },
+            {
+              "title": "Application: the area of a tab of a disk",
+              "startSeconds": 1807
+            },
+            {
+              "title": "The substitution y = a sin θ",
+              "startSeconds": 2057
+            },
+            {
+              "title": "Evaluating the definite integral and checking with geometry",
+              "startSeconds": 2625
+            }
+          ],
+          "summary": "This lecture, given by Prof. Haynes Miller as a substitute, shows how to integrate sinᵐx cosⁿx. If one exponent is odd, split off one factor, convert the remaining even power with sin² + cos² = 1 and substitute u = sin x or u = cos x. If both are even, lower the powers with the half-angle formulas cos²x = (1 + cos 2x)/2 and sin²x = (1 − cos 2x)/2. A trig substitution y = a sin θ then turns ∫√(a² − y²) dy into a trig integral, and the area of a tab of a disk is checked against sector-plus-triangle geometry.",
+          "quiz": [
+            {
+              "question": "Which strategy fits ∫ sin³x cos²x dx?",
+              "choices": [
+                "Write sin³x = (1 − cos²x) sin x and substitute u = cos x",
+                "Use the half-angle formula on every factor first",
+                "Substitute x = a sin θ"
+              ],
+              "correctIndex": 0,
+              "explanation": "There is an odd power of sine, so it is the easy case. Keep one sin x for du = −sin x dx and convert sin²x to 1 − cos²x. The integral becomes −∫(u² − u⁴) du = −cos³x/3 + cos⁵x/5 + C."
+            },
+            {
+              "question": "What is ∫ cos²x dx?",
+              "choices": [
+                "x/2 − sin(2x)/4 + C",
+                "sin³x/3 + C",
+                "x/2 + sin(2x)/4 + C"
+              ],
+              "correctIndex": 2,
+              "explanation": "Both powers are even (cos²x sin⁰x), so use cos²x = (1 + cos 2x)/2. Integrating gives x/2 + (1/2)·sin(2x)/2 = x/2 + sin(2x)/4 + C. Differentiating confirms it."
+            }
+          ],
+          "exercise": {
+            "prompt": "(a) Compute ∫ sin³x dx. (b) Compute ∫ sin²x cos²x dx. (c) Use y = a sin θ to show that the area of a quarter disk of radius a, ∫ from 0 to a of √(a² − y²) dy, equals πa²/4.",
+            "hint": "(a) sin³x = (1 − cos²x) sin x, u = cos x: −u + u³/3 = −cos x + cos³x/3 + C. (b) sin²x cos²x = (1/4)sin²(2x) = (1 − cos 4x)/8, so the integral is x/8 − sin(4x)/32 + C. (c) The antiderivative is (a²/2)(θ + sin θ cos θ); y goes from 0 to a, so θ goes from 0 to π/2, giving (a²/2)(π/2) = πa²/4."
+          },
+          "content": "## Introduction\n\nThis lecture was given by **Prof. Haynes Miller**, substituting for Prof. Jerison. The topic is integrals of trigonometric functions, and the use of trigonometry to integrate square roots like √(a² − y²).\n\n### Trig identities to keep at hand\n\nOn the unit circle, the point at angle θ is (cos θ, sin θ), so\n\n```text\nsin²θ + cos²θ = 1\ncos 2θ = cos²θ − sin²θ\nsin 2θ = 2 sin θ cos θ\n```\n\n(sin²θ means (sin θ)².) Substituting sin²θ = 1 − cos²θ into the double-angle formula gives cos 2θ = 2cos²θ − 1. Solving for cos²θ gives the **half-angle formulas**:\n\n```text\ncos²θ = (1 + cos 2θ) / 2\nsin²θ = (1 − cos 2θ) / 2\n```\n\nFor integration, their job is to **remove squares** at the cost of doubling the angle.\n\n### Basic integrals\n\nFrom d(sin x) = cos x dx and d(cos x) = −sin x dx:\n\n```text\n∫ cos x dx = sin x + C\n∫ sin x dx = −cos x + C\n```\n\n## Integrating sinᵐx cosⁿx\n\nHere m and n are non-negative integers. These integrals turn up later, for example in Fourier series.\n\n### Easy case: at least one exponent is odd\n\n**m = 1 (one cosine):** ∫ sinⁿx cos x dx. Substitute u = sin x, so du = cos x dx:\n\n```text\n∫ uⁿ du = uⁿ⁺¹/(n + 1) + C = sinⁿ⁺¹x / (n + 1) + C\n```\n\nAlways back-substitute: the reader asked about x, not about your u.\n\n**Example: ∫ sin³x cos²x dx.** Pull out the largest even power from the odd power, sin³x = sin²x·sin x = (1 − cos²x) sin x. The integrand becomes (cos²x − cos⁴x) sin x. With u = cos x, du = −sin x dx:\n\n```text\n−∫ (u² − u⁴) du = −u³/3 + u⁵/5 + C = −cos³x/3 + cos⁵x/5 + C\n```\n\n(A student caught a dropped minus sign during the lecture.) You can always check by differentiating.\n\n**Example: ∫ sin³x dx.** Same method: (1 − cos²x) sin x, u = cos x:\n\n```text\n−∫ (1 − u²) du = −u + u³/3 + C = −cos x + cos³x/3 + C\n```\n\nThe transcript reads \"cos x + cos³x/3\" for the last step. The minus sign must be there (differentiate to check), so this is likely a transcription slip (verify).\n\n### Hard case: all exponents even\n\nUse the half-angle formulas to lower the powers.\n\n**Example: ∫ cos²x dx.** Rewriting as 1 − sin²x does not help. Instead\n\n```text\n∫ (1 + cos 2x)/2 dx = x/2 + sin(2x)/4 + C\n```\n\nThe 1/4 comes from the 1/2 in front and the 2 produced by differentiating sin 2x. Note that a non-trigonometric term x/2 appears in even cases.\n\n**Example: ∫ sin²x cos²x dx.** Do the trig work on the side first:\n\n```text\nsin²x cos²x = (1 − cos 2x)/2 · (1 + cos 2x)/2 = (1 − cos²2x)/4\n            = 1/4 − (1/4)·(1 + cos 4x)/2 = 1/8 − cos(4x)/8\n```\n\nso\n\n```text\n∫ sin²x cos²x dx = x/8 − sin(4x)/32 + C\n```\n\n**Alternative:** sin x cos x = sin(2x)/2, so sin²x cos²x = sin²(2x)/4 = (1/4)(1 − cos 4x)/2, the same expression. Repeating these two moves handles any sinᵐx cosⁿx.\n\n## Application: a trig substitution for √(a² − y²)\n\nTake a disk of radius a centred at the origin and the \"tab\" of it between y = 0 and y = b in the first quadrant (bounded by the y-axis, the x-axis, the line y = b and the circle). Find its area.\n\nUsing vertical strips (y dx) is awkward, because the top edge is flat and then curved. Horizontal strips work better: a strip at height y has length x = √(a² − y²), so\n\n```text\nArea = ∫ from 0 to b of √(a² − y²) dy\n```\n\nThis is a new kind of integral. The circle suggests polar coordinates: a point on it is (a cos θ, a sin θ). Substitute\n\n```text\ny = a sin θ,   dy = a cos θ dθ,   √(a² − y²) = √(a² − a² sin²θ) = a cos θ\n```\n\nThe square root disappears and the integral becomes\n\n```text\n∫ a cos θ · a cos θ dθ = a² ∫ cos²θ dθ = a² (θ/2 + sin(2θ)/4) + C = (a²/2)(θ + sin θ cos θ) + C\n```\n\nusing sin 2θ = 2 sin θ cos θ to get back to the original variable. Back-substitute: θ = arcsin(y/a), a sin θ = y and a cos θ = √(a² − y²):\n\n```text\n∫ √(a² − y²) dy = (a²/2)·arcsin(y/a) + (y/2)·√(a² − y²) + C\n```\n\nWhenever you see a constant minus a square under a root, think of sin² + cos² = 1 and try y = a sin θ (y = a cos θ also works).\n\n### The definite integral and a geometric check\n\nEvaluating from 0 to b (both terms vanish at 0):\n\n```text\nArea = (a²/2)·arcsin(b/a) + (b/2)·√(a² − b²) = a²θ₀/2 + b√(a² − b²)/2\n```\n\nwhere θ₀ = arcsin(b/a) is the angle at the corner of the tab. Geometrically, a²θ₀/2 is the area of the circular **sector** of angle θ₀, and b√(a² − b²)/2 is the area of the right **triangle** with height b and base √(a² − b²). The tab is exactly that sector plus that triangle, so the calculus agrees with geometry.\n\n## Key takeaways\n\n- Odd power: split one factor off for du, convert the rest with sin² + cos² = 1, substitute u = cos x or u = sin x.\n- All even powers: use cos²x = (1 + cos 2x)/2 and sin²x = (1 − cos 2x)/2 repeatedly; x terms appear.\n- ∫ cos²x dx = x/2 + sin(2x)/4 + C and ∫ sin²x cos²x dx = x/8 − sin(4x)/32 + C.\n- For √(a² − y²), substitute y = a sin θ; ∫ √(a² − y²) dy = (a²/2)arcsin(y/a) + (y/2)√(a² − y²) + C.\n- Always back-substitute, and check by differentiating or by geometry.\n",
+          "contentStatus": "full",
+          "videoId": "Bv9kVDcj7yo",
+          "sourceUrl": "https://ocw.mit.edu/courses/18-01-single-variable-calculus-fall-2006/resources/lecture-27-trig-integrals/",
+          "speaker": "Prof. Haynes Miller (substituting for Prof. David Jerison)"
+        },
+        {
+          "id": "lecture-28-inverse-substitution",
+          "title": "Lecture 28: Inverse (trig) substitution and completing the square",
+          "startSeconds": 0,
+          "endSeconds": 2908,
+          "chapters": [
+            {
+              "title": "Secant, cosecant, tangent and cotangent",
+              "startSeconds": 8
+            },
+            {
+              "title": "The identity sec² = 1 + tan²",
+              "startSeconds": 120
+            },
+            {
+              "title": "Derivatives of tan x and sec x",
+              "startSeconds": 185
+            },
+            {
+              "title": "The integral of tan x",
+              "startSeconds": 369
+            },
+            {
+              "title": "The integral of sec x",
+              "startSeconds": 495
+            },
+            {
+              "title": "Example: ∫ sec⁴x dx",
+              "startSeconds": 750
+            },
+            {
+              "title": "Trig substitution: ∫ dx / (x²√(1 + x²))",
+              "startSeconds": 932
+            },
+            {
+              "title": "Undoing a trig substitution with a triangle",
+              "startSeconds": 1435
+            },
+            {
+              "title": "A game: tan(arccsc x)",
+              "startSeconds": 1800
+            },
+            {
+              "title": "Summary table of trig substitutions",
+              "startSeconds": 1986
+            },
+            {
+              "title": "Completing the square",
+              "startSeconds": 2235
+            },
+            {
+              "title": "Finishing ∫ dx/√(x² + 4x) with u = 2 sec θ",
+              "startSeconds": 2489
+            }
+          ],
+          "summary": "Prof. Haynes Miller continues as substitute. He derives (tan x)′ = sec²x and (sec x)′ = sec x tan x, then ∫ tan x dx = −ln|cos x| + C and ∫ sec x dx = ln|sec x + tan x| + C, and uses sec² = 1 + tan² for powers like sec⁴x. Square roots are removed by inverse substitution: √(a² − x²) with x = a sin θ, √(a² + x²) with x = a tan θ and √(x² − a²) with x = a sec θ. A right triangle undoes the substitution at the end, and completing the square reduces any quadratic under a root to one of these forms.",
+          "quiz": [
+            {
+              "question": "Which substitution removes the square root in ∫ dx / √(x² + 9)?",
+              "choices": [
+                "x = 3 sec θ",
+                "x = 3 sin θ",
+                "x = 3 tan θ"
+              ],
+              "correctIndex": 2,
+              "explanation": "With x = 3 tan θ, x² + 9 = 9(tan²θ + 1) = 9 sec²θ, so the root becomes 3 sec θ. The sine substitution suits a² − x² and the secant substitution suits x² − a²."
+            },
+            {
+              "question": "After the substitution x = tan θ you get −csc θ + C. What is that in terms of x?",
+              "choices": [
+                "−x/√(1 + x²) + C",
+                "−1/√(1 + x²) + C",
+                "−√(1 + x²)/x + C"
+              ],
+              "correctIndex": 2,
+              "explanation": "Draw a right triangle with tan θ = x: opposite x, adjacent 1, hypotenuse √(1 + x²). Then csc θ = hypotenuse/opposite = √(1 + x²)/x."
+            }
+          ],
+          "exercise": {
+            "prompt": "(a) Compute ∫ sec⁴x dx. (b) Compute ∫ dx / (x²√(1 + x²)) and check your answer by differentiating. (c) Complete the square in x² + 4x and use it to compute ∫ dx / √(x² + 4x) for x > 0.",
+            "hint": "(a) sec⁴x = (1 + tan²x) sec²x; with u = tan x you get tan x + tan³x/3 + C. (b) x = tan θ gives ∫ cos θ / sin²θ dθ = −csc θ + C = −√(1 + x²)/x + C; the derivative of −√(1 + x²)/x simplifies to 1/(x²√(1 + x²)). (c) x² + 4x = (x + 2)² − 4. With u = x + 2 and u = 2 sec θ the integral is ∫ sec θ dθ = ln|sec θ + tan θ| + C = ln|(x + 2)/2 + √(x² + 4x)/2| + C."
+          },
+          "content": "## Introduction\n\nProf. Haynes Miller substitutes again, calling this \"maybe the most technical part of this course\". The previous lecture covered sines and cosines; this one adds the other trig functions and the technique of **inverse substitution**.\n\n### The other trig functions\n\n```text\nsec x = 1/cos x     csc x = 1/sin x     tan x = sin x/cos x     cot x = cos x/sin x\n```\n\nDividing cos²x + sin²x = 1 by cos²x gives the key identity\n\n```text\nsec²x = 1 + tan²x\n```\n\n## Derivatives and integrals of tan and sec\n\nBy the quotient rule, (tan x)′ = (cos x·cos x − sin x·(−sin x))/cos²x = 1/cos²x = **sec²x**. Also (sec x)′ = (1/cos x)′ = sin x/cos²x = **sec x tan x**. These give\n\n```text\n∫ sec²x dx = tan x + C          ∫ sec x tan x dx = sec x + C\n```\n\n**∫ tan x dx.** Write it as ∫ sin x/cos x dx and notice the derivative of the cosine in the numerator. With u = cos x, du = −sin x dx:\n\n```text\n∫ tan x dx = −∫ du/u = −ln|cos x| + C\n```\n\n**∫ sec x dx (a trick).** Adding the two derivatives, (sec x + tan x)′ = sec²x + sec x tan x = sec x·(sec x + tan x). With u = sec x + tan x, this reads u′ = u·sec x, so sec x = u′/u, the **logarithmic derivative** (ln u)′. Therefore\n\n```text\n∫ sec x dx = ln|sec x + tan x| + C\n```\n\n(The lecture writes these logarithms without absolute value signs; the absolute values are the standard general form.)\n\n**Powers: ∫ sec⁴x dx.** Replace two of the secants with sec² = 1 + tan² and keep sec²x dx for the differential: u = tan x, du = sec²x dx:\n\n```text\n∫ (1 + tan²x) sec²x dx = ∫ (1 + u²) du = tan x + tan³x/3 + C\n```\n\n## Inverse (trig) substitution\n\n**Example: ∫ dx / (x²√(1 + x²)).** The square root is the ugliest part. Because 1 + tan²θ = sec²θ, substitute\n\n```text\nx = tan θ,   dx = sec²θ dθ,   √(1 + x²) = sec θ\n```\n\nThe integral becomes ∫ sec²θ dθ / (tan²θ·sec θ) = ∫ sec θ/tan²θ dθ. When unsure, rewrite in sines and cosines: (1/cos θ)·(cos²θ/sin²θ) = cos θ/sin²θ. Now substitute u = sin θ (chosen because du = cos θ dθ is in the numerator):\n\n```text\n∫ du/u² = −1/u + C = −1/sin θ + C = −csc θ + C\n```\n\n### Undoing the trig substitution with a triangle\n\nTwo substitutions must be undone. θ = arctan x, so the answer is −csc(arctan x), but a nicer form comes from a **right triangle**. Since tan θ = opposite/adjacent = x, take opposite = x, adjacent = 1, hypotenuse = √(1 + x²). Then csc θ = hypotenuse/opposite:\n\n```text\n∫ dx / (x²√(1 + x²)) = −√(1 + x²)/x + C\n```\n\n(The transcript says \"−cos(arctan(theta))\" at this point; from context it should be −csc(arctan x) (verify).) Differentiating confirms the answer.\n\n**The same trick in general:** to find tan(arccsc x), let θ = arccsc x, so csc θ = hypotenuse/opposite = x. Take opposite 1, hypotenuse x and adjacent √(x² − 1). Then tan θ = 1/√(x² − 1).\n\n### Summary table\n\n| If the integrand contains | Substitute | Then the root becomes |\n|---|---|---|\n| √(a² − x²) | x = a sin θ (or a cos θ) | a cos θ (or a sin θ) |\n| √(a² + x²) | x = a tan θ | a sec θ |\n| √(x² − a²) | x = a sec θ | a tan θ |\n\nThe third row follows from a²sec²θ − a² = a²tan²θ. After substituting, do the trig integral and use the triangle to get back to x.\n\n## Completing the square\n\nNot every quadratic under a root has one of these forms. **Example: ∫ dx / √(x² + 4x).** Write the quadratic as (x + a)² ± constant. The middle term 2ax must be 4x, so a = 2:\n\n```text\nx² + 4x = (x + 2)² − 4\n```\n\nSubstitute u = x + 2 (du = dx), so the integral is ∫ du/√(u² − 4), the third row of the table with a = 2. Let u = 2 sec θ:\n\n```text\ndu = 2 sec θ tan θ dθ,    √(u² − 4) = √(4 sec²θ − 4) = 2 tan θ\n```\n\nEverything cancels except ∫ sec θ dθ = ln|sec θ + tan θ| + C. Here sec θ = u/2 and tan θ = √(u² − 4)/2, so no triangle is needed. Putting u = x + 2 back:\n\n```text\n∫ dx / √(x² + 4x) = ln| (x + 2)/2 + √(x² + 4x)/2 | + C\n```\n\n(Equivalently ln|x + 2 + √(x² + 4x)| + C, since the 1/2 only changes the constant.)\n\n## Key takeaways\n\n- sec² = 1 + tan²; (tan x)′ = sec²x; (sec x)′ = sec x tan x.\n- ∫ tan x dx = −ln|cos x| + C; ∫ sec x dx = ln|sec x + tan x| + C.\n- Use sec² = 1 + tan² to peel off a sec²x dx = d(tan x) in powers of secant.\n- √(a² − x²): x = a sin θ; √(a² + x²): x = a tan θ; √(x² − a²): x = a sec θ.\n- Undo a trig substitution with a right triangle labelled from the substitution.\n- Completing the square, x² + bx = (x + b/2)² − b²/4, turns any quadratic into one of the table's forms.\n",
+          "contentStatus": "full",
+          "videoId": "CXKoCMVqM9s",
+          "sourceUrl": "https://ocw.mit.edu/courses/18-01-single-variable-calculus-fall-2006/resources/lecture-28-inverse-substitution/",
+          "speaker": "Prof. Haynes Miller (substituting for Prof. David Jerison)"
+        }
+      ]
+    },
+    {
+      "id": "part-b-partial-fractions-and-integration-by-parts",
+      "title": "Part B: Partial fractions and integration by parts",
+      "lessons": [
+        {
+          "id": "lecture-29-partial-fractions",
+          "title": "Lecture 29: Partial fractions",
+          "startSeconds": 0,
+          "endSeconds": 2916,
+          "chapters": [
+            {
+              "title": "Rational functions",
+              "startSeconds": 8
+            },
+            {
+              "title": "An easy integral in disguise",
+              "startSeconds": 73
+            },
+            {
+              "title": "The plan: unwind the disguise",
+              "startSeconds": 318
+            },
+            {
+              "title": "Factor, set up, solve for A and B",
+              "startSeconds": 378
+            },
+            {
+              "title": "The cover-up method",
+              "startSeconds": 757
+            },
+            {
+              "title": "When cover-up works",
+              "startSeconds": 1002
+            },
+            {
+              "title": "Repeated linear factors",
+              "startSeconds": 1130
+            },
+            {
+              "title": "Cover-up for B and C",
+              "startSeconds": 1320
+            },
+            {
+              "title": "Finding A by plugging in x = 0",
+              "startSeconds": 1577
+            },
+            {
+              "title": "A quadratic factor",
+              "startSeconds": 1819
+            },
+            {
+              "title": "Clearing denominators and matching coefficients",
+              "startSeconds": 2065
+            },
+            {
+              "title": "Integrating the pieces",
+              "startSeconds": 2439
+            },
+            {
+              "title": "Improper fractions: long division first",
+              "startSeconds": 2626
+            }
+          ],
+          "summary": "Partial fractions integrates any rational function P(x)/Q(x) by undoing the common denominator. Factor Q, write the setup (one term per linear factor, one term per power of a repeated factor, and a (Bx + C) numerator over each irreducible quadratic), then solve for the constants. The cover-up method finds the coefficients over distinct linear factors and the top power of a repeated one instantly; the rest come from plugging in numbers or matching coefficients. Cover-up needs deg P < deg Q, so an improper fraction must be reduced by long division first.",
+          "quiz": [
+            {
+              "question": "What is the correct setup for (x² + 2) / ((x − 1)²(x + 2))?",
+              "choices": [
+                "A/(x − 1) + B/(x − 1)² + C/(x + 2)",
+                "(Ax + B)/(x − 1)² + C/(x + 2) + D",
+                "A/(x − 1) + B/(x + 2)"
+              ],
+              "correctIndex": 0,
+              "explanation": "A repeated linear factor (x − 1)² needs one term for each power, A/(x − 1) and B/(x − 1)², plus C/(x + 2) for the other factor. The values are A = 1/3, B = 1 and C = 2/3."
+            },
+            {
+              "question": "Why can't you apply cover-up directly to x³ / ((x − 1)(x + 2))?",
+              "choices": [
+                "Because the denominator has repeated factors",
+                "Because the numerator's degree is not less than the denominator's, so you must do long division first",
+                "Because x = 1 makes the denominator zero"
+              ],
+              "correctIndex": 1,
+              "explanation": "Partial fractions needs deg P < deg Q. Long division gives x³/(x² + x − 2) = x − 1 + (3x − 2)/(x² + x − 2), and only the proper remainder fraction is split with cover-up. Plugging in the root after multiplying through is exactly how cover-up works, so the third choice is not a problem."
+            }
+          ],
+          "exercise": {
+            "prompt": "(a) Use cover-up to split (4x − 1)/((x − 1)(x + 2)) and integrate it. (b) Split x²/((x − 1)(x² + 1)) and integrate it. (c) Finish ∫ x³/(x² + x − 2) dx using the long division x − 1 + (3x − 2)/(x² + x − 2).",
+            "hint": "(a) A = (4 − 1)/(1 + 2) = 1 and B = (−8 − 1)/(−2 − 1) = 3, so the integral is ln|x − 1| + 3 ln|x + 2| + C. (b) A = 1/2 by cover-up; matching the x² and constant terms gives B = C = 1/2. The integral is (1/2)ln|x − 1| + (1/4)ln(x² + 1) + (1/2)arctan x + C. (c) (3x − 2)/((x − 1)(x + 2)) = (1/3)/(x − 1) + (8/3)/(x + 2), so the answer is x²/2 − x + (1/3)ln|x − 1| + (8/3)ln|x + 2| + C."
+          },
+          "content": "## Introduction\n\nProf. Jerison is back. Today's method, **partial fractions**, integrates every **rational function** P(x)/Q(x), a ratio of two polynomials (whole powers only, no square roots). It splits P/Q into easier pieces; most of the work is algebra.\n\n### An easy integral in disguise\n\n```text\n∫ [ 1/(x − 1) + 3/(x + 2) ] dx = ln|x − 1| + 3 ln|x + 2| + C\n```\n\n(The lecturer kept accidentally swapping 2s and 3s on the board while writing this example; the version above is the consistent one.) Adding the fractions over a common denominator gives\n\n```text\n1/(x − 1) + 3/(x + 2) = (4x − 1) / ((x − 1)(x + 2)) = (4x − 1) / (x² + x − 2)\n```\n\nIt is the same function, but now it is not obvious how to integrate it. Partial fractions **unwinds the disguise**.\n\n## The three steps\n\n1. **Factor** the denominator Q. This can be hard in general; here it is assumed done.\n2. **Set up** the target form with unknown coefficients: (4x − 1)/((x − 1)(x + 2)) = A/(x − 1) + B/(x + 2).\n3. **Solve** for the unknowns.\n\n### Solving by multiplying through one factor\n\nTo find A, multiply both sides by (x − 1) only:\n\n```text\n(4x − 1)/(x + 2) = A + B(x − 1)/(x + 2)\n```\n\nNow set x = 1: the B term vanishes and A = (4 − 1)/(1 + 2) = **1**. It looks illegal to put x = 1 into an equation that had x − 1 in a denominator, but the cleared equation holds for all x ≠ 1, so taking the limit x → 1 is legitimate. Likewise, multiplying by (x + 2) and setting x = −2 gives B = (−8 − 1)/(−2 − 1) = **3**.\n\n### The cover-up method (the fast version)\n\nWith practice, skip the writing: to find A, **cover up** the factor (x − 1) on the left and evaluate what remains at x = 1, the root of the covered factor:\n\n```text\nA = (4x − 1)/(x + 2) at x = 1  = 3/3 = 1\nB = (4x − 1)/(x − 1) at x = −2 = −9/−3 = 3\n```\n\n**Cover-up works** when Q factors completely into **distinct linear factors** and **deg P < deg Q**. In general there is one term per factor, for example\n\n```text\n(x² + 3x + 8) / ((x − 1)(x − 2)(x + 5)) = A/(x − 1) + B/(x − 2) + C/(x + 5)\n```\n\n## Repeated linear factors\n\n**Example:** (x² + 2) / ((x − 1)²(x + 2)). The setup needs a term for **each power** of the repeated factor:\n\n```text\n(x² + 2) / ((x − 1)²(x + 2)) = A/(x − 1) + B/(x − 1)² + C/(x + 2)\n```\n\n(A cube (x − 1)³ would need terms up to C/(x − 1)³, like the place values in the base-2 expansion 7/16 = 1/2² + 1/2³ + 1/2⁴.)\n\nCover-up works for **C** and for **B** (the top power), but not for A:\n\n```text\nC: cover (x + 2), x = −2:      ((−2)² + 2)/((−2 − 1)²) = 6/9 = 2/3\nB: cover (x − 1)², x = 1:      (1 + 2)/(1 + 2) = 1\n```\n\nB works because multiplying by (x − 1)² clears its denominator while A's term becomes A(x − 1) → 0. Multiplying by a single (x − 1) leaves B/0 behind, so A cannot be exposed. For A, **plug in an easy unused number**, such as x = 0:\n\n```text\n2/((−1)²·2) = A/(−1) + 1/(−1)² + (2/3)/2   →   1 = −A + 1 + 1/3   →   A = 1/3\n```\n\nThis is a 3 × 3 linear system in disguise, and careful arithmetic matters: one slip gives a wrong answer.\n\n## Irreducible quadratic factors\n\n**Example:** x² / ((x − 1)(x² + 1)). Without complex numbers, x² + 1 does not factor. The quadratic factor gets a **linear numerator**, one degree lower:\n\n```text\nx² / ((x − 1)(x² + 1)) = A/(x − 1) + (Bx + C)/(x² + 1)\n```\n\nCover-up still gives A: cover (x − 1) and set x = 1, so A = 1/(1 + 1) = 1/2. For B and C, **clear all denominators**:\n\n```text\nx² = A(x² + 1) + (Bx + C)(x − 1)\n```\n\nMatch coefficients at the two ends, which involve the least arithmetic:\n\n- **x² terms:** 1 = A + B = 1/2 + B, so B = 1/2.\n- **constant terms:** 0 = A − C = 1/2 − C, so C = 1/2.\n\n(Plugging in numbers such as x = 0, −1 or 2 also works.) A cubic like x³ + 1 is not fully factored: it is (x + 1)(x² − x + 1), so it needs one linear and one quadratic term. After complete factoring you only ever have linear and quadratic factors.\n\n### Integrating the pieces\n\n```text\n∫ x²/((x − 1)(x² + 1)) dx = ∫ [ (1/2)/(x − 1) + (1/2)x/(x² + 1) + (1/2)/(x² + 1) ] dx\n                          = (1/2)ln|x − 1| + (1/4)ln(x² + 1) + (1/2)arctan x + C\n```\n\nThe 1/4 comes from (ln(x² + 1))′ = 2x/(x² + 1), since (ln u)′ = u′/u, and the last term uses ∫ dx/(x² + 1) = arctan x.\n\n## Improper fractions: long division first\n\nIf deg P ≥ deg Q, the method gives **wrong answers**. As with an improper numerical fraction, divide first. **Example:** x³ / ((x − 1)(x + 2)). Multiply out the denominator, x² + x − 2, and do long division:\n\n```text\nx³ ÷ (x² + x − 2):   quotient x − 1,   remainder 3x − 2\nx³ / (x² + x − 2) = x − 1 + (3x − 2)/(x² + x − 2)\n```\n\nThe quotient is easy to integrate, and the remainder fraction is proper, so cover-up now applies to it.\n\n## Key takeaways\n\n- Steps: factor Q, set up the form, solve for the coefficients.\n- Cover-up: to find the coefficient over a factor (x − a), cover that factor and evaluate the rest at x = a.\n- A repeated factor (x − a)ᵏ needs terms for every power up to k; cover-up only finds the top one.\n- An irreducible quadratic gets (Bx + C) on top; find B and C by clearing denominators and matching coefficients or plugging in numbers.\n- Integrals of the pieces are logs and arctangents.\n- If deg P ≥ deg Q, do long division first.\n",
+          "contentStatus": "full",
+          "videoId": "HgEqXhsIq_g",
+          "sourceUrl": "https://ocw.mit.edu/courses/18-01-single-variable-calculus-fall-2006/resources/lecture-29-partial-fractions/"
+        },
+        {
+          "id": "lecture-30-integration-by-parts",
+          "title": "Lecture 30: The general partial fractions setup, integration by parts and reduction formulas",
+          "startSeconds": 0,
+          "endSeconds": 3080,
+          "chapters": [
+            {
+              "title": "Partial fractions: the general picture",
+              "startSeconds": 8
+            },
+            {
+              "title": "It always works, but slowly",
+              "startSeconds": 64
+            },
+            {
+              "title": "Step 0: long division",
+              "startSeconds": 128
+            },
+            {
+              "title": "The setup for a degree-12 denominator",
+              "startSeconds": 250
+            },
+            {
+              "title": "Twelve equations in twelve unknowns",
+              "startSeconds": 493
+            },
+            {
+              "title": "Integrating the pieces",
+              "startSeconds": 681
+            },
+            {
+              "title": "Integration by parts",
+              "startSeconds": 1059
+            },
+            {
+              "title": "Example: ∫ ln x dx",
+              "startSeconds": 1246
+            },
+            {
+              "title": "Example: ∫ (ln x)² dx",
+              "startSeconds": 1499
+            },
+            {
+              "title": "Reduction formulas",
+              "startSeconds": 1624
+            },
+            {
+              "title": "Example: ∫ xⁿ eˣ dx",
+              "startSeconds": 1992
+            },
+            {
+              "title": "Application: an exponential wine glass by disks",
+              "startSeconds": 2421
+            },
+            {
+              "title": "The same volume by shells",
+              "startSeconds": 2738
+            }
+          ],
+          "summary": "Partial fractions always works for rational functions but can be slow: long division, factoring (hard in practice), a setup with one constant per power of each linear factor and one (Bx + C) per power of each quadratic factor, then a linear system as large as the degree. Integration by parts, ∫ u v′ dx = uv − ∫ u′ v dx, is the product rule read backwards. It gives ∫ ln x dx = x ln x − x + C, and reduction formulas for ∫ (ln x)ⁿ dx and ∫ xⁿ eˣ dx. A wine-glass volume computed by disks and by shells gives the same answer, π(e − 2).",
+          "quiz": [
+            {
+              "question": "Using integration by parts with u = ln x and v′ = 1, what is ∫ ln x dx?",
+              "choices": [
+                "1/x + C",
+                "x ln x − x + C",
+                "(ln x)²/2 + C"
+              ],
+              "correctIndex": 1,
+              "explanation": "With u = ln x, u′ = 1/x, v′ = 1 and v = x, the formula gives x ln x − ∫ (1/x)·x dx = x ln x − x + C. (The third choice is ∫ (ln x)/x dx.)"
+            },
+            {
+              "question": "For ∫ xⁿ eˣ dx, why choose u = xⁿ and v′ = eˣ?",
+              "choices": [
+                "Because u must always be the polynomial factor in every problem",
+                "Because differentiating xⁿ lowers its degree, while integrating eˣ does not make it worse",
+                "Because eˣ is the larger function"
+              ],
+              "correctIndex": 1,
+              "explanation": "The good choice for u gets simpler when differentiated, and v′ should not get worse when integrated. This gives the reduction formula Gₙ = xⁿeˣ − n·Gₙ₋₁. For ∫ (ln x)ⁿ dx, by contrast, u is the log, not a polynomial."
+            }
+          ],
+          "exercise": {
+            "prompt": "(a) Use the reduction formula Fₙ = x(ln x)ⁿ − n·Fₙ₋₁, F₀ = x, to find ∫ (ln x)² dx. (b) Use Gₙ = xⁿeˣ − n·Gₙ₋₁, G₀ = eˣ, to find ∫ x² eˣ dx. (c) Find the volume of the solid formed by rotating the region between y = eˣ, y = e and the y-axis (0 ≤ x ≤ 1) about the y-axis, by disks.",
+            "hint": "(a) F₁ = x ln x − x, so F₂ = x(ln x)² − 2x ln x + 2x + C. (b) G₁ = xeˣ − eˣ, so G₂ = x²eˣ − 2xeˣ + 2eˣ + C. (c) Disks: x = ln y, V = π ∫ from 1 to e of (ln y)² dy = π[F₂(e) − F₂(1)] = π(e − 2) ≈ 2.26."
+          },
+          "content": "## Partial fractions in general\n\nPartial fractions breaks up rational functions and shows they **can always be integrated**, which is reassuring because many integrals have no formula. But \"always\" may mean \"slowly\". The full procedure:\n\n**Step 0: long division.** Write P/Q as a quotient (a polynomial, easy to integrate) plus a remainder R/Q with deg R < deg Q.\n\n**Step 1: factor Q.** In real life this is hard: high-degree polynomials are generally factored by machine. Exam problems are kept small.\n\n**Step 2: the setup.** For example, with\n\n```text\nQ(x) = (x + 2)⁴ (x² + 2x + 3) (x² + 4)³        degree 4 + 2 + 6 = 12\n```\n\nthe numerator has degree at most 11 and the setup is\n\n```text\nA₁/(x + 2) + A₂/(x + 2)² + A₃/(x + 2)³ + A₄/(x + 2)⁴\n+ (B₀x + C₀)/(x² + 2x + 3)\n+ (B₁x + C₁)/(x² + 4) + (B₂x + C₂)/(x² + 4)² + (B₃x + C₃)/(x² + 4)³\n```\n\nLinear factors always get constant numerators, and quadratic factors get linear numerators, **however high the power**. There are 12 unknowns, the same as the 12 coefficients of a degree-11 numerator.\n\n**Step 3: solve.** Clearing denominators and matching the coefficients of x¹¹, …, x⁰ gives **12 equations in 12 unknowns**. Cover-up finds only A₄, leaving an 11 × 11 system. That is about a page of algebra: realistically a job for a machine (\"do not do this at home\").\n\n### Integrating the pieces\n\nThe pieces still have to be integrated, and some need every earlier technique:\n\n- The linear-factor terms are immediate (logs and powers).\n- ∫ x dx/(x² + 4)³ = −1/(4(x² + 4)²) + C, by substitution or advance guessing.\n- ∫ dx/(x² + 4)³ needs the trig substitution x = 2 tan u, which gives (2/64) ∫ cos⁴u du = (1/32) ∫ cos⁴u du, then repeated half-angle formulas.\n- (B₀x + C₀)/(x² + 2x + 3) needs completing the square, (x + 1)² + 2, and leads to arctan((x + 1)/√2) and ln(x² + 2x + 3) terms.\n\nThe answers really are this complicated, because those are the functions whose derivatives are rational. Computer algebra systems do this routinely.\n\n## Integration by parts\n\nThis is unrelated to partial fractions despite the similar name. It is the product rule read backwards. From (uv)′ = u′v + uv′, solve for uv′ and integrate:\n\n```text\n∫ u v′ dx = u v − ∫ u′ v dx\n∫ from a to b of u v′ dx = [u v] from a to b − ∫ from a to b of u′ v dx\n```\n\n### Example 1: ∫ ln x dx\n\nLet u = ln x (differentiating makes it nicer: u′ = 1/x) and v′ = 1, so v = x:\n\n```text\n∫ ln x dx = x ln x − ∫ (1/x)·x dx = x ln x − x + C\n```\n\n### Example 2: ∫ (ln x)² dx\n\nLet u = (ln x)², u′ = 2 ln x·(1/x), and v = x:\n\n```text\n∫ (ln x)² dx = x(ln x)² − ∫ 2 ln x dx = x(ln x)² − 2(x ln x − x) + C\n```\n\nThe 1/x and x cancel, which reduces the problem to Example 1.\n\n## Reduction formulas\n\nDoing the same for (ln x)ⁿ reduces the power by one each time. Writing Fₙ(x) = ∫ (ln x)ⁿ dx (constants dropped until the end):\n\n```text\nFₙ(x) = x(ln x)ⁿ − n·Fₙ₋₁(x),       F₀(x) = x\n```\n\nSo F₁ = x ln x − x (Example 1) and F₂ = x(ln x)² − 2(x ln x − x) (Example 2).\n\n### Example: ∫ xⁿ eˣ dx\n\nThe only decision in integration by parts is which factor is u. Take **u = xⁿ** (u′ = nxⁿ⁻¹ is one degree lower) and **v′ = eˣ** (v = eˣ, no worse). With Gₙ(x) = ∫ xⁿ eˣ dx:\n\n```text\nGₙ(x) = xⁿ eˣ − n·Gₙ₋₁(x),       G₀(x) = eˣ\nG₁(x) = x eˣ − eˣ        so   ∫ x eˣ dx = x eˣ − eˣ + C\n```\n\n(The board first showed \"x eˣ − x\"; the lecturer flagged it as a mistake, and the correct form, used later, is x eˣ − eˣ.) The same idea handles xⁿ cos x and xⁿ sin x. The rule of thumb: integration by parts has a chance when one factor gets simpler when differentiated and the other does not get worse when integrated. Only practice tells you when; advance guessing also works for many of these.\n\n## Application: an exponential wine glass\n\nRotate the region bounded by y = eˣ, the line y = e and the y-axis (so 0 ≤ x ≤ 1, 1 ≤ y ≤ e) about the y-axis.\n\n**Disks (horizontal slices, dy):** a slice at height y has radius x = ln y:\n\n```text\nV = ∫ from 1 to e of π x² dy = π ∫ from 1 to e of (ln y)² dy = π [F₂(y)] from 1 to e\n  = π [ y(ln y)² − 2(y ln y − y) ] from 1 to e = π (e − 2)\n```\n\nAt y = e the bracket is e − 2(e − e) = e; at y = 1 it is 0 − 2(0 − 1) = 2.\n\n**Shells (vertical slices, dx):** height e − eˣ, circumference 2πx:\n\n```text\nV = ∫ from 0 to 1 of 2πx (e − eˣ) dx = 2πe ∫ x dx − 2π ∫ x eˣ dx = πe − 2π [G₁] from 0 to 1\n  = πe − 2π·(0 − (−1)) = π(e − 2)\n```\n\n∫ from 0 to 1 of x dx = 1/2 (a triangle), and [x eˣ − eˣ] from 0 to 1 = 0 − (−1) = 1. Both methods agree. (At the start of the next lecture the lecturer corrects a missing minus sign in this step on the board; the final answer was right.)\n\n## Key takeaways\n\n- Partial fractions always works: long division, factoring, a setup with one unknown per degree, then a linear system. It can be very long.\n- Quadratic factors keep (Bx + C) numerators at every power; integrating them may need trig substitution and completing the square.\n- Integration by parts: ∫ u v′ = uv − ∫ u′ v. Choose u to get simpler when differentiated.\n- ∫ ln x dx = x ln x − x + C; ∫ x eˣ dx = x eˣ − eˣ + C.\n- Reduction formulas: Fₙ = x(ln x)ⁿ − nFₙ₋₁ and Gₙ = xⁿeˣ − nGₙ₋₁.\n- The wine-glass volume is π(e − 2) by both disks and shells.\n",
+          "contentStatus": "full",
+          "videoId": "aeXp1zC6Hls",
+          "sourceUrl": "https://ocw.mit.edu/courses/18-01-single-variable-calculus-fall-2006/resources/lecture-30-integration-by-parts/"
+        }
+      ]
+    },
+    {
+      "id": "part-c-arc-length-parametric-curves-and-polar-coordinates",
+      "title": "Part C: Arc length, parametric curves, polar coordinates and review",
+      "lessons": [
+        {
+          "id": "lecture-31-arc-length-surface-area-and-parametric-curves",
+          "title": "Lecture 31: Arc length, surface area and parametric curves",
+          "startSeconds": 0,
+          "endSeconds": 2723,
+          "chapters": [
+            {
+              "title": "Arc length as a cumulative sum",
+              "startSeconds": 8
+            },
+            {
+              "title": "Approximating the curve by straight segments",
+              "startSeconds": 62
+            },
+            {
+              "title": "The arc length element ds",
+              "startSeconds": 249
+            },
+            {
+              "title": "f′(x)² is not f″(x)",
+              "startSeconds": 440
+            },
+            {
+              "title": "Example: a straight line",
+              "startSeconds": 567
+            },
+            {
+              "title": "Example: a circle and the meaning of radians",
+              "startSeconds": 752
+            },
+            {
+              "title": "Defining arcsine and sine from arc length",
+              "startSeconds": 1003
+            },
+            {
+              "title": "Example: the length of a parabola",
+              "startSeconds": 1199
+            },
+            {
+              "title": "Surface area of a surface of revolution",
+              "startSeconds": 1541
+            },
+            {
+              "title": "The surface area of a sphere",
+              "startSeconds": 1925
+            },
+            {
+              "title": "Parametric curves and trajectories",
+              "startSeconds": 2426
+            },
+            {
+              "title": "Example: x = a cos t, y = a sin t",
+              "startSeconds": 2551
+            }
+          ],
+          "summary": "Arc length comes from approximating a curve by short straight segments: (ds)² = (dx)² + (dy)², so ds = √(1 + (dy/dx)²) dx and length = ∫ ds. A line checks the formula against Pythagoras, the unit circle gives length arcsin a (the rigorous meaning of radians), and a parabola gives a messy but explicit answer. Rotating a curve about the x-axis gives surface area ∫ 2πy ds, and a sphere's zone between x₁ and x₂ has area 2πa(x₂ − x₁), so the sphere has area 4πa². The lecture ends by introducing parametric curves x = x(t), y = y(t).",
+          "quiz": [
+            {
+              "question": "What is the arc length element for y = f(x)?",
+              "choices": [
+                "ds = √(1 + f″(x)) dx",
+                "ds = (1 + f′(x)) dx",
+                "ds = √(1 + f′(x)²) dx"
+              ],
+              "correctIndex": 2,
+              "explanation": "From (ds)² = (dx)² + (dy)², factor out dx: ds = √(1 + (dy/dx)²) dx. Note f′(x)² means the square of the first derivative, which is not f″(x); for f = x², f′(x)² = 4x² but f″(x) = 2."
+            },
+            {
+              "question": "Rotating y = √(a² − x²) about the x-axis, what is the surface area of the zone between x = x₁ and x = x₂?",
+              "choices": [
+                "2π a (x₂ − x₁)",
+                "4π a²(x₂ − x₁)",
+                "π a (x₂ − x₁)²"
+              ],
+              "correctIndex": 0,
+              "explanation": "Here ds = a/√(a² − x²) dx and y = √(a² − x²), so 2πy ds = 2πa dx and the integral is 2πa(x₂ − x₁). For x₁ = −a and x₂ = a this gives the whole sphere, 4πa²."
+            }
+          ],
+          "exercise": {
+            "prompt": "(a) Find the length of the line y = mx from x = 0 to x = 10 using ds, and check it with Pythagoras. (b) Show that the arc length of the unit circle y = √(1 − x²) from x = 0 to x = a is arcsin a. (c) What curve is traced by x = a cos t, y = a sin t, in which direction, and where is it at t = 0, π/2 and π?",
+            "hint": "(a) ds = √(1 + m²) dx, so the length is 10√(1 + m²) = √(10² + (10m)²). (b) y′ = −x/√(1 − x²), so 1 + y′² = 1/(1 − x²) and the length is ∫ from 0 to a of dx/√(1 − x²) = arcsin a. (c) x² + y² = a², a circle of radius a, traced counterclockwise: (a, 0) at t = 0, (0, a) at t = π/2 and (−a, 0) at t = π, repeating every 2π."
+          },
+          "content": "## Arc length\n\nThe topic moves from integration methods back to geometry, as preparation for multivariable calculus. Arc length s is like mileage markers s₀, s₁, …, sₙ along a road. Divide the curve from x = a to x = b with points x₁, x₂, … as in a Riemann sum, and join consecutive points by straight segments. One segment has horizontal run Δx and vertical rise Δy, so its length is √((Δx)² + (Δy)²), and the arc length Δs between those points is approximately equal to it:\n\n```text\n(Δs)² ≈ (Δx)² + (Δy)²\n```\n\nIn the infinitesimal limit this becomes exact:\n\n```text\n(ds)² = (dx)² + (dy)²        ds = √((dx)² + (dy)²)\n```\n\nHere ds² means (ds)², one infinitesimal squared, not d(s²). Factoring out dx gives the working form\n\n```text\nds = √(1 + (dy/dx)²) dx        arc length = ∫ from a to b of √(1 + f′(x)²) dx = ∫ ds\n```\n\nwith y = f(x). The limits a and b are x-values (x₀ and xₙ), not the mileage markers s₀ and sₙ. Also, f′(x)² is the square of the first derivative, not f″(x): for f(x) = x², f′(x)² = 4x² but f″(x) = 2.\n\n### Example 1: a straight line\n\nFor y = mx, y′ = m and ds = √(1 + m²) dx, so the length from x = 0 to 10 is 10√(1 + m²). Pythagoras gives the same: the hypotenuse with run 10 and rise 10m is √(10² + (10m)²). The point is that once a formula works for lines, calculus extends it to every curve by cutting it into tiny, nearly straight pieces.\n\n### Example 2: the circle, and what radians mean\n\nTake the unit semicircle y = √(1 − x²) from x = 0 to x = a, and call the arc length α. Then y′ = −x/√(1 − x²) and\n\n```text\n1 + (y′)² = 1 + x²/(1 − x²) = 1/(1 − x²)\nα = ∫ from 0 to a of dx/√(1 − x²) = arcsin a\n```\n\nThat is, sin α = a. Since the radius is 1, the arc length α is the angle in **radians**, and the horizontal distance a is its sine. This is the first rigorous definition of radians, and the foundational way to define the trig functions: first define arcsine by this arc-length integral, then define sine as its inverse (just as ln x was defined as an integral and eˣ as its inverse).\n\n### Example 3: a parabola\n\nFor y = x², ds = √(1 + 4x²) dx, so the length from 0 to a is ∫ from 0 to a of √(1 + 4x²) dx. The trig substitution x = (1/2) tan u (the 1/2 makes (2x)² = tan²u) leads, after a long calculation, to\n\n```text\n∫ √(1 + 4x²) dx = (1/4) ln(2x + √(1 + 4x²)) + (x/2) √(1 + 4x²) + C\n```\n\nevaluated at a and 0. Differentiating confirms it. If you keep the u variable, the limits change; in terms of x, they stay 0 and a.\n\n## Surface area of a surface of revolution\n\nRotate y = x² about the x-axis to get a trumpet-shaped **surface** (just the metal, not the inside). A small piece of arc of length ds at height y sweeps out a band of width ds and circumference 2πy. A tilted piece sweeps out more area than a horizontal one, in proportion to its length, which is why ds (not dx) appears:\n\n```text\nsurface area element  dA = 2π y ds\n```\n\n(In 18.02 the area element on a curved surface is often written dS; lower-case s is arc length.) For the trumpet from 0 to a:\n\n```text\nA = ∫ from 0 to a of 2π x² √(1 + 4x²) dx\n```\n\nThe substitution x = (1/2) tan u works, but the integral is long, and a computer algebra system would do it instantly. The setup is what matters.\n\n### Example: the sphere\n\nFor a sphere of radius a, rotate y = √(a² − x²) about the x-axis. As before, 1 + (y′)² = a²/(a² − x²), so ds = a dx/√(a² − x²). The zone between x₁ and x₂ has area\n\n```text\nA = ∫ from x₁ to x₂ of 2π √(a² − x²) · a/√(a² − x²) dx = ∫ 2πa dx = 2πa (x₂ − x₁)\n```\n\nThe square roots cancel. Checks: a hemisphere (0 to a) has area 2πa², and the whole sphere (−a to a) has area **4πa²**. Rotating about the y-axis and integrating in y would give the same type of calculation. There is no \"shell\" version of surface area, because a surface has no thickness left over, but you can cut a surface into any pieces whose area you can measure.\n\n## Parametric curves\n\nThe start of multivariable thinking: a curve given by\n\n```text\nx = x(t),    y = y(t)\n```\n\nwhere t is the **parameter**, best thought of as time; the curve is a **trajectory**, moving from (x(0), y(0)) to (x(1), y(1)) and so on.\n\n**Example:** x = a cos t, y = a sin t. To identify the curve, square and add: x² + y² = a²(cos²t + sin²t) = a², a **circle** of radius a. The parametrisation also tells you where you are and when: at t = 0 you are at (a, 0), at t = π/2 at (0, a), at t = π at (−a, 0), and the motion repeats at t = 2π. So the circle is traced **counterclockwise**, like a planet's orbit. Arc length along a parametric curve is next time.\n\n## Key takeaways\n\n- (ds)² = (dx)² + (dy)²; ds = √(1 + (dy/dx)²) dx; arc length = ∫ ds.\n- The unit-circle arc from x = 0 to x = a has length arcsin a; this is what radians mean and how sine is properly defined.\n- The parabola y = x² from 0 to a has length ∫ √(1 + 4x²) dx, computable with x = (1/2) tan u.\n- Surface area of revolution about the x-axis: ∫ 2πy ds.\n- A spherical zone has area 2πa(x₂ − x₁), and the sphere has area 4πa².\n- A parametric curve (x(t), y(t)) gives both a shape and a direction of travel; x = a cos t, y = a sin t is a counterclockwise circle.\n",
+          "contentStatus": "full",
+          "videoId": "TpWQlKHPyJ4",
+          "sourceUrl": "https://ocw.mit.edu/courses/18-01-single-variable-calculus-fall-2006/resources/lecture-31-parametric-equations/"
+        },
+        {
+          "id": "lecture-32-parametric-arc-length-and-polar-coordinates",
+          "title": "Lecture 32: Parametric arc length, surface area and polar coordinates",
+          "startSeconds": 0,
+          "endSeconds": 2961,
+          "chapters": [
+            {
+              "title": "Recap: the circle x = a cos t, y = a sin t",
+              "startSeconds": 8
+            },
+            {
+              "title": "Arc length for parametric curves: ds/dt is the speed",
+              "startSeconds": 65
+            },
+            {
+              "title": "Changing the speed",
+              "startSeconds": 254
+            },
+            {
+              "title": "Notation: what is and is not allowed",
+              "startSeconds": 316
+            },
+            {
+              "title": "Example: an ellipse traced at non-constant speed",
+              "startSeconds": 620
+            },
+            {
+              "title": "Its arc length is not an elementary integral",
+              "startSeconds": 812
+            },
+            {
+              "title": "x and y as coordinates, not as functions of each other",
+              "startSeconds": 938
+            },
+            {
+              "title": "Surface area of an ellipsoid",
+              "startSeconds": 1371
+            },
+            {
+              "title": "Polar coordinates",
+              "startSeconds": 1677
+            },
+            {
+              "title": "Example: the point (1, −1)",
+              "startSeconds": 2115
+            },
+            {
+              "title": "Circles, rays and the usual conventions",
+              "startSeconds": 2301
+            },
+            {
+              "title": "Example: the line y = 1",
+              "startSeconds": 2425
+            },
+            {
+              "title": "Example: an off-centre circle, r = 2a cos θ",
+              "startSeconds": 2668
+            }
+          ],
+          "summary": "For a parametric curve, ds = √((dx/dt)² + (dy/dt)²) dt, and ds/dt is the speed. The circle (a cos t, a sin t) has constant speed a; the ellipse x = 2 sin t, y = cos t (x²/4 + y² = 1, traced clockwise) has an arc-length integral that is not elementary, so the integral is the answer. Revolving it about the y-axis gives an ellipsoid with area ∫ from 0 to π of 2π(2 sin t)·√(4cos²t + sin²t) dt. Polar coordinates are defined by x = r cos θ, y = r sin θ; r = √(x² + y²) and θ = arctan(y/x) need care with signs. The line y = 1 is r = 1/sin θ for 0 < θ < π, and the circle (x − a)² + y² = a² is r = 2a cos θ for −π/2 < θ < π/2.",
+          "quiz": [
+            {
+              "question": "What is the speed ds/dt of x = 2 sin t, y = cos t?",
+              "choices": [
+                "2",
+                "√(4sin²t + cos²t)",
+                "√(4cos²t + sin²t)"
+              ],
+              "correctIndex": 2,
+              "explanation": "dx/dt = 2 cos t and dy/dt = −sin t, so ds/dt = √((2 cos t)² + (−sin t)²) = √(4cos²t + sin²t). It is not constant, and its integral over a full turn is not elementary."
+            },
+            {
+              "question": "What is the polar equation of the circle (x − a)² + y² = a², and its θ range?",
+              "choices": [
+                "r = a, 0 ≤ θ < 2π",
+                "r = 2a cos θ, −π/2 < θ < π/2",
+                "r = 2a sin θ, 0 < θ < π"
+              ],
+              "correctIndex": 1,
+              "explanation": "Expanding gives x² + y² − 2ax = 0, so r² = 2ar cos θ and r = 2a cos θ. At θ = 0, r = 2a (the far point), and r shrinks to 0 at θ = ±π/2, so one trip around uses −π/2 < θ < π/2. (r = 2a sin θ is the circle centred at (0, a).)"
+            }
+          ],
+          "exercise": {
+            "prompt": "(a) Show that x = a cos(kt), y = a sin(kt) (a, k > 0) has speed ak. (b) For x = 2 sin t, y = cos t, find the rectangular equation, the direction of travel and the arc length integral for one full trip. (c) Give three polar representations of the point (x, y) = (1, −1), and convert y = 1 to polar form with its θ range.",
+            "hint": "(a) dx/dt = −ak sin(kt) and dy/dt = ak cos(kt), so ds/dt = √(a²k²) = ak. (b) x²/4 + y² = 1, an ellipse; it starts at (0, 1) at t = 0 and reaches (2, 0) at t = π/2, so it is clockwise; length = ∫ from 0 to 2π of √(4cos²t + sin²t) dt (non-elementary). (c) r = √2 with θ = 7π/4 or θ = −π/4, or r = −√2 with θ = 3π/4. y = r sin θ = 1 gives r = 1/sin θ for 0 < θ < π."
+          },
+          "content": "## Arc length for parametric curves\n\nLast time: x = a cos t, y = a sin t traces the circle of radius a counterclockwise, starting at (a, 0) at t = 0 and reaching (0, a) at t = π/2. Starting from (ds)² = (dx)² + (dy)²:\n\n```text\nds = √((dx/dt)² + (dy/dt)²) dt\n```\n\nFor the circle, dx/dt = −a sin t and dy/dt = a cos t, so ds = √(a²sin²t + a²cos²t) dt = a dt. The rate **ds/dt is the speed**; here it is the constant a. Using x = a cos(kt), y = a sin(kt) traces the same circle at speed ak (with a, k > 0).\n\n### A note on notation\n\nThe rigorous version divides before taking the limit: (Δs/Δt)² ≈ (Δx/Δt)² + (Δy/Δt)², which tends to (ds/dt)² = (dx/dt)² + (dy/dt)². Dividing by something small but nonzero, then taking the limit, is what derivatives are. Do **not** write (dx/dt)² as dx²/dt²: that notation means the second derivative d²x/dt², a different thing. For the circle, d²x/dt² = d/dt(−a sin t) = −a cos t. (And sin²t puts the 2 in a strange place too; notation is not perfectly consistent.)\n\n## Example: an ellipse at non-constant speed\n\nTake x = 2 sin t, y = cos t. Since sin²t + cos²t = 1,\n\n```text\nx²/4 + y² = 1\n```\n\nan **ellipse** with semi-axes 2 and 1. At t = 0 it is at (2 sin 0, cos 0) = (0, 1), and at t = π/2 it is at (2, 0), so it travels **clockwise**. The speed is\n\n```text\nds/dt = √((2 cos t)² + (−sin t)²) = √(4cos²t + sin²t)\n```\n\nand the full arc length (one trip takes t from 0 to 2π, since the functions have period 2π) is\n\n```text\nL = ∫ from 0 to 2π of √(4cos²t + sin²t) dt\n```\n\nThis is **not an elementary integral**: no substitution will find an antiderivative. That is good news in a way: the integral *is* the answer, and you stop there. You will be told when an integral is of this kind.\n\n### x and y are now coordinates\n\nIn the parametric picture, y is not a function of x (the ellipse has two y-values for most x). x and y are labels of a point in the plane, each a function of the background parameter t. You may compute arc length with respect to any variable you like; for the circle, the uniform parameter t is the easiest.\n\n### Surface area of an ellipsoid\n\nRevolve the ellipse about the **y-axis**. The surface area element is 2π·(distance to the axis)·ds, and the distance to the y-axis is x = 2 sin t. Going from the top (t = 0) to the bottom (t = π) covers the half of the ellipse that sweeps out the whole surface; 0 to 2π would double count:\n\n```text\nA = ∫ from 0 to π of 2π (2 sin t) √(4cos²t + sin²t) dt\n```\n\nThis one is elementary but long (start with u = cos t, then another trig substitution). It is fine for a problem set, too long for an exam.\n\n## Polar coordinates\n\nA point in the plane is described by r, its (signed) distance to the origin, and θ, the angle of the ray from the origin with the positive x-axis. The unambiguous definition is\n\n```text\nx = r cos θ,     y = r sin θ\n```\n\nThe \"almost correct\" inverse formulas are r = √(x² + y²) and θ = arctan(y/x), but they are ambiguous: r might be negative, and arctan(y/x) = arctan(−y/−x). Always check against a picture. The coordinate grid is a bullseye: circles r = 1, r = 2, … and rays θ = 0, θ = π/2, θ = −π/4, … (like a radar screen).\n\n### Example: the point (1, −1)\n\nAll of these are legal:\n\n- r = √2, θ = 7π/4\n- r = √2, θ = −π/4\n- r = −√2, θ = 3π/4 (point in the 3π/4 direction, then go backwards)\n\nSo r is \"plus or minus the distance\".\n\n### Circles, rays and conventions\n\n- r = a is a circle.\n- θ = constant is a ray **if 0 ≤ r < ∞**. If r runs over all real numbers it is the whole line through the origin.\n\nTypical conventions are r ≥ 0 with either −π < θ ≤ π or 0 ≤ θ < 2π, but they are not always stated or consistent.\n\n### Example: the line y = 1\n\nSubstitute y = r sin θ: r sin θ = 1, so\n\n```text\nr = 1 / sin θ,     0 < θ < π\n```\n\nEach ray in the upper half-plane meets the line once, at a distance that varies with θ; at θ → 0 and θ → π the distance goes to infinity. In this course polar curves are written as r = f(θ), the natural choice when you observe an angle and estimate a distance, and usually the simpler formula.\n\n### Example: an off-centre circle\n\nThe circle of radius a centred at (a, 0), passing through the origin and (2a, 0):\n\n```text\n(x − a)² + y² = a²   →   x² + y² − 2ax = 0   →   r² = 2a r cos θ\n```\n\nDividing by r (the point r = 0 is on the curve anyway):\n\n```text\nr = 2a cos θ,      −π/2 < θ < π/2\n```\n\nAt θ = 0, r = 2a (that is how to remember the 2a). As θ tips up to π/2, r shrinks to 0 at the origin, and similarly going down to −π/2. The θ range is essential for integration. Area in polar coordinates comes next.\n\n## Key takeaways\n\n- Parametric arc length: ds = √((dx/dt)² + (dy/dt)²) dt; ds/dt is the speed.\n- The circle (a cos t, a sin t) has constant speed a; (a cos kt, a sin kt) has speed ak.\n- (dx/dt)² is not d²x/dt².\n- The ellipse x = 2 sin t, y = cos t (x²/4 + y² = 1, clockwise) has a non-elementary length integral, so leave it as the integral.\n- Polar: x = r cos θ, y = r sin θ is the definition; r and θ are not unique.\n- y = 1 is r = 1/sin θ (0 < θ < π); (x − a)² + y² = a² is r = 2a cos θ (−π/2 < θ < π/2).\n",
+          "contentStatus": "full",
+          "videoId": "XRkgBWbWvg4",
+          "sourceUrl": "https://ocw.mit.edu/courses/18-01-single-variable-calculus-fall-2006/resources/lecture-32-polar-coordinates/"
+        },
+        {
+          "id": "lecture-33-polar-area-and-exam-4-review",
+          "title": "Lecture 33: Area in polar coordinates and Exam 4 review",
+          "startSeconds": 0,
+          "endSeconds": 2945,
+          "chapters": [
+            {
+              "title": "Area in polar coordinates",
+              "startSeconds": 8
+            },
+            {
+              "title": "A slice of pie: ΔA = (1/2)a²Δθ",
+              "startSeconds": 61
+            },
+            {
+              "title": "A variable radius: dA = (1/2)r² dθ",
+              "startSeconds": 125
+            },
+            {
+              "title": "Example: the area of r = 2a cos θ",
+              "startSeconds": 371
+            },
+            {
+              "title": "What happens outside the θ range",
+              "startSeconds": 812
+            },
+            {
+              "title": "The four-leaf rose r = sin 2θ",
+              "startSeconds": 1060
+            },
+            {
+              "title": "Plotting r = 1/(1 + 2 cos θ)",
+              "startSeconds": 1309
+            },
+            {
+              "title": "Back to rectangular coordinates: a hyperbola",
+              "startSeconds": 1557
+            },
+            {
+              "title": "The other branch, and the focus at the origin",
+              "startSeconds": 1741
+            },
+            {
+              "title": "Kepler's law and angular momentum",
+              "startSeconds": 1937
+            },
+            {
+              "title": "What is on Exam 4",
+              "startSeconds": 2058
+            },
+            {
+              "title": "Partial fractions setups from student questions",
+              "startSeconds": 2510
+            },
+            {
+              "title": "A worked example: ∫ x arctan x dx",
+              "startSeconds": 2766
+            }
+          ],
+          "summary": "A thin slice of a pie of radius r and angle dθ has area (1/2)r² dθ, so the area swept by r = r(θ) is ∫ (1/2)r² dθ. For the circle r = 2a cos θ over −π/2 < θ < π/2 this gives πa²; going further sweeps the circle a second time. The four-leaf rose r = sin 2θ and the curve r = 1/(1 + 2 cos θ), which is a hyperbola with a focus at the origin, show how to plot polar curves and convert them back to x and y. Kepler's equal-area law becomes (1/2)r² dθ/dt = constant (conservation of angular momentum). The review covers the exam topics, partial-fraction setups and ∫ x arctan x dx by parts.",
+          "quiz": [
+            {
+              "question": "What is the area enclosed by r = 2a cos θ?",
+              "choices": [
+                "2πa²",
+                "πa²",
+                "4a²"
+              ],
+              "correctIndex": 1,
+              "explanation": "Area = ∫ from −π/2 to π/2 of (1/2)(2a cos θ)² dθ = 2a² ∫ cos²θ dθ = 2a²·(π/2) = πa², the area of a circle of radius a. Integrating from 0 to 2π would sweep the circle twice and give 2πa²."
+            },
+            {
+              "question": "What is the rectangular form of r = 1/(1 + 2 cos θ)?",
+              "choices": [
+                "x²/4 + y² = 1, an ellipse",
+                "x² + y² = 1",
+                "y² − 3x² + 4x − 1 = 0, a hyperbola"
+              ],
+              "correctIndex": 2,
+              "explanation": "r + 2r cos θ = 1 gives r = 1 − 2x; squaring, x² + y² = 1 − 4x + 4x², so y² − 3x² + 4x − 1 = 0. The x² and y² coefficients have opposite signs, so it is a hyperbola, with a focus at the origin."
+            }
+          ],
+          "exercise": {
+            "prompt": "(a) Find the area of one leaf of the rose r = sin 2θ (0 ≤ θ ≤ π/2). (b) For r = 1/(1 + 2 cos θ), find the points at θ = 0 and θ = ±π/2, and the directions θ in which r → ∞. (c) Compute ∫ x arctan x dx by parts.",
+            "hint": "(a) ∫ from 0 to π/2 of (1/2)sin²2θ dθ = (1/2)∫ (1 − cos 4θ)/2 dθ = π/8. (b) θ = 0 gives r = 1/3, the point (1/3, 0); θ = ±π/2 gives r = 1, the points (0, ±1). The denominator vanishes when cos θ = −1/2, at θ = ±2π/3. (c) u = arctan x, v′ = x: (x²/2) arctan x − (1/2) ∫ x²/(1 + x²) dx, and x²/(1 + x²) = 1 − 1/(1 + x²), so the answer is (x²/2) arctan x − x/2 + (1/2) arctan x + C."
+          },
+          "content": "## Area in polar coordinates\n\nA slice of a pie of radius a with angle Δθ is the fraction Δθ/(2π) of the whole pie, so\n\n```text\nΔA = (Δθ / 2π) · πa² = (1/2) a² Δθ\n```\n\nNow let the crust be wavy, r = r(θ). Cut the region into thin slices and replace each by a circular sector of radius r. Each sector is a little too big or too small, like the steps of a Riemann sum, but the error tends to 0 as the slices get thinner. So ΔA ≈ (1/2) r² Δθ, and in the limit\n\n```text\ndA = (1/2) r² dθ          Area = ∫ from θ₁ to θ₂ of (1/2) r² dθ\n```\n\nThis is useful when the region is given as r = r(θ), swept from the origin.\n\n### Example: the circle r = 2a cos θ\n\nThis is (x − a)² + y² = a², the circle through the origin and (2a, 0). It is traced once for −π/2 < θ < π/2: cos θ > 0 inside that range and r = 0 at the ends, which \"cinches the loop up\". (Picture your elbow at the origin, sweeping your arm from pointing down to pointing up.)\n\n```text\nArea = ∫ from −π/2 to π/2 of (1/2)(2a cos θ)² dθ = 2a² ∫ from −π/2 to π/2 of (1 + cos 2θ)/2 dθ\n     = a² [θ + (1/2) sin 2θ] from −π/2 to π/2 = a² π\n```\n\nThe sine terms vanish at both ends, and the answer πa² is the circle's area. The double-angle formula cos²θ = (1 + cos 2θ)/2 will be on the review sheet.\n\n### Outside the θ range\n\nFor θ beyond π/2, cos θ < 0, so r is negative and the point lies **behind** the pointing direction, on the same circle. The circle is traced a second time. Integrating over 0 to 2π would double the area (r² is never negative, so there is no cancellation). Integrating from 0 to π happens to give the right answer for this circle, half from each piece, but that is an accident: line the limits up with the picture.\n\n## Plotting polar curves\n\n### The four-leaf rose r = sin 2θ\n\nAt θ = 0, r = 0; at θ = π/4, r = 1; at θ = π/2, r = 0 again, and r > 0 in between, so one leaf goes out and back in the first quadrant. The order of drawing matters: for π/2 < θ < π, r < 0, so the curve draws the leaf in the **opposite** quadrant (the fourth), then continues smoothly through the origin. The eight steps trace all four leaves, and then it repeats. To find the area of one leaf, integrate over 0 ≤ θ ≤ π/2 only.\n\n### r = 1/(1 + 2 cos θ)\n\nPlot a few points:\n\n| θ | r | (x, y) |\n|---|---|---|\n| 0 | 1/3 | (1/3, 0) |\n| π/2 | 1 | (0, 1) |\n| −π/2 | 1 | (0, −1) |\n\nThe denominator is positive in between and vanishes where cos θ = −1/2, at θ = ±2π/3: in those directions the curve runs off to infinity.\n\n**Back to rectangular coordinates:** clear the denominator, r + 2r cos θ = 1, so r = 1 − 2x. Square and use r² = x² + y²:\n\n```text\nx² + y² = (1 − 2x)² = 1 − 4x + 4x²    →    y² − 3x² + 4x − 1 = 0\n```\n\nThe squared terms have **opposite signs**, so this is a **hyperbola** (same signs: an ellipse; one squared term missing: a parabola). Curves 1/(a + b cos θ) always give such a quadratic. When the denominator goes negative (2π/3 < θ < 4π/3), r < 0 and the curve traces the **other branch** of the hyperbola.\n\nThe origin r = 0 is a **focus** of the hyperbola, which is why this form is used in astronomy: hyperbolas are comet paths, and with 1/2 in place of 2 you get ellipses, the paths of planets, with the sun at the focus.\n\n### Kepler's law\n\nKepler observed that a planet or comet sweeps out **equal areas in equal times**. With dA = (1/2) r² dθ,\n\n```text\ndA/dt = (1/2) r² dθ/dt = constant\n```\n\nso a comet moves faster when it is near the sun. This is **conservation of angular momentum**, the same rule that makes a skater spin faster when pulling in their arms.\n\n## Exam 4 review\n\n**Topics (six problems, like last year's test, maybe slightly harder):**\n\n- About 55 points on techniques of integration: trig substitution, integration by parts and partial fractions.\n- About 45 points on parametric curves, arc length, area of surfaces of revolution, and polar coordinates including polar area. (Arc length in polar coordinates is not on the exam.)\n\nComplicated pictures (for example a three-leaf rose) or long integrals will come with hints, or with an instruction not to evaluate. Setting up any of these integrals means choosing the integrand, the lower limit and the upper limit; evaluating is the second step. Reduction formulas will be coached step by step.\n\n### Partial fraction setups\n\nFor a denominator (x + 2)² x (x + 1): A/(x + 2) + B/(x + 2)² + C/x + D/(x + 1). With (x + 2)³ add E/(x + 2)³. Cover-up gives the top power and the simple factors; the lower powers need plugging in or more algebra. The numerator does not change the setup, unless its degree is too big, in which case do long division first. A quadratic factor such as (x² + 2)² gets (A₁x + B₁)/(x² + 2) + (A₂x + B₂)/(x² + 2)².\n\n### A worked example: ∫ x arctan x dx\n\narctan x is \"begging to be differentiated\", so u = arctan x, u′ = 1/(1 + x²), v′ = x, v = x²/2:\n\n```text\n∫ x arctan x dx = (x²/2) arctan x − (1/2) ∫ x²/(1 + x²) dx\n```\n\nThe new integrand has numerator and denominator of equal degree, so divide (or add and subtract 1): x²/(1 + x²) = 1 − 1/(1 + x²). Hence\n\n```text\n∫ x arctan x dx = (x²/2) arctan x − x/2 + (1/2) arctan x + C\n```\n\nThe transcript reads the last step as \"1/2 x − 1/2 tan⁻¹ x + c\", which drops the leading minus sign of −(1/2)∫(1 − 1/(1 + x²)) dx; the signs above are the correct ones (verify by differentiating).\n\n## Key takeaways\n\n- Polar area: dA = (1/2) r² dθ, Area = ∫ (1/2) r² dθ over the θ range that traces the region once.\n- r = 2a cos θ for −π/2 < θ < π/2 encloses area πa²; a wider range retraces the circle.\n- Negative r plots the point behind the direction θ; that is how r = sin 2θ makes four leaves.\n- r = 1/(1 + 2 cos θ) is the hyperbola y² − 3x² + 4x − 1 = 0 with a focus at the origin.\n- Kepler's equal-area law is (1/2) r² dθ/dt = constant, conservation of angular momentum.\n- ∫ x arctan x dx = (x²/2) arctan x − x/2 + (1/2) arctan x + C.\n",
+          "contentStatus": "full",
+          "videoId": "BGE3wb7H2PA",
+          "sourceUrl": "https://ocw.mit.edu/courses/18-01-single-variable-calculus-fall-2006/resources/lecture-33-exam-4-review/"
+        }
+      ]
+    }
+  ],
+  "summarySource": "transcript"
+}
