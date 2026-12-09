@@ -3,21 +3,14 @@ import ThemeToggle from "./components/ThemeToggle";
 import CourseList from "./pages/CourseList";
 import CourseOverview from "./pages/CourseOverview";
 import LessonView from "./pages/LessonView";
-
-function backTarget(pathname: string): string | null {
-  const parts = pathname.split("/").filter(Boolean);
-  if (parts[0] === "courses" && parts.length >= 4) {
-    return `/courses/${parts[1]}`;
-  }
-  if (parts[0] === "courses" && parts.length >= 2) {
-    return "/";
-  }
-  return null;
-}
+import SyllabusPage from "./pages/SyllabusPage";
+import { backTarget } from "./lib/nav";
+import { useSyllabi } from "./lib/syllabi";
 
 function Header() {
   const location = useLocation();
-  const backTo = backTarget(location.pathname);
+  const syllabi = useSyllabi();
+  const backTo = backTarget(location.pathname, syllabi ?? []);
 
   return (
     <header className="site-header">
@@ -69,6 +62,7 @@ export default function App() {
       <main id="main-content" className="site-main" tabIndex={-1}>
         <Routes>
           <Route path="/" element={<CourseList />} />
+          <Route path="/syllabus/:syllabusId" element={<SyllabusPage />} />
           <Route path="/courses/:courseId" element={<CourseOverview />} />
           <Route
             path="/courses/:courseId/lessons/:lessonId"

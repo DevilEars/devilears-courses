@@ -2,14 +2,17 @@ import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import Credit from "../components/Credit";
 import ProgressBar from "../components/ProgressBar";
+import SyllabusCard from "../components/SyllabusCard";
 import { loadAllCourses } from "../lib/courses";
+import { loadAllSyllabiCached } from "../lib/syllabi";
+import { groupLanding } from "../lib/topics";
 import { formatDuration } from "../lib/time";
 import {
   getCourseProgress,
   lessonCount,
   useProgress,
 } from "../lib/progress";
-import type { Course } from "../types";
+import type { Course, Syllabus } from "../types";
 
 function levelClass(level: string): string {
   const key = level.trim().toLowerCase();
@@ -21,14 +24,22 @@ function levelClass(level: string): string {
 
 export default function CourseList() {
   const [courses, setCourses] = useState<Course[] | null>(null);
+  const [syllabi, setSyllabi] = useState<Syllabus[]>([]);
   const [error, setError] = useState<string | null>(null);
   const { state } = useProgress();
 
   useEffect(() => {
     let cancelled = false;
-    loadAllCourses()
-      .then((data) => {
-        if (!cancelled) setCourses(data);
+    Promise.all([
+      loadAllCourses(),
+      // The topic list still works if the syllabus files cannot be loaded.
+      loadAllSyllabiCached().catch(() => [] as Syllabus[]),
+    ])
+      .then(([data, syllabusData]) => {
+        if (!cancelled) {
+          setCourses(data);
+          setSyllabi(syllabusData);
+        }
       })
       .catch((err: unknown) => {
         if (!cancelled) {
@@ -53,6 +64,9 @@ export default function CourseList() {
     return <p className="loading">Loading courses…</p>;
   }
 
+  const groups = groupLanding(courses, syllabi);
+  const coursesById = new Map(courses.map((c) => [c.id, c]));
+
   return (
     <div>
       <header className="page-intro">
@@ -65,48 +79,64 @@ export default function CourseList() {
           “Watch this part” link, and every course and lesson page credits its source.
         </p>
       </header>
-      <div className="course-grid">
-        {courses.map((course) => {
-          const total = lessonCount(course);
-          const complete = getCourseProgress(state, course.id).completedLessons
-            .length;
-          return (
-            <article className="course-card-wrap" key={course.id}>
-              <Link className="course-card" to={`/courses/${course.id}`}>
-                <div className="course-card-media">
-                  <img
-                    src={course.thumbnailUrl}
-                    alt=""
-                    width={480}
-                    height={360}
-                  />
-                  <div className="course-card-badges">
-                    <span className={`badge ${levelClass(course.level)}`}>
-                      {course.level}
-                    </span>
-                    {course.category ? (
-                      <span className="badge badge-category">{course.category}</span>
-                    ) : null}
-                    <span className="badge">
-                      {formatDuration(course.source.durationSeconds)}
-                    </span>
-                  </div>
-                </div>
-                <div className="course-card-body">
-                  <h2>{course.title}</h2>
-                  <p className="card-description">{course.description}</p>
-                  <div className="chip-row">
-                    <span className="chip">{total} lessons</span>
-                    <span className="chip">{course.modules.length} modules</span>
-                  </div>
-                  <ProgressBar complete={complete} total={total} />
-                </div>
-              </Link>
-              <Credit course={course} />
-            </article>
-          );
-        })}
-      </div>
+      <nav className="topic-nav" aria-label="Topics">
+        <ul>
+          {groups.map((group) => (
+            <li key={group.topic.id}>
+              <a className="topic-link" href={`#topic-${group.topic.id}`}>
+                {group.topic.title}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </nav>
+      {groups.map((group) => (
+        <section
+          className="topic-section"
+          key={group.topic.id}
+          id={`topic-${group.topic.id}`}
+          aria-labelledby={`topic-heading-${group.topic.id}`}
+        >
+          <h2 className="topic-heading" id={`topic-heading-${group.topic.id}`}>
+            {group.topic.title}
+          </h2>
+          <div className="course-grid">
+            {group.syllabi.map((syllabus) => (
+              <SyllabusCard key={syllabus.id} syllabus={syllabus} coursesById={coursesById} />
+            ))}
+            {group.courses.map((course) => {
+              const total = lessonCount(course);
+              const complete = getCourseProgress(state, course.id).completedLessons.length;
+              return (
+                <article className="course-card-wrap" key={course.id}>
+                  <Link className="course-card" to={`/courses/${course.id}`}>
+                    <div className="course-card-media">
+                      <img src={course.thumbnailUrl} alt="" width={480} height={360} />
+                      <div className="course-card-badges">
+                        <span className={`badge ${levelClass(course.level)}`}>{course.level}</span>
+                        {course.category ? (
+                          <span className="badge badge-category">{course.category}</span>
+                        ) : null}
+                        <span className="badge">{formatDuration(course.source.durationSeconds)}</span>
+                      </div>
+                    </div>
+                    <div className="course-card-body">
+                      <h3 className="course-card-title">{course.title}</h3>
+                      <p className="card-description">{course.description}</p>
+                      <div className="chip-row">
+                        <span className="chip">{total} lessons</span>
+                        <span className="chip">{course.modules.length} modules</span>
+                      </div>
+                      <ProgressBar complete={complete} total={total} />
+                    </div>
+                  </Link>
+                  <Credit course={course} />
+                </article>
+              );
+            })}
+          </div>
+        </section>
+      ))}
     </div>
   );
 }

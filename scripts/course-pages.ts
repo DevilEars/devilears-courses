@@ -2,7 +2,7 @@ import { cpSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { isPublishedCourse } from "../src/lib/published.ts";
-import type { Course } from "../src/types.ts";
+import type { Course, Syllabus } from "../src/types.ts";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const distDir = join(root, "dist");
@@ -48,6 +48,17 @@ export function pageOutputs(path: string, html: string): { file: string; html: s
     { file: `${path}.html`, html },
     { file: join(path, "index.html"), html },
   ];
+}
+
+/** Static pages for one syllabus: `/syllabus/<id>` and `/syllabus/<id>/`. */
+export function syllabusOutputs(
+  indexHtml: string,
+  syllabus: Pick<Syllabus, "id" | "title" | "description">,
+): { file: string; html: string }[] {
+  return pageOutputs(
+    join("syllabus", syllabus.id),
+    pageHtml(indexHtml, syllabus.title, syllabus.description),
+  );
 }
 
 function escapeHtml(text: string): string {
@@ -108,6 +119,21 @@ for (const id of index.courses) {
         writeFileSync(target, out.html);
       }
     }
+  }
+}
+
+const syllabusIndex = JSON.parse(
+  readFileSync(join(root, "public/syllabi/index.json"), "utf8"),
+) as { syllabi: string[] };
+
+for (const id of syllabusIndex.syllabi) {
+  const syllabus = JSON.parse(
+    readFileSync(join(root, "public/syllabi", `${id}.json`), "utf8"),
+  ) as Syllabus;
+  for (const out of syllabusOutputs(indexHtml, syllabus)) {
+    const target = join(distDir, out.file);
+    mkdirSync(dirname(target), { recursive: true });
+    writeFileSync(target, out.html);
   }
 }
 }

@@ -560,7 +560,8 @@ html[data-theme="dark"] .badge-category {
   padding: var(--space-5) var(--space-5) var(--space-5);
 }
 
-.course-card-body h2 {
+.course-card-body h2,
+.course-card-body h3 {
   font-size: 1.3rem;
   max-width: none;
 }
@@ -1476,6 +1477,199 @@ html[data-theme="dark"] .feedback.is-wrong {
     position: sticky;
     top: calc(var(--header-h) + var(--space-4));
     box-shadow: none;
+  }
+}
+
+/* Landing page topics */
+.topic-nav ul {
+  list-style: none;
+  margin: 0 0 var(--space-8);
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.topic-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--tap);
+  padding: 0 var(--space-4);
+  border-radius: var(--radius-full);
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--ink);
+  font-weight: 700;
+  font-size: var(--text-sm);
+  text-decoration: none;
+}
+
+.topic-link:hover,
+.topic-link:focus-visible {
+  background: var(--accent-soft);
+  border-color: color-mix(in srgb, var(--accent) 40%, var(--line));
+}
+
+.topic-section {
+  margin-bottom: var(--space-10);
+  scroll-margin-top: calc(var(--header-h) + var(--space-4));
+}
+
+.topic-heading {
+  margin: 0 0 var(--space-4);
+  padding-bottom: var(--space-2);
+  border-bottom: 2px solid var(--line);
+}
+
+.course-card-title,
+.syllabus-card-title {
+  font-size: 1.3rem;
+  font-weight: 600;
+  max-width: none;
+}
+
+.syllabus-card .page-kicker {
+  margin: 0;
+}
+
+.syllabus-mini {
+  display: none;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  gap: var(--space-2);
+}
+
+.syllabus-mini li {
+  display: grid;
+  grid-template-columns: 3.5rem 1fr auto;
+  gap: var(--space-3);
+  align-items: center;
+  font-size: var(--text-sm);
+}
+
+.syllabus-mini-code,
+.syllabus-code {
+  font-family: var(--font-mono);
+  font-weight: 500;
+  color: var(--accent-strong);
+}
+
+.syllabus-card-cta {
+  justify-self: start;
+}
+
+.status-badge {
+  display: inline-flex;
+  align-items: center;
+  min-height: 1.5rem;
+  padding: 0.1rem 0.6rem;
+  border-radius: var(--radius-full);
+  border: 1px solid var(--line);
+  font-size: var(--text-xs);
+  font-weight: 700;
+  white-space: nowrap;
+  background: var(--bg-muted);
+  color: var(--ink);
+}
+
+.status-built {
+  background: var(--success-soft);
+  border-color: color-mix(in srgb, var(--success) 40%, var(--line));
+  color: var(--ink);
+}
+
+.status-next {
+  background: var(--gold-soft);
+  border-color: color-mix(in srgb, var(--gold) 50%, var(--line));
+  color: var(--ink);
+}
+
+/* Maths syllabus page */
+.syllabus-stats {
+  margin-top: var(--space-4);
+}
+
+.syllabus-progress {
+  margin-top: var(--space-4);
+  max-width: 24rem;
+}
+
+.syllabus-list {
+  list-style: none;
+  margin: 0 0 var(--space-6);
+  padding: 0;
+  display: grid;
+  gap: var(--space-4);
+  max-width: 46rem;
+}
+
+.syllabus-course summary,
+.syllabus-pending-row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-3) 0;
+}
+
+.syllabus-pending {
+  padding-top: 0;
+  padding-bottom: 0;
+}
+
+.syllabus-pending .module-summary-text {
+  flex: 1;
+}
+
+.syllabus-course h2 {
+  font-size: var(--text-lg);
+}
+
+.syllabus-number {
+  flex: none;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: var(--bg-muted);
+  font-size: var(--text-xs);
+  font-weight: 700;
+}
+
+.syllabus-credit {
+  max-width: 46rem;
+}
+
+@media (max-width: 420px) {
+  .syllabus-course summary,
+  .syllabus-pending-row {
+    flex-wrap: wrap;
+  }
+
+  .syllabus-course .status-badge {
+    margin-left: 2.75rem;
+  }
+}
+
+@media (min-width: 720px) {
+  .syllabus-card-wrap {
+    grid-column: 1 / -1;
+  }
+
+  .syllabus-mini {
+    display: grid;
+  }
+}
+
+@media (min-width: 960px) {
+  .syllabus-card {
+    grid-template-columns: minmax(14rem, 20rem) minmax(0, 1fr);
+    align-items: stretch;
+  }
+
+  .syllabus-card .course-card-media img {
+    height: 100%;
   }
 }
 

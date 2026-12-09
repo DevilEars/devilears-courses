@@ -2,7 +2,7 @@ import { readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { describe, expect, it } from "vitest";
-import { pageHtml, pageOutputs, shorten } from "../../scripts/course-pages.ts";
+import { pageHtml, pageOutputs, shorten, syllabusOutputs } from "../../scripts/course-pages.ts";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "../..");
 const indexHtml = readFileSync(join(root, "index.html"), "utf8");
@@ -47,5 +47,21 @@ describe("pageOutputs", () => {
       join("courses", "c1", "lessons", "l1", "index.html"),
     ]);
     expect(outs[0].html).toBe(outs[1].html);
+  });
+});
+
+describe("syllabusOutputs", () => {
+  it("emits the slashless and trailing-slash syllabus pages with the syllabus title", () => {
+    const outs = syllabusOutputs(indexHtml, {
+      id: "mathematics",
+      title: "MIT Mathematics syllabus",
+      description: "Six courses.",
+    });
+    expect(outs.map((o) => o.file)).toEqual([
+      join("syllabus", "mathematics.html"),
+      join("syllabus", "mathematics", "index.html"),
+    ]);
+    expect(outs[0].html).toContain("<title>MIT Mathematics syllabus</title>");
+    expect(outs[0].html).toContain('id="root"');
   });
 });
