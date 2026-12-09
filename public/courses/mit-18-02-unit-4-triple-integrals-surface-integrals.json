@@ -1,18 +1,18 @@
 {
   "id": "mit-18-02-unit-4-triple-integrals-surface-integrals",
   "title": "Multivariable Calculus, Unit 4: Triple Integrals and Surface Integrals in 3-Space (MIT 18.02)",
-  "description": "Unit 4 of MIT’s multivariable calculus: triple integrals in rectangular, cylindrical and spherical coordinates, applications including gravitational attraction, vector fields in space, surface integrals and flux, the divergence theorem and its proof, the diffusion equation, line integrals in space, gradient fields and curl, Stokes’ theorem, simply connected regions, plus an exam review. Eight written lessons, one per lecture from MIT OpenCourseWare’s 18.02 Multivariable Calculus (Fall 2007) lecture series by Prof. Denis Auroux. Each lesson has notes, a quiz and an exercise, so you can learn without watching the video.",
+  "description": "Unit 4 of MIT’s multivariable calculus: triple integrals in rectangular, cylindrical and spherical coordinates, applications including gravitational attraction, vector fields in space, surface integrals and flux, the divergence theorem and its proof, the diffusion equation, line integrals in space, gradient fields and curl, Stokes’ theorem, simply connected regions, plus an exam review. Eleven written lessons, one per lecture from MIT OpenCourseWare’s 18.02 Multivariable Calculus (Fall 2007) lecture series by Prof. Denis Auroux. Each lesson has notes, a quiz and an exercise, so you can learn without watching the video.",
   "level": "Intermediate",
   "category": "Mathematics",
   "source": {
     "name": "MIT OpenCourseWare",
     "channelUrl": "https://www.youtube.com/@mitocw",
     "creator": "Prof. Denis Auroux",
-    "videoTitle": "MIT 18.02 Multivariable Calculus (Fall 2007), lectures 25–32",
+    "videoTitle": "MIT 18.02 Multivariable Calculus (Fall 2007), lectures 25–35",
     "videoId": "44R5HgbrUmc",
     "videoUrl": "https://www.youtube.com/watch?v=44R5HgbrUmc",
-    "duration": "6:38:00",
-    "durationSeconds": 23880,
+    "duration": "8:39:23",
+    "durationSeconds": 31163,
     "kind": "ocw",
     "courseUrl": "https://ocw.mit.edu/courses/18-02-multivariable-calculus-fall-2007/",
     "license": {
@@ -1001,6 +1001,375 @@
           "contentStatus": "full",
           "videoId": "sr7kCpzAuYw",
           "sourceUrl": "https://ocw.mit.edu/courses/18-02-multivariable-calculus-fall-2007/resources/lecture-32-stokes-theorem-cont/"
+        }
+      ]
+    },
+    {
+      "id": "extension",
+      "title": "Extension",
+      "lessons": [
+        {
+          "id": "lecture-33-maxwells-equations",
+          "title": "Lecture 33: Maxwell's equations",
+          "startSeconds": 0,
+          "endSeconds": 1719,
+          "chapters": [
+            {
+              "title": "Relating vector calculus to physics",
+              "startSeconds": 0
+            },
+            {
+              "title": "Curl of a velocity field: rotation",
+              "startSeconds": 60
+            },
+            {
+              "title": "Torque: r × F",
+              "startSeconds": 180
+            },
+            {
+              "title": "Curl of a force field: torque per unit moment of inertia",
+              "startSeconds": 360
+            },
+            {
+              "title": "Conservative forces don't make things spin",
+              "startSeconds": 540
+            },
+            {
+              "title": "Why the Earth spins: not gravity alone",
+              "startSeconds": 600
+            },
+            {
+              "title": "Maxwell's equations",
+              "startSeconds": 780
+            },
+            {
+              "title": "Electric and magnetic fields",
+              "startSeconds": 840
+            },
+            {
+              "title": "Gauss–Coulomb law: div E = ρ/ε₀",
+              "startSeconds": 960
+            },
+            {
+              "title": "Divergence theorem: flux = enclosed charge / ε₀",
+              "startSeconds": 1080
+            },
+            {
+              "title": "Capacitors",
+              "startSeconds": 1140
+            },
+            {
+              "title": "Faraday's law: curl E = −∂B/∂t",
+              "startSeconds": 1260
+            },
+            {
+              "title": "Stokes' theorem: voltage around a loop",
+              "startSeconds": 1380
+            },
+            {
+              "title": "Transformers",
+              "startSeconds": 1440
+            },
+            {
+              "title": "The last two equations: div B = 0 and curl B",
+              "startSeconds": 1560
+            }
+          ],
+          "summary": "An optional lecture connecting 18.02 to physics. For a velocity field, curl measures the rotational part of the motion (curl v = 2ωk for a uniform rotation about the z-axis with angular speed ω). Torque is r × F and measures the rotational effect of a force, so the curl of a force field measures the torque per unit moment of inertia on a small test solid. A force field that comes from a potential has curl zero, so gravity (which comes from a potential) cannot by itself make a rigid body start or stop spinning; tidal and friction effects in deformable bodies are what synchronize the Moon's rotation. Maxwell's equations describe electric and magnetic fields. Gauss–Coulomb: div E = ρ/ε₀, and by the divergence theorem the flux of E out of a closed surface equals (enclosed charge)/ε₀, which relates charge and voltage in capacitors. Faraday: curl E = −∂B/∂t, and by Stokes' theorem the circulation of E around a closed loop (the voltage) equals the negative rate of change of the magnetic flux through a surface bounded by it; this is how transformers work. The other two equations are div B = 0 and curl B = μ₀J (+ μ₀ε₀ ∂E/∂t), with J the current density. Auroux says this material is a preview and not needed for the final.",
+          "quiz": [
+            {
+              "question": "Why can't gravitational attraction alone make a perfectly rigid Earth start spinning faster?",
+              "choices": [
+                "Because the Earth is in a vacuum",
+                "Gravity comes from a potential, so its curl is zero and it produces no torque",
+                "Because gravity is too weak"
+              ],
+              "correctIndex": 1,
+              "explanation": "The curl of a force field measures the torque per unit moment of inertia. A conservative force (gradient of a potential) has curl zero, so it generates no rotation of a rigid body."
+            },
+            {
+              "question": "By the divergence theorem, the flux of the electric field E out of a closed surface equals",
+              "choices": [
+                "0 always",
+                "the circulation of E",
+                "(the total charge enclosed)/ε₀"
+              ],
+              "correctIndex": 2,
+              "explanation": "Gauss–Coulomb says div E = ρ/ε₀. Integrating over the enclosed region and applying the divergence theorem gives the flux = (1/ε₀)∭ρ dV = Q_enclosed/ε₀."
+            }
+          ],
+          "exercise": {
+            "prompt": "(a) For the rotation field v = ω(−y, x, 0), compute curl v. (b) A sphere of radius R encloses a total charge Q. Using the symmetry, find |E| on the sphere. (c) State Faraday's law and the integral form obtained with Stokes' theorem.",
+            "hint": "(a) curl v = (0 − 0, 0 − 0, ω − (−ω)) = (0, 0, 2ω) = 2ωk. (b) Flux = 4πR²|E| = Q/ε₀, so |E| = Q/(4πε₀R²). (c) curl E = −∂B/∂t; ∮_C E·dr = −d/dt ∬_S B·dS."
+          },
+          "content": "## Two topics\n\nHow does vector calculus relate to physics? Two things: **what curl says about force fields**, with a consequence for gravitational attraction, and **Maxwell's equations** for electric and magnetic fields. This is a preview of physics (8.01/8.02); the lecture itself says it isn't needed in detail for the final.\n\n## Curl of a velocity field\n\nFor a velocity field, curl measures the rotational part of the motion: **curl v is twice the angular velocity vector** (which also gives the axis). Uniform rotation about the z-axis: trajectories are circles centred on the z-axis, and v = ω(−y, x, 0). Then\n\n```text\ncurl v = 2ω k\n```\n\n## Curl of a force field: torque\n\n**Torque** = **r × F**. It measures how much a force tries to swing a body around the origin. Translation: force/mass = acceleration = d(velocity)/dt. Rotation: torque/(moment of inertia) = angular acceleration = d(angular velocity)/dt (Auroux notes he is \"cheating a little\" in stating this).\n\nIf curl turns a velocity field into angular velocity, then the curl of an acceleration field gives angular acceleration, and\n\n> **The curl of a force field measures the torque per unit moment of inertia** exerted on a small test solid placed in it: how much the solid starts spinning.\n\nA force field with **curl zero** generates no rotation: a body at rest won't start spinning, and a spinning one keeps spinning (ignoring friction).\n\n**Conservative forces.** If F comes from a potential, curl F = 0, so it doesn't generate rotation. **Gravitational attraction cannot, by itself, make the Earth start spinning** (treating the Earth as rigid). The Earth spins because it was formed spinning. Real bodies are slightly deformable: tidal and friction effects synchronize rotations, e.g. why the Moon always shows the same face to the Earth.\n\n## Electric and magnetic fields\n\n**Maxwell's equations** govern how electric and magnetic fields behave and how they are caused by charges and their motion. They explain electromagnetic waves, light, and electrical devices.\n\n- **Electric field E:** the force on a charge q is qE. Classically E is (minus) the gradient of the electric potential (voltage).\n- **Magnetic field B:** acts on moving charges and bends their paths.\n\n## Gauss–Coulomb law\n\n```text\ndiv E = ρ / ε₀          ρ = electric charge density (charge per unit volume)\n```\n\n(ρ is not the spherical-coordinate ρ.) If a region has no charge, div E = 0. Apply the **divergence theorem** to a closed surface around a region D:\n\n```text\nflux of E out of S = ∭_D div E dV = (1/ε₀) ∭_D ρ dV = Q_enclosed / ε₀\n```\n\n**Capacitors** store energy with two plates (positive and negative charge) and a voltage between them. The voltage is the integral of E from one plate to the other, and the charges on the plates cause E, so this relates voltage and charge.\n\n## Faraday's law\n\n```text\ncurl E = − ∂B/∂t\n```\n\nA changing magnetic field creates an electric field, so the electric field is not always a gradient: the conservative picture fails when B varies. Apply **Stokes' theorem** to the work of E around a closed curve C (a loop of wire):\n\n```text\n∮_C E·dr  =  ∬_S (curl E)·dS  =  − ∬_S (∂B/∂t)·dS\n```\n\nThe left side is the **voltage generated in the circuit**. If the loop doesn't move, the time derivative can come outside. **Transformers:** an alternating current in one loop produces a changing magnetic field, which produces an electric field (voltage) in a second loop.\n\n## The last two equations\n\n- **div B = 0**: no magnetic charges. (Auroux notes this is fortunate for surface independence when applying Stokes' theorem.)\n- **curl B** is caused by moving charges: curl B = μ₀J + μ₀ε₀ ∂E/∂t, where **J** is the current density (the flow of charged particles). Current in a loop causes a magnetic field, which causes an electric field, which causes a current: intertwined.\n\n## Key takeaways\n\n- curl v: rotation (2ω for uniform rotation); curl of a force: torque per unit moment of inertia.\n- Conservative force ⇒ curl 0 ⇒ no rotational effect on rigid bodies.\n- Gauss: div E = ρ/ε₀ ⇔ flux = Q/ε₀. Faraday: curl E = −∂B/∂t ⇔ circulation = −d(flux of B)/dt.\n",
+          "contentStatus": "full",
+          "videoId": "BChhAS1sFvA",
+          "sourceUrl": "https://ocw.mit.edu/courses/18-02-multivariable-calculus-fall-2007/resources/lecture-33-maxwells-equations/"
+        }
+      ]
+    },
+    {
+      "id": "final-review",
+      "title": "Final review",
+      "lessons": [
+        {
+          "id": "lecture-34-final-review",
+          "title": "Lecture 34: Final review (first half of the class)",
+          "startSeconds": 0,
+          "endSeconds": 2632,
+          "chapters": [
+            {
+              "title": "Review of the first half of 18.02",
+              "startSeconds": 0
+            },
+            {
+              "title": "Dot product and angles",
+              "startSeconds": 60
+            },
+            {
+              "title": "Cross product, areas and normals",
+              "startSeconds": 120
+            },
+            {
+              "title": "Planes and parametric lines",
+              "startSeconds": 180
+            },
+            {
+              "title": "Parametric curves and wheels",
+              "startSeconds": 240
+            },
+            {
+              "title": "Parametric description of a plane (not on the final)",
+              "startSeconds": 360
+            },
+            {
+              "title": "Parametrizing an ellipse: cylinder cut by a slanted plane",
+              "startSeconds": 420
+            },
+            {
+              "title": "Velocity, speed and acceleration",
+              "startSeconds": 600
+            },
+            {
+              "title": "Kepler's second law and vector derivatives",
+              "startSeconds": 720
+            },
+            {
+              "title": "Matrices and linear systems",
+              "startSeconds": 840
+            },
+            {
+              "title": "Inverting a matrix: minors, cofactors, transpose",
+              "startSeconds": 900
+            },
+            {
+              "title": "Determinants by cofactor expansion",
+              "startSeconds": 1140
+            },
+            {
+              "title": "Invertible or not: one, none or infinitely many solutions",
+              "startSeconds": 1260
+            },
+            {
+              "title": "Three planes and their intersections",
+              "startSeconds": 1320
+            },
+            {
+              "title": "Graphs and contour plots",
+              "startSeconds": 1560
+            },
+            {
+              "title": "Partial derivatives and linear approximation",
+              "startSeconds": 1680
+            },
+            {
+              "title": "Differentials and the chain rule",
+              "startSeconds": 1800
+            },
+            {
+              "title": "Gradient, directional derivatives",
+              "startSeconds": 1920
+            },
+            {
+              "title": "Gradient as a normal to a level surface",
+              "startSeconds": 2100
+            },
+            {
+              "title": "Min/max: critical points and the second derivative test",
+              "startSeconds": 2220
+            },
+            {
+              "title": "Boundaries and infinity",
+              "startSeconds": 2280
+            },
+            {
+              "title": "Lagrange multipliers",
+              "startSeconds": 2400
+            },
+            {
+              "title": "Constrained partial derivatives",
+              "startSeconds": 2460
+            }
+          ],
+          "summary": "A review of the first half of 18.02, with no new worked problems. Vectors: A·B = Σaᵢbᵢ = |A||B|cos θ (zero exactly when perpendicular); |A × B| is the area of the parallelogram, and A × B is normal to both. Planes: ax + by + cz = d with normal (a, b, c), often found by a cross product. Lines: parametric equations, intersected with a plane by substitution. Parametric curves: decompose the position into simpler vectors; an ellipse cut from the cylinder x² + y² = a² by a slanted plane z = c₁x + c₂y + d is r(t) = (a cos t, a sin t, ac₁ cos t + ac₂ sin t + d). Velocity v = r′(t) is tangent to the curve, speed = |v| = ds/dt, v = T̂ ds/dt; acceleration is the second derivative. Differentiating dot and cross products with the product rule (as in Kepler's second law) is fair game. Matrices: linear systems Ax = b; inverse of a 2 by 2 or 3 by 3 by minors, cofactor signs, transpose, divide by the determinant; determinants by cofactor expansion along a row. If det A ≠ 0, one solution x = A⁻¹b; if det A = 0, none or infinitely many (three planes parallel to a common direction). Functions of several variables: graphs and contour plots; partial derivatives, linear approximation Δf ≈ f_x Δx + f_y Δy; differentials df = f_x dx + f_y dy and the chain rule; the gradient ∇f is perpendicular to level curves and points uphill; directional derivative ∇f·û; the gradient is normal to a level surface f = c. Min/max: critical points where ∇f = 0, second derivative test with AC − B², and checking boundaries and behaviour at infinity. Lagrange multipliers: ∇f = λ∇g with g = c. Constrained partial derivatives: formal partials versus partials with a variable held fixed while another is dependent.",
+          "quiz": [
+            {
+              "question": "For a 3 by 3 system Ax = b with det A = 0, what can you say?",
+              "choices": [
+                "There are exactly two solutions",
+                "There are no solutions or infinitely many",
+                "There is exactly one solution"
+              ],
+              "correctIndex": 1,
+              "explanation": "det A = 0 means A isn't invertible: the three planes are parallel to a common direction. The system has no solution or infinitely many; which one needs more checking, unless b = 0 (then infinitely many)."
+            },
+            {
+              "question": "What is true of the gradient ∇f at a point?",
+              "choices": [
+                "It is tangent to the level curve",
+                "It always points toward the origin",
+                "It is perpendicular to the level curve through the point and points toward higher values"
+              ],
+              "correctIndex": 2,
+              "explanation": "The directional derivative in direction û is ∇f·û. It is zero along the level curve, and largest in the direction of ∇f."
+            }
+          ],
+          "exercise": {
+            "prompt": "(a) Find the angle between (1, 2, 2) and (2, 1, −2). (b) Find the equation of the plane through (1, 0, 0), (0, 1, 0), (0, 0, 1). (c) Parametrize the ellipse where the cylinder x² + y² = 4 meets the plane z = x + 1. (d) Invert A = [1 2; 3 4] using the cofactor method.",
+            "hint": "(a) Dot product 2 + 2 − 4 = 0, so 90°. (b) Normal (1, 0, 0) × ... use the three points: x + y + z = 1. (c) x = 2 cos t, y = 2 sin t, z = 2 cos t + 1. (d) Cofactors [4 −3; −2 1], transpose [4 −2; −3 1], det = −2: A⁻¹ = (−1/2)[4 −2; −3 1] = [−2 1; 3/2 −1/2]."
+          },
+          "content": "## About this review\n\nThis lecture reviews the **first half** of 18.02 (the next lecture reviews the second half). It is a survey: no new problems are worked on the board. The list below gathers the topics in the order of the lecture.\n\n## Vectors, planes and lines\n\n- **Dot product:** A·B = Σ aᵢbᵢ = |A||B| cos θ. Perpendicular ⇔ A·B = 0; use it to measure angles.\n- **Cross product (space):** |A × B| = area of the parallelogram spanned by A and B; A × B is perpendicular to both, so it gives the **normal to a plane**.\n- **Planes:** ax + by + cz = d, where (a, b, c) is a normal vector.\n- **Lines (parametric):** x = x₀ + a t, y = y₀ + b t, z = z₀ + c t; (x₀, y₀, z₀) is a point on the line, (a, b, c) a direction. To intersect a line with a plane, substitute the parametric equations into the plane's equation.\n\n## Parametric curves\n\n- Rotating-wheel problems: decompose the position vector into a sum of simpler vectors (centre of the wheel, then the turned angle).\n- A plane needs two parameters; **parametric descriptions of planes aren't needed on the final**.\n- **Ellipse in space:** intersection of the cylinder x² + y² = a² with a slanted plane z = c₁x + c₂y + d. From above it is a circle: x = a cos t, y = a sin t, and z = a c₁ cos t + a c₂ sin t + d.\n\n## Velocity and acceleration\n\n- **Velocity** v = r′(t), always tangent to the curve; **speed** = |v| = ds/dt; v = T̂ ds/dt.\n- **Acceleration** = v′ = r″.\n- **Kepler's second law** (acceleration parallel to the position vector ⇒ r × v constant ⇒ planar motion, equal areas in equal times) isn't itself an exam topic, but **differentiating vector quantities and product rules for dot and cross products** are.\n\n## Matrices and linear systems\n\n- A 3 by 3 system in matrix form: Ax = b.\n- **Inverse (2 by 2 or 3 by 3):** matrix of minors → cofactor signs (checkerboard) → transpose → divide by det A. Needs det A ≠ 0.\n- **Determinant** by cofactor expansion along a row or column (same formula as the cross product).\n- det A ≠ 0: unique solution x = A⁻¹b. det A = 0: no solution or infinitely many.\n- **Geometry:** Ax = b asks for the intersection of three planes. det A ≠ 0: one point. det A = 0: the planes are parallel to a common direction; either all contain one line, or they don't meet in a common point. For a **homogeneous** system (b = 0) x = 0 is always a solution, so det A = 0 means infinitely many.\n\n## Functions of several variables\n\n- **Graph** z = f(x, y); **contour plot**: level curves, with numbers on them.\n- **Partial derivatives** f_x, f_y: slopes with one variable held fixed. **Linear approximation:** Δf ≈ f_x Δx + f_y Δy (tangent plane).\n- **Differential:** df = f_x dx + f_y dy. Divide by dt for the **chain rule** df/dt = f_x dx/dt + f_y dy/dt; change of variables gives ∂f/∂u, ∂f/∂v.\n- **Gradient** ∇f = (f_x, f_y, …): perpendicular to level curves, pointing uphill. **Directional derivative** = ∇f·û.\n- **Normal to a surface** f = c (or g(x, y, z) = 0) is ∇f; unit normal ∇f/|∇f|. For flux use n dS = (N/(N·k)) dx dy.\n\n## Min/max and constraints\n\n- **Critical points:** ∇f = 0. **Second derivative test:** AC − B² > 0 with A > 0 min, A < 0 max; < 0 saddle; = 0 inconclusive.\n- **Global** min/max also need the **boundary** and the behaviour **at infinity** (e.g. x² on [1, 2] has min at x = 1, max at x = 2, no critical point inside).\n- **Lagrange multipliers:** for f subject to g = c, solve ∇f = λ∇g together with the constraint. The second derivative test doesn't apply; compare values.\n- **Constrained partial derivatives:** the formal ∂f/∂x (all others held fixed), versus (∂f/∂x)_y (z dependent) and (∂f/∂x)_z (y dependent); computed by chain rule or differentials.\n\n## Key takeaways\n\n- Dot/cross products, planes, parametric lines and curves.\n- Matrix inverse via cofactors; determinant decides unique vs. none/infinitely many.\n- Gradient: direction of steepest increase, normal to level sets.\n- Critical points + boundary + infinity; Lagrange for constraints.\n",
+          "contentStatus": "full",
+          "videoId": "ZwpwmGP5ITM",
+          "sourceUrl": "https://ocw.mit.edu/courses/18-02-multivariable-calculus-fall-2007/resources/lecture-34-final-review/"
+        },
+        {
+          "id": "lecture-35-final-review-cont",
+          "title": "Lecture 35: Final review, continued (second half of the class)",
+          "startSeconds": 0,
+          "endSeconds": 2932,
+          "chapters": [
+            {
+              "title": "Review of the second half of 18.02",
+              "startSeconds": 0
+            },
+            {
+              "title": "Double integrals: drawing the region and finding bounds",
+              "startSeconds": 60
+            },
+            {
+              "title": "Polar coordinates: r dr dθ",
+              "startSeconds": 240
+            },
+            {
+              "title": "The circle of radius 1 centred at (1, 0): r = 2 cos θ",
+              "startSeconds": 300
+            },
+            {
+              "title": "Change of variables and the Jacobian",
+              "startSeconds": 420
+            },
+            {
+              "title": "Integrand vs region of integration",
+              "startSeconds": 540
+            },
+            {
+              "title": "Triple integrals: cylindrical and spherical coordinates",
+              "startSeconds": 660
+            },
+            {
+              "title": "Setting up bounds with z first",
+              "startSeconds": 840
+            },
+            {
+              "title": "Applications: area, volume, mass, averages, centre of mass",
+              "startSeconds": 900
+            },
+            {
+              "title": "Moments of inertia and gravitational attraction",
+              "startSeconds": 1020
+            },
+            {
+              "title": "Work and line integrals: parametrize the curve",
+              "startSeconds": 1200
+            },
+            {
+              "title": "Gradient fields and path independence",
+              "startSeconds": 1380
+            },
+            {
+              "title": "Finding a potential: two methods",
+              "startSeconds": 1500
+            },
+            {
+              "title": "Fundamental theorem for line integrals",
+              "startSeconds": 1740
+            },
+            {
+              "title": "Flux in the plane: n ds = (dy, −dx)",
+              "startSeconds": 1800
+            },
+            {
+              "title": "Flux through a surface in space",
+              "startSeconds": 1980
+            },
+            {
+              "title": "Graph z = f(x, y): n dS = (−f_x, −f_y, 1) dx dy",
+              "startSeconds": 2040
+            },
+            {
+              "title": "General normal: N/(N·k) dx dy",
+              "startSeconds": 2220
+            },
+            {
+              "title": "The four big theorems: work and flux, plane and space",
+              "startSeconds": 2400
+            },
+            {
+              "title": "Green's theorem and Stokes' theorem (work)",
+              "startSeconds": 2460
+            },
+            {
+              "title": "Green for flux and the divergence theorem",
+              "startSeconds": 2760
+            },
+            {
+              "title": "Interpretation: sources and sinks",
+              "startSeconds": 2820
+            }
+          ],
+          "summary": "A review of the second half of 18.02: multiple integrals and vector calculus. Double integrals: draw the region; inner bounds are functions of the outer variable (vertical slices), outer bounds are numbers from the shadow. Polar: dA = r dr dθ, rays from the origin; the circle of radius 1 centred at (1, 0) has polar equation r = 2 cos θ. Change of variables: the Jacobian ∂(u, v)/∂(x, y) converts du dv and dx dy. Always decide whether a piece of data belongs to the integrand or to the region. Triple integrals: rectangular, cylindrical (r, θ, z; dV = r dr dθ dz) and spherical (ρ, φ, θ; dV = ρ² sin φ dρ dφ dθ), usually integrating z first. Applications: area, volume, mass, average value, centre of mass, moments of inertia, gravitational attraction (G·m∭ δ cos φ/ρ² dV). Line integrals for work: parametrize the curve by one parameter. Gradient fields: check curl F = 0 (N_x = M_y in the plane; three conditions in space) on a simply connected region; find the potential by a line integral from a base point or by integrating components; then ∫_P₀^P₁ ∇f·dr = f(P₁) − f(P₀), path independent. Flux in the plane: n is the tangent rotated 90° clockwise, n ds = (dy, −dx), so ∫F·n ds = ∫−Q dx + P dy. Surface flux: n dS from geometry, or for a graph z = f(x, y), n dS = (−f_x, −f_y, 1) dx dy; in general N/(N·k) dx dy. Four theorems: Green's theorem (work, plane) ∮ M dx + N dy = ∬ (N_x − M_y) dA; Stokes' theorem (work, space) with a choice of surface and right-hand-rule orientation; Green for flux ∮ F·n ds = ∬ div F dA; divergence theorem ∯ F·n dS = ∭ div F dV. They say the flux out equals the integral of the divergence inside (sources), but they are useless without the skill of computing the integrals.",
+          "quiz": [
+            {
+              "question": "What is the polar equation of the circle of radius 1 centred at (1, 0)?",
+              "choices": [
+                "r = 2 sin θ",
+                "r = 2 cos θ",
+                "r = cos θ"
+              ],
+              "correctIndex": 1,
+              "explanation": "(x − 1)² + y² = 1 gives x² + y² = 2x, i.e. r² = 2r cos θ, so r = 2 cos θ."
+            },
+            {
+              "question": "Which statement is Green's theorem for work?",
+              "choices": [
+                "∮_C F·n ds = ∬_R div F dA",
+                "∯_S F·n dS = ∭_D div F dV",
+                "∮_C M dx + N dy = ∬_R (N_x − M_y) dA, C counterclockwise"
+              ],
+              "correctIndex": 2,
+              "explanation": "Green for work relates the circulation around a closed plane curve to the double integral of the curl N_x − M_y. The second is Green for flux, the third the divergence theorem."
+            }
+          ],
+          "exercise": {
+            "prompt": "(a) Set up ∬_D 1 dA over the disk x² + y² ≤ 4 in polar coordinates and evaluate. (b) Find a potential for F = (2xy, x²) and compute the work from (0, 0) to (1, 2). (c) Compute ∮_C −y dx + x dy around the unit circle using Green's theorem.",
+            "hint": "(a) ∫₀^(2π) ∫₀^2 r dr dθ = 4π. (b) f = x²y: f_x = 2xy, f_y = x². Work = f(1, 2) − f(0, 0) = 2. (c) N_x − M_y = 1 − (−1) = 2, area π, so 2π."
+          },
+          "content": "## About this review\n\nLast time: the first half of the class. Today: the **second half**, double and triple integrals and vector calculus in the plane and in space. What is on the final is the same kind of material as on the earlier tests.\n\n## Double integrals\n\n- **Draw the region.** For ∬ f dy dx, the inner integral (dy) has x fixed: a vertical slice, with y from y_bottom(x) to y_top(x). The outer bounds are numbers, from the shadow of the region on the x-axis.\n- Evaluation techniques are the usual ones (substitution, basic trig); integration by parts isn't expected.\n- **Polar coordinates:** x = r cos θ, y = r sin θ, dA = **r dr dθ**. For fixed θ, shoot a ray from the origin and find the bounds for r.\n- **Classic:** the circle of radius 1 centred at (1, 0): (x − 1)² + y² = 1 ⇒ r² − 2r cos θ = 0 ⇒ **r = 2 cos θ**. θ runs from −π/2 to π/2.\n\n## Change of variables\n\nThe **Jacobian** ∂(u, v)/∂(x, y) = det[u_x u_y; v_x v_y] converts area elements: du dv = |∂(u, v)/∂(x, y)| dx dy (or the other way round). Draw the region in u, v coordinates; it may become a rectangle.\n\n**Safety check:** decide whether each piece of data is part of the **integrand** or part of the **region** (bounds, coordinate choice).\n\n## Triple integrals\n\n- **Rectangular, cylindrical** (r, θ from the xy-plane, z height; dV = r dr dθ dz) and **spherical** (ρ distance from origin, φ down from the positive z-axis, θ; r = ρ sin φ, z = ρ cos φ; dV = **ρ² sin φ** dρ dφ dθ, the Jacobian).\n- **Bounds, z first:** for fixed (x, y) (or (r, θ)), z goes from the bottom to the top of the solid; then a double integral over the shadow.\n- Three-variable Jacobians aren't on the final.\n\n## Applications\n\n- Area = ∬ 1 dA, volume = ∭ 1 dV, mass = ∬ or ∭ (density).\n- **Average value** = (1/volume) ∭ f dV (weighted: divide by mass).\n- **Centre of mass:** averages of x, y, z.\n- **Moment of inertia** about the z-axis: ∭ (x² + y²) δ dV.\n- **Gravitational attraction** of a solid on a point mass at the origin: G·m ∭ δ cos φ/ρ² dV (spherical coordinates).\n\nHow to set up bounds doesn't depend on what you integrate.\n\n## Work and line integrals\n\n- Plane: ∫_C M dx + N dy; space: add P dz (Auroux's third component).\n- **Evaluate by parametrizing** the curve with a single parameter (substitute, e.g. y = x², dy = 2x dx).\n- **Gradient fields and path independence:** check **curl F = 0** (plane: N_x = M_y; space: three conditions), on a **simply connected** region.\n- **Finding the potential**, two methods: (1) a line integral from a base point to (x₁, y₁(, z₁)) along axis-parallel pieces; (2) integrate the first component in x, with a \"constant\" depending on the other variables, then match partials with the other components.\n- **Fundamental theorem:** ∫_{P₀}^{P₁} ∇f·dr = f(P₁) − f(P₀), independent of the path.\n\n## Flux\n\n- **Plane:** flux through a curve C is a line integral ∫ F·n ds. The normal n is the unit tangent rotated **90° clockwise**, so **n ds = (dy, −dx)**, and ∫ F·n ds = ∫ −Q dx + P dy for F = (P, Q).\n- **Space:** choose an orientation (one of two unit normals), then ∬_S F·n dS.\n  - Geometry: horizontal/vertical planes, spheres, cylinders.\n  - Graph z = f(x, y): **n dS = (−f_x, −f_y, 1) dx dy**. Don't confuse dS (area on the surface) with dx dy (area on the map).\n  - General: **n dS = N/(N·k) dx dy** (up to sign), where N is any normal; for projection to the xz-plane use N·j. N comes from a plane's coefficients or from the gradient of g if the surface is g(x, y, z) = 0.\n\n## The four big theorems\n\n| | Work (circulation) | Flux |\n|---|---|---|\n| **Plane** | **Green:** ∮_C M dx + N dy = ∬_R (N_x − M_y) dA, C counterclockwise | **Green for flux:** ∮_C F·n ds = ∬_R div F dA, n outward |\n| **Space** | **Stokes:** ∮_C F·dr = ∬_S (curl F)·n dS, any surface bounded by C, orientation by the right-hand rule | **Divergence:** ∯_S F·n dS = ∭_D div F dV, n outward |\n\n- div(M, N) = M_x + N_y; div(P, Q, R) = P_x + Q_y + R_z.\n- Both flux theorems say: total flux out = integral of divergence inside = total of sources. For a gradient field the curl is zero, so the work around a closed curve is zero (path independence).\n- Auroux calls this table \"somehow the crucial point of 18.02\", but the theorems are useless unless you can compute the integrals in them.\n\n## Key takeaways\n\n- Draw the region; inner bounds depend on the outer variable.\n- Parametrize curves for line integrals; check curl = 0 for potentials.\n- n ds = (dy, −dx) in the plane; n dS = (−f_x, −f_y, 1) dx dy for graphs.\n- Green, Stokes, Green-for-flux, divergence theorem.\n",
+          "contentStatus": "full",
+          "videoId": "24v9onS9Kcg",
+          "sourceUrl": "https://ocw.mit.edu/courses/18-02-multivariable-calculus-fall-2007/resources/lecture-35-final-review-cont/"
         }
       ]
     }
