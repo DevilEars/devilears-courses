@@ -2,7 +2,7 @@ import { readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { describe, expect, it } from "vitest";
-import { pageHtml, shorten } from "../../scripts/course-pages.ts";
+import { pageHtml, pageOutputs, shorten } from "../../scripts/course-pages.ts";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "../..");
 const indexHtml = readFileSync(join(root, "index.html"), "utf8");
@@ -36,5 +36,16 @@ describe("shorten", () => {
     const out = shorten(long);
     expect(out.length).toBeLessThanOrEqual(160);
     expect(out.endsWith("word…")).toBe(true);
+  });
+});
+
+describe("pageOutputs", () => {
+  it("emits a .html file and a folder index.html with the same content", () => {
+    const outs = pageOutputs(join("courses", "c1", "lessons", "l1"), "<html>x</html>");
+    expect(outs.map((o) => o.file)).toEqual([
+      join("courses", "c1", "lessons", "l1.html"),
+      join("courses", "c1", "lessons", "l1", "index.html"),
+    ]);
+    expect(outs[0].html).toBe(outs[1].html);
   });
 });
