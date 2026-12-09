@@ -1,0 +1,1009 @@
+{
+  "id": "mit-18-02-unit-4-triple-integrals-surface-integrals",
+  "title": "Multivariable Calculus, Unit 4: Triple Integrals and Surface Integrals in 3-Space (MIT 18.02)",
+  "description": "Unit 4 of MIT’s multivariable calculus: triple integrals in rectangular, cylindrical and spherical coordinates, applications including gravitational attraction, vector fields in space, surface integrals and flux, the divergence theorem and its proof, the diffusion equation, line integrals in space, gradient fields and curl, Stokes’ theorem, simply connected regions, plus an exam review. Eight written lessons, one per lecture from MIT OpenCourseWare’s 18.02 Multivariable Calculus (Fall 2007) lecture series by Prof. Denis Auroux. Each lesson has notes, a quiz and an exercise, so you can learn without watching the video.",
+  "level": "Intermediate",
+  "category": "Mathematics",
+  "source": {
+    "name": "MIT OpenCourseWare",
+    "channelUrl": "https://www.youtube.com/@mitocw",
+    "creator": "Prof. Denis Auroux",
+    "videoTitle": "MIT 18.02 Multivariable Calculus (Fall 2007), lectures 25–32",
+    "videoId": "44R5HgbrUmc",
+    "videoUrl": "https://www.youtube.com/watch?v=44R5HgbrUmc",
+    "duration": "6:38:00",
+    "durationSeconds": 23880,
+    "kind": "ocw",
+    "courseUrl": "https://ocw.mit.edu/courses/18-02-multivariable-calculus-fall-2007/",
+    "license": {
+      "name": "CC BY-NC-SA 4.0",
+      "url": "https://creativecommons.org/licenses/by-nc-sa/4.0/"
+    }
+  },
+  "thumbnailUrl": "https://ocw.mit.edu/courses/18-02-multivariable-calculus-fall-2007/78c8aad99135431364661fa7434333e2_18-02f07.jpg",
+  "modules": [
+    {
+      "id": "part-a-triple-integrals",
+      "title": "Part A: Triple integrals in rectangular, cylindrical and spherical coordinates",
+      "lessons": [
+        {
+          "id": "lecture-25-triple-integrals",
+          "title": "Lecture 25: Triple integrals in rectangular and cylindrical coordinates",
+          "startSeconds": 0,
+          "endSeconds": 2922,
+          "chapters": [
+            {
+              "title": "From the plane to space",
+              "startSeconds": 0
+            },
+            {
+              "title": "Triple integrals: ∭_R f dV",
+              "startSeconds": 120
+            },
+            {
+              "title": "Example: the region between two paraboloids",
+              "startSeconds": 240
+            },
+            {
+              "title": "Integrating dz first",
+              "startSeconds": 420
+            },
+            {
+              "title": "Bounds for x and y: the shadow",
+              "startSeconds": 600
+            },
+            {
+              "title": "The shadow is a disk of radius √2",
+              "startSeconds": 720
+            },
+            {
+              "title": "Setting it up dy dx",
+              "startSeconds": 840
+            },
+            {
+              "title": "Switching to polar coordinates",
+              "startSeconds": 1020
+            },
+            {
+              "title": "Cylindrical coordinates (r, θ, z)",
+              "startSeconds": 1260
+            },
+            {
+              "title": "Surfaces r = a, θ = constant, z = constant",
+              "startSeconds": 1380
+            },
+            {
+              "title": "dV = r dr dθ dz",
+              "startSeconds": 1620
+            },
+            {
+              "title": "Applications: mass and average value",
+              "startSeconds": 1740
+            },
+            {
+              "title": "Centre of mass",
+              "startSeconds": 1860
+            },
+            {
+              "title": "Moments of inertia about the axes",
+              "startSeconds": 2040
+            },
+            {
+              "title": "Example: moment of inertia of a solid cone",
+              "startSeconds": 2220
+            },
+            {
+              "title": "Slicing horizontally: r dr dθ dz",
+              "startSeconds": 2400
+            },
+            {
+              "title": "Answer: πb⁵/(10a⁴)",
+              "startSeconds": 2580
+            },
+            {
+              "title": "Example: a spherical cap above z = 1 − y",
+              "startSeconds": 2640
+            },
+            {
+              "title": "The shadow is an ellipse",
+              "startSeconds": 2760
+            },
+            {
+              "title": "Bounds in rectangular coordinates",
+              "startSeconds": 2820
+            }
+          ],
+          "summary": "A triple integral ∭_R f dV over a solid R is set up as an iterated integral, usually integrating dz first: for given x and y, z goes from the bottom surface to the top. The remaining double integral is over the shadow of R in the xy-plane, found by asking where bottom ≤ top. For the region between the paraboloids z = x² + y² and z = 4 − x² − y², the shadow is x² + y² ≤ 2, and in polar coordinates the volume is ∫₀^(2π)∫₀^(√2) (4 − 2r²) r dr dθ = 4π. Cylindrical coordinates (r, θ, z) use polar coordinates for the projection to the xy-plane and keep z; dV = r dr dθ dz. Triple integrals give mass ∭ δ dV, average values, centre of mass (x̄ = (1/M) ∭ x δ dV and so on) and moments of inertia, for example I_z = ∭ (x² + y²) δ dV = ∭ r² δ dV, I_x = ∭ (y² + z²) δ dV. For the solid cone between z = ar and z = b, slicing horizontally (r from 0 to z/a) gives I_z = πb⁵/(10a⁴). The cap of the unit ball above the plane z = 1 − y has an elliptical shadow x² ≤ 2y − 2y², 0 ≤ y ≤ 1.",
+          "quiz": [
+            {
+              "question": "In cylindrical coordinates, what is the volume element dV?",
+              "choices": [
+                "r² dr dθ dz",
+                "dr dθ dz",
+                "r dr dθ dz"
+              ],
+              "correctIndex": 2,
+              "explanation": "Cylindrical coordinates are polar coordinates in the xy-plane plus z. dx dy becomes r dr dθ, and dz stays dz."
+            },
+            {
+              "question": "What is the volume of the region between the paraboloids z = x² + y² and z = 4 − x² − y²?",
+              "choices": [
+                "4π",
+                "8π",
+                "2π"
+              ],
+              "correctIndex": 0,
+              "explanation": "The shadow is x² + y² ≤ 2. The height is 4 − 2r², so the volume is ∫₀^(2π)∫₀^(√2) (4 − 2r²) r dr dθ = 2π [2r² − r⁴/2]₀^(√2) = 2π · 2 = 4π."
+            }
+          ],
+          "exercise": {
+            "prompt": "(a) Compute the moment of inertia about the z-axis of the solid cone between z = ar and z = b (density 1), integrating dz first this time (then r dr dθ). (b) For the part of the unit ball above the plane z = 1 − y, show that the shadow in the xy-plane is x² ≤ 2y − 2y², and write the triple integral of a function f with bounds in the order dz dx dy.",
+            "hint": "(a) For fixed r, z goes from ar to b, and the shadow is the disk r ≤ b/a: ∫₀^(2π)∫₀^(b/a) r² (b − ar) r dr dθ = 2π [b r⁴/4 − a r⁵/5] at r = b/a = 2π b⁵/(20a⁴) = πb⁵/(10a⁴). (b) Need 1 − y ≤ √(1 − x² − y²): square, (1 − y)² ≤ 1 − x² − y², so x² ≤ 2y − 2y². ∫₀¹ ∫ from −√(2y − 2y²) to √(2y − 2y²) ∫ from 1 − y to √(1 − x² − y²) f dz dx dy."
+          },
+          "content": "## From the plane to space\n\nFor the past few weeks we've done double integrals and line integrals in the plane. Now we do the same things in space. It's pretty similar, with a few tricky things. If there is anything in the plane you are not sure about, now is a good time to review it.\n\n## Triple integrals\n\nFor a solid region R in space and a function f(x, y, z), the integral\n\n```text\n∭_R f dV\n```\n\n(dV = volume element) is the sum of f ΔV over small pieces of R. Integrating 1 gives the volume. We evaluate it as an iterated integral: if you understand how to set up iterated integrals in two variables, you basically know how to do it in three.\n\n## Example: between two paraboloids\n\nLet R be the region between z = x² + y² (a paraboloid opening up, the bottom) and z = 4 − x² − y² (opening down, the top). Its sides are where the two meet, a circle.\n\n**Integrate dz first:** for given x and y, z goes from the bottom to the top:\n\n```text\n∭_R f dV = ∫∫ [ ∫ from z = x² + y² to z = 4 − x² − y² of f dz ] dy dx\n```\n\n(dz dy dx; any order is legal, but with dz first, given x and y you can quickly find the bounds on z.)\n\n**Bounds for x and y: the shadow.** The remaining double integral is over the **shadow** of R in the xy-plane: the points (x, y) where the bottom is below the top,\n\n```text\nx² + y² ≤ 4 − x² − y²   ⟺   2x² + 2y² ≤ 4   ⟺   x² + y² ≤ 2\n```\n\na disk of radius √2. In rectangular coordinates: x from −√2 to √2, y from −√(2 − x²) to √(2 − x²). For the volume (f = 1), the inner integral is the height 4 − 2x² − 2y², and the result is not very pleasant in x and y. (If you only want the volume, a double integral of the height between top and bottom gives the same thing; but triple integrals let us integrate any function over the solid.)\n\n**Polar coordinates instead:** keep dz, and replace dy dx by r dr dθ. Then x² + y² = r², the bounds on z are r² to 4 − r², and the shadow is 0 ≤ r ≤ √2, 0 ≤ θ ≤ 2π:\n\n```text\nV = ∫₀^(2π) ∫₀^(√2) ∫ from r² to 4 − r² of dz r dr dθ = ∫₀^(2π) ∫₀^(√2) (4 − 2r²) r dr dθ\n  = 2π [2r² − r⁴/2]₀^(√2) = 2π (4 − 2) = 4π\n```\n\n(The lecture sets this up; the value 4π is computed here.)\n\n## Cylindrical coordinates\n\nThe coordinates we just used are **cylindrical coordinates** (r, θ, z): z is the height above the xy-plane, and (r, θ) are polar coordinates of the projection of the point to the xy-plane. So r is the distance from the z-axis.\n\n- r = a: a **cylinder** of radius a around the z-axis (in the plane it was a circle).\n- θ = constant: a vertical half-plane coming out of the z-axis.\n- z = constant: a horizontal plane.\n\nThe volume element:\n\n```text\ndV = r dr dθ dz\n```\n\nsince dx dy becomes r dr dθ and dz stays dz. (A small piece is a \"wedge\" of base area r Δr Δθ and height Δz.) A favourite order is z first: very often you know the top and bottom of your solid.\n\n## Applications\n\nWith a density δ (mass per unit volume), Δm = δ ΔV.\n\n- **Mass:** M = ∭_R δ dV.\n- **Average value** of f: f̄ = (1/Vol) ∭_R f dV, or the weighted average (1/M) ∭_R f δ dV.\n- **Centre of mass:** x̄ = (1/M) ∭ x δ dV, ȳ = (1/M) ∭ y δ dV, z̄ = (1/M) ∭ z δ dV. Symmetry can help, but only if the solid and the density are both symmetric.\n- **Moment of inertia** about an axis: ∭ (distance to the axis)² δ dV. The distance to the z-axis is r = √(x² + y²); to the x-axis, √(y² + z²); to the y-axis, √(x² + z²):\n\n```text\nI_z = ∭ (x² + y²) δ dV = ∭ r² δ dV\nI_x = ∭ (y² + z²) δ dV\nI_y = ∭ (x² + z²) δ dV\n```\n\n## Example: a solid cone\n\nFind the moment of inertia about the z-axis of the solid cone between **z = ar** and **z = b** (density 1). z = ar says the height is proportional to the distance from the z-axis, the same in all directions (no θ): a cone with its tip at the origin and slope a, cut off by the flat top z = b. (Think of a spinning top, or designing gears: how hard is it to spin?)\n\n```text\nI_z = ∭ r² dV = ∭ r² · r dr dθ dz\n```\n\nThis time integrate **r dr dθ first, then dz**: fix z and slice horizontally. The slice is a disk; since z = ar means r = z/a, its radius is z/a. The first slice is z = 0 and the last is z = b:\n\n```text\nI_z = ∫₀ᵇ ∫₀^(2π) ∫₀^(z/a) r³ dr dθ dz = ∫₀ᵇ 2π (z/a)⁴/4 dz = (π/(2a⁴)) · b⁵/5 = πb⁵/(10a⁴)\n```\n\nExercise from the lecture: set it up the other way, dz first, then r dr dθ.\n\n## Example: a spherical cap\n\nSet up a triple integral over the region **inside the unit ball** x² + y² + z² ≤ 1 and **above the plane z = 1 − y**. The plane is parallel to the x-axis (no x in its equation), has height 1 at the origin, and slopes down with y. It cuts the sphere along a slanted circle, whose shadow in the xy-plane is an **ellipse** (lying where y ≥ 0).\n\nIn rectangular coordinates (being really evil), z first: from the plane z = 1 − y up to the sphere z = √(1 − x² − y²). The shadow is where the plane is below the sphere:\n\n```text\n1 − y ≤ √(1 − x² − y²)   ⟹   (1 − y)² ≤ 1 − x² − y²   ⟹   x² ≤ 2y − 2y²\n```\n\nSo y runs from 0 to 1 and x from −√(2y − 2y²) to √(2y − 2y²). For just the volume, we'd instead use symmetry and rotate the cap to be centred on the z-axis, but depending on the integrand we can't always do that.\n\n## Key takeaways\n\n- Set up triple integrals with dz first: bottom to top, then integrate over the shadow (where bottom ≤ top).\n- Cylindrical coordinates: (r, θ, z), dV = r dr dθ dz.\n- Mass, average, centre of mass and moments of inertia work as in the plane, with dV.\n- I_z = ∭ r² δ dV; the cone z = ar, z ≤ b has I_z = πb⁵/(10a⁴).\n",
+          "contentStatus": "full",
+          "videoId": "44R5HgbrUmc",
+          "sourceUrl": "https://ocw.mit.edu/courses/18-02-multivariable-calculus-fall-2007/resources/lecture-25-triple-integrals/"
+        },
+        {
+          "id": "lecture-26-spherical-coordinates",
+          "title": "Lecture 26: Spherical coordinates; gravitational attraction",
+          "startSeconds": 0,
+          "endSeconds": 3064,
+          "chapters": [
+            {
+              "title": "Spherical coordinates: a space analogue of polar coordinates",
+              "startSeconds": 0
+            },
+            {
+              "title": "ρ, φ and θ",
+              "startSeconds": 120
+            },
+            {
+              "title": "Latitude and longitude",
+              "startSeconds": 240
+            },
+            {
+              "title": "Converting: z = ρ cos φ, r = ρ sin φ",
+              "startSeconds": 360
+            },
+            {
+              "title": "x = ρ sin φ cos θ, y = ρ sin φ sin θ",
+              "startSeconds": 480
+            },
+            {
+              "title": "Surfaces: ρ = a is a sphere",
+              "startSeconds": 600
+            },
+            {
+              "title": "φ = π/4 is a cone; φ = π/2 is the xy-plane",
+              "startSeconds": 660
+            },
+            {
+              "title": "The volume element",
+              "startSeconds": 840
+            },
+            {
+              "title": "Surface area on a sphere: a² sin φ dφ dθ",
+              "startSeconds": 960
+            },
+            {
+              "title": "dV = ρ² sin φ dρ dφ dθ",
+              "startSeconds": 1320
+            },
+            {
+              "title": "Example: the cap of the unit ball above z = 1/√2",
+              "startSeconds": 1500
+            },
+            {
+              "title": "Bounds for ρ: the plane becomes ρ = 1/(√2 cos φ)",
+              "startSeconds": 1620
+            },
+            {
+              "title": "Bounds for φ: 0 to π/4",
+              "startSeconds": 1740
+            },
+            {
+              "title": "Answer: 2π/3 − 5π/(6√2)",
+              "startSeconds": 2040
+            },
+            {
+              "title": "Applications",
+              "startSeconds": 2160
+            },
+            {
+              "title": "Gravitational attraction",
+              "startSeconds": 2220
+            },
+            {
+              "title": "The force as a triple integral",
+              "startSeconds": 2400
+            },
+            {
+              "title": "Using symmetry: only the z-component",
+              "startSeconds": 2700
+            },
+            {
+              "title": "Spherical coordinates simplify the integrand",
+              "startSeconds": 2820
+            },
+            {
+              "title": "Newton's theorem",
+              "startSeconds": 2940
+            }
+          ],
+          "summary": "Spherical coordinates (ρ, φ, θ): ρ is the distance from the origin, φ the angle down from the positive z-axis (0 at the North Pole, π/2 on the xy-plane, π at the South Pole), and θ the usual polar angle (longitude). Then z = ρ cos φ and r = ρ sin φ, so x = ρ sin φ cos θ, y = ρ sin φ sin θ, and ρ = √(x² + y² + z²). The surface ρ = a is a sphere, φ = π/4 is the cone z = r, and φ = π/2 is the xy-plane. On a sphere of radius a, a small piece has area ΔS ≈ (a sin φ Δθ)(a Δφ), and adding depth Δρ gives dV = ρ² sin φ dρ dφ dθ. Example: the volume of the part of the unit ball above z = 1/√2. The plane becomes ρ = 1/(√2 cos φ), so ρ runs from 1/(√2 cos φ) to 1, φ from 0 to π/4 and θ from 0 to 2π; the volume is 2π/3 − 5π/(6√2). Application: gravitational attraction. The force on a mass m at the origin from a solid with density δ is ∭ G m ⟨x, y, z⟩ δ/ρ³ dV. Placing the solid symmetrically about the z-axis leaves only the z-component, and in spherical coordinates it simplifies to G m ∭ δ cos φ sin φ dρ dφ dθ. This proves Newton's theorem: a uniform spherical planet attracts like a point mass at its centre.",
+          "quiz": [
+            {
+              "question": "In spherical coordinates, what is dV?",
+              "choices": [
+                "ρ² sin φ dρ dφ dθ",
+                "ρ² cos φ dρ dφ dθ",
+                "ρ dρ dφ dθ"
+              ],
+              "correctIndex": 0,
+              "explanation": "A small box has sides Δρ, ρ Δφ (along a meridian) and ρ sin φ Δθ (along a parallel, a circle of radius ρ sin φ), so dV = ρ² sin φ dρ dφ dθ."
+            },
+            {
+              "question": "What surface is φ = π/4 in spherical coordinates?",
+              "choices": [
+                "A sphere",
+                "The cone z = √(x² + y²)",
+                "A horizontal plane"
+              ],
+              "correctIndex": 1,
+              "explanation": "φ = π/4 means the point is 45° from the positive z-axis, so z = r: the cone z = √(x² + y²), opening upwards. (φ = π/2 is the flattest cone, the xy-plane.)"
+            }
+          ],
+          "exercise": {
+            "prompt": "(a) Evaluate the volume of the cap of the unit ball above z = 1/√2 from the spherical setup ∫₀^(2π) ∫₀^(π/4) ∫ from 1/(√2 cos φ) to 1 of ρ² sin φ dρ dφ dθ, and check it against 2π/3 − 5π/(6√2). (b) Use spherical coordinates to compute the volume of a ball of radius a.",
+            "hint": "(a) The ρ integral gives (1/3)(1 − 1/(2√2 cos³φ)). ∫₀^(π/4) sin φ dφ = 1 − 1/√2, and ∫₀^(π/4) sin φ/cos³φ dφ = [1/(2cos²φ)]₀^(π/4) = 1 − 1/2 = 1/2. So V = (2π/3)(1 − 1/√2 − 1/(4√2)) = 2π/3 − 5π/(6√2) ≈ 0.243. (b) ∫₀^(2π)∫₀^π∫₀^a ρ² sin φ dρ dφ dθ = 2π · 2 · a³/3 = 4πa³/3."
+          },
+          "content": "## Spherical coordinates\n\nLast week: triple integrals in rectangular and cylindrical coordinates. Now **spherical coordinates**, a space analogue of polar coordinates: use the distance to the origin, and then angles to say in which direction.\n\n- **ρ** (rho) = distance from the origin, ρ ≥ 0.\n- **φ** (phi) = the angle **down from the positive z-axis**: 0 on the positive z-axis (the North Pole direction), π/2 on the xy-plane, π on the negative z-axis.\n- **θ** = the same angle as in polar or cylindrical coordinates, measured in the xy-plane: the longitude.\n\nLike geography: θ is longitude, and φ is like latitude, except that latitude is 0 on the equator, whereas φ is 0 at the North Pole.\n\n### Converting\n\nIn the vertical half-plane containing the point (coordinates r and z), the point is at distance ρ from the origin and angle φ from the z-axis:\n\n```text\nz = ρ cos φ,   r = ρ sin φ\n```\n\nand then x = r cos θ, y = r sin θ:\n\n```text\nx = ρ sin φ cos θ\ny = ρ sin φ sin θ\nz = ρ cos φ\n```\n\nYou don't really need to memorise these, as long as you remember how to get them from the picture. Backwards: ρ = √(r² + z²) = √(x² + y² + z²).\n\n### Surfaces\n\n- **ρ = a**: the sphere of radius a centred at the origin.\n- **φ = π/4**: points 45° from the z-axis, so z = r: a **cone** opening upwards, z = √(x² + y²).\n- **φ = π/2**: the **xy-plane** (the flattest of all cones).\n\n## The volume element\n\ndV will be something × dρ dφ dθ (the usual order: for given φ and θ, how far does the region extend along the ray? then vary φ, then θ).\n\n**Surface area on a sphere of radius a.** A small piece of sphere corresponding to Δφ and Δθ is nearly a rectangle:\n\n- Along a **parallel** (east-west), the circle has radius a sin φ (smaller near the poles), so the side is **a sin φ Δθ**.\n- Along a **meridian** (north-south), a great circle of radius a, so the side is **a Δφ**.\n\n```text\nΔS ≈ a² sin φ Δφ Δθ\n```\n\n**Adding depth.** Between the spheres of radius ρ and ρ + Δρ, a small box has volume ΔV ≈ ΔS · Δρ, so\n\n```text\ndV = ρ² sin φ dρ dφ dθ\n```\n\na formula to remember.\n\n## Example: a cap of the unit ball\n\nFind the volume of the part of the unit ball that lies **above the horizontal plane z = 1/√2** (this is the slanted-plane cap from last time, rotated: 1/√2 is the distance from the origin to that plane). This would go well in cylindrical coordinates too (good exercise); here we use spherical coordinates.\n\n**Bounds for ρ.** For a given direction (φ, θ), shoot a ray from the origin and see which part of it is in the solid. It enters at the plane and leaves at the sphere ρ = 1. The plane z = 1/√2 in spherical coordinates is ρ cos φ = 1/√2, that is,\n\n```text\nρ = 1/(√2 cos φ) = (1/√2) sec φ\n```\n\nSo ρ runs from (1/√2) sec φ to 1. (The equation of a horizontal plane has become a bit weird in spherical coordinates, but you get it by substituting z = ρ cos φ and solving for ρ.)\n\n**Bounds for φ.** φ starts at 0 (the North Pole direction). It stops at the edge of the region, where the sphere meets the plane: there ρ = 1 and ρ cos φ = 1/√2, so cos φ = 1/√2 and **φ = π/4**. (Or from a slice by a vertical half-plane: the edge is at 45°.)\n\n**Bounds for θ:** all the way around, 0 to 2π.\n\n```text\nV = ∫₀^(2π) ∫₀^(π/4) ∫ from (1/√2) sec φ to 1 of ρ² sin φ dρ dφ dθ = 2π/3 − 5π/(6√2)\n```\n\nThe lecturer gave this answer without the evaluation; we checked it in the exercise (≈ 0.243, which matches the cap formula πh²(3 − h)/3 with h = 1 − 1/√2).\n\n## Applications\n\nThe usual ones (volume, mass, average value, centre of mass, moment of inertia), and a new one: **gravitational attraction**.\n\n### Gravitational attraction\n\nPut a mass m at the origin. A small piece of a solid with mass Δm = δ ΔV at the point (x, y, z), at distance ρ, attracts it with force of magnitude G m Δm/ρ² (G is the gravitational constant), directed towards that point, along ⟨x, y, z⟩/ρ. So the small force is G m ⟨x, y, z⟩ δ ΔV/ρ³, and the total force is\n\n```text\nF = ∭_solid G m ⟨x, y, z⟩ / ρ³ · δ dV\n```\n\n(three calculations in one: one for each component). For a homogeneous ball the answer is simple; for a solid that is not homogeneous or has a weird shape, you must sum over every piece.\n\n**Simplification 1: symmetry.** Put the solid so that its axis of symmetry is the z-axis (if it has one; not for the Pyramid of Giza). Then the force has only a z-component:\n\n```text\nF_z = G m ∭ z/ρ³ δ dV\n```\n\n**Simplification 2: spherical coordinates.** z = ρ cos φ and dV = ρ² sin φ dρ dφ dθ, so the ρ, ρ² and ρ³ cancel:\n\n```text\nF_z = G m ∭ δ cos φ sin φ dρ dφ dθ\n```\n\n(F_z means the z-component, not a partial derivative.) Much less scary.\n\n**Newton's theorem.** The gravitational attraction of a spherical planet with uniform density (or density depending only on the distance to the centre) is the same as that of a point mass with the same total mass at its centre. You can prove it this way, with the planet sitting tangent to the xy-plane at the origin (you on its surface). So if the earth collapsed to a black hole at its centre with the same mass, your weight wouldn't change.\n\n## Key takeaways\n\n- Spherical: x = ρ sin φ cos θ, y = ρ sin φ sin θ, z = ρ cos φ; φ is measured down from the z-axis.\n- ρ = a is a sphere; φ = constant is a cone.\n- dS on a sphere of radius a: a² sin φ dφ dθ; dV = ρ² sin φ dρ dφ dθ.\n- Set up ρ along a ray, then φ, then θ; a horizontal plane z = c becomes ρ = c sec φ.\n- Gravitational force: ∭ G m ⟨x, y, z⟩ δ/ρ³ dV; in spherical coordinates F_z = G m ∭ δ cos φ sin φ dρ dφ dθ.\n",
+          "contentStatus": "full",
+          "videoId": "RMBGQtwkoyU",
+          "sourceUrl": "https://ocw.mit.edu/courses/18-02-multivariable-calculus-fall-2007/resources/lecture-26-spherical-coordinates/"
+        }
+      ]
+    },
+    {
+      "id": "part-b-flux-and-divergence-theorem",
+      "title": "Part B: Vector fields in space, flux and the divergence theorem",
+      "lessons": [
+        {
+          "id": "lecture-27-vector-fields-in-3d",
+          "title": "Lecture 27: Vector fields in 3D; surface integrals and flux",
+          "startSeconds": 0,
+          "endSeconds": 3034,
+          "chapters": [
+            {
+              "title": "Vector fields in space",
+              "startSeconds": 0
+            },
+            {
+              "title": "Example: the gravitational field",
+              "startSeconds": 180
+            },
+            {
+              "title": "Example: gradient fields",
+              "startSeconds": 360
+            },
+            {
+              "title": "Recap: flux in the plane",
+              "startSeconds": 420
+            },
+            {
+              "title": "Flux through a surface: a double integral",
+              "startSeconds": 480
+            },
+            {
+              "title": "Choosing the normal vector: orientation",
+              "startSeconds": 600
+            },
+            {
+              "title": "Definition: ∬_S F · n dS",
+              "startSeconds": 780
+            },
+            {
+              "title": "Notation: dS⃗ = n dS",
+              "startSeconds": 900
+            },
+            {
+              "title": "Example: x i + y j + z k through a sphere",
+              "startSeconds": 960
+            },
+            {
+              "title": "Normal vector to the sphere",
+              "startSeconds": 1080
+            },
+            {
+              "title": "Geometric answer: 4πa³",
+              "startSeconds": 1260
+            },
+            {
+              "title": "Example: z k through the sphere",
+              "startSeconds": 1440
+            },
+            {
+              "title": "dS on the sphere in spherical coordinates",
+              "startSeconds": 1500
+            },
+            {
+              "title": "Answer: (4/3)πa³",
+              "startSeconds": 1800
+            },
+            {
+              "title": "Surface integrals need two variables",
+              "startSeconds": 1920
+            },
+            {
+              "title": "Horizontal planes: n = ±k, dS = dx dy",
+              "startSeconds": 2040
+            },
+            {
+              "title": "Vertical planes",
+              "startSeconds": 2220
+            },
+            {
+              "title": "Spheres",
+              "startSeconds": 2340
+            },
+            {
+              "title": "Cylinders: n = ±⟨x, y, 0⟩/a, dS = a dz dθ",
+              "startSeconds": 2400
+            },
+            {
+              "title": "Graphs z = f(x, y): n dS = ±⟨−f_x, −f_y, 1⟩ dx dy",
+              "startSeconds": 2700
+            },
+            {
+              "title": "Interpretation: fluid through the surface",
+              "startSeconds": 2940
+            }
+          ],
+          "summary": "A vector field in space assigns a vector F = P i + Q j + R k to each point. Examples: the gravitational attraction of a mass at the origin, pointing towards the origin with magnitude proportional to 1/ρ² (so F = −c⟨x, y, z⟩/ρ³), and gradient fields ∇f of functions of three variables. The flux of F through a surface S is the double integral ∬_S F · n dS, where n is a unit normal vector; choosing n (one of the two sides) orients the surface, and the other choice changes the sign. Notation: dS⃗ = n dS. For F = x i + y j + z k through the sphere of radius a (n outwards, n = ⟨x, y, z⟩/a), F · n = a, so the flux is a · 4πa² = 4πa³. For H = z k, H · n = z²/a; on the sphere dS = a² sin φ dφ dθ and z = a cos φ, giving (4/3)πa³. Formulas for n and dS: horizontal plane z = a: n = ±k, dS = dx dy; vertical plane x = a: n = ±i, dS = dy dz; sphere of radius a: n = ±⟨x, y, z⟩/a, dS = a² sin φ dφ dθ; cylinder of radius a about the z-axis: n = ±⟨x, y, 0⟩/a, dS = a dθ dz; graph z = f(x, y): n dS = ±⟨−f_x, −f_y, 1⟩ dx dy, then integrate over the shadow. For a velocity field, flux measures how much fluid passes through S per unit time.",
+          "quiz": [
+            {
+              "question": "What is the outward flux of F = x i + y j + z k through the sphere of radius a centred at the origin?",
+              "choices": [
+                "4πa²",
+                "4πa³",
+                "(4/3)πa³"
+              ],
+              "correctIndex": 1,
+              "explanation": "F points radially outwards, parallel to n = ⟨x, y, z⟩/a, so F · n = |F| = a on the sphere. The flux is a × (area 4πa²) = 4πa³."
+            },
+            {
+              "question": "For the graph z = f(x, y), oriented upwards, what is n dS?",
+              "choices": [
+                "⟨0, 0, 1⟩ dx dy",
+                "⟨f_x, f_y, 1⟩ dx dy",
+                "⟨−f_x, −f_y, 1⟩ dx dy"
+              ],
+              "correctIndex": 2,
+              "explanation": "n dS = ⟨−f_x, −f_y, 1⟩ dx dy (with the + sign for the upward normal). Neither factor is n or dS separately, but the combination is simple. Then integrate over the shadow of S in the xy-plane."
+            }
+          ],
+          "exercise": {
+            "prompt": "(a) Compute the outward flux of H = z k through the sphere of radius a, using n = ⟨x, y, z⟩/a and dS = a² sin φ dφ dθ. (b) Compute the outward flux of F = x i + y j through the cylinder x² + y² = a², 0 ≤ z ≤ h (side only). (c) Compute the upward flux of F = z k through the part of the paraboloid z = x² + y² below z = 1.",
+            "hint": "(a) H · n = z²/a = a cos²φ; flux = ∫₀^(2π)∫₀^π a cos²φ · a² sin φ dφ dθ = 2πa³ · 2/3 = (4/3)πa³. (b) n = ⟨x, y, 0⟩/a, F · n = (x² + y²)/a = a, dS = a dθ dz: flux = a · 2πa h = 2πa²h. (c) n dS = ⟨−2x, −2y, 1⟩ dx dy, F · n dS = z dx dy = (x² + y²) dx dy over the unit disk: ∫₀^(2π)∫₀¹ r³ dr dθ = π/2."
+          },
+          "content": "## Vector fields in space\n\nA vector field in space is the same thing as in the plane: at every point you have a vector,\n\n```text\nF = P i + Q j + R k\n```\n\nwhose components P, Q, R are functions of x, y and z. It is hard to draw, but it's still useful to have a general idea of what the vectors are doing.\n\n**Example: gravitation.** The gravitational attraction exerted by a mass at the origin on a mass at (x, y, z) points towards the origin, with magnitude inversely proportional to the square of the distance:\n\n```text\nF = −c ⟨x, y, z⟩ / ρ³\n```\n\n(⟨x, y, z⟩/ρ is a unit vector, and the magnitude is c/ρ².)\n\n**Example: gradient fields.** The gradient of a function of three variables, ∇f = ⟨f_x, f_y, f_z⟩, is a vector field. Other examples: electric and magnetic fields, velocity fields (wind at different altitudes).\n\n## Flux through a surface\n\nIn the plane we looked at the flux of a vector field across a **curve**: the component of F normal to the curve, integrated along it. For a velocity field, it measured how much fluid passes through the curve per unit time. In space, a curve can't stop anything; we need a **surface**. Since a surface is two-dimensional, the flux will be a **double integral**.\n\nLet S be a surface and F a vector field. At each point of S, take a unit normal vector **n**. There are two choices, one on each side. Choosing one **orients** the surface. (In the plane, the counterclockwise convention chose for us; here a problem will either tell you which side, or let you choose. The other choice changes the sign of the answer.)\n\n**Definition.**\n\n```text\nflux = ∬_S F · n dS\n```\n\nthe limit of the sum, over small pieces of S, of F · n times the area ΔS. Notation: **dS⃗ = n dS**, so the flux is also ∬_S F · dS⃗.\n\n## Example 1: x i + y j + z k through a sphere\n\nLet F = x i + y j + z k (the vector from the origin to the point, pointing radially away) and S the sphere of radius a centred at the origin, with n pointing **outwards**. The normal to the sphere is parallel to ⟨x, y, z⟩, whose length on the sphere is a, so\n\n```text\nn = ⟨x, y, z⟩ / a\n```\n\n(a is a constant here, not a variable). F and n are parallel, so F · n = |F| = a on the sphere, and\n\n```text\nflux = ∬_S a dS = a · Area(S) = a · 4πa² = 4πa³\n```\n\nNo integral needed: ∬ dS is the total area.\n\n## Example 2: z k through the sphere\n\nNow H = z k, same sphere and normal. H isn't sticking straight out, so compute:\n\n```text\nH · n = ⟨0, 0, z⟩ · ⟨x, y, z⟩/a = z²/a\nflux = (1/a) ∬_S z² dS\n```\n\nWe need dS in terms of two variables locating us on the sphere: the spherical angles φ and θ (latitude and longitude). From last time, a small piece of the sphere has sides a sin φ Δθ and a Δφ, so\n\n```text\ndS = a² sin φ dφ dθ,   z = a cos φ\n```\n\nwith φ from 0 to π (North Pole to South Pole) and θ from 0 to 2π:\n\n```text\nflux = (1/a) ∫₀^(2π) ∫₀^π a² cos²φ · a² sin φ dφ dθ = a³ · 2π · [−cos³φ/3]₀^π = a³ · 2π · 2/3 = (4/3)πa³\n```\n\nThat looks like the volume of a ball; for now it's a coincidence, explained next time by the divergence theorem.\n\n**Can we write it as ∫ M dx + N dy + …?** Not really: it is a **surface** integral, so it needs two variables. It's the same spirit as line integrals, but not quite as simple. Sometimes geometry gives the answer (example 1), but usually we compute.\n\n## Formulas for n and dS\n\n**Horizontal plane z = a** (or a piece of it): n = ±k (up or down), and dS = dx dy. Once it's set up, anything is fair game: polar coordinates, dy dx, …\n\n**Vertical plane**, e.g. x = a: n = ±i and dS = dy dz (use y and z as variables).\n\n**Sphere of radius a centred at the origin:** n = ±⟨x, y, z⟩/a and dS = a² sin φ dφ dθ. Advice: first do the dot product with F, then convert to φ and θ.\n\n**Cylinder of radius a about the z-axis:** the normal sticks straight out horizontally, so it has no z-component; from above it looks like the normal to a circle:\n\n```text\nn = ±⟨x, y, 0⟩ / a\n```\n\nUse cylindrical coordinates, but θ and z only (r = a doesn't vary). A small piece has sides a Δθ (around) and Δz (up), so\n\n```text\ndS = a dθ dz\n```\n\n**Graph z = f(x, y):** (f describes the surface; it has nothing to do with the integrand.) n and dS separately are messy, but the combination is simple:\n\n```text\nn dS = ±⟨−f_x, −f_y, 1⟩ dx dy\n```\n\n(+ for the upward normal; the reason comes next time). dS alone is the length of that vector times dx dy, with a square root, and n is that vector scaled to unit length. Substitute z = f(x, y) to get rid of all the z's, and only then find the bounds for x and y from the **shadow** of S in the xy-plane.\n\n## Interpretation\n\nIf F is a velocity field, flux measures how much fluid passes through S per unit time. Across a small piece of area ΔS, the fluid passing in unit time fills a slanted box (a parallelepiped) with base ΔS and other side F, whose volume is base × height = ΔS (F · n). Same argument as in the plane.\n\n## Key takeaways\n\n- Flux through a surface: ∬_S F · n dS = ∬_S F · dS⃗; choosing n orients S.\n- x i + y j + z k through the sphere of radius a: 4πa³; z k: (4/3)πa³.\n- Plane z = a: n = ±k, dS = dx dy. Sphere: n = ±⟨x, y, z⟩/a, dS = a² sin φ dφ dθ.\n- Cylinder: n = ±⟨x, y, 0⟩/a, dS = a dθ dz. Graph: n dS = ±⟨−f_x, −f_y, 1⟩ dx dy over the shadow.\n",
+          "contentStatus": "full",
+          "videoId": "phk05iSMezA",
+          "sourceUrl": "https://ocw.mit.edu/courses/18-02-multivariable-calculus-fall-2007/resources/lecture-27-vector-fields-in-3d/"
+        },
+        {
+          "id": "lecture-28-divergence-theorem",
+          "title": "Lecture 28: Flux through surfaces; the divergence theorem",
+          "startSeconds": 0,
+          "endSeconds": 2954,
+          "chapters": [
+            {
+              "title": "Recap: flux and formulas for n dS",
+              "startSeconds": 0
+            },
+            {
+              "title": "Graphs z = f(x, y): where n dS comes from",
+              "startSeconds": 120
+            },
+            {
+              "title": "A small piece of surface is a parallelogram",
+              "startSeconds": 240
+            },
+            {
+              "title": "The sides U and V",
+              "startSeconds": 360
+            },
+            {
+              "title": "U × V = ⟨−f_x, −f_y, 1⟩ Δx Δy",
+              "startSeconds": 540
+            },
+            {
+              "title": "Upward vs downward normal",
+              "startSeconds": 660
+            },
+            {
+              "title": "Example: z k through the paraboloid z = x² + y²",
+              "startSeconds": 720
+            },
+            {
+              "title": "Which way is up?",
+              "startSeconds": 840
+            },
+            {
+              "title": "Setting up: get rid of z first",
+              "startSeconds": 900
+            },
+            {
+              "title": "Answer: π/2",
+              "startSeconds": 1080
+            },
+            {
+              "title": "Parametric surfaces: n dS = ± r_u × r_v du dv",
+              "startSeconds": 1260
+            },
+            {
+              "title": "Why the cross product",
+              "startSeconds": 1440
+            },
+            {
+              "title": "When you know a normal vector N",
+              "startSeconds": 1800
+            },
+            {
+              "title": "Slanted area: ΔA = ΔS cos α",
+              "startSeconds": 1920
+            },
+            {
+              "title": "n dS = ± N/(N · k) dx dy",
+              "startSeconds": 2280
+            },
+            {
+              "title": "Example: level surfaces g = 0 and ∇g",
+              "startSeconds": 2400
+            },
+            {
+              "title": "The divergence theorem (Gauss–Green)",
+              "startSeconds": 2580
+            },
+            {
+              "title": "Closed surfaces, outward normal",
+              "startSeconds": 2640
+            },
+            {
+              "title": "Divergence: P_x + Q_y + R_z",
+              "startSeconds": 2700
+            },
+            {
+              "title": "Example: z k through the sphere again",
+              "startSeconds": 2820
+            },
+            {
+              "title": "Interpretation: sources minus sinks",
+              "startSeconds": 2940
+            }
+          ],
+          "summary": "For a surface given as a graph z = f(x, y), a small piece above the rectangle Δx × Δy is nearly a parallelogram with sides U = ⟨Δx, 0, f_x Δx⟩ and V = ⟨0, Δy, f_y Δy⟩. Its area vector is U × V = ⟨−f_x, −f_y, 1⟩ Δx Δy, so n dS = ±⟨−f_x, −f_y, 1⟩ dx dy (+ for the upward normal). Example: the upward flux of z k through the part of z = x² + y² above the unit disk is ∬ z dx dy = ∬ (x² + y²) dx dy = π/2, after substituting z = x² + y² (x, y, z are not independent on the surface). For a parametric surface r(u, v), n dS = ±(r_u × r_v) du dv. If you know any normal vector N, then since the shadow area is ΔA = ΔS cos α, n dS = ±N/(N · k) dx dy; for the level surface z − f(x, y) = 0, N = ∇g gives back the graph formula. The divergence theorem (Gauss–Green): if S is a closed surface bounding a solid region D, with n pointing outwards, and F is defined and differentiable everywhere in D, then ∯_S F · n dS = ∭_D div F dV, where div F = P_x + Q_y + R_z. For z k through the sphere of radius a, div = 1, so the flux is the volume (4/3)πa³; for x i + y j + z k, div = 3, so the flux is 3 × volume = 4πa³. For a velocity field, it says that the flux out of D equals the total source rate inside (sources minus sinks).",
+          "quiz": [
+            {
+              "question": "The divergence theorem says that the outward flux of F through a closed surface S equals what?",
+              "choices": [
+                "The volume of D",
+                "∭_D (P_x + Q_y + R_z) dV over the solid D inside S",
+                "∬_S (curl F) · n dS"
+              ],
+              "correctIndex": 1,
+              "explanation": "∯_S F · n dS = ∭_D div F dV, with div F = P_x + Q_y + R_z, provided F is defined and differentiable everywhere in D."
+            },
+            {
+              "question": "What is the upward flux of F = z k through the part of the paraboloid z = x² + y² above the unit disk?",
+              "choices": [
+                "π/2",
+                "2π",
+                "π"
+              ],
+              "correctIndex": 0,
+              "explanation": "n dS = ⟨−2x, −2y, 1⟩ dx dy, so F · n dS = z dx dy = (x² + y²) dx dy on the surface. In polar coordinates ∫₀^(2π)∫₀¹ r² · r dr dθ = 2π/4 = π/2."
+            }
+          ],
+          "exercise": {
+            "prompt": "(a) Use the divergence theorem to compute the outward flux of F = x i + y j + z k through the sphere of radius a, and of F = x³ i + y³ j + z³ k through the unit sphere. (b) For the plane x + y + z = 1 (first octant part), use N = ⟨1, 1, 1⟩ to find n dS, and compute the upward flux of F = z k through it.",
+            "hint": "(a) div(x i + y j + z k) = 3, so the flux is 3 · (4/3)πa³ = 4πa³. div(x³ i + y³ j + z³ k) = 3(x² + y² + z²) = 3ρ²: ∭ 3ρ² · ρ² sin φ dρ dφ dθ = 3 · (1/5) · 2 · 2π = 12π/5. (b) n dS = N/(N · k) dx dy = ⟨1, 1, 1⟩ dx dy. F · n dS = z dx dy = (1 − x − y) dx dy over the triangle x, y ≥ 0, x + y ≤ 1: ∫₀¹∫₀^(1−x) (1 − x − y) dy dx = 1/6."
+          },
+          "content": "## Recap\n\nFlux through a surface is ∬_S F · n dS, and for various surfaces we have formulas for the normal vector and the area element: on a sphere, a cylinder, a horizontal or vertical plane. Today: where the graph formula comes from, two more general formulas, and the divergence theorem.\n\n## Graphs z = f(x, y)\n\nThe surface lies above a region of the xy-plane (its shadow), over which x and y range. Claim:\n\n```text\nn dS = ±⟨−f_x, −f_y, 1⟩ dx dy\n```\n\n(For a horizontal plane, f is constant, so this is ±k dx dy: consistent.)\n\n**Why.** Take a small rectangle of the xy-plane, Δx by Δy, starting at (x, y). Above it, the little piece of surface is nearly a parallelogram, with area ΔS and normal n. So n ΔS is the vector normal to the parallelogram with length its area, which is a **cross product** of its sides:\n\n- **U** goes from (x, y, f(x, y)) to (x + Δx, y, f(x + Δx, y)) ≈ (x + Δx, y, f + f_x Δx), so U ≈ ⟨Δx, 0, f_x Δx⟩ = ⟨1, 0, f_x⟩ Δx.\n- **V** ≈ ⟨0, 1, f_y⟩ Δy in the same way.\n\n```text\nU × V = ⟨1, 0, f_x⟩ × ⟨0, 1, f_y⟩ Δx Δy = ⟨−f_x, −f_y, 1⟩ Δx Δy\n```\n\nThe z-component is positive, so this is the **upward** normal; the minus sign gives the downward one. (Upward here means having a positive z-component, while still perpendicular to the surface.)\n\n## Example: z k through a paraboloid\n\nFind the flux of F = z k (vertical, pointing up where z > 0) upward through the part of the paraboloid z = x² + y² above the unit disk. With f = x² + y², the upward choice is\n\n```text\nn dS = ⟨−2x, −2y, 1⟩ dx dy\n```\n\n(Check in a picture: on the right side of the paraboloid the upward normal points inwards, towards negative x.)\n\n```text\n∬_S F · n dS = ∬ ⟨0, 0, z⟩ · ⟨−2x, −2y, 1⟩ dx dy = ∬ z dx dy\n```\n\nNow **substitute z = x² + y²** before setting bounds. On the surface, x, y and z are **not independent**: they are related by the equation of the surface. (Experience shows this is where many mistakes happen.) So the integral is ∬ (x² + y²) dx dy over the shadow, the unit disk. In polar coordinates, r from 0 to 1 and θ from 0 to 2π:\n\n```text\n∫₀^(2π) ∫₀¹ r² · r dr dθ = 2π · 1/4 = π/2\n```\n\nEvery flux problem has two parts: the vector field, and the surface (n dS). Don't memorise this particular paraboloid; learn the method.\n\n## Parametric surfaces\n\nIf a surface is given by parametric equations x, y, z in terms of two parameters u and v, r = r(u, v), the same method works. Moving on the grid of u and v directions, a small piece of surface is a parallelogram with sides (∂r/∂u) Δu and (∂r/∂v) Δv, so\n\n```text\nn dS = ±(∂r/∂u × ∂r/∂v) du dv\n```\n\n(the sign depends on your choice of normal). The graph is the special case u = x, v = y, and you can also check it for the sphere with u = φ and v = θ. It's always the same question from different angles of attack.\n\n## When you know a normal vector\n\nSometimes you don't know these formulas, but you know some normal vector **N** (capital N: it need not be a unit vector). For example, if the surface is a level surface g(x, y, z) = 0, the gradient ∇g is normal to it.\n\nGeometric idea: relate ΔS to the area ΔA of its **shadow** in the xy-plane. The more slanted the surface, the smaller ΔA is compared to ΔS (if you buy land on the side of a cliff, it looks smaller on a map). If α is the angle between the surface and the horizontal, which is the angle between n and k:\n\n```text\nΔA = ΔS cos α,   cos α = |N · k| / |N|\n```\n\nSo ΔS = |N|/(N · k) ΔA, and multiplying the unit normal n = N/|N| by it:\n\n```text\nn dS = ±N / (N · k) dx dy\n```\n\n**Check with a graph:** g = z − f(x, y) = 0 gives N = ∇g = ⟨−f_x, −f_y, 1⟩ and N · k = 1, our favourite formula again. This one is more general: you don't need to solve for z. (Use it when N · k ≠ 0; otherwise project onto another coordinate plane.)\n\n## The divergence theorem\n\nAlso known as the **Gauss–Green theorem**: the space version of Green's theorem for flux.\n\n**Statement.** Let S be a **closed surface** (no boundary: it completely encloses a solid region D), oriented with n pointing **outwards**, and let F be a vector field defined and differentiable **everywhere in D**. Then\n\n```text\n∯_S F · n dS = ∭_D div F dV\n```\n\n(a circle on the integral sign reminds us that S is closed), where for F = P i + Q j + R k\n\n```text\ndiv F = P_x + Q_y + R_z\n```\n\nEasy to remember: x-component differentiated by x, plus y by y, plus z by z.\n\nThen we don't have to compute the flux integral directly. But S must be closed: for a hemisphere, we would need to add the bottom disk to close it.\n\n**Example.** F = z k through the sphere of radius a (from last time): div F = 0 + 0 + 1 = 1, so the flux is ∭_D 1 dV = (4/3)πa³, the volume of the ball. So it was no accident. Before that, x i + y j + z k gave 4πa³, three times the volume: its divergence is 3.\n\n**Interpretation.** For a velocity field, div F measures the source rate: how much fluid is created per unit time per unit volume. The theorem says that the flux out of D is the total amount of sources inside minus the sinks. Next time: the proof and applications.\n\n## Key takeaways\n\n- Graph: n dS = ±⟨−f_x, −f_y, 1⟩ dx dy, from the cross product of the parallelogram's sides.\n- Substitute the surface equation (get rid of z) before setting bounds over the shadow.\n- Parametric: n dS = ±(r_u × r_v) du dv. Known normal N: n dS = ±N/(N · k) dx dy.\n- Divergence theorem: ∯_S F · n dS = ∭_D (P_x + Q_y + R_z) dV for closed S, n outwards, F defined in D.\n",
+          "contentStatus": "full",
+          "videoId": "WfEQabCGAqI",
+          "sourceUrl": "https://ocw.mit.edu/courses/18-02-multivariable-calculus-fall-2007/resources/lecture-28-divergence-theorem/"
+        },
+        {
+          "id": "lecture-29-divergence-theorem-cont",
+          "title": "Lecture 29: The divergence theorem: proof, meaning and the diffusion equation",
+          "startSeconds": 0,
+          "endSeconds": 3013,
+          "chapters": [
+            {
+              "title": "Recap: the divergence theorem",
+              "startSeconds": 0
+            },
+            {
+              "title": "The del notation: ∇ = ⟨∂/∂x, ∂/∂y, ∂/∂z⟩",
+              "startSeconds": 120
+            },
+            {
+              "title": "div F = ∇ · F",
+              "startSeconds": 180
+            },
+            {
+              "title": "Physical meaning: incompressible fluids",
+              "startSeconds": 300
+            },
+            {
+              "title": "Flux out = sources minus sinks",
+              "startSeconds": 420
+            },
+            {
+              "title": "Proof: reduce to F = R k",
+              "startSeconds": 720
+            },
+            {
+              "title": "Vertically simple regions",
+              "startSeconds": 840
+            },
+            {
+              "title": "The triple integral of R_z",
+              "startSeconds": 960
+            },
+            {
+              "title": "Flux through the top",
+              "startSeconds": 1200
+            },
+            {
+              "title": "Flux through the bottom",
+              "startSeconds": 1380
+            },
+            {
+              "title": "Flux through the sides is zero",
+              "startSeconds": 1560
+            },
+            {
+              "title": "Cutting a general region (a bagel) into pieces",
+              "startSeconds": 1740
+            },
+            {
+              "title": "The diffusion equation",
+              "startSeconds": 1920
+            },
+            {
+              "title": "u = concentration; ∂u/∂t = k∇²u",
+              "startSeconds": 2040
+            },
+            {
+              "title": "The Laplacian; also the heat equation",
+              "startSeconds": 2160
+            },
+            {
+              "title": "Flow proportional to −∇u",
+              "startSeconds": 2400
+            },
+            {
+              "title": "Using the divergence theorem",
+              "startSeconds": 2580
+            },
+            {
+              "title": "Combining: ∂u/∂t = −div F",
+              "startSeconds": 2760
+            }
+          ],
+          "summary": "With the symbolic vector ∇ = ⟨∂/∂x, ∂/∂y, ∂/∂z⟩ (del), the gradient is ∇f and the divergence is div F = ∇ · F = P_x + Q_y + R_z. Physically, for the velocity field F of an incompressible fluid, the flux out of a region D is the net amount of fluid leaving per unit time, which must equal the amount created inside: div F measures sources minus sinks per unit volume, and the divergence theorem ∯_S F · n dS = ∭_D div F dV says exactly that. Proof: it suffices to treat F = R k (then add the x and y versions), and a vertically simple region z₁(x, y) ≤ z ≤ z₂(x, y) over a region U. The triple integral of R_z is ∬_U [R(x, y, z₂) − R(x, y, z₁)] dx dy. Through the top, n dS = ⟨−∂z₂/∂x, −∂z₂/∂y, 1⟩ dx dy gives ∬_U R(x, y, z₂) dx dy; the bottom (normal downwards) gives −∬_U R(x, y, z₁) dx dy; the vertical sides give 0 since R k is tangent to them. A general region (like a bagel) is cut into vertically simple pieces whose shared cuts cancel. Application: the diffusion (heat) equation ∂u/∂t = k∇²u, where u is a concentration (or temperature) and ∇²u = div ∇u = u_xx + u_yy + u_zz. It comes from the flow F = −k∇u plus the divergence theorem: the flux out of any D is −(d/dt)∭_D u dV, so div F = −∂u/∂t.",
+          "quiz": [
+            {
+              "question": "In the proof of the divergence theorem for F = R k over a vertically simple region, what is the flux through the vertical sides?",
+              "choices": [
+                "∬ R dx dy",
+                "It cancels the top",
+                "Zero, because R k is tangent to vertical sides (n has no z-component)"
+              ],
+              "correctIndex": 2,
+              "explanation": "On a vertical side the normal vector is horizontal, so R k · n = 0. Only the top and bottom contribute, giving ∬_U [R(top) − R(bottom)] dx dy, which equals ∭ R_z dV."
+            },
+            {
+              "question": "What is the diffusion (heat) equation for a concentration u(x, y, z, t)?",
+              "choices": [
+                "∂u/∂t = k ∇²u",
+                "∂u/∂t = k ∇u",
+                "∂²u/∂t² = k ∇²u"
+              ],
+              "correctIndex": 0,
+              "explanation": "The flow is F = −k∇u, and the divergence theorem gives div F = −∂u/∂t. Together, ∂u/∂t = k div(∇u) = k(u_xx + u_yy + u_zz)."
+            }
+          ],
+          "exercise": {
+            "prompt": "(a) Verify the divergence theorem for F = z k on the unit cube 0 ≤ x, y, z ≤ 1 by computing the flux through each of the six faces. (b) Show that u = e^(−3kt) sin x sin y sin z satisfies the diffusion equation ∂u/∂t = k∇²u.",
+            "hint": "(a) div F = 1, so ∭ = 1. Faces: top z = 1, n = k, F · n = 1, flux 1; bottom z = 0, F = 0, flux 0; the four sides have n horizontal, F · n = 0. Total 1. (b) u_xx = u_yy = u_zz = −u, so ∇²u = −3u and k∇²u = −3ku = ∂u/∂t."
+          },
+          "content": "## Recap\n\nThe divergence theorem computes the flux of a vector field out of a closed surface S, which would require the geometry of S, by a triple integral over the region D inside:\n\n```text\n∯_S F · n dS = ∭_D div F dV,   div F = P_x + Q_y + R_z\n```\n\n## The del notation\n\nTo remember divergence (and other formulas), introduce the symbolic vector **del**:\n\n```text\n∇ = ⟨∂/∂x, ∂/∂y, ∂/∂z⟩\n```\n\nIt isn't really a vector: its components are operators that take partial derivatives. Multiplying it by a scalar function gives the **gradient**, ∇f = ⟨f_x, f_y, f_z⟩. Its dot product with a vector field gives the **divergence**:\n\n```text\n∇ · F = ∂P/∂x + ∂Q/∂y + ∂R/∂z = div F\n```\n\n(In two variables, the same notation with two components works.) Later, curl will fit into the same notation. If you use it, be careful: you can't commute ∇ and functions freely, since they are differential operators.\n\n## What the theorem says physically\n\nTake an **incompressible** fluid (like water: a fixed mass always occupies the same volume; gases are compressible, liquids basically aren't), with velocity field F, in a region with no boundaries in the way (or a pipe).\n\n- **Left side:** the flux out of S is the amount of fluid leaving D per unit time: everything going out minus everything coming in.\n- **Right side:** since the fluid is incompressible, fluid can only leave if it is being created inside. div F measures the amount of **sources (or sinks)** per unit volume at a given place.\n\nSo the theorem states something physically obvious: what flows out of D equals the total source rate inside. (For an incompressible fluid with no sources, div F = 0.)\n\n## Proof\n\nAs with Green's theorem.\n\n**Simplification 1: only a z-component.** It suffices to show, for F = R k,\n\n```text\n∯_S R k · n dS = ∭_D R_z dV\n```\n\nand similarly for P i and Q j (three identities, one per component), then add them.\n\n**Simplification 2: vertically simple regions.** Assume D has a top, a bottom and (possibly) vertical sides: it lies between z = z₁(x, y) (bottom) and z = z₂(x, y) (top) above a region U of the xy-plane, its shadow.\n\n**The triple integral.** Integrate dz first: for fixed x and y, z goes from z₁ to z₂, and by the fundamental theorem\n\n```text\n∭_D R_z dV = ∬_U [ R(x, y, z₂(x, y)) − R(x, y, z₁(x, y)) ] dx dy\n```\n\n(We don't know U, so we can't set the bounds for x and y; we don't need to.)\n\n**The flux.** S = top + bottom + sides.\n\n- **Top**, the graph z = z₂(x, y), normal up: n dS = ⟨−∂z₂/∂x, −∂z₂/∂y, 1⟩ dx dy, so R k · n dS = R dx dy, with z = z₂(x, y) on the surface. The flux is ∬_U R(x, y, z₂(x, y)) dx dy.\n- **Bottom**, the graph z = z₁(x, y), but with n pointing **down** (out of D), so all the signs switch: the flux is −∬_U R(x, y, z₁(x, y)) dx dy.\n- **Sides**: vertical, so n is horizontal and R k · n = 0: **zero** flux, no calculation needed.\n\nAdding, the flux equals the triple integral.\n\n**General regions.** If D is not vertically simple, cut it into pieces that are. A mathematician slices a bagel (a doughnut) into pieces, each with a well-defined top and bottom face; inconvenient for eating but convenient for integrating. (The lecturer said five pieces and then joked about counting; verify against the picture.) The cuts introduce new vertical sides, but the flux through them is zero anyway, and in any case each cut is integrated twice, with opposite normals, so they cancel. Then add the x, y and z versions: that's the end of the proof.\n\n## Application: the diffusion equation\n\nThe divergence theorem also explains equations observed empirically long before they were understood. **Diffusion**: drop some ink in a glass of water (or smoke in still air); it gradually spreads until it fills the glass.\n\nThe unknown is the **concentration** u(x, y, z, t), and the equation is the partial differential equation\n\n```text\n∂u/∂t = k ∇²u\n```\n\nwhere k is a constant and ∇²u is the **Laplacian**:\n\n```text\n∇²u = ∇ · ∇u = div(grad u) = u_xx + u_yy + u_zz\n```\n\nIt is also the **heat equation**: the same equation governs how temperature changes over time in a fluid or solid (with u the temperature). The phenomena are different, but not that much: both involve how atoms and molecules move around randomly.\n\n### Where it comes from\n\n**Physics part.** Let F be the flow of the smoke. Differences in concentration cause the flow, from where there's more smoke to where there's less, in the direction where u decreases fastest: **−∇u**. The simplest relation is proportionality (steeper differences, faster flow), which makes sense with molecules moving randomly:\n\n```text\nF = −k ∇u\n```\n\n**Maths part: the divergence theorem.** Take a small region D with boundary S. The flux of F out of S is the amount of smoke leaving D per unit time, which is minus the rate of change of the total amount inside:\n\n```text\n∯_S F · n dS = −(d/dt) ∭_D u dV = −∭_D ∂u/∂t dV\n```\n\n(differentiating under the integral sign is fine here, since D doesn't depend on t). By the divergence theorem, the left side is ∭_D div F dV. This holds for **every** region D, so dividing by the volume of D and shrinking D to a point (the average values become values):\n\n```text\ndiv F = −∂u/∂t\n```\n\nCombining with F = −k∇u: ∂u/∂t = −div F = k div ∇u = k∇²u.\n\n## Key takeaways\n\n- ∇ = ⟨∂/∂x, ∂/∂y, ∂/∂z⟩; grad f = ∇f, div F = ∇ · F.\n- Divergence theorem = conservation: flux out of D = sources minus sinks inside.\n- Proof: F = R k on a vertically simple region; top and bottom give the fundamental theorem, sides give 0; cut and glue.\n- Diffusion/heat equation ∂u/∂t = k∇²u, from F = −k∇u and div F = −∂u/∂t.\n",
+          "contentStatus": "full",
+          "videoId": "wu8kXZSAp20",
+          "sourceUrl": "https://ocw.mit.edu/courses/18-02-multivariable-calculus-fall-2007/resources/lecture-29-divergence-theorem-cont/"
+        }
+      ]
+    },
+    {
+      "id": "part-c-line-integrals-and-stokes",
+      "title": "Part C: Line integrals in space, curl and Stokes' theorem",
+      "lessons": [
+        {
+          "id": "lecture-30-line-integrals-in-space",
+          "title": "Lecture 30: Line integrals in space; gradient fields and curl",
+          "startSeconds": 0,
+          "endSeconds": 2980,
+          "chapters": [
+            {
+              "title": "Wrap-up: the diffusion equation",
+              "startSeconds": 0
+            },
+            {
+              "title": "Line integrals in space: ∫ P dx + Q dy + R dz",
+              "startSeconds": 180
+            },
+            {
+              "title": "Example: F = ⟨yz, xz, xy⟩ along (t³, t², t)",
+              "startSeconds": 360
+            },
+            {
+              "title": "Answer: ∫₀¹ 6t⁵ dt = 1",
+              "startSeconds": 480
+            },
+            {
+              "title": "The same field along a broken path",
+              "startSeconds": 540
+            },
+            {
+              "title": "C₁ and C₂ give 0, C₃ gives 1",
+              "startSeconds": 660
+            },
+            {
+              "title": "F is the gradient of xyz",
+              "startSeconds": 780
+            },
+            {
+              "title": "The fundamental theorem for line integrals",
+              "startSeconds": 960
+            },
+            {
+              "title": "Test for gradient fields: three conditions",
+              "startSeconds": 1080
+            },
+            {
+              "title": "P_y = Q_x, P_z = R_x, Q_z = R_y",
+              "startSeconds": 1200
+            },
+            {
+              "title": "Simply connected regions",
+              "startSeconds": 1260
+            },
+            {
+              "title": "Exact differentials",
+              "startSeconds": 1380
+            },
+            {
+              "title": "Example: for which a and b?",
+              "startSeconds": 1440
+            },
+            {
+              "title": "a = 2 and b = 3",
+              "startSeconds": 1560
+            },
+            {
+              "title": "Finding the potential: line integrals",
+              "startSeconds": 1740
+            },
+            {
+              "title": "Finding the potential: antiderivatives",
+              "startSeconds": 1860
+            },
+            {
+              "title": "f = x²y + yz³ − z⁴",
+              "startSeconds": 2220
+            },
+            {
+              "title": "Curl in space",
+              "startSeconds": 2400
+            },
+            {
+              "title": "Curl F = 0 ⟺ conservative",
+              "startSeconds": 2520
+            },
+            {
+              "title": "The determinant formula: ∇ × F",
+              "startSeconds": 2580
+            },
+            {
+              "title": "Curl measures rotation",
+              "startSeconds": 2820
+            },
+            {
+              "title": "Rotation about the z-axis: curl = 2ω k",
+              "startSeconds": 2880
+            }
+          ],
+          "summary": "In space, the work of F = ⟨P, Q, R⟩ along a curve C is ∫_C F · dr = ∫_C P dx + Q dy + R dz, computed as in the plane by expressing x, y, z in terms of one parameter. For F = ⟨yz, xz, xy⟩ along x = t³, y = t², z = t (0 ≤ t ≤ 1), the integrand is (3 + 2 + 1)t⁵ dt and the work is 1. Along the broken path from the origin parallel to the x-, y- and z-axes to (1, 1, 1), the pieces give 0, 0 and 1: the same, because F = ∇(xyz), and by the fundamental theorem the work is f(1, 1, 1) − f(0, 0, 0) = 1. Test: F is a gradient field exactly when P_y = Q_x, P_z = R_x and Q_z = R_y, provided F is defined in a simply connected region (for example everywhere); equivalently P dx + Q dy + R dz is an exact differential. Example: axy dx + (x² + z³) dy + (byz² − 4z³) dz is exact for a = 2 and b = 3. Its potential is found either by line integrals along a broken path or by antiderivatives: integrate f_x = 2xy to x²y + g(y, z), match f_y to get g = yz³ + h(z), match f_z to get h = −z⁴: f = x²y + yz³ − z⁴ + c. The curl, curl F = ∇ × F = (R_y − Q_z) i + (P_z − R_x) j + (Q_x − P_y) k, is a vector field; F is conservative (on a simply connected region) exactly when curl F = 0. Curl measures rotation: for the rotation ⟨−ωy, ωx, 0⟩ about the z-axis, curl F = 2ω k (twice the angular velocity, along the axis).",
+          "quiz": [
+            {
+              "question": "For which a and b is axy dx + (x² + z³) dy + (byz² − 4z³) dz an exact differential?",
+              "choices": [
+                "a = 1, b = 3",
+                "a = 2, b = 3",
+                "a = 2, b = 1"
+              ],
+              "correctIndex": 1,
+              "explanation": "P_y = ax must equal Q_x = 2x, so a = 2. P_z = 0 = R_x always. Q_z = 3z² must equal R_y = bz², so b = 3. Both conditions must hold."
+            },
+            {
+              "question": "What is the curl of the rotation field F = ⟨−ωy, ωx, 0⟩?",
+              "choices": [
+                "ω k",
+                "0",
+                "2ω k"
+              ],
+              "correctIndex": 2,
+              "explanation": "curl F = (R_y − Q_z) i + (P_z − R_x) j + (Q_x − P_y) k = 0 i + 0 j + (ω + ω) k = 2ω k: twice the angular velocity, pointing along the axis of rotation."
+            }
+          ],
+          "exercise": {
+            "prompt": "(a) Compute the work of F = ⟨yz, xz, xy⟩ along the straight line from (0, 0, 0) to (1, 2, 3), directly and with the potential. (b) For F = ⟨2xy, x² + z³, 3yz² − 4z³⟩, check the three conditions and find the potential by antiderivatives. (c) Compute curl ⟨y, z, x⟩.",
+            "hint": "(a) x = t, y = 2t, z = 3t: yz dx + xz dy + xy dz = (6t² + 3t² · 2 + 2t² · 3) dt = 18t² dt, integral 6. With f = xyz: f(1, 2, 3) = 6. (b) P_y = 2x = Q_x, P_z = 0 = R_x, Q_z = 3z² = R_y; f = x²y + yz³ − z⁴. (c) (R_y − Q_z, P_z − R_x, Q_x − P_y) = (0 − 1, 0 − 1, 0 − 1) = ⟨−1, −1, −1⟩."
+          },
+          "content": "## Wrap-up: the diffusion equation\n\n(The last lecture ended abruptly.) F, the flow of the diffusing substance, satisfies two relations: from physics, F = −k∇u; from the divergence theorem, div F = −∂u/∂t. Combining them gives the diffusion equation ∂u/∂t = k∇²u. (The second relation is a consequence of the divergence theorem, not its statement.)\n\n## Line integrals in space\n\nSwitching gears: let F = ⟨P, Q, R⟩ be a vector field in space (think of a force) and C a curve in space. The work done is\n\n```text\n∫_C F · dr = ∫_C P dx + Q dy + R dz\n```\n\nIt is still a line integral, so it becomes a single integral when you plug in a parametrisation. The method is exactly the same as in the plane.\n\n### Example\n\nF = ⟨yz, xz, xy⟩ along the curve x = t³, y = t², z = t, 0 ≤ t ≤ 1. Then dx = 3t² dt, dy = 2t dt, dz = dt, and\n\n```text\n∫_C yz dx + xz dy + xy dz = ∫₀¹ (t³ · 3t² + t⁴ · 2t + t⁵ · 1) dt = ∫₀¹ 6t⁵ dt = 1\n```\n\nFor a geometric description of a curve, decide on the best parameter: a time t, one of the coordinates (here z works, since x = z³ and y = z²), or an angle on a circle.\n\n### The same field along a broken path\n\nNow go from the origin to (1, 0, 0) along the x-axis (C₁), then to (1, 1, 0) parallel to the y-axis (C₂), then up to (1, 1, 1) parallel to the z-axis (C₃).\n\n- **C₁ and C₂** lie in the xy-plane: z = 0 and dz = 0, so every term (yz dx, xz dy, xy dz) is 0.\n- **C₃:** x = y = 1, so dx = dy = 0, leaving ∫₀¹ xy dz = ∫₀¹ dz = 1.\n\nTotal 0 + 0 + 1 = **1** again. Both paths go from (0, 0, 0) to (1, 1, 1), and it's no coincidence: F is a gradient field,\n\n```text\nF = ∇(xyz)\n```\n\n(the partials of xyz are yz, xz, xy). By the **fundamental theorem for line integrals**, ∫_C ∇f · dr = f(end) − f(start) = f(1, 1, 1) − f(0, 0, 0) = 1. Once you know this, you don't need to compute the line integrals. Everything so far works as in the plane: gradient, conservative and path independent are equivalent.\n\n## Test for gradient fields\n\nIf F = ∇f, then P = f_x, Q = f_y, R = f_z, and equality of mixed second derivatives gives **three** conditions:\n\n```text\nP_y = f_xy = f_yx = Q_x\nP_z = f_xz = f_zx = R_x\nQ_z = f_yz = f_zy = R_y\n```\n\n**Criterion:** if F = ⟨P, Q, R⟩ is defined in a **simply connected** region (for example everywhere: no evil points where it's undefined) and these three hold, then F is a gradient field. In words: for each pair of variables, the partial of one component with respect to the other variable must match.\n\n**Exact differentials:** in the language of differentials, P dx + Q dy + R dz is **exact** if it equals df for some f; the same conditions apply.\n\n### Example (exam style)\n\nFor which a and b is\n\n```text\naxy dx + (x² + z³) dy + (byz² − 4z³) dz\n```\n\nexact? With P = axy, Q = x² + z³, R = byz² − 4z³:\n\n- P_y = ax and Q_x = 2x: **a = 2**.\n- P_z = 0 and R_x = 0: fine.\n- Q_z = 3z² and R_y = bz²: **b = 3**.\n\nWe need a = 2 **and** b = 3. For other values there's no potential, and a line integral would have to be done by parametrising. (The equalities must hold everywhere, as functions, not at one point.)\n\n## Finding the potential\n\n**Method 1: line integrals.** f(x₁, y₁, z₁) = the work along a path from the origin to (x₁, y₁, z₁), for example parallel to the x-axis, then the y-axis, then the z-axis: three easy line integrals.\n\n**Method 2: antiderivatives.** Take one partial at a time, then compare with the others.\n\n1. f_x = 2xy, so f = x²y + g(y, z): the \"constant\" can depend on y and z.\n2. f_y should be x² + z³. From step 1, f_y = x² + g_y, so g_y = z³ and g = yz³ + h(z).\n3. f_z should be 3yz² − 4z³. From what we have, f = x²y + yz³ + h(z), so f_z = 3yz² + h′(z). So h′(z) = −4z³ and h = −z⁴ + c, now a true constant.\n\n```text\nf = x²y + yz³ − z⁴ + c\n```\n\nYou can go in any order, but follow the systematic method: integrate one, differentiate and match the next, and so on.\n\n## Curl in space\n\nThe next logical thing is **curl**, and the theorem that replaces Green's theorem for work is **Stokes' theorem**. For F = ⟨P, Q, R⟩:\n\n```text\ncurl F = (R_y − Q_z) i + (P_z − R_x) j + (Q_x − P_y) k\n```\n\nIts components are exactly the three differences in the test, so **F is conservative (on a simply connected region) if and only if curl F = 0**. An important difference from the plane: in space, **the curl is a vector field**, not a function.\n\n### Remembering it: ∇ × F\n\nThe del notation is basically the only way to remember curl. ∇ · F = P_x + Q_y + R_z is the divergence; the **cross product** is the curl:\n\n```text\n                  | i      j      k    |\ncurl F = ∇ × F =  | ∂/∂x   ∂/∂y   ∂/∂z |\n                  | P      Q      R    |\n```\n\n(a perverted use of determinant notation). The coefficient of i is ∂R/∂y − ∂Q/∂z, and so on. Don't bother memorising the general formula; remember this.\n\n## What curl measures\n\nCurl measures the **rotation component** of a velocity field. A fluid rotating uniformly about the z-axis with angular velocity ω has velocity field ⟨−ωy, ωx, 0⟩, and\n\n```text\ncurl ⟨−ωy, ωx, 0⟩ = 2ω k\n```\n\nThe curl gives the angular velocity (with a factor 2) and the direction of the axis of rotation (vertical here). In a complicated motion there is translation, expansion, rotation, shearing…; the curl measures how much rotation is taking place: put a small solid (a ping-pong ball) in the flow, going with it, and the curl tells you how it starts rotating. Next time: Stokes' theorem.\n\n## Key takeaways\n\n- Work in space: ∫_C P dx + Q dy + R dz; parametrise and integrate.\n- ⟨yz, xz, xy⟩ = ∇(xyz); work from (0, 0, 0) to (1, 1, 1) is 1 on any path.\n- Gradient test: P_y = Q_x, P_z = R_x, Q_z = R_y on a simply connected region.\n- Potentials: integrate f_x, then match f_y, then f_z (e.g. x²y + yz³ − z⁴).\n- curl F = ∇ × F, a vector field; curl = 0 ⟺ conservative; rotation at ω about an axis has curl 2ω along it.\n",
+          "contentStatus": "full",
+          "videoId": "seO7-TwXH_I",
+          "sourceUrl": "https://ocw.mit.edu/courses/18-02-multivariable-calculus-fall-2007/resources/lecture-30-line-integrals/"
+        },
+        {
+          "id": "lecture-31-stokes-theorem",
+          "title": "Lecture 31: Stokes' theorem",
+          "startSeconds": 0,
+          "endSeconds": 2905,
+          "chapters": [
+            {
+              "title": "Recap: curl and what it measures",
+              "startSeconds": 0
+            },
+            {
+              "title": "Constant, stretching and rotating fields",
+              "startSeconds": 120
+            },
+            {
+              "title": "Eddies in the Charles River",
+              "startSeconds": 300
+            },
+            {
+              "title": "Stokes' theorem",
+              "startSeconds": 360
+            },
+            {
+              "title": "C closed, S any surface bounded by C",
+              "startSeconds": 480
+            },
+            {
+              "title": "Orientation: walk along C with S to your left",
+              "startSeconds": 660
+            },
+            {
+              "title": "The right-hand rule",
+              "startSeconds": 900
+            },
+            {
+              "title": "Orientation examples: a cone",
+              "startSeconds": 1080
+            },
+            {
+              "title": "A cylinder with two boundary curves",
+              "startSeconds": 1260
+            },
+            {
+              "title": "Special case: a curve in the xy-plane is Green's theorem",
+              "startSeconds": 1440
+            },
+            {
+              "title": "Why the conventions match",
+              "startSeconds": 1740
+            },
+            {
+              "title": "S must not be closed; F defined everywhere on S",
+              "startSeconds": 1800
+            },
+            {
+              "title": "Proof idea: flat surfaces in any plane",
+              "startSeconds": 1980
+            },
+            {
+              "title": "Curl and flux don't depend on the coordinates",
+              "startSeconds": 2100
+            },
+            {
+              "title": "General surfaces: cut into tiles",
+              "startSeconds": 2220
+            },
+            {
+              "title": "Example: ⟨z, x, y⟩ around the unit circle",
+              "startSeconds": 2460
+            },
+            {
+              "title": "Directly: ∫₀^(2π) cos²t dt = π",
+              "startSeconds": 2520
+            },
+            {
+              "title": "With Stokes, through a paraboloid",
+              "startSeconds": 2640
+            },
+            {
+              "title": "curl F = ⟨1, 1, 1⟩, flux = π",
+              "startSeconds": 2700
+            }
+          ],
+          "summary": "Recap: curl F = ∇ × F measures rotation (direction = axis, magnitude = twice the angular velocity). A constant field and the stretching field x i have curl 0 (stretching is measured by divergence: div(x i) = 1), and the rotation ⟨−y, x, 0⟩ has curl 2k. Stokes' theorem: if C is a closed curve in space and S is any surface bounded by C, with compatible orientations, and F is defined and differentiable everywhere on S, then ∮_C F · dr = ∬_S (curl F) · n dS: the work around C equals the flux of the curl through S. Orientation rule: if you walk along C with S to your left, n points up for you; equivalently, the right-hand rule (thumb along C, index finger tangent to S pointing into S, middle finger along n). For a cone with its rim as C, n points up and into the cone; for a cylinder with two boundary curves, they are traversed in opposite directions. When C and S lie in the xy-plane (C counterclockwise, n = k), (curl F) · k = Q_x − P_y and Stokes is Green's theorem. Proof idea: Green's theorem gives Stokes for flat surfaces in any plane (work, curl and flux don't depend on the choice of coordinates); then cut any surface into small, nearly flat tiles: the inner edges cancel. Example: for F = ⟨z, x, y⟩ around the unit circle in the xy-plane counterclockwise, directly ∫₀^(2π) cos²t dt = π; with Stokes, using the paraboloid z = 1 − x² − y² oriented upwards, curl F = ⟨1, 1, 1⟩ and n dS = ⟨2x, 2y, 1⟩ dx dy, so the flux is ∬_(unit disk) (2x + 2y + 1) dx dy = π.",
+          "quiz": [
+            {
+              "question": "Stokes' theorem says that ∮_C F · dr equals which integral?",
+              "choices": [
+                "∬_S F · n dS",
+                "∭_D div F dV",
+                "∬_S (curl F) · n dS over any surface S bounded by C, compatibly oriented"
+              ],
+              "correctIndex": 2,
+              "explanation": "The work around a closed curve equals the flux of the curl through any surface bounded by the curve, with orientations matching by the right-hand rule, provided F is defined everywhere on S."
+            },
+            {
+              "question": "C is the unit circle in the xy-plane traversed counterclockwise (seen from above), and S is the upper hemisphere. Which normal must you use on S in Stokes' theorem?",
+              "choices": [
+                "Downwards (into the ball)",
+                "Either one",
+                "Upwards (outwards from the ball)"
+              ],
+              "correctIndex": 2,
+              "explanation": "Walking counterclockwise on C with your head up, the hemisphere is on your left, so n points up for you: outwards. This matches the k normal of the flat disk, as in Green's theorem."
+            }
+          ],
+          "exercise": {
+            "prompt": "(a) For F = ⟨z, x, y⟩ and C the unit circle in the xy-plane counterclockwise, compute ∬ (curl F) · n dS through the flat unit disk (n = k) and check that it equals π. (b) Do the same through the upper unit hemisphere with the outward normal. (c) Check that the stretching field x i has curl 0 and divergence 1.",
+            "hint": "(a) curl F = ⟨1, 1, 1⟩, (curl F) · k = 1, flux = area = π. (b) n = ⟨x, y, z⟩, so (curl F) · n = x + y + z; by symmetry x and y integrate to 0 on the hemisphere, and ∬ z dS = ∫₀^(2π)∫₀^(π/2) cos φ sin φ dφ dθ = 2π · 1/2 = π. (c) curl ⟨x, 0, 0⟩ = ⟨0 − 0, 0 − 0, 0 − 0⟩ = 0; div = 1."
+          },
+          "content": "## Recap: curl\n\nThe curl of F = ⟨P, Q, R⟩ is the cross product ∇ × F = ⟨R_y − Q_z, P_z − R_x, Q_x − P_y⟩. It measures the rotation component of a velocity field: its direction is the **axis of rotation**, and its magnitude is **twice the angular velocity**.\n\n- **Constant field** (everything translates at the same speed): all partials are 0, so curl = 0.\n- **Stretching**, e.g. x i along the x-axis (in front of the board you move forward, behind it backwards): curl = 0. Curl doesn't measure stretching; **divergence** does: div(x i) = 1.\n- **Rotation about the z-axis at unit angular velocity**, ⟨−y, x, 0⟩: curl = ⟨0, 0, 2⟩ = 2k. Axis k, twice the angular velocity 1.\n\nIn complicated motions, like the Charles River flowing towards the ocean, the eddies with swirling water are where the flow has curl.\n\n## Stokes' theorem\n\nIn the plane, curl came up when converting line integrals into double integrals (Green's theorem). In space:\n\n**Stokes' theorem.** If C is a **closed curve** in space and S is **any surface bounded by C**, oriented compatibly, and F is a vector field defined and differentiable everywhere on S, then\n\n```text\n∮_C F · dr = ∬_S (curl F) · n dS\n```\n\nThe work around C equals the flux of the curl through S. Strange at first: the left side depends only on C, and S can be any surface bounded by C (for a circle: a disk, a hemisphere, a paraboloid…). Sometimes you'd rather compute the work directly; but if F is complicated, reduce to a surface integral and pick the easiest surface, often a flat one.\n\n### Orientation\n\nChanging the normal changes the sign of the flux; changing the direction along C changes the sign of the work. So they must be chosen compatibly:\n\n**Rule:** if you walk along C with S to your **left**, then n points **up** for you.\n\n**Right-hand rule:** thumb along C, index finger tangent to S pointing towards the interior of S (from the curve into the surface), then the middle finger points along n. (Another way: walking clockwise you can switch to counterclockwise by walking upside down. And if you deform the surface continuously, the conventions don't change.)\n\n**Examples.**\n\n- A bowl-shaped surface whose rim C goes counterclockwise (seen from above): n points up.\n- A **cone** with its rim as C, counterclockwise from above: n points **up and into the cone**. Walk on the inside of the cone along the rim: the surface is on your left, and up for you is slightly up and inwards.\n- A **cylinder** has two boundary curves, C and C′. If n points outwards, then with the cylinder to your left you go one way around C and the opposite way around C′.\n\nIf a problem specifies neither orientation, make one up, but consistently: you can't choose both at random.\n\n### Special case: Green's theorem\n\nIf C is a curve in the xy-plane going counterclockwise and S is the region it bounds in the plane, then n = k (walking counterclockwise, the region is on the left; up is k). Then (curl F) · k = Q_x − P_y, dS = dx dy, and the line integral is ∮ P dx + Q dy (dz = 0). So Stokes says\n\n```text\n∮_C P dx + Q dy = ∬_S (Q_x − P_y) dx dy\n```\n\nexactly Green's theorem (with M, N renamed P, Q). The conventions in both are as arbitrary as the convention for which way the curl goes; they are made to match.\n\n### Fine print\n\n- A surface used in Stokes' theorem is usually **not closed**: its boundary must be C. (For a closed surface, there's no boundary, and the flux of a curl through it is 0; more next time.)\n- F must be defined and differentiable **everywhere on S**. If F isn't defined at the origin, as in the plane, you can't use a surface through the origin, at least not directly. What happens outside S doesn't matter.\n\n## Why Stokes is true\n\nThe least painful strategy at this point is to build on Green's theorem.\n\n1. **Flat surfaces in the xy-plane:** that's Green's theorem, as above.\n2. **Flat surfaces in any plane:** the same formula holds in the other coordinate planes, and in fact in **any** plane, because work, curl and flux don't depend on the choice of coordinates: if you rotate your axes so that the plane becomes the xy-plane, the work is still the work, the curl still measures the rotation of the motion, and the flux is still the flux.\n3. **Any surface:** we can't flatten a curved surface, but we can cut it into small tiles (like a geodesic dome) that are nearly flat. For each tile, the line integral around its boundary equals the flux of the curl through it. Add them up: the inner edges are traversed twice in opposite directions and cancel, leaving the line integral along the outer curve C; the fluxes add up to the flux through S.\n\n## Example\n\nFind the work of F = z i + x j + y k around the **unit circle in the xy-plane, counterclockwise**.\n\n**Directly:** z = 0 on C, and x = cos t, y = sin t, t from 0 to 2π:\n\n```text\n∮_C z dx + x dy + y dz = ∫₀^(2π) cos t · cos t dt = π\n```\n\n(the z dx and y dz terms vanish since z = 0 and dz = 0).\n\n**With Stokes.** The smart choice is the flat unit disk (but that's essentially Green's theorem). To show that any surface works, use the paraboloid **z = 1 − x² − y²** above the unit disk, with n pointing **up** to match the counterclockwise direction.\n\n```text\ncurl F = ∇ × ⟨z, x, y⟩ = ⟨1 − 0, 1 − 0, 1 − 0⟩ = ⟨1, 1, 1⟩\n```\n\nFor the graph z = f(x, y) = 1 − x² − y²: n dS = ⟨−f_x, −f_y, 1⟩ dx dy = ⟨2x, 2y, 1⟩ dx dy. So\n\n```text\n∬_S (curl F) · n dS = ∬ (2x + 2y + 1) dx dy\n```\n\nover the shadow, the unit disk. By symmetry the x and y terms integrate to 0 (x is as negative on the left as positive on the right), leaving the area of the unit disk: **π**. Same answer. (In practice there's no reason to choose the paraboloid when the flat disk is available.)\n\n## Key takeaways\n\n- Stokes: ∮_C F · dr = ∬_S (curl F) · n dS, for any S bounded by C, F defined on S.\n- Orientation: walk along C with S on your left, and n points up (right-hand rule).\n- In the xy-plane, Stokes is Green's theorem.\n- Proof: Green in any plane, then tile the surface.\n- ⟨z, x, y⟩ around the unit circle: π, directly or via any surface.\n",
+          "contentStatus": "full",
+          "videoId": "tzoYhe3H5dM",
+          "sourceUrl": "https://ocw.mit.edu/courses/18-02-multivariable-calculus-fall-2007/resources/lecture-31-stokes-theorem/"
+        },
+        {
+          "id": "lecture-32-stokes-theorem-cont",
+          "title": "Lecture 32: Stokes' theorem continued; review",
+          "startSeconds": 0,
+          "endSeconds": 3008,
+          "chapters": [
+            {
+              "title": "Recap: Stokes' theorem",
+              "startSeconds": 0
+            },
+            {
+              "title": "Simply connected regions in space",
+              "startSeconds": 120
+            },
+            {
+              "title": "Space minus the origin is simply connected",
+              "startSeconds": 240
+            },
+            {
+              "title": "Space minus the z-axis is not",
+              "startSeconds": 300
+            },
+            {
+              "title": "Curl F = 0 on a simply connected region ⟹ gradient",
+              "startSeconds": 480
+            },
+            {
+              "title": "Proof via Stokes' theorem",
+              "startSeconds": 600
+            },
+            {
+              "title": "Topology: loops on surfaces",
+              "startSeconds": 840
+            },
+            {
+              "title": "The sphere vs the torus",
+              "startSeconds": 900
+            },
+            {
+              "title": "The Möbius strip: a non-orientable surface",
+              "startSeconds": 1020
+            },
+            {
+              "title": "No flux through a one-sided surface",
+              "startSeconds": 1140
+            },
+            {
+              "title": "An orientable surface for the same curve",
+              "startSeconds": 1200
+            },
+            {
+              "title": "Why Stokes works for any surface",
+              "startSeconds": 1320
+            },
+            {
+              "title": "S₁ − S₂ is closed: use the divergence theorem",
+              "startSeconds": 1440
+            },
+            {
+              "title": "div(curl F) = 0",
+              "startSeconds": 1560
+            },
+            {
+              "title": "Review: triple integrals",
+              "startSeconds": 1860
+            },
+            {
+              "title": "Cylindrical and spherical coordinates",
+              "startSeconds": 1980
+            },
+            {
+              "title": "Applications",
+              "startSeconds": 2100
+            },
+            {
+              "title": "Surface integrals: n dS formulas",
+              "startSeconds": 2160
+            },
+            {
+              "title": "General formulas for n dS",
+              "startSeconds": 2460
+            },
+            {
+              "title": "Line integrals in space",
+              "startSeconds": 2640
+            },
+            {
+              "title": "The three theorems",
+              "startSeconds": 2760
+            },
+            {
+              "title": "Fundamental theorem, Stokes and divergence",
+              "startSeconds": 2880
+            }
+          ],
+          "summary": "A region in space is simply connected if every closed loop in it bounds a surface inside it. Space minus the origin is simply connected (a loop can bound a surface that avoids the point), but space minus the z-axis is not: the unit circle in the xy-plane can't bound a surface avoiding the z-axis, and the field (−y i + x j)/(x² + y²) has curl 0 there without being a gradient. Theorem: if F is defined in a simply connected region and curl F = 0, then F is a gradient field, because for any closed curve C in the region, Stokes on a surface bounded by C gives ∮ F · dr = 0, so line integrals are path independent. Topology classifies surfaces by loops: the sphere is simply connected; the torus has two independent loops that bound nothing on it. A Möbius strip is non-orientable (one-sided), so flux through it can't be defined; but a curve bounding one also bounds an orientable surface. Why any surface works in Stokes: for two surfaces S₁ and S₂ bounded by C, S₁ − S₂ is closed, and by the divergence theorem the difference of fluxes is ∭ div(curl F) dV = 0, since div(curl F) = R_yx − Q_zx + P_zy − R_xy + Q_xz − P_yz = 0. Review: triple integrals (bounds, cylindrical and spherical coordinates, applications), surface integrals for flux (n dS for planes, spheres, cylinders, graphs, and the general formulas), line integrals in space, and the three theorems: the fundamental theorem for line integrals, Stokes' theorem and the divergence theorem.",
+          "quiz": [
+            {
+              "question": "Which region in space is NOT simply connected?",
+              "choices": [
+                "Space with the z-axis removed",
+                "All of space",
+                "Space with the origin removed"
+              ],
+              "correctIndex": 0,
+              "explanation": "A circle around the z-axis can't bound a surface that avoids the z-axis. A single removed point can always be avoided by bending the surface, so space minus the origin is simply connected."
+            },
+            {
+              "question": "What is div(curl F) for any (twice continuously differentiable) vector field F?",
+              "choices": [
+                "It depends on F",
+                "0",
+                "|F|²"
+              ],
+              "correctIndex": 1,
+              "explanation": "div(curl F) = (R_y − Q_z)_x + (P_z − R_x)_y + (Q_x − P_y)_z, and the mixed partials cancel in pairs. This is why the flux of curl F is the same through any two surfaces with the same boundary."
+            }
+          ],
+          "exercise": {
+            "prompt": "(a) Check directly that div(curl F) = 0 for F = ⟨x²y, yz³, e^(xz)⟩. (b) Show that F = (−y i + x j)/(x² + y²), defined off the z-axis, has curl 0, and compute its work around the unit circle in the xy-plane. Why doesn't this contradict the theorem about simply connected regions?",
+            "hint": "(a) curl F = ⟨0 − 3yz², 0 − z e^(xz), 0 − x²⟩ = ⟨−3yz², −z e^(xz), −x²⟩; div = 0 + 0 + 0 = 0. (b) P_z = Q_z = R = 0, and Q_x − P_y = 0 as in the plane, so curl F = 0; on the unit circle F = T, work 2π. Its domain (space minus the z-axis) is not simply connected, so curl 0 does not imply gradient."
+          },
+          "content": "## Recap\n\nStokes' theorem: if a closed curve C bounds a surface S, with compatible orientations, then ∮_C F · dr = ∬_S (curl F) · n dS. Line integrals: parametrise with one variable. Surface integrals: express n dS in terms of two integration variables, then evaluate.\n\n## Simply connected regions in space\n\n**Definition.** A region in space is **simply connected** if every closed loop inside it bounds some surface again inside the region.\n\n- **Space with the origin removed:** simply connected (a trick question). Given a loop avoiding the origin, find any surface bounded by it; if it passes through the origin, push it slightly to avoid the point (for example, use a piece of sphere, not quite the disk).\n- **Space with the z-axis removed:** **not** simply connected. The unit circle in the xy-plane can't bound a surface that avoids the z-axis. (A cylinder going up would have to go infinitely far; a doughnut shape that closes up doesn't have this circle as its only boundary.) The field (−y i + x j)/(x² + y²), defined everywhere except on the z-axis, violates the theorem below, which confirms it.\n\n### Curl 0 implies gradient\n\nWe've seen that a gradient field has curl 0 (mixed partials are equal). Conversely:\n\n**Theorem.** If F is defined in a simply connected region and curl F = 0, then F is a gradient field (conservative).\n\n**Proof.** We need path independence; then we can define the potential by line integrals. For two paths C₁ and C₂ with the same endpoints, C = C₁ − C₂ is a closed curve. Because the region is simply connected, C bounds a surface S in the region, and by Stokes\n\n```text\n∫_(C₁) F · dr − ∫_(C₂) F · dr = ∮_C F · dr = ∬_S (curl F) · n dS = 0\n```\n\nThe simply connected assumption is exactly what lets us find a surface to apply Stokes' theorem.\n\n## Fun remarks from topology\n\nOne of the achievements of topology in the 19th century was to classify surfaces by looking at loops on them.\n\n- The **surface of a sphere** is simply connected: every closed curve on it bounds a portion of the sphere.\n- The **torus** (surface of a doughnut) is not: a loop going around it (or around the hole) bounds a surface in space, but not one contained in the torus. There are **two** independent such loops, an invariant of the shape. Counting independent loops on surfaces with more holes is the beginning of the classification of surfaces (not an 18.02 topic).\n\n### The Möbius strip\n\nTake a curve that goes twice around the z-axis, spiralling up and then down. One surface bounded by it is a **Möbius strip**: a band of paper glued with a twist, so one side becomes the other. Try to orient it for Stokes: following the normal vector around, it ends up pointing the other way. It is **non-orientable**: it has only one side, so **flux through it can't be defined** (no way to count positively one way and negatively the other). The same curve also bounds an orientable surface (a hemisphere with a small twisted slit), which you can use with Stokes. (No Möbius strips on the exam.)\n\n## Why any surface works in Stokes' theorem\n\nLet C bound two surfaces S₁ and S₂ (compatibly oriented with C). Stokes says ∬_(S₁) curl F · n dS = ∬_(S₂) curl F · n dS. Why?\n\nConsider S = S₁ − S₂: S₁ together with S₂ with the opposite orientation. It is a **closed** surface enclosing a region D (oriented outwards, or inwards, which only changes the sign). By the divergence theorem,\n\n```text\n∬_(S₁) curl F · n dS − ∬_(S₂) curl F · n dS = ± ∭_D div(curl F) dV\n```\n\nand **div(curl F) = 0** always:\n\n```text\ndiv(curl F) = ∂/∂x (R_y − Q_z) + ∂/∂y (P_z − R_x) + ∂/∂z (Q_x − P_y)\n            = R_yx − Q_zx + P_zy − R_xy + Q_xz − P_yz = 0\n```\n\nsince mixed partials cancel in pairs. In del notation, ∇ · (∇ × F) = 0, just as a · (a × b) = 0 for real vectors: del, though not an actual vector, can sometimes be manipulated like one. (This was \"kind of a cool\" consistency check between the theorems.)\n\n## Review for exam 4\n\n### Triple integrals\n\n∭_R f dV. The main trick is finding the bounds. With dz first, the inner bounds are the bottom and top surfaces, then integrate over the shadow in the xy-plane (in any order you like).\n\n- **Cylindrical coordinates:** dV = r dr dθ dz.\n- **Spherical coordinates:** dV = ρ² sin φ dρ dφ dθ; for fixed φ and θ, find where the ray enters and leaves the region, much like polar coordinates in the plane.\n- **Applications:** volume, mass, average value, centre of mass, moment of inertia, gravitational attraction. You always set up and evaluate them the same way; the application only tells you the integrand.\n\n### Surface integrals (flux)\n\n∬_S F · n dS. Express n dS as something times dx dy (or other variables), substitute so that the integrand is in those variables, then set bounds.\n\n- Horizontal plane: n = ±k, dS = dx dy. Plane parallel to the yz-plane: n = ±i, dS = dy dz (or dz dy; switch to polar coordinates if useful).\n- Sphere of radius a: n = ±⟨x, y, z⟩/a, dS = a² sin φ dφ dθ.\n- Cylinder of radius a: n = ±⟨x, y, 0⟩/a, dS = a dθ dz.\n- If you end up with dx, dy and dz all in a surface integral, something is seriously wrong: you need exactly two variables.\n\nGeneral formulas: for a graph z = f(x, y), n dS = ±⟨−f_x, −f_y, 1⟩ dx dy; with a normal vector N, n dS = ±N/(N · k) dx dy (converting between dS and dx dy). Then dot with F, substitute everything in terms of x and y, and evaluate over the shadow.\n\n### Line integrals in space\n\nA piece of cake in comparison: ∫_C P dx + Q dy + R dz; parametrise C and evaluate. Gradient fields: the test with three conditions, and finding potentials.\n\n### The three theorems\n\nIntegrals of a scalar function (triple integrals) and of vector fields (flux, work) are extremely different in what they do; the theorems relate them.\n\n- **Divergence theorem:** for a region D with boundary the closed surface S (n outwards), ∯_S F · n dS = ∭_D div F dV: a standard flux integral equals a standard triple integral.\n- **Stokes' theorem:** ∮_C F · dr = ∬_S (curl F) · n dS: a line integral for one field equals a surface integral for another field, its curl.\n- **Fundamental theorem for line integrals:** ∫_C ∇f · dr = f(P₁) − f(P₀) for a curve from P₀ to P₁.\n\nEach relates an integral over a region to an integral over its boundary. That's a nice conceptual connection, but it doesn't change how you actually compute things.\n\n## Key takeaways\n\n- Simply connected in space: every loop bounds a surface in the region. Space minus a point: yes. Space minus a line: no.\n- curl F = 0 on a simply connected region ⟹ gradient (proof by Stokes).\n- Non-orientable surfaces (Möbius strip) have no flux.\n- div(curl F) = 0, which is why Stokes doesn't depend on the surface.\n- Review: triple integrals, flux, line integrals, and the three theorems.\n",
+          "contentStatus": "full",
+          "videoId": "sr7kCpzAuYw",
+          "sourceUrl": "https://ocw.mit.edu/courses/18-02-multivariable-calculus-fall-2007/resources/lecture-32-stokes-theorem-cont/"
+        }
+      ]
+    }
+  ],
+  "summarySource": "transcript"
+}
