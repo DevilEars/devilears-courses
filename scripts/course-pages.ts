@@ -37,6 +37,19 @@ export function pageHtml(
   return html;
 }
 
+/**
+ * Static files to emit for one page so GitHub Pages answers both the
+ * slashless URL and the trailing-slash URL with 200:
+ * - `<path>.html` serves `/<path>`
+ * - `<path>/index.html` serves `/<path>/`
+ */
+export function pageOutputs(path: string, html: string): { file: string; html: string }[] {
+  return [
+    { file: `${path}.html`, html },
+    { file: join(path, "index.html"), html },
+  ];
+}
+
 function escapeHtml(text: string): string {
   return text
     .replaceAll("&", "&amp;")
@@ -69,25 +82,31 @@ for (const id of index.courses) {
   if (!isPublishedCourse(course)) {
     continue;
   }
-  writeFileSync(
-    join(distDir, "courses", `${id}.html`),
+  for (const out of pageOutputs(
+    join("courses", id),
     pageHtml(indexHtml, course.title),
-  );
+  )) {
+    const target = join(distDir, out.file);
+    mkdirSync(dirname(target), { recursive: true });
+    writeFileSync(target, out.html);
+  }
 
   // GitHub Pages serves courses/<id>/lessons/<lesson>.html at the
   // extensionless lesson URL /courses/<id>/lessons/<lesson>.
-  const lessonsDir = join(distDir, "courses", id, "lessons");
-  mkdirSync(lessonsDir, { recursive: true });
   for (const module of course.modules) {
     for (const lesson of module.lessons) {
-      writeFileSync(
-        join(lessonsDir, `${lesson.id}.html`),
+      for (const out of pageOutputs(
+        join("courses", id, "lessons", lesson.id),
         pageHtml(
           indexHtml,
           `${lesson.title} · ${course.title}`,
           lesson.summary || course.description,
         ),
-      );
+      )) {
+        const target = join(distDir, out.file);
+        mkdirSync(dirname(target), { recursive: true });
+        writeFileSync(target, out.html);
+      }
     }
   }
 }
