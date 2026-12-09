@@ -1,0 +1,957 @@
+{
+  "id": "mit-18-02-unit-2-partial-derivatives",
+  "title": "Multivariable Calculus, Unit 2: Partial Derivatives (MIT 18.02)",
+  "description": "Unit 2 of MIT’s multivariable calculus: functions of several variables, graphs and contour plots, partial derivatives and the tangent plane approximation, max-min problems and least squares, the second derivative test, differentials and the chain rule, the gradient and directional derivatives, Lagrange multipliers, non-independent variables and partial differential equations, plus an exam review. Eight written lessons, one per lecture from MIT OpenCourseWare’s 18.02 Multivariable Calculus (Fall 2007) lecture series by Prof. Denis Auroux. Each lesson has notes, a quiz and an exercise, so you can learn without watching the video.",
+  "level": "Intermediate",
+  "category": "Mathematics",
+  "source": {
+    "name": "MIT OpenCourseWare",
+    "channelUrl": "https://www.youtube.com/@mitocw",
+    "creator": "Prof. Denis Auroux",
+    "videoTitle": "MIT 18.02 Multivariable Calculus (Fall 2007), lectures 8–15",
+    "videoId": "dK3NEf13nPc",
+    "videoUrl": "https://www.youtube.com/watch?v=dK3NEf13nPc",
+    "duration": "6:33:08",
+    "durationSeconds": 23588,
+    "kind": "ocw",
+    "courseUrl": "https://ocw.mit.edu/courses/18-02-multivariable-calculus-fall-2007/",
+    "license": {
+      "name": "CC BY-NC-SA 4.0",
+      "url": "https://creativecommons.org/licenses/by-nc-sa/4.0/"
+    }
+  },
+  "thumbnailUrl": "https://ocw.mit.edu/courses/18-02-multivariable-calculus-fall-2007/78c8aad99135431364661fa7434333e2_18-02f07.jpg",
+  "modules": [
+    {
+      "id": "part-a-partial-derivatives-and-optimisation",
+      "title": "Part A: Partial derivatives, max-min problems and least squares",
+      "lessons": [
+        {
+          "id": "lecture-8-partial-derivatives",
+          "title": "Lecture 8: Functions of two variables, level curves and partial derivatives",
+          "startSeconds": 0,
+          "endSeconds": 2773,
+          "chapters": [
+            {
+              "title": "From geometry to functions",
+              "startSeconds": 0
+            },
+            {
+              "title": "Functions of two or more variables",
+              "startSeconds": 60
+            },
+            {
+              "title": "Domains, and real-life examples",
+              "startSeconds": 180
+            },
+            {
+              "title": "Picturing f: the graph z = f(x, y)",
+              "startSeconds": 360
+            },
+            {
+              "title": "Example: f(x, y) = −y",
+              "startSeconds": 480
+            },
+            {
+              "title": "Example: f(x, y) = 1 − x² − y²",
+              "startSeconds": 600
+            },
+            {
+              "title": "Slicing: a paraboloid of revolution",
+              "startSeconds": 720
+            },
+            {
+              "title": "Computer graphs and the saddle y² − x²",
+              "startSeconds": 840
+            },
+            {
+              "title": "Contour plots and level curves",
+              "startSeconds": 960
+            },
+            {
+              "title": "Topographical and weather maps",
+              "startSeconds": 1200
+            },
+            {
+              "title": "Contour plot of −y",
+              "startSeconds": 1380
+            },
+            {
+              "title": "Contour plot of 1 − x² − y²",
+              "startSeconds": 1560
+            },
+            {
+              "title": "Contour plot of y² − x² and the saddle point",
+              "startSeconds": 1740
+            },
+            {
+              "title": "How does f change? Reading a contour plot",
+              "startSeconds": 1920
+            },
+            {
+              "title": "Recap: the derivative in one variable",
+              "startSeconds": 2100
+            },
+            {
+              "title": "Partial derivatives ∂f/∂x and ∂f/∂y",
+              "startSeconds": 2340
+            },
+            {
+              "title": "Geometric meaning: slopes of slices",
+              "startSeconds": 2520
+            },
+            {
+              "title": "Example: f = x³y + y²",
+              "startSeconds": 2700
+            }
+          ],
+          "summary": "A function of two variables assigns a number f(x, y) to each point of its domain. It can be pictured by its graph z = f(x, y), a surface in space found by slicing (f = −y is a sloping plane, 1 − x² − y² a paraboloid of revolution, y² − x² a saddle), or by a contour plot of level curves f(x, y) = c, like a topographical map: closer curves mean steeper slopes. Partial derivatives measure the rate of change in one variable with the other held fixed: ∂f/∂x = lim (f(x₀ + Δx, y₀) − f(x₀, y₀))/Δx, and similarly for y. Geometrically they are the slopes of the slices of the graph by planes y = y₀ and x = x₀. To compute them, treat the other variable as a constant: for f = x³y + y², f_x = 3x²y and f_y = x³ + 2y.",
+          "quiz": [
+            {
+              "question": "For f(x, y) = x³y + y², what is ∂f/∂y?",
+              "choices": [
+                "x³ + 2y",
+                "3x²y + 2y",
+                "3x²y"
+              ],
+              "correctIndex": 0,
+              "explanation": "Treat x as a constant: x³y is a constant times y, with derivative x³, and y² has derivative 2y. So f_y = x³ + 2y. (f_x = 3x²y is the other partial.)"
+            },
+            {
+              "question": "What do the level curves of f(x, y) = 1 − x² − y² look like?",
+              "choices": [
+                "Parallel lines",
+                "Concentric circles, getting closer together further out",
+                "Hyperbolas"
+              ],
+              "correctIndex": 1,
+              "explanation": "f = c means x² + y² = 1 − c, a circle of radius √(1 − c) for c ≤ 1. For c = 0, −1, −2 the radii are 1, √2 ≈ 1.4, √3 ≈ 1.7: the gaps shrink, because the paraboloid gets steeper away from the top."
+            }
+          ],
+          "exercise": {
+            "prompt": "Let f(x, y) = y² − x². (a) Describe the slices of its graph by the planes x = 0 and y = 0. (b) Sketch the level curves f = 0, 1 and −1. (c) Compute f_x and f_y and evaluate them at (1, 2). What do their signs say about how f changes there when you move east (x increasing) or north (y increasing)?",
+            "hint": "(a) x = 0: z = y², a parabola opening up; y = 0: z = −x², opening down: a saddle. (b) f = 0 is the pair of lines y = ±x; f = 1 is the hyperbola y² − x² = 1 (opening up and down); f = −1 is x² − y² = 1 (opening left and right). (c) f_x = −2x = −2 and f_y = 2y = 4 at (1, 2): moving east f decreases, moving north it increases, and faster."
+          },
+          "content": "## Functions of several variables\n\nSo far the course has been geometry in space. Calculus studies **functions**. In one variable, f(x) (for example sin x) is pictured by its graph. A **function of two variables** assigns a number f(x, y) to each pair (x, y), according to some formula, for example\n\n```text\nf(x, y) = x² + y²\n```\n\nSome formulas are defined only on part of the plane, the **domain**: f = √y needs y ≥ 0, and f = 1/(x + y) needs x + y ≠ 0.\n\nReal quantities often depend on several variables: the temperature depends on the position x, y, on the elevation z and on the time t. Functions of more variables are hard to picture, so the course focuses on **two variables**, and what we learn will work the same way for more.\n\n## Picturing f: graphs\n\nThe **graph** of f is the set of points (x, y, z) with **z = f(x, y)**: a surface in space, at height f(x, y) above the point (x, y).\n\n**Example: f(x, y) = −y.** It doesn't depend on x, but it is a valid function of x and y. The graph z = −y is a **plane** that contains the x-axis and slopes downwards with slope 1 as y increases.\n\n**Example: f(x, y) = 1 − x² − y².** Work piece by piece with **slices**:\n\n- The slice x = 0 is z = 1 − y², a parabola opening downwards, from height 1, crossing zero at y = ±1.\n- The slice y = 0 is z = 1 − x², the same shape.\n- The surface meets the xy-plane where z = 0, that is, on the circle x² + y² = 1.\n\nIt is a **paraboloid of revolution**: rotationally symmetric about the z-axis, since f depends only on x² + y², the square of the distance to the origin.\n\n**Example: f(x, y) = y² − x²** (shown by computer). Along the y-axis it is a parabola going up; along the x-axis, one going down. This is a **saddle**.\n\n## Contour plots\n\nGraphs are hard to draw, and reading off values from them is awkward. Instead, use a map: a **contour plot**. Slice the graph by horizontal planes z = c and project onto the xy-plane. Each slice gives a **level curve**\n\n```text\nf(x, y) = c\n```\n\nDraw them for equally spaced values (for example c = 0, 1, 2, 3, …, and −1, −2, …). This is exactly a **topographical map**: the level curves are the curves of constant altitude, showing peaks and valleys. Weather maps of temperature work the same way.\n\n**Closer level curves mean a steeper slope**, since the altitude changes by the same amount over a shorter distance.\n\n**f = −y:** the level curves −y = c are the horizontal lines y = −c, evenly spaced (constant slope): f = 0 on the x-axis, f = −1 at y = 1, and so on. (The map has x to the right and y up; the 3D picture had x towards you, so rotate by 90°.)\n\n**f = 1 − x² − y²:** the level curves are circles x² + y² = 1 − c:\n\n| c | level curve | radius |\n|---|---|---|\n| 1 | the origin | 0 |\n| 0 | x² + y² = 1 | 1 |\n| −1 | x² + y² = 2 | √2 ≈ 1.4 |\n| −2 | x² + y² = 3 | √3 ≈ 1.7 |\n\nThe circles get closer together: the top is flat and the sides get steeper.\n\n**f = y² − x²:** the zero level is the two lines y = ±x, and the other levels are hyperbolas. Going north or south from the origin, f increases; east or west, it decreases. The crossing point is a **saddle point**, like a mountain pass: from there you go down to the valleys on either side, or up to the peaks.\n\n## How does f change?\n\nChanging x or y means moving east-west or north-south on the map. From a contour plot, at a point (x₀, y₀) you can tell qualitatively whether f increases or decreases as x or y increases. To make that precise, we need derivatives.\n\n### Recall: one variable\n\n```text\nf′(x₀) = df/dx = lim as Δx → 0 of (f(x₀ + Δx) − f(x₀))/Δx\n```\n\nIt is the slope of the tangent line, and it gives the linear approximation f(x₀ + Δx) ≈ f(x₀) + f′(x₀)Δx. (Not every function is differentiable; the course won't worry about that too much.)\n\n### Partial derivatives\n\nA function of two variables has no single derivative; it has a **partial derivative** for each variable. The symbol ∂ is a \"curly d\", not d and not δ:\n\n```text\n∂f/∂x (x₀, y₀) = f_x = lim as Δx → 0 of (f(x₀ + Δx, y₀) − f(x₀, y₀))/Δx\n∂f/∂y (x₀, y₀) = f_y = lim as Δy → 0 of (f(x₀, y₀ + Δy) − f(x₀, y₀))/Δy\n```\n\nFor ∂f/∂x we change x and **keep y constant**; for ∂f/∂y, vice versa.\n\n**Geometric meaning.** Slice the graph with the plane y = y₀ (a vertical plane in the x, z directions). You get a curve, and ∂f/∂x is the slope of its tangent line at x₀: the rate of change of f as you move in the x direction. Similarly, ∂f/∂y is the slope of the slice by x = x₀ (parallel to the blackboard).\n\n### Computing partial derivatives\n\nTreat the other variable as a constant and differentiate as usual. For f(x, y) = x³y + y²:\n\n```text\n∂f/∂x = 3x²y           (y is a constant; y² has derivative 0)\n∂f/∂y = x³ + 2y        (x³ is a constant coefficient of y)\n```\n\nYou just have to remember which variable is the variable. Next time: maxima and minima of functions of several variables.\n\n## Key takeaways\n\n- f(x, y) can be pictured by its graph z = f(x, y), found by slicing, or by a contour plot of level curves f = c.\n- Close level curves mean steep slopes; crossing level lines at a point signal a saddle.\n- f_x = ∂f/∂x: rate of change in x with y held fixed; f_y similarly.\n- f_x and f_y are the slopes of the slices of the graph by y = y₀ and x = x₀.\n- Compute partials by treating the other variable as a constant.\n",
+          "contentStatus": "full",
+          "videoId": "dK3NEf13nPc",
+          "sourceUrl": "https://ocw.mit.edu/courses/18-02-multivariable-calculus-fall-2007/resources/lecture-8-partial-derivatives/"
+        },
+        {
+          "id": "lecture-9-max-min-and-least-squares",
+          "title": "Lecture 9: Linear approximation, max-min problems and least squares",
+          "startSeconds": 0,
+          "endSeconds": 2983,
+          "chapters": [
+            {
+              "title": "Recap: partial derivatives",
+              "startSeconds": 0
+            },
+            {
+              "title": "The approximation formula Δf ≈ f_x Δx + f_y Δy",
+              "startSeconds": 60
+            },
+            {
+              "title": "Tangent lines to the graph",
+              "startSeconds": 240
+            },
+            {
+              "title": "The tangent plane",
+              "startSeconds": 360
+            },
+            {
+              "title": "The graph is close to its tangent plane",
+              "startSeconds": 540
+            },
+            {
+              "title": "Max-min problems",
+              "startSeconds": 600
+            },
+            {
+              "title": "At a local extremum, f_x = f_y = 0",
+              "startSeconds": 720
+            },
+            {
+              "title": "Horizontal tangent plane",
+              "startSeconds": 840
+            },
+            {
+              "title": "Critical points",
+              "startSeconds": 900
+            },
+            {
+              "title": "Example: x² − 2xy + 3y² + 2x − 2y",
+              "startSeconds": 960
+            },
+            {
+              "title": "Solving the equations: (−1, 0)",
+              "startSeconds": 1020
+            },
+            {
+              "title": "Local vs global; saddle points",
+              "startSeconds": 1140
+            },
+            {
+              "title": "Completing the square: a minimum",
+              "startSeconds": 1320
+            },
+            {
+              "title": "Least squares: fitting a line to data",
+              "startSeconds": 1620
+            },
+            {
+              "title": "What does 'best' mean?",
+              "startSeconds": 1920
+            },
+            {
+              "title": "Total square deviation D(a, b)",
+              "startSeconds": 2100
+            },
+            {
+              "title": "Setting ∂D/∂a = ∂D/∂b = 0",
+              "startSeconds": 2220
+            },
+            {
+              "title": "The 2 × 2 linear system",
+              "startSeconds": 2400
+            },
+            {
+              "title": "Other fits: exponential (Moore's law)",
+              "startSeconds": 2700
+            },
+            {
+              "title": "Quadratic fits: a 3 × 3 system",
+              "startSeconds": 2880
+            }
+          ],
+          "summary": "Changing x and y by Δx and Δy changes f by approximately Δf ≈ f_x Δx + f_y Δy. Geometrically, the two tangent lines of the slices span the tangent plane z = z₀ + f_x(x − x₀) + f_y(y − y₀), and the graph stays close to it. At a local minimum or maximum both partial derivatives vanish, so the tangent plane is horizontal; such points are critical points, which can also be saddle points. For f = x² − 2xy + 3y² + 2x − 2y the only critical point is (−1, 0), and completing the square, f = (x − y + 1)² + 2y² − 1, shows it is a minimum with value −1. The least squares line y = ax + b minimises D(a, b) = Σ(yᵢ − (axᵢ + b))²; setting ∂D/∂a = ∂D/∂b = 0 gives a 2 × 2 linear system for a and b. Exponential laws (Moore's law) are fitted by taking logs, and quadratic laws give a 3 × 3 system.",
+          "quiz": [
+            {
+              "question": "What are the critical points of f(x, y) = x² − 2xy + 3y² + 2x − 2y?",
+              "choices": [
+                "(0, 0) only",
+                "(−1, 0) only",
+                "(1, 0) and (−1, 0)"
+              ],
+              "correctIndex": 1,
+              "explanation": "f_x = 2x − 2y + 2 and f_y = −2x + 6y − 2. Adding the equations f_x = 0 and f_y = 0 gives 4y = 0, so y = 0, and then 2x + 2 = 0 gives x = −1."
+            },
+            {
+              "question": "To fit a line y = ax + b by least squares, which quantity is minimised?",
+              "choices": [
+                "The largest deviation |yᵢ − (axᵢ + b)|",
+                "The sum of the distances from the points to the line",
+                "Σ (yᵢ − (axᵢ + b))², the total square deviation"
+              ],
+              "correctIndex": 2,
+              "explanation": "Least squares minimises D(a, b) = Σ (yᵢ − (axᵢ + b))², the sum of the squared vertical deviations. It is a function of the unknowns a and b, and its critical point solves a 2 × 2 linear system."
+            }
+          ],
+          "exercise": {
+            "prompt": "(a) Find the tangent plane to z = x²y at (1, 2, 2) and use it to approximate (1.1)²(1.9). (b) Show that f = x² − 2xy + 3y² + 2x − 2y equals (x − y + 1)² + 2y² − 1 and find its minimum. (c) Find the least squares line through the data points (0, 1), (1, 2) and (2, 4).",
+            "hint": "(a) f_x = 2xy = 4, f_y = x² = 1: z ≈ 2 + 4(x − 1) + (y − 2). At (1.1, 1.9): 2 + 0.4 − 0.1 = 2.3 (exact value 2.299). (b) Expand (x − y + 1)² = x² − 2xy + y² + 2x − 2y + 1, add 2y² − 1. Minimum −1 at x − y + 1 = 0, y = 0, i.e. (−1, 0). (c) n = 3, Σx = 3, Σx² = 5, Σy = 7, Σxy = 10: 5a + 3b = 10, 3a + 3b = 7, so a = 3/2, b = 5/6: y = 1.5x + 5/6."
+          },
+          "content": "## The approximation formula\n\nRecall f_x = ∂f/∂x (vary x, keep y constant) and f_y. If we change x by Δx **and** y by Δy (think: first change x, then y), the change in f is approximately\n\n```text\nΔf ≈ f_x Δx + f_y Δy\n```\n\nThe rate of change is f_x in the x direction and f_y in the y direction, and the effects add. This is the **linear approximation**; it is good when Δx and Δy are small.\n\n### The tangent plane\n\nPicture the graph of f near the point (x₀, y₀, z₀), with z₀ = f(x₀, y₀). Let a = f_x(x₀, y₀) and b = f_y(x₀, y₀).\n\n- Keeping y = y₀ and changing x, z changes at rate a: the line z = z₀ + a(x − x₀), y = y₀ is tangent to the slice, so to the surface.\n- Keeping x = x₀ and changing y: the line z = z₀ + b(y − y₀), x = x₀ is also tangent.\n\nTwo tangent lines determine the **tangent plane**:\n\n```text\nz = z₀ + a(x − x₀) + b(y − y₀)\n```\n\nIt is a plane (z = constant·x + constant·y + constant), and holding y or x fixed gives back the two lines. The approximation formula says exactly that **the graph is close to its tangent plane**: moving on the tangent plane instead of the graph makes a small error.\n\n## Max-min problems\n\nIn real life (maybe at a job in ten years) you might minimise a cost or maximise a profit that depends on many variables, possibly a million.\n\n**Observation:** at a local minimum or maximum, **both** f_x = 0 and f_y = 0. With only f_x = 0, changing x wouldn't change f to first order, but changing y still could. With both zero, Δf ≈ 0 to first order in every direction, so the tangent plane is **horizontal**, like the tangent plane at the bottom of a bowl.\n\n**Definition:** (x₀, y₀) is a **critical point** of f if f_x(x₀, y₀) = 0 and f_y(x₀, y₀) = 0.\n\n### Example\n\n```text\nf(x, y) = x² − 2xy + 3y² + 2x − 2y\nf_x = 2x − 2y + 2\nf_y = −2x + 6y − 2\n```\n\nSet both to zero and solve **simultaneously**. Adding them: 4y = 0, so y = 0; then 2x + 2 = 0 gives x = −1. The only critical point is **(−1, 0)**, where f = 1 − 2 = −1.\n\nIs it a minimum, a maximum, or neither? Critical points can be:\n\n- a **local minimum** (a minimum compared with nearby values; the function might be lower somewhere else) or local maximum;\n- a **saddle point**: neither, like a mountain pass where the ground is horizontal but you go up or down depending on direction.\n\nThe general tool is the second derivative test, next lecture (there are many second derivatives). Here we can be clever and **complete the square**. The troublesome term is −2xy:\n\n```text\nf = (x − y)² + 2y² + 2x − 2y\n  = (x − y)² + 2(x − y) + 2y²\n  = (x − y + 1)² − 1 + 2y²\n```\n\n(Check: (x − y + 1)² = (x − y)² + 2(x − y) + 1.) A square is never negative, so f ≥ −1, with equality exactly at y = 0, x − y + 1 = 0: the point (−1, 0). It is a **minimum**, and in fact the global minimum. Usually things don't simplify this nicely.\n\n## Least squares\n\nA max-min problem you might not recognise as one: you record experimental data (xᵢ, yᵢ), i = 1, …, n, and want the line y = ax + b that best fits it, to draw in your paper, or to predict values (your homework asks for a prediction like this).\n\nCareful: the **unknowns are a and b**, not x and y. The xᵢ and yᵢ are given numbers.\n\n### What does \"best\" mean?\n\nWe minimise a function of a and b measuring the total error. Several choices are possible (perpendicular distances, absolute values, …). The standard one measures, for each xᵢ, the difference between the observed yᵢ and the predicted axᵢ + b, and adds up the **squares**:\n\n```text\nD(a, b) = Σ from i = 1 to n of (yᵢ − (axᵢ + b))²\n```\n\nthe **total square deviation**. It is simple and gives good answers.\n\n### Minimising D\n\nLook for a critical point. By the chain rule (derivative of a square = 2 × the thing × its derivative):\n\n```text\n∂D/∂a = Σ 2(yᵢ − axᵢ − b)(−xᵢ) = 0\n∂D/∂b = Σ 2(yᵢ − axᵢ − b)(−1)  = 0\n```\n\nDivide by −2 and collect the coefficients of a and b:\n\n```text\n(Σ xᵢ²) a + (Σ xᵢ) b = Σ xᵢyᵢ\n(Σ xᵢ)  a +    n   b = Σ yᵢ\n```\n\nThe sums are just numbers computed from the data, so this is a **2 × 2 linear system** for a and b. Solve it to get the least squares line. (That the critical point is a minimum is true but hard to check with the second derivative test; trust it for now.)\n\n### Other kinds of fits\n\nIf the data don't follow a linear trend, fit another kind of formula.\n\n- **Exponential.** Moore's law: the number of transistors on a chip grows exponentially with time, y = c e^(ax). Minimising square error directly gives complicated equations. Instead take logs, **ln y = ln c + ax**, which is linear in x: fit a line to (xᵢ, ln yᵢ). On a log scale the data follow a much better straight line.\n- **Quadratic.** y = ax² + bx + c: minimise Σ (yᵢ − (axᵢ² + bxᵢ + c))². The three partial derivatives give a **3 × 3 linear system** for a, b, c. It works the same way.\n\n## Key takeaways\n\n- Δf ≈ f_x Δx + f_y Δy; tangent plane z = z₀ + f_x(x − x₀) + f_y(y − y₀).\n- Critical points: f_x = f_y = 0 (horizontal tangent plane); they can be minima, maxima or saddles.\n- Completing the square can settle the type: x² − 2xy + 3y² + 2x − 2y = (x − y + 1)² + 2y² − 1, minimum −1 at (−1, 0).\n- Least squares: minimise D = Σ(yᵢ − axᵢ − b)², which leads to a 2 × 2 linear system in a, b.\n- Fit exponentials by taking logs; quadratics lead to a 3 × 3 system.\n",
+          "contentStatus": "full",
+          "videoId": "UYe98CcxPbs",
+          "sourceUrl": "https://ocw.mit.edu/courses/18-02-multivariable-calculus-fall-2007/resources/lecture-9-max-min-and-least-squares/"
+        },
+        {
+          "id": "lecture-10-second-derivative-test",
+          "title": "Lecture 10: The second derivative test, boundaries and infinity",
+          "startSeconds": 0,
+          "endSeconds": 3138,
+          "chapters": [
+            {
+              "title": "Recap: critical points on a contour plot",
+              "startSeconds": 0
+            },
+            {
+              "title": "Why classify? Finding the global max and min",
+              "startSeconds": 180
+            },
+            {
+              "title": "Check the boundary and infinity",
+              "startSeconds": 300
+            },
+            {
+              "title": "The second derivative test: start with quadratics",
+              "startSeconds": 360
+            },
+            {
+              "title": "Completing the square for ax² + bxy + cy²",
+              "startSeconds": 480
+            },
+            {
+              "title": "Sum of squares, or difference of squares",
+              "startSeconds": 780
+            },
+            {
+              "title": "The degenerate case 4ac − b² = 0",
+              "startSeconds": 960
+            },
+            {
+              "title": "Maxima: a < 0",
+              "startSeconds": 1200
+            },
+            {
+              "title": "Another view: the sign of a quadratic in x/y",
+              "startSeconds": 1500
+            },
+            {
+              "title": "Second derivatives: f_xx, f_xy, f_yx, f_yy",
+              "startSeconds": 1800
+            },
+            {
+              "title": "The test with A, B, C",
+              "startSeconds": 1920
+            },
+            {
+              "title": "Checking against the quadratic case",
+              "startSeconds": 2160
+            },
+            {
+              "title": "Why: the quadratic approximation",
+              "startSeconds": 2340
+            },
+            {
+              "title": "Degenerate points depend on higher derivatives",
+              "startSeconds": 2580
+            },
+            {
+              "title": "Example: x + y + 1/(xy)",
+              "startSeconds": 2760
+            },
+            {
+              "title": "The minimum at (1, 1)",
+              "startSeconds": 2880
+            },
+            {
+              "title": "No maximum: the function goes to infinity",
+              "startSeconds": 3060
+            }
+          ],
+          "summary": "To classify a critical point and find global extremes, also check the boundary of the domain and infinity. For a quadratic w = ax² + bxy + cy², completing the square gives w = (1/4a)[(2ax + by)² + (4ac − b²)y²]: a sum of squares (a minimum if a > 0, a maximum if a < 0) when 4ac − b² > 0, a difference of squares (a saddle) when it is negative, and degenerate when it is 0. In general, with A = f_xx, B = f_xy (= f_yx) and C = f_yy at the critical point: AC − B² > 0 and A > 0 is a local minimum; AC − B² > 0 and A < 0 a local maximum; AC − B² < 0 a saddle; AC − B² = 0 cannot be decided. The reason is the quadratic approximation Δf ≈ ½A(Δx)² + BΔxΔy + ½C(Δy)². Example: f = x + y + 1/(xy) for x, y > 0 has its only critical point at (1, 1) with A = 2, B = 1, C = 2, a local (in fact global) minimum, f = 3; it has no maximum.",
+          "quiz": [
+            {
+              "question": "At a critical point, f_xx = 2, f_xy = 3 and f_yy = 4. What kind of point is it?",
+              "choices": [
+                "Saddle point",
+                "Local minimum",
+                "Local maximum"
+              ],
+              "correctIndex": 0,
+              "explanation": "AC − B² = 2·4 − 3² = 8 − 9 = −1 < 0, so it is a saddle point, even though A and C are both positive."
+            },
+            {
+              "question": "Why must you also check the boundary and infinity when looking for a global maximum?",
+              "choices": [
+                "Because the largest value can occur where a variable reaches the edge of its allowed range or goes to infinity, not at a critical point",
+                "Because the second derivative test only works on the boundary",
+                "Because critical points are never maxima"
+              ],
+              "correctIndex": 0,
+              "explanation": "A global extreme is either at a critical point or on the boundary/at infinity. For x + y + 1/(xy), x, y > 0, the function goes to infinity near the edges and at infinity, so there is no maximum at all, while the minimum is at the critical point (1, 1)."
+            }
+          ],
+          "exercise": {
+            "prompt": "(a) Classify the critical point (0, 0) of w = x² + 3xy + y² by completing the square or with AC − B². (b) For f(x, y) = x + y + 1/(xy) with x, y > 0, find the critical point, compute A, B, C, classify it, and explain why it is the global minimum.",
+            "hint": "(a) A = 2, B = 3, C = 2: AC − B² = 4 − 9 < 0, a saddle (equivalently 4ac − b² = 4 − 9 < 0). (b) f_x = 1 − 1/(x²y) = 0 and f_y = 1 − 1/(xy²) = 0 give x²y = xy² = 1, so x = y = 1. A = 2/(x³y) = 2, B = 1/(x²y²) = 1, C = 2/(xy³) = 2: AC − B² = 3 > 0 and A > 0, a local minimum with f = 3. As x or y → ∞, or x, y → 0, f → ∞, so nothing on the boundary is smaller."
+          },
+          "content": "## Why classify critical points?\n\nCritical points (f_x = f_y = 0) can be **local minima**, **local maxima** or **saddle points**. On a contour plot, the level curves shrink to a point around a max or a min, and cross at a saddle. We want to decide which, and also to find the **global** maximum and minimum.\n\nFor the global question, compare values, and remember that the largest or smallest value may not be at a critical point at all: it can be **on the boundary** of the domain, where a variable stops being in its allowed range, or **at infinity**. Always check the boundary and infinity.\n\n## The second derivative test\n\n### Quadratic functions first\n\nStart with the simplest case, which turns out to be the basis of the general method:\n\n```text\nw = ax² + bxy + cy²\n```\n\nThe origin is a critical point. (Last time's example started with x² − 2xy + 3y².) Assume a ≠ 0 and complete the square:\n\n```text\nw = a(x² + (b/a)xy) + cy²\n  = a(x + (b/2a)y)² + (c − b²/4a)y²\n  = (1/4a) [ (2ax + by)² + (4ac − b²)y² ]\n```\n\n(Expanding a(x + (b/2a)y)² gives ax² + bxy + (b²/4a)y², so we add c − b²/4a copies of y².)\n\n- **4ac − b² > 0:** a **sum of two squares** times 1/4a. If **a > 0**, w ≥ 0 and the origin is a **minimum**; if **a < 0**, w ≤ 0 and it is a **maximum**.\n- **4ac − b² < 0:** a **difference of squares**: one term positive, the other negative, so w takes both signs. A **saddle point**.\n- **4ac − b² = 0:** only one square remains: w = a(x + (b/2a)y)². The graph is a valley (or ridge) with a completely **flat bottom**: along the line x + (b/2a)y = 0, w stays 0. This is a **degenerate** critical point.\n\n**Another view.** Write w = y²[a(x/y)² + b(x/y) + c]. The bracket is a quadratic in x/y. If b² − 4ac > 0 it has roots, so it takes both positive and negative values: a saddle. If b² − 4ac < 0 it has no roots, so it always has the sign of a: a min or max.\n\n### The general test\n\nHow many second derivatives are there? f_xx, f_xy (differentiate by x, then y), f_yx and f_yy. Good news: **f_xy = f_yx** for any reasonable function, so there are three. Notation: f_xx = ∂²f/∂x², f_xy = ∂²f/∂x∂y.\n\nAt a critical point (x₀, y₀), let\n\n```text\nA = f_xx(x₀, y₀),   B = f_xy(x₀, y₀),   C = f_yy(x₀, y₀)\n```\n\n| AC − B² | A | type |\n|---|---|---|\n| > 0 | > 0 | local minimum |\n| > 0 | < 0 | local maximum |\n| < 0 | | saddle point |\n| = 0 | | can't tell (degenerate) |\n\nThere is no 4 here, and that is not a mistake.\n\n**Check against the quadratic case.** For w = ax² + bxy + cy²: w_x = 2ax + by, so w_xx = 2a; w_y = bx + 2cy, so w_yy = 2c; and w_xy = w_yx = b. So A = 2a, B = b, C = 2c and AC − B² = 4ac − b²: the same criterion.\n\n### Why it works: the quadratic approximation\n\nExtending the linear approximation:\n\n```text\nΔf ≈ f_x Δx + f_y Δy + ½ f_xx (Δx)² + f_xy Δx Δy + ½ f_yy (Δy)²\n```\n\n(There is no ½ on the middle term because it combines the xy and yx terms.) At a critical point f_x = f_y = 0, so\n\n```text\nΔf ≈ ½A (Δx)² + B Δx Δy + ½C (Δy)²\n```\n\na quadratic function of Δx and Δy with a = A/2, b = B, c = C. The general case reduces to the quadratic case.\n\n**The degenerate case.** When AC − B² = 0, the quadratic approximation has a flat direction, and the neglected higher-order terms decide what happens: it could be a min, a max or a saddle. The second derivatives cannot tell; try inspection instead (is there a reason f should always be positive?).\n\n## Example\n\n```text\nf(x, y) = x + y + 1/(xy),     x > 0, y > 0\n```\n\n(Only the first quadrant, so the denominator is never zero.) Critical points:\n\n```text\nf_x = 1 − 1/(x²y) = 0   ⟹  x²y = 1\nf_y = 1 − 1/(xy²) = 0   ⟹  xy² = 1\n```\n\nComparing, x = y, and then x³ = 1: the only critical point is **(1, 1)**, where f = 3.\n\nSecond derivatives:\n\n```text\nf_xx = 2/(x³y)  ⟹  A = 2\nf_xy = 1/(x²y²) ⟹  B = 1\nf_yy = 2/(xy³)  ⟹  C = 2\n```\n\nAC − B² = 4 − 1 = 3 > 0 and A > 0: a **local minimum**. In fact it is the global minimum.\n\n**What about the maximum?** If a maximum isn't at a critical point, it is on the boundary or at infinity. As x or y → ∞, f → ∞ (the x or y term grows); as x and y → 0, 1/(xy) → ∞. So f is unbounded and there is **no maximum**. In general, check both the critical points and the boundaries.\n\n## Key takeaways\n\n- Global extremes: compare the values at critical points, on the boundary and at infinity.\n- ax² + bxy + cy² = (1/4a)[(2ax + by)² + (4ac − b²)y²]: the sign of 4ac − b² decides min/max vs saddle.\n- Test: A = f_xx, B = f_xy, C = f_yy. AC − B² > 0 is a min (A > 0) or max (A < 0); < 0 is a saddle; = 0 is undecided.\n- Reason: at a critical point, Δf ≈ ½A Δx² + B ΔxΔy + ½C Δy².\n- x + y + 1/(xy), x, y > 0: global minimum 3 at (1, 1), no maximum.\n",
+          "contentStatus": "full",
+          "videoId": "3_goGnJm5sA",
+          "sourceUrl": "https://ocw.mit.edu/courses/18-02-multivariable-calculus-fall-2007/resources/lecture-10-second-derivative-test/"
+        }
+      ]
+    },
+    {
+      "id": "part-b-differentials-chain-rule-and-gradient",
+      "title": "Part B: Differentials, the chain rule and the gradient",
+      "lessons": [
+        {
+          "id": "lecture-11-chain-rule",
+          "title": "Lecture 11: Differentials and the chain rule",
+          "startSeconds": 0,
+          "endSeconds": 3007,
+          "chapters": [
+            {
+              "title": "From max-min to how functions change",
+              "startSeconds": 0
+            },
+            {
+              "title": "Motivation: implicit differentiation",
+              "startSeconds": 60
+            },
+            {
+              "title": "The total differential df",
+              "startSeconds": 240
+            },
+            {
+              "title": "What is a differential?",
+              "startSeconds": 360
+            },
+            {
+              "title": "Differentials vs. the approximation Δf ≈ …",
+              "startSeconds": 480
+            },
+            {
+              "title": "Use 1: dividing by dt, the chain rule",
+              "startSeconds": 600
+            },
+            {
+              "title": "A warning: don't mix d and Δ",
+              "startSeconds": 720
+            },
+            {
+              "title": "Deriving the chain rule with differentials",
+              "startSeconds": 840
+            },
+            {
+              "title": "Justifying it with the approximation formula",
+              "startSeconds": 960
+            },
+            {
+              "title": "Example: w = x²y + z with x = t, y = eᵗ, z = sin t",
+              "startSeconds": 1260
+            },
+            {
+              "title": "Check by substitution",
+              "startSeconds": 1440
+            },
+            {
+              "title": "The product and quotient rules as chain rules",
+              "startSeconds": 1560
+            },
+            {
+              "title": "Several variables: x and y depending on u and v",
+              "startSeconds": 1860
+            },
+            {
+              "title": "∂w/∂u and ∂w/∂v from the differential",
+              "startSeconds": 2040
+            },
+            {
+              "title": "Why the formula has this structure",
+              "startSeconds": 2340
+            },
+            {
+              "title": "Don't cancel the ∂x's",
+              "startSeconds": 2520
+            },
+            {
+              "title": "When to use it",
+              "startSeconds": 2580
+            },
+            {
+              "title": "Polar coordinates",
+              "startSeconds": 2880
+            }
+          ],
+          "summary": "The total differential df = f_x dx + f_y dy + f_z dz encodes how changes in x, y, z affect f; it is not the same as the approximation Δf ≈ f_x Δx + f_y Δy + f_z Δz (d's and Δ's don't mix). Dividing by dt gives the chain rule: if x, y, z depend on t, df/dt = f_x dx/dt + f_y dy/dt + f_z dz/dt, justified by taking the limit of the approximation formula. Example: w = x²y + z with x = t, y = eᵗ, z = sin t gives dw/dt = 2teᵗ + t²eᵗ + cos t, the same as substituting first. The product and quotient rules are special cases. If x and y depend on u and v, then ∂w/∂u = w_x x_u + w_y y_u and ∂w/∂v = w_x x_v + w_y y_v; the ∂x's cannot be cancelled. In polar coordinates x = r cos θ, y = r sin θ, these relate f_r and f_θ to f_x and f_y.",
+          "quiz": [
+            {
+              "question": "If w = x²y + z with x = t, y = eᵗ, z = sin t, what is dw/dt?",
+              "choices": [
+                "2teᵗ + t²eᵗ + cos t",
+                "2xy + x² + 1",
+                "2teᵗ + cos t"
+              ],
+              "correctIndex": 0,
+              "explanation": "Chain rule: w_x dx/dt + w_y dy/dt + w_z dz/dt = 2xy·1 + x²·eᵗ + 1·cos t = 2teᵗ + t²eᵗ + cos t. Substituting first, w = t²eᵗ + sin t, gives the same answer."
+            },
+            {
+              "question": "If w = f(x, y) with x = x(u, v) and y = y(u, v), what is ∂w/∂u?",
+              "choices": [
+                "f_x x_u + f_y y_u",
+                "f_x x_u + f_x x_v",
+                "f_x + f_y"
+              ],
+              "correctIndex": 0,
+              "explanation": "Changing u changes x at rate ∂x/∂u, which changes w at rate ∂f/∂x, and similarly through y. The effects add: ∂w/∂u = (∂f/∂x)(∂x/∂u) + (∂f/∂y)(∂y/∂u)."
+            }
+          ],
+          "exercise": {
+            "prompt": "(a) Use the chain rule to show that for f = uv with u = u(t), v = v(t), df/dt = v du/dt + u dv/dt (the product rule). (b) For f(x, y) and polar coordinates x = r cos θ, y = r sin θ, express ∂f/∂r and ∂f/∂θ in terms of f_x and f_y. (c) Check (b) for f = x² + y².",
+            "hint": "(a) f_u = v and f_v = u, so df/dt = f_u u′ + f_v v′ = v u′ + u v′. (b) x_r = cos θ, y_r = sin θ, x_θ = −r sin θ, y_θ = r cos θ: f_r = f_x cos θ + f_y sin θ and f_θ = −f_x r sin θ + f_y r cos θ. (c) f = r², so f_r = 2r and f_θ = 0; the formulas give 2x cos θ + 2y sin θ = 2r(cos² θ + sin² θ) = 2r and −2xr sin θ + 2yr cos θ = −2r² cos θ sin θ + 2r² sin θ cos θ = 0."
+          },
+          "content": "## Motivation: implicit differentiation\n\nIn single-variable calculus, to differentiate y = sin⁻¹(x), write x = sin y, so dx = cos y dy, and hence\n\n```text\ndy/dx = 1/cos y = 1/√(1 − x²)\n```\n\nImplicit differentiation relates infinitesimal changes in y to changes in x. Today we do this with several variables, and learn the rules for manipulating these objects.\n\n## The total differential\n\nFor f(x, y, z), the **total differential** (as opposed to the partial derivatives) is\n\n```text\ndf = f_x dx + f_y dy + f_z dz\n```\n\nWhat is it? Not a number. One way (the lecturer doesn't really like it) is to say dx, dy, dz, df are \"infinitesimal changes\". A better way: it is an object that **encodes how changes in x, y, z affect f**, a relation between their variations. It is **not** the same as the approximation formula\n\n```text\nΔf ≈ f_x Δx + f_y Δy + f_z Δz\n```\n\nwhere Δx, Δy, Δz are actual small numbers and the relation is only approximate, while df = … is an exact identity between differentials.\n\n**Warning:** don't write formulas that mix d's and Δ's. They don't live in the same world. (The lecturer warns that the course textbook does this in a couple of formulas.)\n\nWhat can we do with differentials? Divide by something like dt to get rates of change. Or substitute dx, dy, dz by other differentials.\n\n## The chain rule\n\nSuppose x = x(t), y = y(t), z = z(t). Plugging them into f makes f a function of t, and\n\n```text\ndf/dt = f_x dx/dt + f_y dy/dt + f_z dz/dt\n```\n\n**With differentials:** dx = x′(t) dt, dy = y′(t) dt, dz = z′(t) dt; substituting into df gives df = (f_x x′ + f_y y′ + f_z z′) dt, and the coefficient of dt is df/dt.\n\n**Why it is true.** That is not a proof (we shouldn't trust mysterious objects too much). Instead use the approximation formula, which holds for any small changes, in particular the changes Δx, Δy, Δz over a time interval Δt:\n\n```text\nΔf ≈ f_x Δx + f_y Δy + f_z Δz\nΔf/Δt ≈ f_x Δx/Δt + f_y Δy/Δt + f_z Δz/Δt\n```\n\nAs Δt → 0, Δf/Δt → df/dt and Δx/Δt → dx/dt and so on, and the approximation becomes an equality.\n\n### Example\n\nw = x²y + z with x = t, y = eᵗ, z = sin t:\n\n```text\ndw/dt = w_x dx/dt + w_y dy/dt + w_z dz/dt\n      = (2xy)(1) + (x²)(eᵗ) + (1)(cos t)\n      = 2teᵗ + t²eᵗ + cos t\n```\n\n**Check by substitution:** w = t²eᵗ + sin t, and dw/dt = 2teᵗ + t²eᵗ + cos t. The same.\n\n### The product and quotient rules\n\nThe chain rule explains familiar rules. For f = uv with u = u(t), v = v(t): f_u = v and f_v = u, so\n\n```text\nd(uv)/dt = v du/dt + u dv/dt\n```\n\nFor f = u/v: f_u = 1/v and f_v = −u/v², so d(u/v)/dt = (1/v) du/dt − (u/v²) dv/dt, the usual quotient rule written differently.\n\n## More variables\n\nLet w = f(x, y), where x and y are themselves functions of two variables u and v. Then w becomes a function of u and v. We could substitute the formulas, but often we only know rates of change. Use the differential:\n\n```text\ndw = f_x dx + f_y dy\n   = f_x (x_u du + x_v dv) + f_y (y_u du + y_v dv)\n   = (f_x x_u + f_y y_u) du + (f_x x_v + f_y y_v) dv\n```\n\nThe coefficient of du is the rate of change with respect to u when v is held constant (dv = 0):\n\n```text\n∂w/∂u = (∂f/∂x)(∂x/∂u) + (∂f/∂y)(∂y/∂u)\n∂w/∂v = (∂f/∂x)(∂x/∂v) + (∂f/∂y)(∂y/∂v)\n```\n\n**Why this structure.** Changing u changes x at rate ∂x/∂u, and changing x changes f at rate ∂f/∂x; the same happens through y. The two effects add up.\n\n**Don't cancel.** It is tempting to \"simplify\" by cancelling the ∂x's and ∂y's, which would give ∂f/∂u = ∂f/∂u + ∂f/∂u, nonsense. Partial derivatives are not fractions: each one is taken with different variables held fixed. Only the total df accounts for all the partial derivatives and their combined effects.\n\n**When to use it:** when a function is given in one set of variables and you need its rates of change with respect to another set. You only need the rates of change, not the formulas. If u and v depend on yet another variable, apply the chain rule again.\n\n### Example: polar coordinates\n\nWith r the distance to the origin and θ the angle from the x-axis,\n\n```text\nx = r cos θ,   y = r sin θ\n∂f/∂r = f_x cos θ + f_y sin θ\n∂f/∂θ = −f_x r sin θ + f_y r cos θ\n```\n\nSo derivatives can be expressed in x, y or in r, θ with simple relations between them. Next time: what differentials and the gradient are good for (some problems on the problem set use them).\n\n## Key takeaways\n\n- df = f_x dx + f_y dy + f_z dz (exact, with differentials); Δf ≈ f_x Δx + … (approximate). Don't mix d and Δ.\n- Chain rule: df/dt = f_x x′ + f_y y′ + f_z z′, proved by the approximation formula and Δt → 0.\n- The product and quotient rules are special cases.\n- For w = f(x(u, v), y(u, v)): ∂w/∂u = f_x x_u + f_y y_u, and the same with v.\n- Partial derivatives don't cancel like fractions.\n",
+          "contentStatus": "full",
+          "videoId": "7eZVshlT33Q",
+          "sourceUrl": "https://ocw.mit.edu/courses/18-02-multivariable-calculus-fall-2007/resources/lecture-11-chain-rule/"
+        },
+        {
+          "id": "lecture-12-gradient",
+          "title": "Lecture 12: The gradient, directional derivatives and tangent planes",
+          "startSeconds": 0,
+          "endSeconds": 3008,
+          "chapters": [
+            {
+              "title": "Recap: the chain rule as a dot product",
+              "startSeconds": 0
+            },
+            {
+              "title": "Definition: the gradient vector ∇w",
+              "startSeconds": 120
+            },
+            {
+              "title": "Theorem: ∇w is perpendicular to the level surfaces",
+              "startSeconds": 180
+            },
+            {
+              "title": "Example: a linear function",
+              "startSeconds": 300
+            },
+            {
+              "title": "Example: w = x² + y²",
+              "startSeconds": 420
+            },
+            {
+              "title": "∇w points towards higher values",
+              "startSeconds": 600
+            },
+            {
+              "title": "Proof via the chain rule",
+              "startSeconds": 660
+            },
+            {
+              "title": "A curve on the level surface",
+              "startSeconds": 780
+            },
+            {
+              "title": "dw/dt = ∇w · v = 0",
+              "startSeconds": 900
+            },
+            {
+              "title": "Any tangent vector works",
+              "startSeconds": 1020
+            },
+            {
+              "title": "Two variables: level curves",
+              "startSeconds": 1200
+            },
+            {
+              "title": "Tangent plane to x² + y² − z² = 4",
+              "startSeconds": 1260
+            },
+            {
+              "title": "Using the gradient as a normal",
+              "startSeconds": 1440
+            },
+            {
+              "title": "Another way: Δw ≈ 0",
+              "startSeconds": 1560
+            },
+            {
+              "title": "Directional derivatives",
+              "startSeconds": 1860
+            },
+            {
+              "title": "A straight line at unit speed",
+              "startSeconds": 1980
+            },
+            {
+              "title": "Geometric meaning: slope of a slice",
+              "startSeconds": 2220
+            },
+            {
+              "title": "dw/ds = ∇w · u",
+              "startSeconds": 2460
+            },
+            {
+              "title": "Direction of fastest increase",
+              "startSeconds": 2580
+            },
+            {
+              "title": "Fastest decrease and no change",
+              "startSeconds": 2820
+            }
+          ],
+          "summary": "The gradient ∇w = ⟨w_x, w_y, w_z⟩ collects the partial derivatives, and the chain rule reads dw/dt = ∇w · dr/dt. Theorem: ∇w is perpendicular to the level surfaces w = c (level curves in two variables) and points towards higher values. Proof: for any curve on a level surface, w is constant, so 0 = dw/dt = ∇w · v for every tangent vector v. So the gradient is a normal vector: the tangent plane to x² + y² − z² = 4 at (2, 1, 1) has normal ⟨4, 2, −2⟩ and equation 4x + 2y − 2z = 8. The directional derivative in the direction of a unit vector u, the slope of the slice of the graph in that direction, is dw/ds = ∇w · u = |∇w| cos θ. So w increases fastest in the direction of ∇w, at rate |∇w|; decreases fastest in the direction of −∇w; and doesn't change in directions perpendicular to ∇w, tangent to the level set.",
+          "quiz": [
+            {
+              "question": "What is the tangent plane to the surface x² + y² − z² = 4 at (2, 1, 1)?",
+              "choices": [
+                "4x + 2y − 2z = 8",
+                "2x + y + z = 6",
+                "x + y − z = 2"
+              ],
+              "correctIndex": 0,
+              "explanation": "The gradient of w = x² + y² − z² is ⟨2x, 2y, −2z⟩ = ⟨4, 2, −2⟩ at (2, 1, 1), and it is normal to the level surface. So the plane is 4x + 2y − 2z = d with d = 8 + 2 − 2 = 8 (equivalently 2x + y − z = 4)."
+            },
+            {
+              "question": "In which direction does w increase fastest at a point, and how fast?",
+              "choices": [
+                "Tangent to the level curve, at rate 0",
+                "Along the x-axis, at rate w_x",
+                "In the direction of ∇w, at rate |∇w|"
+              ],
+              "correctIndex": 2,
+              "explanation": "dw/ds = ∇w · u = |∇w| cos θ, largest when θ = 0, that is, u points along ∇w; the maximum rate is |∇w|. Tangent to the level curve, the rate is 0."
+            }
+          ],
+          "exercise": {
+            "prompt": "Let w = x² + y². (a) Compute ∇w at (1, 2) and check that it is perpendicular to the level curve through that point. (b) Find the directional derivative at (1, 2) in the direction of ⟨3, 4⟩. (c) In which direction does w decrease fastest at (1, 2), and at what rate?",
+            "hint": "(a) ∇w = ⟨2x, 2y⟩ = ⟨2, 4⟩, pointing radially outwards; the level curve is the circle x² + y² = 5, whose tangent at (1, 2) is ⟨−2, 1⟩, and ⟨2, 4⟩ · ⟨−2, 1⟩ = 0. (b) u = ⟨3/5, 4/5⟩: ∇w · u = 6/5 + 16/5 = 22/5. (c) Direction −∇w, i.e. ⟨−1, −2⟩/√5, at rate −|∇w| = −√20 = −2√5."
+          },
+          "content": "## The gradient\n\nRecall the chain rule: if w = w(x, y, z) and x, y, z depend on t,\n\n```text\ndw/dt = w_x dx/dt + w_y dy/dt + w_z dz/dt\n```\n\nThe changes in x, y, z at their rates cause changes in w, and the effects add. This looks like a dot product: put the partial derivatives together into the **gradient vector**\n\n```text\n∇w = ⟨w_x, w_y, w_z⟩\n```\n\n(a vector that depends on x, y, z). Then\n\n```text\ndw/dt = ∇w · dr/dt\n```\n\n### Theorem\n\n**∇w is perpendicular to the level surfaces w = c.** (In two variables: perpendicular to the level curves on a contour plot.) In space, the levels of w(x, y, z) are surfaces, and at each point the gradient is a vector perpendicular to the level surface through it.\n\n**Example 1: linear.** w = a₁x + a₂y + a₃z has ∇w = ⟨a₁, a₂, a₃⟩. Its level sets a₁x + a₂y + a₃z = c are planes with exactly that normal vector. (General functions can be approximated by linear ones, which is why this case is the model.)\n\n**Example 2: w = x² + y².** ∇w = ⟨2x, 2y⟩, pointing radially outwards from the origin. The level curves are circles centred at the origin, and the radial direction is perpendicular to them. (Computer pictures of other functions show the same thing.)\n\nThe gradient also **points towards higher values** of w.\n\n### Proof\n\nTake a curve r(t) that lies on the level surface w = c, moving through a point with velocity v = dr/dt, which is **tangent** to the surface. Along the curve, w(t) = c is constant, so by the chain rule\n\n```text\n0 = dw/dt = ∇w · v\n```\n\nSo ∇w ⊥ v. And v can be **any** vector tangent to the surface (we can move on the surface in any direction). So ∇w is perpendicular to the whole tangent plane: it is a **normal vector** to the level surface. The same argument works with two variables and level curves.\n\n## Application: tangent planes\n\nFind the tangent plane to the surface x² + y² − z² = 4 at (2, 1, 1). (Check: 4 + 1 − 1 = 4.)\n\nWe could solve for z and use the tangent plane approximation for a graph, but there is a better way. The surface is a level surface of w = x² + y² − z², so the gradient is a normal vector:\n\n```text\n∇w = ⟨2x, 2y, −2z⟩ = ⟨4, 2, −2⟩ at (2, 1, 1)\n4x + 2y − 2z = d,   d = 8 + 2 − 2 = 8\n```\n\nThe tangent plane is **4x + 2y − 2z = 8**. (In the picture it crosses the surface, as it can for a saddle-shaped surface, but it is the plane that best approximates the surface near the point.)\n\n**Another way (the gradient in disguise).** The approximation formula gives Δw ≈ 4Δx + 2Δy − 2Δz near (2, 1, 1). Staying on the level surface means Δw = 0; the tangent plane is where the approximation is 0:\n\n```text\n4(x − 2) + 2(y − 1) − 2(z − 1) = 0\n```\n\nwhich is the same plane. Either method works; the gradient one needs less thought.\n\n## Directional derivatives\n\nThe partial derivatives measure how w changes moving along the x- or y-axis. What about another direction, given by a **unit vector** u = ⟨a, b⟩?\n\nMove along a straight line through (x₀, y₀) at **unit speed**, parametrised by the distance s travelled:\n\n```text\nx(s) = x₀ + a s,    y(s) = y₀ + b s\n```\n\nThe **directional derivative** is the rate of change dw/ds along this line, written\n\n```text\ndw/ds |_u = D_u w\n```\n\n**Geometrically:** slice the graph of w by the vertical plane through the point parallel to u; the directional derivative is the slope of the slice. (The partial derivatives are the slices in the x and y directions.)\n\n**Computing it:** by the chain rule, with dr/ds = u,\n\n```text\ndw/ds |_u = ∇w · u\n```\n\nthe **component of the gradient in the direction of u**. For u = i it gives w_x; for u = j, w_y.\n\n## What the gradient tells us\n\nWith θ the angle between ∇w and u (|u| = 1):\n\n```text\ndw/ds |_u = |∇w| |u| cos θ = |∇w| cos θ\n```\n\n- **Maximum** when cos θ = 1: u points along ∇w. So **∇w points in the direction of fastest increase** of w, and **|∇w| is that rate**.\n- **Minimum** when cos θ = −1 (θ = 180°): u points along −∇w, the direction of fastest decrease, at rate −|∇w|.\n- **Zero** when u ⊥ ∇w: directions tangent to the level set, where w doesn't change, consistent with the theorem.\n\nRotating u from the tangent direction towards ∇w, the slope increases from 0 up to |∇w|.\n\n## Key takeaways\n\n- ∇w = ⟨w_x, w_y, w_z⟩; chain rule dw/dt = ∇w · dr/dt.\n- ∇w ⊥ level surfaces (level curves), pointing towards higher values.\n- Tangent plane to w = c at P: ∇w(P) · (r − P) = 0. Example: 4x + 2y − 2z = 8.\n- Directional derivative: dw/ds|_u = ∇w · u = |∇w| cos θ, the slope of the slice in direction u.\n- Fastest increase along ∇w at rate |∇w|; fastest decrease along −∇w; no change tangent to the level set.\n",
+          "contentStatus": "full",
+          "videoId": "2XraaWefBd8",
+          "sourceUrl": "https://ocw.mit.edu/courses/18-02-multivariable-calculus-fall-2007/resources/lecture-12-gradient/"
+        }
+      ]
+    },
+    {
+      "id": "part-c-constraints-and-review",
+      "title": "Part C: Lagrange multipliers, non-independent variables and review",
+      "lessons": [
+        {
+          "id": "lecture-13-lagrange-multipliers",
+          "title": "Lecture 13: Lagrange multipliers",
+          "startSeconds": 0,
+          "endSeconds": 3008,
+          "chapters": [
+            {
+              "title": "Constrained optimisation",
+              "startSeconds": 0
+            },
+            {
+              "title": "Why not just solve the constraint?",
+              "startSeconds": 120
+            },
+            {
+              "title": "Example: the point on xy = 3 closest to the origin",
+              "startSeconds": 240
+            },
+            {
+              "title": "Minimise the squared distance",
+              "startSeconds": 300
+            },
+            {
+              "title": "Picture: the level curves of f tangent to the constraint",
+              "startSeconds": 360
+            },
+            {
+              "title": "Tangent level curves mean parallel gradients",
+              "startSeconds": 540
+            },
+            {
+              "title": "The Lagrange multiplier λ",
+              "startSeconds": 720
+            },
+            {
+              "title": "The equations: ∇f = λ∇g and g = c",
+              "startSeconds": 780
+            },
+            {
+              "title": "Cautions: sign of λ, f ≠ g, min or max",
+              "startSeconds": 960
+            },
+            {
+              "title": "Solving: no general method",
+              "startSeconds": 1200
+            },
+            {
+              "title": "A linear system in x and y: λ = ±2",
+              "startSeconds": 1260
+            },
+            {
+              "title": "The solutions (√3, √3) and (−√3, −√3)",
+              "startSeconds": 1440
+            },
+            {
+              "title": "Why the method works",
+              "startSeconds": 1620
+            },
+            {
+              "title": "Proof: the directional derivative along the constraint is 0",
+              "startSeconds": 1680
+            },
+            {
+              "title": "Deciding min or max: compare values",
+              "startSeconds": 2040
+            },
+            {
+              "title": "Example: the cheapest golden pyramid",
+              "startSeconds": 2280
+            },
+            {
+              "title": "Coordinates that make it work",
+              "startSeconds": 2580
+            },
+            {
+              "title": "Faces in terms of u₁, u₂, u₃ and h",
+              "startSeconds": 2700
+            },
+            {
+              "title": "The constraint: the area of the base",
+              "startSeconds": 2820
+            },
+            {
+              "title": "Solution: the top is over the incentre",
+              "startSeconds": 2940
+            }
+          ],
+          "summary": "To minimise or maximise f(x, y, z) subject to a constraint g(x, y, z) = c, look for points where the level sets of f are tangent to the constraint, that is, ∇f = λ∇g (λ is the Lagrange multiplier), together with g = c. Example: the point on xy = 3 closest to the origin minimises x² + y²: 2x = λy, 2y = λx, xy = 3 has nonzero solutions only if λ² = 4, giving (√3, √3) and (−√3, −√3), at distance √6. Why: at a constrained extremum, the rate of change of f is 0 in every direction tangent to the constraint, so ∇f is perpendicular to the level set of g, as is ∇g. The method doesn't say whether a point is a min or max (the second derivative test doesn't apply), so compare values or think geometrically. Example: the pyramid of given volume on a given triangular base with least lateral area has its top above the incentre, since λ = uᵢ/√(uᵢ² + h²) forces u₁ = u₂ = u₃.",
+          "quiz": [
+            {
+              "question": "What are the Lagrange multiplier equations for minimising f subject to g = c in two variables?",
+              "choices": [
+                "∇f · ∇g = 0, g = c",
+                "f_x = 0, f_y = 0",
+                "f_x = λ g_x, f_y = λ g_y, g = c"
+              ],
+              "correctIndex": 2,
+              "explanation": "At a constrained extremum the gradients are parallel, ∇f = λ∇g, which gives two equations, and the constraint g = c is the third. Three equations for x, y and λ."
+            },
+            {
+              "question": "Which points of the hyperbola xy = 3 are closest to the origin?",
+              "choices": [
+                "(√3, √3) and (−√3, −√3)",
+                "(0, 0)",
+                "(3, 1) and (1, 3)"
+              ],
+              "correctIndex": 0,
+              "explanation": "Minimise x² + y²: 2x = λy and 2y = λx have a nonzero solution only when λ² = 4. λ = 2 gives x = y, so x² = 3; λ = −2 gives x = −y, so xy = −x² = 3, impossible. The distance is √(3 + 3) = √6."
+            }
+          ],
+          "exercise": {
+            "prompt": "(a) Use Lagrange multipliers to find the maximum and minimum of f(x, y) = x + y on the circle x² + y² = 2. (b) Explain why the method gives both candidates and how you decide which is which. (c) In the pyramid problem, why is it enough to minimise ½(a₁√(u₁² + h²) + a₂√(u₂² + h²) + a₃√(u₃² + h²))?",
+            "hint": "(a) 1 = 2λx and 1 = 2λy give x = y; then 2x² = 2, so (1, 1) with f = 2 (maximum) and (−1, −1) with f = −2 (minimum). (b) The equations only find points where ∇f ∥ ∇g, both maxima and minima (and possibly saddles); compare the values of f. (c) Fixing the volume fixes the height h (volume = ⅓ · base area · h); each face is a triangle with base aᵢ and slant height √(uᵢ² + h²), where uᵢ is the distance from the point below the top to side i."
+          },
+          "content": "## Constrained optimisation\n\n**Goal:** minimise or maximise f(x, y, z) where the variables are **not independent**: they satisfy a constraint g(x, y, z) = c. We only care about values of f at points satisfying the constraint.\n\nIf the constraint is very simple, solve it for one variable and substitute, then use the usual methods. But often that is messy or impossible, and it is more convenient to keep all the variables and treat them as constrained.\n\n## Example: the closest point on a hyperbola\n\nFind the point on the hyperbola **xy = 3** closest to the origin. Instead of the distance, minimise its square (simpler, same minimum):\n\n```text\nf(x, y) = x² + y²   subject to   g(x, y) = xy = 3\n```\n\nLook at the contour plot of f (circles) with the hyperbola on it. Small circles don't reach the hyperbola. Grow the circle until it first touches the hyperbola: that value is the minimum of f on the constraint. At that point **the level curve of f is tangent to the hyperbola**, the level curve g = 3.\n\n### Parallel gradients\n\nLevel curves of f and g are tangent exactly when their normal vectors, ∇f and ∇g, are **parallel**:\n\n```text\n∇f = λ ∇g\n```\n\nλ (lambda, the Greek L, a tribute to Lagrange) is the **Lagrange multiplier**. This gives one equation per variable, and we add the constraint itself:\n\n```text\nf_x = λ g_x\nf_y = λ g_y\ng(x, y) = c\n```\n\nFor the hyperbola: ∇f = ⟨2x, 2y⟩ and ∇g = ⟨y, x⟩, so\n\n```text\n2x = λy,   2y = λx,   xy = 3\n```\n\n**Cautions.**\n\n- The gradients may point in **opposite** directions; that's fine, λ is then negative.\n- At the solution, f and g are not equal (f is the squared radius of the circle, g = 3); only their level curves are tangent.\n- The method **does not say** whether a solution is a minimum, a maximum or (in three variables) even a saddle point.\n\n### Solving\n\nThere is no general method for solving these equations; you have to be clever. Here, the first two equations form a **linear system** in x and y:\n\n```text\n2x − λy = 0\nλx − 2y = 0\n```\n\n(0, 0) is always a solution, but it doesn't satisfy xy = 3. Another solution exists only when the determinant is 0:\n\n```text\ndet | 2  −λ |  = −4 + λ² = 0   ⟹   λ = ±2\n    | λ  −2 |\n```\n\n- λ = 2: x = y, and xy = 3 gives x² = 3: **(√3, √3)** and **(−√3, −√3)**.\n- λ = −2: x = −y, so xy = −x² = 3: no solution.\n\nSo the closest points are (√3, √3) and (−√3, −√3), at distance √6. The solutions are guaranteed to be critical points of f on the constraint, not necessarily minima or maxima.\n\n## Why the method works\n\nAt a constrained minimum or maximum, moving in any **allowed direction**, tangent to the level set g = c, must not change f to first order. So for every unit vector u tangent to the constraint,\n\n```text\ndf/ds |_u = ∇f · u = 0\n```\n\nHence ∇f is perpendicular to every vector tangent to the level set of g: **∇f is perpendicular to the level set**. But ∇g is also perpendicular to it. Two vectors perpendicular to the same level surface (or curve) are parallel: ∇f = λ∇g. Equivalently, the level sets of f and g are tangent, which is what the picture showed.\n\n## Min or max?\n\n**We cannot use the second derivative test**, because only the directions tangent to the constraint matter, and the test doesn't know that. Instead:\n\n- **Compare the values** of f at the solutions of the Lagrange equations. If they give f = 3, 9 and 15, the minimum is probably 3 and the maximum 15 (also check the boundary and infinity).\n- **Think geometrically.** For the hyperbola, the distance can be made arbitrarily large, so there is no maximum, and the solutions are minima.\n\n## Example: the cheapest golden pyramid\n\nBuild a pyramid with a **given triangular base** in the xy-plane and a **given volume**, using the least gold for the sides: minimise the total area of the three triangular faces. (Before the Stata Center was built, the lecturer motivated this with Frank Gehry's buildings.)\n\nThe volume fixes the height h, since volume = ⅓ × base area × h. The unknown is where to put the top P = (x, y, h). Writing the face areas directly in terms of x and y with the vertex coordinates (x₁, y₁, 0) and so on gives formulas too complicated to minimise. Better coordinates are needed.\n\nLet Q = (x, y, 0) be the point below the top, and let **u₁, u₂, u₃** be the distances from Q to the three sides, which have lengths a₁, a₂, a₃. Face i has base aᵢ and height (slant height) √(uᵢ² + h²) by Pythagoras, so\n\n```text\nf = ½ a₁√(u₁² + h²) + ½ a₂√(u₂² + h²) + ½ a₃√(u₃² + h²)\n```\n\n**The constraint.** Cut the base into three triangles from Q; the one on side i has base aᵢ and height uᵢ. So\n\n```text\ng = ½ a₁u₁ + ½ a₂u₂ + ½ a₃u₃ = area of the base\n```\n\n**Lagrange equations:** ∂f/∂u₁ = ½ a₁ u₁/√(u₁² + h²) and ∂g/∂u₁ = ½ a₁, so after cancelling ½a₁,\n\n```text\nu₁/√(u₁² + h²) = λ,   u₂/√(u₂² + h²) = λ,   u₃/√(u₃² + h²) = λ\n```\n\nThey are all equal, which forces **u₁ = u₂ = u₃**: Q is **equidistant from the three sides**, the **incentre** of the triangle. Scary-looking equations, simple answer: put the top above the incentre.\n\n## Key takeaways\n\n- To optimise f subject to g = c, solve ∇f = λ∇g together with g = c.\n- Geometrically, the level set of f is tangent to the constraint set.\n- Reason: ∇f · u = 0 for every u tangent to g = c, so ∇f ∥ ∇g.\n- No general solving method; look for structure (here, a linear system with determinant 0).\n- The method doesn't classify points: compare values, or argue geometrically.\n- Closest point on xy = 3: (±√3, ±√3) with the same signs, distance √6. Cheapest pyramid: top above the incentre.\n",
+          "contentStatus": "full",
+          "videoId": "15HVevXRsBA",
+          "sourceUrl": "https://ocw.mit.edu/courses/18-02-multivariable-calculus-fall-2007/resources/lecture-13-lagrange-multipliers/"
+        },
+        {
+          "id": "lecture-14-non-independent-variables",
+          "title": "Lecture 14: Non-independent variables",
+          "startSeconds": 0,
+          "endSeconds": 2949,
+          "chapters": [
+            {
+              "title": "Variables related by a constraint",
+              "startSeconds": 0
+            },
+            {
+              "title": "Rates of change without solving",
+              "startSeconds": 180
+            },
+            {
+              "title": "Example: x² + yz + z³ = 8 near (2, 3, 1)",
+              "startSeconds": 240
+            },
+            {
+              "title": "Differentiate the constraint: dg = 0",
+              "startSeconds": 300
+            },
+            {
+              "title": "Reading off ∂z/∂x and ∂z/∂y",
+              "startSeconds": 480
+            },
+            {
+              "title": "General formula: ∂z/∂x = −g_x/g_z",
+              "startSeconds": 660
+            },
+            {
+              "title": "Which variables are held fixed? An example",
+              "startSeconds": 840
+            },
+            {
+              "title": "Notation: (∂f/∂x)_y",
+              "startSeconds": 1080
+            },
+            {
+              "title": "Several possible partial derivatives",
+              "startSeconds": 1200
+            },
+            {
+              "title": "Example: area of a right triangle",
+              "startSeconds": 1260
+            },
+            {
+              "title": "Three meanings of ∂A/∂θ",
+              "startSeconds": 1380
+            },
+            {
+              "title": "Formal partial: a and b fixed",
+              "startSeconds": 1440
+            },
+            {
+              "title": "Keeping a constant, or b constant",
+              "startSeconds": 1560
+            },
+            {
+              "title": "Method 0: solve and substitute",
+              "startSeconds": 2040
+            },
+            {
+              "title": "Method 1: differentials",
+              "startSeconds": 2280
+            },
+            {
+              "title": "Method 2: the chain rule",
+              "startSeconds": 2760
+            }
+          ],
+          "summary": "When variables satisfy a constraint g(x, y, z) = c, rates of change can be found without solving: differentiate the constraint, dg = g_x dx + g_y dy + g_z dz = 0, and solve for the differential of the dependent variable. For x² + yz + z³ = 8 at (2, 3, 1): 4dx + dy + 6dz = 0, so ∂z/∂x = −2/3 and ∂z/∂y = −1/6; in general ∂z/∂x = −g_x/g_z. With non-independent variables, a partial derivative depends on which other variables are held fixed, written (∂f/∂x)_y: for f = x + y and y = x + v, (∂f/∂x)_y = 1 but (∂f/∂x)_v = 2. For a right triangle with a = b cos θ and area A = ½ab sin θ, (∂A/∂θ) with a and b fixed is ½ab cos θ, while (∂A/∂θ)_a = ½a² sec² θ, found by substitution, by differentials (db = b tan θ dθ), or by the chain rule (∂A/∂θ)_a = A_θ + A_b (∂b/∂θ)_a.",
+          "quiz": [
+            {
+              "question": "If x² + yz + z³ = 8, what is ∂z/∂x at (2, 3, 1)?",
+              "choices": [
+                "−1/6",
+                "4",
+                "−2/3"
+              ],
+              "correctIndex": 2,
+              "explanation": "dg = 2x dx + z dy + (y + 3z²) dz = 4dx + dy + 6dz = 0 at (2, 3, 1). Holding y fixed (dy = 0): dz = −(4/6)dx, so ∂z/∂x = −2/3. In general ∂z/∂x = −g_x/g_z."
+            },
+            {
+              "question": "Let f = x + y. If instead of y we keep v = y − x constant, what is (∂f/∂x)_v?",
+              "choices": [
+                "1",
+                "2",
+                "0"
+              ],
+              "correctIndex": 1,
+              "explanation": "With v fixed, y = x + v, so f = 2x + v and (∂f/∂x)_v = 2. With y fixed, (∂f/∂x)_y = 1. The partial derivative depends on what is held constant."
+            }
+          ],
+          "exercise": {
+            "prompt": "For a right triangle with hypotenuse b, side a adjacent to the angle θ (so a = b cos θ) and area A = ½ab sin θ: (a) compute (∂A/∂θ)_a by solving for b and substituting; (b) compute it again with differentials; (c) compute (∂A/∂θ)_b.",
+            "hint": "(a) b = a/cos θ, A = ½a² tan θ, so (∂A/∂θ)_a = ½a² sec² θ. (b) da = cos θ db − b sin θ dθ = 0 gives db = b tan θ dθ; dA = ½b sin θ da + ½a sin θ db + ½ab cos θ dθ = ½ab(sin θ tan θ + cos θ)dθ = ½ab sec θ dθ, which equals ½a² sec² θ dθ since b = a sec θ. (c) With b fixed, a = b cos θ and A = ½b² cos θ sin θ = ¼b² sin 2θ, so (∂A/∂θ)_b = ½b² cos 2θ."
+          },
+          "content": "## Variables related by a constraint\n\nLast time, Lagrange multipliers handled minimisation with **non-independent variables** x, y, z satisfying g(x, y, z) = c. In principle we could solve for one variable as a function of the others, but often it's convenient to keep all three. Then what are the rates of change of the variables with respect to each other?\n\n## Rates of change without solving\n\n**Example:** the relation\n\n```text\nx² + yz + z³ = 8\n```\n\nnear (2, 3, 1) (check: 4 + 3 + 1 = 8). Here z is a function of x and y, but we don't want to solve for it. Take the differential of g = x² + yz + z³:\n\n```text\ndg = 2x dx + z dy + (y + 3z²) dz\n```\n\nSince g = 8 is constant, **dg = 0**. At (2, 3, 1):\n\n```text\n4 dx + dy + 6 dz = 0   ⟹   dz = −(1/6)(4 dx + dy)\n```\n\nThis is the total differential of z as a function of x and y, so its coefficients are the partials:\n\n```text\n∂z/∂x = −4/6 = −2/3,     ∂z/∂y = −1/6\n```\n\nEquivalently, to get ∂z/∂x keep y constant, set dy = 0, and read off dz = −(4/6)dx.\n\n**In general**, g_x dx + g_y dy + g_z dz = 0 gives dz = −(g_x/g_z)dx − (g_y/g_z)dy, so\n\n```text\n∂z/∂x = −g_x/g_z,     ∂z/∂y = −g_y/g_z\n```\n\nThe minus sign would be hard to guess without deriving it this way.\n\n## What is being held fixed?\n\nWith related variables, partial derivatives can be confusing. Take f(x, y) = x + y, so ∂f/∂x = 1. Now change variables to x = u and y = u + v. Then f = 2u + v and ∂f/∂u = 2. But x and u are the same thing, so how can ∂f/∂x ≠ ∂f/∂u?\n\nBecause ∂f/∂x means vary x **keeping y constant**, while ∂f/∂u means vary u **keeping v constant**, that is, keeping y − x constant. Same variable changed, different variable held fixed.\n\n**New notation:** the subscript says what is **held constant**:\n\n```text\n(∂f/∂x)_y = 1,     (∂f/∂x)_v = (∂f/∂u)_v = 2\n```\n\nWith x, y, z related by a constraint, (∂f/∂x)_y means: vary x, hold y constant, and let z vary as a function of x and y. (∂f/∂x)_z holds z constant and lets y vary instead.\n\n## Example: the area of a right triangle\n\nVariables: sides a, b and angle θ, with area\n\n```text\nA = ½ ab sin θ\n```\n\nNow require a **right triangle** with hypotenuse b and a the side adjacent to θ:\n\n```text\na = b cos θ\n```\n\nWhat is \"the rate of change of A with respect to θ\"? At least three answers:\n\n1. **Formal partial, ignoring the constraint:** vary θ, keep a and b fixed (no longer a right triangle): ∂A/∂θ = ½ab cos θ.\n2. **(∂A/∂θ)_a:** keep a constant; b changes so that the triangle stays right (b is a dependent variable).\n3. **(∂A/∂θ)_b:** keep b constant; a changes.\n\n(Without fixing a or b there are too many choices of how to change things.)\n\n### Computing (∂A/∂θ)_a\n\n**Method 0: solve and substitute.** Not a real method, since in general you can't solve, but here b = a/cos θ, so\n\n```text\nA = ½ a² sin θ/cos θ = ½ a² tan θ\n(∂A/∂θ)_a = ½ a² sec² θ\n```\n\n(sec θ = 1/cos θ, and the derivative of tan θ is sec² θ = 1 + tan² θ.)\n\n**Method 1: differentials.** Differentiate the constraint, a = b cos θ:\n\n```text\nda = cos θ db − b sin θ dθ\n```\n\na is fixed, so da = 0, which gives **db = b tan θ dθ**. Then\n\n```text\ndA = ½ b sin θ da + ½ a sin θ db + ½ ab cos θ dθ\n   = 0 + ½ a sin θ · b tan θ dθ + ½ ab cos θ dθ\n   = ½ ab (sin θ tan θ + cos θ) dθ = ½ ab sec θ dθ\n```\n\n(since sin² θ/cos θ + cos θ = 1/cos θ). So (∂A/∂θ)_a = ½ab sec θ, and with b = a sec θ that is ½a² sec² θ, matching Method 0.\n\nSummary: write dA; find how b depends on θ with a fixed by differentiating the constraint and setting da = 0; substitute.\n\n**Method 2: the chain rule.** When θ changes with a fixed, A changes directly through θ and indirectly through b:\n\n```text\n(∂A/∂θ)_a = A_θ (∂θ/∂θ)_a + A_a (∂a/∂θ)_a + A_b (∂b/∂θ)_a\n          = ½ ab cos θ · 1 + 0 + ½ a sin θ · b tan θ\n```\n\nthe same answer, where (∂b/∂θ)_a = b tan θ comes from the constraint, as in Method 1. More on this with a practice problem next time.\n\n## Key takeaways\n\n- With a constraint g = c, set dg = g_x dx + g_y dy + g_z dz = 0 and solve for the dependent differential.\n- ∂z/∂x = −g_x/g_z and ∂z/∂y = −g_y/g_z.\n- With related variables, specify what is held constant: (∂f/∂x)_y.\n- Right triangle, a = b cos θ: formal ∂A/∂θ = ½ab cos θ, but (∂A/∂θ)_a = ½a² sec² θ.\n- Compute constrained partials with differentials or the chain rule, not by solving.\n",
+          "contentStatus": "full",
+          "videoId": "23xbkrpQuAo",
+          "sourceUrl": "https://ocw.mit.edu/courses/18-02-multivariable-calculus-fall-2007/resources/lecture-14-non-independent-variables/"
+        },
+        {
+          "id": "lecture-15-partial-differential-equations",
+          "title": "Lecture 15: Partial differential equations and review",
+          "startSeconds": 0,
+          "endSeconds": 2722,
+          "chapters": [
+            {
+              "title": "Reviewing the unit",
+              "startSeconds": 0
+            },
+            {
+              "title": "Graphs, contour plots and partial derivatives",
+              "startSeconds": 60
+            },
+            {
+              "title": "The gradient and the approximation formula",
+              "startSeconds": 120
+            },
+            {
+              "title": "Tangent planes and fastest increase",
+              "startSeconds": 240
+            },
+            {
+              "title": "A cultural note: partial differential equations",
+              "startSeconds": 300
+            },
+            {
+              "title": "The heat equation",
+              "startSeconds": 420
+            },
+            {
+              "title": "PDEs everywhere",
+              "startSeconds": 600
+            },
+            {
+              "title": "Min-max problems and critical points",
+              "startSeconds": 660
+            },
+            {
+              "title": "Boundaries and infinity",
+              "startSeconds": 780
+            },
+            {
+              "title": "The second derivative test is not on the exam",
+              "startSeconds": 900
+            },
+            {
+              "title": "Differentials and the chain rule",
+              "startSeconds": 960
+            },
+            {
+              "title": "Changes of variables",
+              "startSeconds": 1140
+            },
+            {
+              "title": "Lagrange multipliers",
+              "startSeconds": 1200
+            },
+            {
+              "title": "Constrained partial derivatives, again",
+              "startSeconds": 1380
+            },
+            {
+              "title": "Method 1: differentials",
+              "startSeconds": 1560
+            },
+            {
+              "title": "Method 2: the chain rule",
+              "startSeconds": 1860
+            },
+            {
+              "title": "The two methods are the same",
+              "startSeconds": 2220
+            },
+            {
+              "title": "Directional derivatives",
+              "startSeconds": 2340
+            },
+            {
+              "title": "Practice exam: reading a contour plot",
+              "startSeconds": 2400
+            },
+            {
+              "title": "Estimating ∂h/∂y",
+              "startSeconds": 2580
+            },
+            {
+              "title": "What to expect on the exam",
+              "startSeconds": 2700
+            }
+          ],
+          "summary": "A review of unit 2: functions of several variables, contour plots, partial derivatives, the gradient ∇f with Δf ≈ ∇f · Δr, tangent planes to level surfaces, directional derivatives dw/ds = ∇w · u, critical points and the second derivative test, boundaries and infinity, differentials and the chain rule, Lagrange multipliers (∇f = λ∇g, g = c) and constrained partial derivatives. A cultural note: a partial differential equation relates the partial derivatives of an unknown function, for example the heat equation ∂f/∂t = k(f_xx + f_yy + f_zz). Constrained partials such as (∂f/∂z)_y with g(x, y, z) = c can be computed with differentials or with the chain rule, which are the same computation: (∂x/∂z)_y = −g_z/g_x, so (∂f/∂z)_y = f_z − f_x g_z/g_x. A practice problem shows how to read signs of partial derivatives from a contour plot and estimate ∂h/∂y ≈ Δh/Δy ≈ −100/300.",
+          "quiz": [
+            {
+              "question": "If g(x, y, z) = c and y is held constant, what is (∂f/∂z)_y?",
+              "choices": [
+                "f_z",
+                "f_z − f_x g_z/g_x",
+                "f_x g_x + f_z g_z"
+              ],
+              "correctIndex": 1,
+              "explanation": "With dy = 0, dg = g_x dx + g_z dz = 0 gives (∂x/∂z)_y = −g_z/g_x. Then df = f_x dx + f_z dz, so (∂f/∂z)_y = f_x(−g_z/g_x) + f_z."
+            },
+            {
+              "question": "On a contour map of height h, at a point on the 2200 level curve going north takes you to the 2100 curve about 300 units away. Roughly what is ∂h/∂y there?",
+              "choices": [
+                "−100",
+                "+1/3",
+                "−1/3"
+              ],
+              "correctIndex": 2,
+              "explanation": "Δh/Δy ≈ (2100 − 2200)/300 = −1/3. Going north (y increasing) goes downhill, so the partial derivative is negative."
+            }
+          ],
+          "exercise": {
+            "prompt": "(a) Check that f(x, t) = e^(−t) sin x satisfies the one-dimensional heat equation ∂f/∂t = ∂²f/∂x². (b) With the constraint x²y + z = 3, compute (∂f/∂z)_y for f = x + yz at the point (1, 1, 2), using either differentials or the chain rule.",
+            "hint": "(a) f_t = −e^(−t) sin x and f_xx = −e^(−t) sin x. (b) g = x²y + z: g_x = 2xy = 2, g_z = 1, so (∂x/∂z)_y = −1/2. f_x = 1, f_z = y = 1: (∂f/∂z)_y = 1·(−1/2) + 1 = 1/2."
+          },
+          "content": "## The unit in review\n\nThe main topic of this unit is **functions of several variables**.\n\n- **Plotting:** graphs z = f(x, y) and contour plots of level curves.\n- **Partial derivatives:** f_x is the derivative in x treating y as a constant.\n- **The gradient** ∇f = ⟨f_x, f_y, f_z⟩ packages them. The approximation formula is a dot product: Δf ≈ ∇f · Δr. What causes f to change is changing x, y and z by small amounts, and ∇f measures how sensitive f is to each.\n- **Tangent planes** to level surfaces: ∇f is normal to the level surface. (A graph of a function of two variables is a level surface of z − f(x, y); level surfaces of functions of three variables would have graphs in 4-dimensional space.)\n- **Directional derivatives** and the **direction of fastest increase**, given by ∇f.\n\n## A cultural note: partial differential equations\n\nA **partial differential equation** (PDE) is an equation involving the partial derivatives of an unknown function of several variables. The most famous is the **heat equation** (space version):\n\n```text\n∂f/∂t = k (∂²f/∂x² + ∂²f/∂y² + ∂²f/∂z²)\n```\n\nHere f(x, y, z, t) is the temperature at a point at time t. It says the rate of change of temperature over time is given by this expression in the second derivatives in space. It describes how heat is transported between particles in a fluid, or any medium; k is the **heat conductivity**, which says how well heat flows through the material. Solving it is a different story, but the equation encodes how temperature evolves.\n\nThere is a PDE for nearly every physical problem: waves, mixing fluids, and so on. (That is why the syllabus lists PDEs for today.)\n\n## Min-max problems\n\nCritical points (f_x = f_y = 0) can be maxima, minima or saddle points, and the second derivative test (A = f_xx, B = f_xy, C = f_yy, the sign of AC − B²) classifies them. For the **global** max or min, also look at the **boundary** of the allowed region and at **infinity**: the minimum might be achieved by making x and y as small as possible, or by letting them go to zero or infinity.\n\nGood news: **the second derivative test will not be on the exam** (but don't forget everything about it).\n\n## Differentials and the chain rule\n\ndf = f_x dx + f_y dy + f_z dz is a new way to package partial derivatives. It is good for the chain rule: if x, y, z depend on u and v,\n\n```text\n∂f/∂u = f_x ∂x/∂u + f_y ∂y/∂u + f_z ∂z/∂u\n```\n\nChanging u changes x, y, z at rates ∂x/∂u, ∂y/∂u, ∂z/∂u, and those cause f to change. This is how to handle changes of variables, for example from polar to rectangular coordinates.\n\n## Lagrange multipliers\n\nTo minimise or maximise f when the variables are not independent but satisfy g = c, solve\n\n```text\nf_x = λ g_x,   f_y = λ g_y,   f_z = λ g_z,   g = c\n```\n\n(The exam problem on this might only ask you to write the equations, not solve them; to be decided.)\n\n## Constrained partial derivatives, again\n\nSuppose x, y, z are related by g(x, y, z) = c, and we want **(∂f/∂z)_y**: vary z, keep y constant, and let x vary as the function of y and z determined by the constraint. (The formal ∂f/∂z, holding x constant too, ignores the constraint.)\n\n**Method 1: differentials.** Express df in terms of dz only:\n\n```text\ndf = f_x dx + f_y dy + f_z dz,     dy = 0\n```\n\nWe need to relate dx and dz. The constraint can't change and y is constant:\n\n```text\ng_x dx + g_z dz = 0   ⟹   dx = −(g_z/g_x) dz\n```\n\nThis says **(∂x/∂z)_y = −g_z/g_x**. Plug in:\n\n```text\ndf = (−f_x g_z/g_x + f_z) dz   ⟹   (∂f/∂z)_y = f_z − f_x g_z/g_x\n```\n\n**Method 2: the chain rule.** Vary z with y fixed. f changes because x, y and z change:\n\n```text\n(∂f/∂z)_y = f_x (∂x/∂z)_y + f_y (∂y/∂z)_y + f_z (∂z/∂z)_y\n          = f_x (∂x/∂z)_y + 0 + f_z\n```\n\nTo find (∂x/∂z)_y, do the same with g, which doesn't change:\n\n```text\n0 = (∂g/∂z)_y = g_x (∂x/∂z)_y + g_z   ⟹   (∂x/∂z)_y = −g_z/g_x\n```\n\n**They are the same computation.** The chain rule formulas are the differential formulas divided by dz with y held constant. Both find how x depends on z from the constraint, then substitute.\n\n## Directional derivatives\n\nThe only thing to remember: df/ds in the direction of a unit vector u is ∇f · u.\n\n## Practice exam: a contour plot\n\nProblem 2B: on a topographical map of height h, find the point where h = 2200, ∂h/∂x = 0 and ∂h/∂y < 0.\n\n- h = 2200: on the 2200 level curve.\n- ∂h/∂x = 0: moving east (x increasing, y fixed), h reaches a maximum or minimum: the **top and bottom** of the level curve, where its tangent is horizontal.\n- ∂h/∂y < 0: going north goes down, from 2200 towards 2100. That is the **top** point.\n\n**Estimating ∂h/∂y:** go north from that point Q until you hit the next level curve at Q′. From the scale, Δy ≈ 300 and Δh = 2100 − 2200 = −100, so\n\n```text\n∂h/∂y ≈ Δh/Δy ≈ −100/300 = −1/3\n```\n\n(No ruler needed on the exam.)\n\n## What to expect\n\nA mix of easy and harder problems: computing gradients, approximations and rates of change; reading a contour plot; a min-max problem; Lagrange multipliers; the chain rule; and constrained partial derivatives.\n\n## Key takeaways\n\n- ∇f gives the approximation Δf ≈ ∇f · Δr, normals to level surfaces, directional derivatives and the direction of fastest increase.\n- A PDE relates partial derivatives of an unknown function; the heat equation is ∂f/∂t = k(f_xx + f_yy + f_zz).\n- For global extremes, check critical points, the boundary and infinity.\n- Lagrange: ∇f = λ∇g, g = c.\n- (∂f/∂z)_y = f_z + f_x (∂x/∂z)_y with (∂x/∂z)_y = −g_z/g_x; differentials and the chain rule do the same computation.\n",
+          "contentStatus": "full",
+          "videoId": "ChiM2-MV-qM",
+          "sourceUrl": "https://ocw.mit.edu/courses/18-02-multivariable-calculus-fall-2007/resources/lecture-15-partial-differential-equations/"
+        }
+      ]
+    }
+  ],
+  "summarySource": "transcript"
+}
