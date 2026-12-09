@@ -1,0 +1,1522 @@
+{
+  "id": "mit-18-06-unit-2-least-squares-determinants-eigenvalues",
+  "title": "Linear Algebra, Unit 2: Least Squares, Determinants and Eigenvalues (MIT 18.06)",
+  "description": "Unit 2 of MIT’s linear algebra: orthogonal vectors and subspaces, projections onto subspaces, least squares and the best straight line, orthogonal matrices and Gram–Schmidt (A = QR), the properties of determinants, the big formula and cofactors, Cramer’s rule, the inverse and volume, eigenvalues and eigenvectors, diagonalization and powers of a matrix (Fibonacci), differential equations and exp(At), and Markov matrices with a first look at Fourier series. Eleven written lessons, one per lecture from MIT OpenCourseWare’s 18.06 Linear Algebra (Spring 2010) video lectures by Prof. Gilbert Strang. Each lesson has notes, a quiz and an exercise, so you can learn without watching the video.",
+  "level": "Intermediate",
+  "category": "Mathematics",
+  "source": {
+    "name": "MIT OpenCourseWare",
+    "channelUrl": "https://www.youtube.com/@mitocw",
+    "creator": "Prof. Gilbert Strang",
+    "videoTitle": "MIT 18.06 Linear Algebra (Spring 2010), lectures 14–24",
+    "videoId": "YzZUIYRCE38",
+    "videoUrl": "https://www.youtube.com/watch?v=YzZUIYRCE38",
+    "duration": "9:13:17",
+    "durationSeconds": 33197,
+    "kind": "ocw",
+    "courseUrl": "https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/",
+    "license": {
+      "name": "CC BY-NC-SA 4.0",
+      "url": "https://creativecommons.org/licenses/by-nc-sa/4.0/"
+    }
+  },
+  "thumbnailUrl": "https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/862a5bbedf159572528b0f0766d1e611_18-06s10.jpg",
+  "modules": [
+    {
+      "id": "part-a-orthogonality-projections-least-squares",
+      "title": "Part A: Orthogonality, projections, least squares and Gram–Schmidt",
+      "lessons": [
+        {
+          "id": "lecture-14-orthogonal-vectors-and-subspaces",
+          "title": "Lecture 14: Orthogonal vectors and subspaces",
+          "startSeconds": 0,
+          "endSeconds": 2977,
+          "chapters": [
+            {
+              "title": "A ninety-degree chapter",
+              "startSeconds": 0
+            },
+            {
+              "title": "Pythagoras and right triangles",
+              "startSeconds": 180
+            },
+            {
+              "title": "The test: xᵀy = 0",
+              "startSeconds": 240
+            },
+            {
+              "title": "Length squared is xᵀx",
+              "startSeconds": 360
+            },
+            {
+              "title": "Example: (1, 2, 3) and (2, −1, 0)",
+              "startSeconds": 480
+            },
+            {
+              "title": "The zero vector is orthogonal to everything",
+              "startSeconds": 720
+            },
+            {
+              "title": "Orthogonal subspaces",
+              "startSeconds": 780
+            },
+            {
+              "title": "The blackboard and the floor are not orthogonal",
+              "startSeconds": 840
+            },
+            {
+              "title": "Subspaces of the plane",
+              "startSeconds": 1140
+            },
+            {
+              "title": "Row space ⟂ nullspace",
+              "startSeconds": 1200
+            },
+            {
+              "title": "Why: Ax = 0 row by row",
+              "startSeconds": 1260
+            },
+            {
+              "title": "Combinations of the rows",
+              "startSeconds": 1440
+            },
+            {
+              "title": "Column space ⟂ left nullspace",
+              "startSeconds": 1560
+            },
+            {
+              "title": "Two lines in R³? The dimensions don't fit",
+              "startSeconds": 1620
+            },
+            {
+              "title": "Example: rows (1, 2, 5) and (2, 4, 10)",
+              "startSeconds": 1680
+            },
+            {
+              "title": "Orthogonal complements",
+              "startSeconds": 1860
+            },
+            {
+              "title": "Coming next: Ax = b with no solution",
+              "startSeconds": 2040
+            },
+            {
+              "title": "Too many noisy measurements",
+              "startSeconds": 2160
+            },
+            {
+              "title": "The matrix AᵀA",
+              "startSeconds": 2340
+            },
+            {
+              "title": "The normal equation AᵀAx̂ = Aᵀb",
+              "startSeconds": 2460
+            },
+            {
+              "title": "Example: AᵀA = [3 8; 8 30]",
+              "startSeconds": 2580
+            },
+            {
+              "title": "N(AᵀA) = N(A), rank AᵀA = rank A",
+              "startSeconds": 2700
+            },
+            {
+              "title": "AᵀA is invertible exactly when A has independent columns",
+              "startSeconds": 2880
+            }
+          ],
+          "summary": "Two vectors are orthogonal when xᵀy = 0. This comes from Pythagoras: ‖x‖² + ‖y‖² = ‖x + y‖² reduces to 2xᵀy = 0, since ‖x‖² = xᵀx. Two subspaces S and T are orthogonal when every vector in S is orthogonal to every vector in T; so they can only meet at the zero vector (the blackboard and the floor are not orthogonal planes). The row space is orthogonal to the nullspace: Ax = 0 says each row has dot product zero with x, and then so does every combination of rows. In the same way the column space is orthogonal to the left nullspace. More is true: their dimensions r and n − r add to n, so they are orthogonal complements in Rⁿ: the nullspace contains all vectors orthogonal to the row space. The chapter's main problem is solving Ax = b when there is no solution (too many noisy equations). The key matrix is AᵀA: square, symmetric, with the same nullspace and rank as A, so AᵀA is invertible exactly when A has independent columns. The best solution x̂ solves AᵀAx̂ = Aᵀb.",
+          "quiz": [
+            {
+              "question": "Why is every vector in the nullspace of A orthogonal to every vector in the row space?",
+              "choices": [
+                "Because the nullspace and row space have the same dimension",
+                "Because A is symmetric",
+                "Because Ax = 0 says each row of A has dot product zero with x, and so does every combination of the rows"
+              ],
+              "correctIndex": 2,
+              "explanation": "Row i times x is the i-th component of Ax, which is 0. Then (c₁row₁ + … + c_m row_m)·x = 0 too, so x is orthogonal to the whole row space."
+            },
+            {
+              "question": "A is 3 by 2. When is AᵀA invertible?",
+              "choices": [
+                "Always, because AᵀA is square",
+                "Exactly when the columns of A are independent",
+                "Only when A is square"
+              ],
+              "correctIndex": 1,
+              "explanation": "N(AᵀA) = N(A). AᵀA is invertible when its nullspace is only the zero vector, that is, when N(A) = {0}: the columns of A are independent."
+            }
+          ],
+          "exercise": {
+            "prompt": "(a) Check Pythagoras for x = (1, 2, 3) and y = (2, −1, 0): compute ‖x‖², ‖y‖², ‖x + y‖² and xᵀy. (b) For A = [1 2 5; 2 4 10], find a basis for the nullspace and check that it is orthogonal to the row space. (c) Compute AᵀA for A = [1 1; 1 2; 1 5] and for A = [1 3; 1 3; 1 3], and say which is invertible.",
+            "hint": "(a) 14, 5, 19, and xᵀy = 2 − 2 + 0 = 0. (b) Rank 1, so the nullspace is the plane x₁ + 2x₂ + 5x₃ = 0, with basis (−2, 1, 0), (−5, 0, 1); both have dot product 0 with (1, 2, 5) (and with (2, 4, 10)). (c) [3 8; 8 30], invertible (determinant 90 − 64 = 26); [3 9; 9 27], not invertible (rank 1)."
+          },
+          "content": "## A ninety-degree chapter\n\nThis chapter is about orthogonality: what it means for vectors, for subspaces and for bases to be orthogonal. The big picture of the four subspaces has one more fact in it: the row space and the nullspace meet at 90°, and so do the column space and the left nullspace.\n\n## Orthogonal vectors\n\n\"Orthogonal\" is another word for perpendicular. In n dimensions, the test is the **dot product**, written as a row times a column:\n\n```text\nx and y are orthogonal  ⟺  xᵀy = x₁y₁ + x₂y₂ + … + xₙyₙ = 0\n```\n\n**Why?** Pythagoras: x, y and the hypotenuse x + y form a right triangle exactly when\n\n```text\n‖x‖² + ‖y‖² = ‖x + y‖²\n```\n\nThe **length squared** is xᵀx = x₁² + … + xₙ² (positive unless x = 0). Expand the right side:\n\n```text\n(x + y)ᵀ(x + y) = xᵀx + yᵀy + xᵀy + yᵀx\n```\n\nThe xᵀx and yᵀy cancel with the left side, and for real vectors xᵀy = yᵀx, so the equation boils down to 2xᵀy = 0: **xᵀy = 0**.\n\n**Example.** x = (1, 2, 3) and y = (2, −1, 0): xᵀy = 2 − 2 + 0 = 0. Then ‖x‖² = 1 + 4 + 9 = 14 and ‖y‖² = 5. And x + y = (3, 1, 3) has ‖x + y‖² = 9 + 1 + 9 = 19 = 14 + 5. It checks.\n\nThe **zero vector is orthogonal to every vector**: 0ᵀy = 0 always.\n\n## Orthogonal subspaces\n\n**Definition.** A subspace S is orthogonal to a subspace T if **every vector in S is orthogonal to every vector in T**.\n\nAre the blackboard (extended to a plane through an origin on the wall) and the floor orthogonal subspaces of R³? **No.** A 45° vector in the blackboard isn't perpendicular to every vector in the floor; worse, the line along the crack where they meet is in both planes, and a nonzero vector isn't orthogonal to itself. **Orthogonal subspaces can't meet in any nonzero vector.** But not meeting isn't enough either.\n\nIn the plane R², the subspaces are {0}, lines through the origin, and the whole plane. A line is never orthogonal to the whole plane; a line is always orthogonal to {0}; and two lines are orthogonal when they meet at 90°.\n\n## The row space is orthogonal to the nullspace\n\nAll we know about x in the nullspace is Ax = 0. Write it out by rows:\n\n```text\n[ row 1 ]       [ 0 ]\n[ row 2 ]  x =  [ 0 ]\n[  ...  ]       [ . ]\n[ row m ]       [ 0 ]\n```\n\nRow 1 times x is a dot product, and it is 0: **x is orthogonal to row 1**. Likewise to every row. And the row space contains all **combinations** of the rows, so check those too: if (row i)ᵀx = 0 for each i, multiply by cᵢ and add:\n\n```text\n(c₁ row 1 + c₂ row 2 + … + c_m row m)ᵀ x = 0\n```\n\nSo every x in N(A) is orthogonal to every vector in C(Aᵀ).\n\nThe same statement for Aᵀ (just as good a matrix) says: **the column space is orthogonal to the left nullspace**. So Rⁿ is carved into two perpendicular subspaces, and Rᵐ is too.\n\n## Orthogonal complements\n\nIn R³, two perpendicular lines are orthogonal subspaces. Could they be the row space and nullspace of a 3-column matrix? **No: the dimensions are wrong.** r and n − r add to n = 3, and 1 + 1 doesn't.\n\n**Example.**\n\n```text\nA = [ 1  2   5 ]\n    [ 2  4  10 ]\n```\n\nn = 3 and the rank is 1, so the row space is the line through (1, 2, 5) and the nullspace has dimension 2: a plane. Which plane? The one **perpendicular to (1, 2, 5)**: the equation x₁ + 2x₂ + 5x₃ = 0 (the second row adds nothing). In calculus language, (1, 2, 5) is the normal vector to that plane.\n\nSo more is true than orthogonality: the nullspace and row space are **orthogonal complements** in Rⁿ. The nullspace contains **all** vectors perpendicular to the row space, not just some. Likewise the left nullspace and the column space are orthogonal complements in Rᵐ.\n\nThis is part of the **fundamental theorem of linear algebra**: one part gave the dimensions of the four subspaces; this part gives their orthogonality. A later part is about orthogonal bases.\n\n## Coming next: solving Ax = b when there's no solution\n\nThe main problem of the chapter: \"solve\" Ax = b when b is not in the column space. This happens all the time: a rectangular A with more equations than unknowns (m > n), so the rank can't be m. A satellite's position: a thousand measurements for maybe six parameters. A pulse rate: one unknown, measured many times. The measurements have **noise**; we want to separate the noise from the information.\n\nThrowing away equations until the system is square is not satisfactory: no measurement is perfect and none is useless. We want to use them all.\n\n## The matrix AᵀA\n\nThe matrix that shows up is **AᵀA**:\n\n- it is **square** (n by n, since Aᵀ is n by m and A is m by n);\n- it is **symmetric**: (AᵀA)ᵀ = Aᵀ(Aᵀ)ᵀ = AᵀA.\n\nThe central equation of the chapter (multiply Ax = b by Aᵀ):\n\n```text\nAᵀA x̂ = Aᵀb\n```\n\nx̂ (\"x hat\") is not the solution of Ax = b, which probably doesn't exist; it will be the **best** solution, in a sense made precise next time.\n\n**Example.** A = [1 1; 1 2; 1 5] is 3 by 2 with rank 2 (independent columns). Ax = b has three equations and two unknowns: usually no solution, since the columns only fill a plane in R³.\n\n```text\nAᵀA = [ 3   8 ]\n      [ 8  30 ]\n```\n\nInvertible (8, 30 is not a multiple of 3, 8). Now change A to [1 3; 1 3; 1 3], of rank 1: AᵀA = [3 9; 9 27], **not** invertible. A product with a rank-one factor can't have rank bigger than one.\n\n**Facts** (proved next time):\n\n```text\nN(AᵀA) = N(A)        rank(AᵀA) = rank(A)\n```\n\n**Conclusion: AᵀA is invertible exactly when N(A) = {0}, that is, when A has independent columns.** It need not always be invertible (A = 0 is the extreme case).\n\n## Key takeaways\n\n- xᵀy = 0 is the test for orthogonal vectors (from Pythagoras); ‖x‖² = xᵀx.\n- Orthogonal subspaces: every vector in one is orthogonal to every vector in the other.\n- N(A) ⟂ C(Aᵀ) in Rⁿ, N(Aᵀ) ⟂ C(A) in Rᵐ, and each pair are orthogonal complements (dimensions add up).\n- For Ax = b with no solution, solve AᵀAx̂ = Aᵀb; AᵀA is invertible exactly when A has independent columns.\n",
+          "contentStatus": "full",
+          "videoId": "YzZUIYRCE38",
+          "sourceUrl": "https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/resources/lecture-14-orthogonal-vectors-and-subspaces/"
+        },
+        {
+          "id": "lecture-15-projections-onto-subspaces",
+          "title": "Lecture 15: Projections onto subspaces",
+          "startSeconds": 0,
+          "endSeconds": 2930,
+          "chapters": [
+            {
+              "title": "Projecting b onto a line through a",
+              "startSeconds": 0
+            },
+            {
+              "title": "The error e = b − p is perpendicular to a",
+              "startSeconds": 60
+            },
+            {
+              "title": "p = x a and aᵀ(b − xa) = 0",
+              "startSeconds": 120
+            },
+            {
+              "title": "x = aᵀb / aᵀa",
+              "startSeconds": 240
+            },
+            {
+              "title": "Doubling b, doubling a",
+              "startSeconds": 360
+            },
+            {
+              "title": "The projection matrix P = aaᵀ / aᵀa",
+              "startSeconds": 420
+            },
+            {
+              "title": "Column space and rank of P",
+              "startSeconds": 600
+            },
+            {
+              "title": "P is symmetric",
+              "startSeconds": 720
+            },
+            {
+              "title": "P² = P: projecting twice",
+              "startSeconds": 780
+            },
+            {
+              "title": "Why project? Solving the closest problem Ax̂ = p",
+              "startSeconds": 900
+            },
+            {
+              "title": "Projecting onto a plane",
+              "startSeconds": 1080
+            },
+            {
+              "title": "The plane as a column space",
+              "startSeconds": 1200
+            },
+            {
+              "title": "e is perpendicular to a₁ and a₂",
+              "startSeconds": 1320
+            },
+            {
+              "title": "Aᵀ(b − Ax̂) = 0",
+              "startSeconds": 1620
+            },
+            {
+              "title": "e is in N(Aᵀ), perpendicular to C(A)",
+              "startSeconds": 1740
+            },
+            {
+              "title": "AᵀAx̂ = Aᵀb",
+              "startSeconds": 1860
+            },
+            {
+              "title": "x̂, p and P in n dimensions",
+              "startSeconds": 1920
+            },
+            {
+              "title": "Why (AᵀA)⁻¹ can't be split",
+              "startSeconds": 2100
+            },
+            {
+              "title": "Square invertible A: P = I",
+              "startSeconds": 2280
+            },
+            {
+              "title": "P is symmetric and P² = P",
+              "startSeconds": 2340
+            },
+            {
+              "title": "Application: least squares fit by a line",
+              "startSeconds": 2520
+            },
+            {
+              "title": "Three points (1, 1), (2, 2), (3, 2)",
+              "startSeconds": 2580
+            },
+            {
+              "title": "The equations C + Dt = b",
+              "startSeconds": 2700
+            },
+            {
+              "title": "The system Ax = b with no solution",
+              "startSeconds": 2760
+            }
+          ],
+          "summary": "Projecting b onto the line through a gives the closest point p = x a, and the error e = b − p is perpendicular to a: aᵀ(b − xa) = 0, so x = aᵀb / aᵀa and p = a(aᵀb / aᵀa). The projection matrix P = aaᵀ / aᵀa has rank one (its column space is the line through a), is symmetric, and satisfies P² = P because projecting twice changes nothing. We want projections because Ax = b may have no solution: instead we solve Ax̂ = p, where p is the projection of b onto the column space. For a subspace with basis a₁, …, aₙ (the columns of A), p = Ax̂ and the error is perpendicular to every column: Aᵀ(b − Ax̂) = 0. So e is in N(Aᵀ), which is perpendicular to C(A), and AᵀAx̂ = Aᵀb. Then x̂ = (AᵀA)⁻¹Aᵀb, p = A(AᵀA)⁻¹Aᵀb and P = A(AᵀA)⁻¹Aᵀ. (AᵀA)⁻¹ can't be split into A⁻¹(Aᵀ)⁻¹ unless A is square and invertible, in which case P = I. Again Pᵀ = P and P² = P. The main application is least squares: fitting the points (1, 1), (2, 2), (3, 2) by a line b = C + Dt gives three equations in two unknowns with no solution, so we solve AᵀAx̂ = Aᵀb instead.",
+          "quiz": [
+            {
+              "question": "What is the projection of b = (1, 1, 1) onto the line through a = (1, 2, 2)?",
+              "choices": [
+                "(5/9)(1, 2, 2)",
+                "(1/3)(1, 2, 2)",
+                "(5/3)(1, 2, 2)"
+              ],
+              "correctIndex": 0,
+              "explanation": "x = aᵀb / aᵀa = (1 + 2 + 2)/(1 + 4 + 4) = 5/9, so p = (5/9)(1, 2, 2)."
+            },
+            {
+              "question": "Why can't P = A(AᵀA)⁻¹Aᵀ be simplified to A A⁻¹ (Aᵀ)⁻¹ Aᵀ = I in general?",
+              "choices": [
+                "Because AᵀA is never invertible",
+                "Because matrix multiplication isn't associative",
+                "Because A is usually rectangular and has no inverse"
+              ],
+              "correctIndex": 2,
+              "explanation": "(AB)⁻¹ = B⁻¹A⁻¹ needs each factor to be invertible. A rectangular A has no inverse. Only when A is square and invertible is P = I (projecting onto all of Rⁿ)."
+            }
+          ],
+          "exercise": {
+            "prompt": "(a) For a = (1, 2, 2), find the projection matrix P = aaᵀ / aᵀa and check P² = P. (b) For the points (1, 1), (2, 2), (3, 2), write the system Ax = b for the line b = C + Dt, then compute AᵀA and Aᵀb and solve AᵀAx̂ = Aᵀb.",
+            "hint": "(a) P = (1/9)[1 2 2; 2 4 4; 2 4 4]; rank 1, symmetric, and P² = a(aᵀa)aᵀ / (aᵀa)² = P. (b) A = [1 1; 1 2; 1 3], b = (1, 2, 2). AᵀA = [3 6; 6 14], Aᵀb = (5, 11). Solving: C = 2/3, D = 1/2 (the best line is b = 2/3 + t/2, worked out in lecture 16)."
+          },
+          "content": "## Projecting onto a line\n\nStart in two dimensions: a line through a vector a, and a point b not on it. Which point p on the line is **closest** to b? Drop a perpendicular. Orthogonality is the key: the error\n\n```text\ne = b − p\n```\n\nis **perpendicular to a**. Trigonometry would bring in angles, sines and cosines and lousy formulas; linear algebra does better.\n\np is on the line, so p is some multiple of a: **p = x a**. We want the number x. The perpendicularity says\n\n```text\naᵀ(b − x a) = 0    ⟹    x aᵀa = aᵀb    ⟹    x = aᵀb / aᵀa\n```\n\nand the projection is\n\n```text\np = a x = a (aᵀb / aᵀa)\n```\n\n**Sanity checks.** Double b and p doubles. Double a (or use −a) and p doesn't change: the line is the same, and the factor 2 above and the factor 4 below... more precisely, a factor 2 in each of a and aᵀ upstairs cancels the 4 in aᵀa downstairs.\n\n## The projection matrix\n\nProjection is a linear map: p = P b for a **projection matrix** P. Put the parentheses differently:\n\n```text\nP = a aᵀ / aᵀa\n```\n\naᵀa is a number (the length squared), but **aaᵀ is a column times a row: a full n by n matrix**. So P doesn't simplify to 1.\n\n**Properties of P:**\n\n- **Column space:** whatever b is, Pb lands on the line through a. So C(P) is the line through a, and **rank P = 1** (a column times a row).\n- **Symmetric:** Pᵀ = P, since (aaᵀ)ᵀ = aaᵀ.\n- **P² = P:** project b once and you land on the line; project again and you stay put. Projecting twice gives the same as projecting once.\n\nSymmetric with P² = P: those are the marks of a projection matrix. So for projection onto a line there are three formulas to remember: x, p = xa, and P.\n\n## Why project?\n\nThe chapter's problem: Ax = b may have **no solution**: too many equations, more than unknowns. Ax is always in the column space of A, and b probably isn't. So change b to the **closest vector in the column space**, the projection p, and solve\n\n```text\nA x̂ = p\n```\n\ninstead. The hat says this isn't the x that doesn't exist; it's the best possible x̂.\n\n## Projecting onto a plane (or any subspace)\n\nNow in three dimensions: project b onto a plane. Describe the plane by a basis a₁, a₂ (independent, not necessarily perpendicular). Then the plane is the **column space of A = [a₁ a₂]**. Everything works for n columns as well as two.\n\nIf b is in the column space, p = b. Usually it isn't, and the error e = b − p is **perpendicular to the plane**.\n\np is a combination of the columns: p = x̂₁a₁ + x̂₂a₂ = **Ax̂**. Find x̂ so that e = b − Ax̂ is perpendicular to the plane, that is, to a₁ **and** to a₂ (and so to every combination):\n\n```text\na₁ᵀ(b − Ax̂) = 0\na₂ᵀ(b − Ax̂) = 0\n```\n\nAs a matrix equation (rows a₁ᵀ, a₂ᵀ make Aᵀ):\n\n```text\nAᵀ(b − Ax̂) = 0\n```\n\nWith one column this is aᵀe = 0, the line case.\n\n**Which subspace is e in?** Aᵀe = 0 says **e is in N(Aᵀ)**, the left nullspace. And N(Aᵀ) is perpendicular to C(A) (last lecture). So the equation says exactly what we wanted: e is perpendicular to the column space.\n\nRewrite it:\n\n```text\nAᵀA x̂ = Aᵀb\n```\n\nIn 1-D, aᵀa was a number and we divided. Now AᵀA is an n by n matrix and we invert.\n\n## The three formulas\n\n```text\nx̂ = (AᵀA)⁻¹ Aᵀ b\np = A x̂ = A (AᵀA)⁻¹ Aᵀ b\nP = A (AᵀA)⁻¹ Aᵀ\n```\n\nCompare 1-D: aaᵀ / aᵀa. We can't divide by a matrix, so we put the inverse in the middle.\n\n**A tempting mistake:** (AᵀA)⁻¹ = A⁻¹(Aᵀ)⁻¹ would give P = AA⁻¹(Aᵀ)⁻¹Aᵀ = I. Not allowed: A is rectangular (many rows, a few columns) and has no inverse. AᵀA is square and invertible, but it can't be pulled apart.\n\n**If A is square and invertible**, the formula does split, and P = I. That's right: the column space is all of Rⁿ, b is already in it, and projecting onto the whole space changes nothing.\n\n**Properties again:**\n\n- **Pᵀ = P:** AᵀA is symmetric, so is its inverse, and transposing A(AᵀA)⁻¹Aᵀ gives it back.\n- **P² = P:** in A(AᵀA)⁻¹Aᵀ A(AᵀA)⁻¹Aᵀ, the middle AᵀA cancels its inverse, leaving A(AᵀA)⁻¹Aᵀ.\n\n## Application: least squares fitting by a line\n\nThe most common source of too many equations: fit data points by the best straight line. Take three points (t, b):\n\n```text\n(1, 1),  (2, 2),  (3, 2)\n```\n\n(The lecturer first misspeaks the second point as t = 2, b = 1, then corrects it to b = 2.)\n\nNo line passes through all three. Look for the line **b = C + Dt**. Going through each point would require\n\n```text\nC +  D = 1\nC + 2D = 2\nC + 3D = 2\n```\n\nThat's Ax = b with\n\n```text\nA = [ 1  1 ]     x = [ C ]     b = [ 1 ]\n    [ 1  2 ]         [ D ]         [ 2 ]\n    [ 1  3 ]                       [ 2 ]\n```\n\nThree equations, two unknowns, no solution. The best solution solves the equation that does have a solution: **AᵀAx̂ = Aᵀb**. It gives the best x̂, the projection, and the matrix behind it. The numbers come in the next lecture.\n\n## Key takeaways\n\n- Onto a line: x = aᵀb / aᵀa, p = xa, P = aaᵀ / aᵀa (rank 1).\n- Onto C(A): x̂ = (AᵀA)⁻¹Aᵀb, p = Ax̂, P = A(AᵀA)⁻¹Aᵀ.\n- The error e = b − p is in N(Aᵀ), perpendicular to C(A).\n- Every projection matrix is symmetric with P² = P.\n- Least squares: when Ax = b has no solution, solve AᵀAx̂ = Aᵀb.\n",
+          "contentStatus": "full",
+          "videoId": "Y_Ac6KiQ1t0",
+          "sourceUrl": "https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/resources/lecture-15-projections-onto-subspaces/"
+        },
+        {
+          "id": "lecture-16-projection-matrices-and-least-squares",
+          "title": "Lecture 16: Projection matrices and least squares",
+          "startSeconds": 0,
+          "endSeconds": 2878,
+          "chapters": [
+            {
+              "title": "Recap: P = A(AᵀA)⁻¹Aᵀ",
+              "startSeconds": 0
+            },
+            {
+              "title": "Two extreme cases",
+              "startSeconds": 60
+            },
+            {
+              "title": "b perpendicular to C(A): Pb = 0",
+              "startSeconds": 120
+            },
+            {
+              "title": "b in C(A): Pb = b",
+              "startSeconds": 240
+            },
+            {
+              "title": "b = p + e, and I − P",
+              "startSeconds": 360
+            },
+            {
+              "title": "Back to the best straight line",
+              "startSeconds": 480
+            },
+            {
+              "title": "Three equations C + Dt = b",
+              "startSeconds": 600
+            },
+            {
+              "title": "Minimizing ‖Ax − b‖²",
+              "startSeconds": 720
+            },
+            {
+              "title": "The errors e₁, e₂, e₃ in the picture",
+              "startSeconds": 780
+            },
+            {
+              "title": "Regression and outliers",
+              "startSeconds": 840
+            },
+            {
+              "title": "Two pictures: points and vectors",
+              "startSeconds": 1020
+            },
+            {
+              "title": "The normal equations AᵀAx̂ = Aᵀb",
+              "startSeconds": 1200
+            },
+            {
+              "title": "AᵀA = [3 6; 6 14], Aᵀb = (5, 11)",
+              "startSeconds": 1260
+            },
+            {
+              "title": "The same equations from calculus",
+              "startSeconds": 1440
+            },
+            {
+              "title": "Solving: D = 1/2, C = 2/3",
+              "startSeconds": 1560
+            },
+            {
+              "title": "p = (7/6, 5/3, 13/6)",
+              "startSeconds": 1680
+            },
+            {
+              "title": "e = (−1/6, 1/3, −1/6)",
+              "startSeconds": 1740
+            },
+            {
+              "title": "p ⟂ e, and e ⟂ the whole column space",
+              "startSeconds": 1860
+            },
+            {
+              "title": "Why AᵀA is invertible when A has independent columns",
+              "startSeconds": 2160
+            },
+            {
+              "title": "Proof: xᵀAᵀAx = ‖Ax‖²",
+              "startSeconds": 2400
+            },
+            {
+              "title": "Orthonormal columns: AᵀA = I",
+              "startSeconds": 2640
+            },
+            {
+              "title": "Example: (cos θ, sin θ) and (−sin θ, cos θ)",
+              "startSeconds": 2820
+            }
+          ],
+          "summary": "P = A(AᵀA)⁻¹Aᵀ projects b onto the column space. If b is perpendicular to C(A), it is in N(Aᵀ) and Pb = 0; if b is in C(A), b = Ax and Pb = A(AᵀA)⁻¹AᵀAx = Ax = b. In general b = p + e with p = Pb in C(A) and e = (I − P)b in N(Aᵀ); I − P is the projection onto the perpendicular space. Least squares fits the points (1, 1), (2, 2), (3, 2) by the line b = C + Dt, minimizing ‖Ax − b‖² = e₁² + e₂² + e₃², the sum of squared vertical errors (linear regression; outliers count heavily because of the squares). The normal equations AᵀAx̂ = Aᵀb are 3C + 6D = 5, 6C + 14D = 11, and calculus (set the partial derivatives to zero) gives the same equations. The solution is D = 1/2, C = 2/3, so the best line is 2/3 + t/2. Then p = (7/6, 5/3, 13/6) and e = b − p = (−1/6, 1/3, −1/6); p and e are perpendicular, and e is perpendicular to every vector in the column space, such as (1, 1, 1) and (1, 2, 3). If A has independent columns, AᵀA is invertible: AᵀAx = 0 gives xᵀAᵀAx = ‖Ax‖² = 0, so Ax = 0, so x = 0. Columns that are perpendicular unit vectors (orthonormal) are the best case: then AᵀA = I.",
+          "quiz": [
+            {
+              "question": "If b is perpendicular to the column space of A, what is Pb?",
+              "choices": [
+                "Aᵀb",
+                "b",
+                "The zero vector"
+              ],
+              "correctIndex": 2,
+              "explanation": "b perpendicular to C(A) means b is in N(Aᵀ), so Aᵀb = 0 and Pb = A(AᵀA)⁻¹Aᵀb = 0."
+            },
+            {
+              "question": "For the best line through (1, 1), (2, 2), (3, 2), the error vector is e = (−1/6, 1/3, −1/6). Which vector must e be perpendicular to?",
+              "choices": [
+                "Every vector in the column space, such as (1, 1, 1) and (1, 2, 3)",
+                "The error vector of every other line",
+                "b = (1, 2, 2)"
+              ],
+              "correctIndex": 0,
+              "explanation": "e is in N(Aᵀ), perpendicular to C(A). Check: −1/6 + 2/6 − 1/6 = 0 and −1/6 + 4/6 − 3/6 = 0."
+            }
+          ],
+          "exercise": {
+            "prompt": "Fit the points (0, 6), (1, 0), (2, 0) by the best line b = C + Dt. (a) Write A and b. (b) Solve AᵀAx̂ = Aᵀb. (c) Find p and e, and check that e is perpendicular to both columns of A. (d) What is the minimum of ‖e‖²?",
+            "hint": "(a) A = [1 0; 1 1; 1 2], b = (6, 0, 0). (b) AᵀA = [3 3; 3 5], Aᵀb = (6, 0): C = 5, D = −3, line 5 − 3t. (c) p = (5, 2, −1), e = (1, −2, 1); 1 − 2 + 1 = 0 and 0 − 2 + 2 = 0. (d) ‖e‖² = 6."
+          },
+          "content": "## Recap: what the projection matrix does\n\n```text\nP = A (AᵀA)⁻¹ Aᵀ\n```\n\nPb is the nearest point to b in the column space. Two extreme cases show how the formula works.\n\n**b perpendicular to the column space.** The nearest point is 0, so Pb should be 0. Vectors perpendicular to C(A) are exactly the vectors in **N(Aᵀ)**. Then Aᵀb = 0 at the right end of the formula, and Pb = 0.\n\n**b in the column space.** Then b = Ax for some x (that's what being in the column space means; it will be on the quiz). And\n\n```text\nPb = A (AᵀA)⁻¹ AᵀA x = A x = b\n```\n\nThe AᵀA cancels its inverse.\n\n**In general** b has a piece in each: b = p + e, with p = Pb in the column space and e in N(Aᵀ). The projection keeps p and kills e. The error piece is a projection too:\n\n```text\ne = (I − P) b\n```\n\nI − P projects onto the perpendicular space N(Aᵀ). If P is symmetric, so is I − P; if P² = P, then (I − P)² = I − 2P + P² = I − P.\n\n## The best straight line\n\nBack to the points (t, b) = (1, 1), (2, 2), (3, 2). No line b = C + Dt goes through all three:\n\n```text\nC +  D = 1\nC + 2D = 2\nC + 3D = 2\n```\n\nA = [1 1; 1 2; 1 3] has independent columns (a basis for its column space), but b = (1, 2, 2) isn't in that column space. (At one point the lecture says the right side is \"one, two, three\"; the data are 1, 2, 2. *Verify.*)\n\n**What does \"best\" mean?** Make the error Ax − b small, measured by its **length squared**:\n\n```text\n‖Ax − b‖² = e₁² + e₂² + e₃²\n```\n\nThat's **least squares**. In the picture of the points and the line, eᵢ is the **vertical distance** from the data point bᵢ to the line. Statisticians call this **linear regression**.\n\n**A caution:** squaring makes a big error count enormously. One wild point (an **outlier**, maybe a mistake) can turn the whole fit topsy-turvy. Least squares is the most used method, but it overcompensates for outliers, and statisticians want to identify them.\n\n## Two pictures\n\n1. **Points and a line** in the t, b plane: data b₁, b₂, b₃, points p₁, p₂, p₃ on the line, vertical errors e₁, e₂, e₃.\n2. **Vectors in R³**: b = (1, 2, 2), the column space of A (a plane spanned by (1, 1, 1) and (1, 2, 3)), and p = (p₁, p₂, p₃), the nearest point in that plane.\n\nIf the data were p₁, p₂, p₃, the three equations **could** be solved: a line goes through them. So p is in the column space: it's the closest combination of the columns. The combination itself is C, D.\n\n## Solving the normal equations\n\nThe equation, perhaps the most important in statistics and estimation (whenever you fit things with a few parameters):\n\n```text\nAᵀA x̂ = Aᵀb\n```\n\n```text\nAᵀA = [ 3   6 ]      Aᵀb = [  5 ]\n      [ 6  14 ]            [ 11 ]\n```\n\n(1 + 1 + 1 = 3, 1 + 2 + 3 = 6, 1 + 4 + 9 = 14; 1 + 2 + 2 = 5, 1 + 4 + 6 = 11.) AᵀA is symmetric and invertible (and, as we'll see near the end of the course, positive definite). These are the **normal equations**:\n\n```text\n3C +  6D =  5\n6C + 14D = 11\n```\n\n**From calculus:** minimize\n\n```text\n(C + D − 1)² + (C + 2D − 2)² + (C + 3D − 2)²\n```\n\nSet ∂/∂C = 0 and ∂/∂D = 0. The derivative of a square is linear, and the two equations are exactly the normal equations.\n\n**Elimination:** subtract 2 × equation 1 from equation 2: 2D = 1, so **D = 1/2**. Back substitution: 3C + 3 = 5, so **C = 2/3**.\n\n**The best line: b = 2/3 + (1/2) t.**\n\n## The projection and the error\n\nOn the line:\n\n```text\np₁ = 2/3 + 1/2 = 7/6\np₂ = 2/3 + 1   = 5/3\np₃ = 2/3 + 3/2 = 13/6\n```\n\nWith e = b − p (so that p + e = b):\n\n```text\nb = (1, 2, 2) = p + e = (7/6, 5/3, 13/6) + (−1/6, 1/3, −1/6)\n```\n\nTwo errors of 1/6 one way and 1/3 the other. (The lecture first writes the signs counting the other way, then fixes them so that p + e = b.)\n\n**p and e are perpendicular:**\n\n```text\np · e = −7/36 + 20/36 − 13/36 = 0\n```\n\nAnd more: e is perpendicular to the **whole** column space, for example to (1, 1, 1): −1/6 + 2/6 − 1/6 = 0, and to (1, 2, 3): (−1 + 4 − 3)/6 = 0.\n\nThe two pictures are the same: C and D, which determine the line in picture 1, are the combination of the two columns that gives p in picture 2.\n\n## Why AᵀA is invertible\n\n**Claim: if A has independent columns, AᵀA is invertible.** Everything depends on this.\n\n**Proof.** Suppose AᵀAx = 0. We want to show x = 0 (a square matrix is invertible when its nullspace is only the zero vector). Take the dot product with x (the idea):\n\n```text\nxᵀAᵀAx = 0,   that is,   (Ax)ᵀ(Ax) = ‖Ax‖² = 0\n```\n\nA vector of length zero is zero: **Ax = 0**. Now use the hypothesis: A has independent columns, so its nullspace contains only 0, and **x = 0**. ∎\n\n## Coming next: orthonormal columns\n\nColumns are certainly independent if they are **perpendicular unit vectors** (unit length rules out a zero column), like (1, 0, 0), (0, 1, 0), (0, 0, 1). For such a matrix, **AᵀA = I**. Perpendicular unit vectors are called **orthonormal**: the best columns you could ask for. The favourite pair:\n\n```text\n(cos θ, sin θ)   and   (−sin θ, cos θ)\n```\n\nboth unit vectors, at 90°. Next time: why orthonormal vectors are great, and how to make a basis orthonormal.\n\n## Key takeaways\n\n- Pb = b for b in C(A); Pb = 0 for b in N(Aᵀ); I − P projects onto N(Aᵀ).\n- Least squares minimizes ‖Ax − b‖² (vertical errors squared); the normal equations AᵀAx̂ = Aᵀb come from linear algebra or from calculus.\n- For (1, 1), (2, 2), (3, 2): best line 2/3 + t/2, p = (7/6, 5/3, 13/6), e = (−1/6, 1/3, −1/6), with e ⟂ C(A).\n- Independent columns ⟹ AᵀA invertible (via ‖Ax‖² = 0 ⟹ Ax = 0 ⟹ x = 0).\n",
+          "contentStatus": "full",
+          "videoId": "osh80YCg_GM",
+          "sourceUrl": "https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/resources/lecture-16-projection-matrices-and-least-squares/"
+        },
+        {
+          "id": "lecture-17-orthogonal-matrices-and-gram-schmidt",
+          "title": "Lecture 17: Orthogonal matrices and Gram–Schmidt",
+          "startSeconds": 0,
+          "endSeconds": 2939,
+          "chapters": [
+            {
+              "title": "Orthonormal vectors q₁, …, qₙ",
+              "startSeconds": 0
+            },
+            {
+              "title": "Why orthonormal bases are good",
+              "startSeconds": 120
+            },
+            {
+              "title": "QᵀQ = I",
+              "startSeconds": 180
+            },
+            {
+              "title": "A new class of matrices",
+              "startSeconds": 300
+            },
+            {
+              "title": "Square Q: an orthogonal matrix, Qᵀ = Q⁻¹",
+              "startSeconds": 360
+            },
+            {
+              "title": "Example: a permutation matrix",
+              "startSeconds": 480
+            },
+            {
+              "title": "Example: rotation by θ",
+              "startSeconds": 540
+            },
+            {
+              "title": "Example: [1 1; 1 −1]/√2",
+              "startSeconds": 600
+            },
+            {
+              "title": "Hadamard matrices of 1s and −1s",
+              "startSeconds": 660
+            },
+            {
+              "title": "A rectangular example with no square roots",
+              "startSeconds": 840
+            },
+            {
+              "title": "Projection onto C(Q): P = QQᵀ",
+              "startSeconds": 1020
+            },
+            {
+              "title": "Square Q: P = I",
+              "startSeconds": 1200
+            },
+            {
+              "title": "(QQᵀ)² = QQᵀ",
+              "startSeconds": 1260
+            },
+            {
+              "title": "Normal equations become x̂ = Qᵀb",
+              "startSeconds": 1380
+            },
+            {
+              "title": "Gram–Schmidt: from independent to orthonormal",
+              "startSeconds": 1500
+            },
+            {
+              "title": "Two vectors a, b",
+              "startSeconds": 1560
+            },
+            {
+              "title": "B = b − (Aᵀb/AᵀA) A",
+              "startSeconds": 1740
+            },
+            {
+              "title": "Check: AᵀB = 0",
+              "startSeconds": 1980
+            },
+            {
+              "title": "A third vector: C",
+              "startSeconds": 2040
+            },
+            {
+              "title": "Example: a = (1, 1, 1), b = (1, 0, 2)",
+              "startSeconds": 2280
+            },
+            {
+              "title": "Q and the same column space",
+              "startSeconds": 2460
+            },
+            {
+              "title": "A = QR",
+              "startSeconds": 2640
+            },
+            {
+              "title": "Why R is upper triangular",
+              "startSeconds": 2820
+            }
+          ],
+          "summary": "Orthonormal vectors q₁, …, qₙ satisfy qᵢᵀqⱼ = 0 for i ≠ j and qᵢᵀqᵢ = 1. Put them in the columns of Q: then QᵀQ = I (Q can be rectangular). A square Q with orthonormal columns is called an orthogonal matrix, and then Qᵀ = Q⁻¹. Examples: permutation matrices, the rotation [cos θ −sin θ; sin θ cos θ], [1 1; 1 −1]/√2, the 4 by 4 Hadamard matrix of ±1s divided by 2, and (1, 2, 2)/3, (−2, −1, 2)/3 as a rectangular example. Orthonormal columns make projection simple: P = Q(QᵀQ)⁻¹Qᵀ = QQᵀ (which is I if Q is square), and the normal equations become x̂ = Qᵀb: each component is x̂ᵢ = qᵢᵀb. Gram–Schmidt turns independent vectors a, b, c into orthonormal ones: keep A = a; subtract from b its projection on A, B = b − (Aᵀb / AᵀA)A; subtract from c its projections on A and B, C = c − (Aᵀc / AᵀA)A − (Bᵀc / BᵀB)B; then divide each by its length. For a = (1, 1, 1), b = (1, 0, 2): B = b − (3/3)a = (0, −1, 1), so q₁ = (1, 1, 1)/√3, q₂ = (0, −1, 1)/√2, with the same column space. In matrix language Gram–Schmidt is A = QR, with R upper triangular because each later q is perpendicular to the earlier a's.",
+          "quiz": [
+            {
+              "question": "Q has orthonormal columns and is 5 by 3. Which is always true?",
+              "choices": [
+                "QᵀQ = I",
+                "Qᵀ = Q⁻¹",
+                "QQᵀ = I"
+              ],
+              "correctIndex": 0,
+              "explanation": "QᵀQ collects the dot products qᵢᵀqⱼ: 1 on the diagonal, 0 elsewhere. QQᵀ is the 5 by 5 projection onto C(Q), not I, and a rectangular Q has no inverse."
+            },
+            {
+              "question": "Gram–Schmidt on a = (1, 1, 1), b = (1, 0, 2): what is B, the part of b perpendicular to a?",
+              "choices": [
+                "(0, −1, 1)",
+                "(1, −1, 0)",
+                "(1, 0, 2)"
+              ],
+              "correctIndex": 0,
+              "explanation": "Aᵀb = 3 and AᵀA = 3, so B = b − (3/3)a = (1, 0, 2) − (1, 1, 1) = (0, −1, 1). Check: (1, 1, 1)·(0, −1, 1) = 0."
+            }
+          ],
+          "exercise": {
+            "prompt": "(a) Check that Q = (1/3)[1 −2 2; 2 −1 −2; 2 2 1] has orthonormal columns. (b) For a = (1, 1, 1), b = (1, 0, 2), find q₁, q₂ by Gram–Schmidt and the upper triangular R with A = QR. (c) Project b = (1, 2, 3) onto the column space of Q₂ = [q₁ q₂] using x̂ = Q₂ᵀb and p = Q₂x̂.",
+            "hint": "(a) Each column has length² (1 + 4 + 4)/9 = 1; dot products: −2 − 2 + 4 = 0, 2 − 4 + 2 = 0, −4 + 2 + 2 = 0. (b) q₁ = (1, 1, 1)/√3, q₂ = (0, −1, 1)/√2; R = [√3 √3; 0 √2] (entries qᵢᵀaⱼ). (c) x̂ = (6/√3, 1/√2), p = 2(1, 1, 1) + (1/2)(0, −1, 1) = (2, 1.5, 2.5)."
+          },
+          "content": "## Orthonormal vectors\n\nThis lecture finishes the chapter on orthogonality: after orthogonal vectors and orthogonal subspaces come an **orthogonal basis** and an **orthogonal matrix**. The letter **q** signals orthonormal vectors:\n\n```text\nqᵢᵀqⱼ = 0  if i ≠ j     (orthogonal)\nqᵢᵀqᵢ = 1               (normalized: unit length)\n```\n\nA basis headed off at 90° angles makes all the calculations better. Much of numerical linear algebra is built on orthonormal vectors because they never get out of hand: no overflow, no underflow.\n\n## QᵀQ = I\n\nPut the q's into the columns of a matrix Q. Then Qᵀ has q₁ᵀ, …, qₙᵀ as rows, and\n\n```text\nQᵀQ = I\n```\n\nRow i times column j is qᵢᵀqⱼ: 1 on the diagonal, 0 elsewhere. Q need not be square: it might have two columns with many components each.\n\nSo there's a new class of important matrices, after triangular, diagonal, permutation, echelon and projection matrices: **matrices with orthonormal columns**. \"Orthonormal matrix\" would be the perfect name, but the convention is: **only when Q is square** is it called an **orthogonal matrix**. Then QᵀQ = I says\n\n```text\nQᵀ = Q⁻¹\n```\n\n## Examples\n\n**A permutation:**\n\n```text\nQ = [ 0  0  1 ]\n    [ 1  0  0 ]\n    [ 0  1  0 ]\n```\n\nUnit columns, perpendicular; Qᵀ is another permutation and QᵀQ = I. (Too easy.)\n\n**Rotation:**\n\n```text\nQ = [ cos θ  −sin θ ]\n    [ sin θ   cos θ ]\n```\n\nUnit columns with dot product −cos θ sin θ + sin θ cos θ = 0.\n\n**[1 1; 1 −1]** has orthogonal columns but length √2, so divide: Q = (1/√2)[1 1; 1 −1]. (Close to the rotation at θ = π/4, up to a sign.)\n\n**Repeat the pattern** for a 4 by 4:\n\n```text\nQ = (1/2) [ 1   1   1   1 ]\n          [ 1  −1   1  −1 ]\n          [ 1   1  −1  −1 ]\n          [ 1  −1  −1   1 ]\n```\n\nThese are **Hadamard matrices** (orthogonal, entries ±1, before scaling). They're known for sizes 2, 4, 16, 64, …; which sizes allow one is not fully known (not 5 by 5). (The transcript spells the name \"Adhemar\"; the usual name is Hadamard.)\n\n**Rectangular, without square roots:**\n\n```text\nQ = (1/3) [ 1  −2 ]\n          [ 2  −1 ]\n          [ 2   2 ]\n```\n\nEach column has length √(1 + 4 + 4)/3 = 1; the dot product is −2 − 2 + 4 = 0. That's an orthonormal basis for the plane it spans. A third column such as (2, −2, 1)/3 completes an orthogonal matrix. (The signs the lecture chose on the board aren't fully audible; this choice works. *Verify.*)\n\n**Orthonormal vectors are independent**: at 90° to each other, no combination gives zero.\n\nIn Gram–Schmidt the punishing part is the **square roots**: unit vectors mean dividing by lengths.\n\n## What Q makes easy: projection\n\nProject onto the column space of Q. The four-matrix formula becomes\n\n```text\nP = Q (QᵀQ)⁻¹ Qᵀ = Q Qᵀ\n```\n\nNo inversion. If Q is square, its column space is everything and **QQᵀ = I**. If not, QQᵀ is a genuine projection: symmetric, and\n\n```text\n(QQᵀ)(QQᵀ) = Q (QᵀQ) Qᵀ = QQᵀ\n```\n\n**The normal equations** AᵀAx̂ = Aᵀb become QᵀQx̂ = Qᵀb, and QᵀQ = I:\n\n```text\nx̂ = Qᵀb,    x̂ᵢ = qᵢᵀb\n```\n\nNo messy inner products, no system to solve. The i-th component is the projection on the i-th basis vector, a dot product: one of the most important formulas in major parts of mathematics.\n\n## Gram–Schmidt\n\nNow start with **independent** vectors that aren't orthonormal, and make them so. The goal isn't triangular (as in elimination) but orthogonal.\n\n**Two vectors a, b.** First make orthogonal vectors A, B; then normalize: q₁ = A/‖A‖, q₂ = B/‖B‖ (dividing by the length was, Strang jokes, Schmidt's contribution).\n\n- **A = a.** The first direction is fine.\n- **B:** take b and remove its projection onto A. What's left is the error vector e from the first projection lecture, perpendicular to A:\n\n```text\nB = b − (Aᵀb / AᵀA) A\n```\n\n**Check:** AᵀB = Aᵀb − (Aᵀb / AᵀA) AᵀA = 0. B isn't zero because a and b are independent.\n\n**A third vector c:** subtract its components in **both** earlier directions:\n\n```text\nC = c − (Aᵀc / AᵀA) A − (Bᵀc / BᵀB) B\n```\n\nC is perpendicular to A and to B; then q₃ = C/‖C‖.\n\n## Example\n\n```text\na = (1, 1, 1),   b = (1, 0, 2)\n```\n\n(Deliberately not orthogonal, or Gram–Schmidt would have nothing to do.) A = a. Aᵀb = 3 and AᵀA = 3:\n\n```text\nB = (1, 0, 2) − (3/3)(1, 1, 1) = (0, −1, 1)\n```\n\nCheck: (1, 1, 1)·(0, −1, 1) = 0. Normalize:\n\n```text\nQ = [ 1/√3    0   ]\n    [ 1/√3  −1/√2 ]\n    [ 1/√3   1/√2 ]\n```\n\n**Column spaces.** B is a combination of b and a, so C(Q) = C(A): the same plane, with a better basis. Projections and all other calculations are now a cinch.\n\n## A = QR\n\nElimination in matrix language was A = LU. Gram–Schmidt in matrix language is\n\n```text\nA = QR\n```\n\nwith the same column space and **R upper triangular**. For two columns:\n\n```text\n[ a₁  a₂ ] = [ q₁  q₂ ] [ q₁ᵀa₁  q₁ᵀa₂ ]\n                        [   0    q₂ᵀa₂ ]\n```\n\nThe entry below the diagonal would be q₂ᵀa₁, and it's **zero**: Gram–Schmidt built each later q perpendicular to all the earlier vectors. In the example, R = [√3 √3; 0 √2] (entries qᵢᵀaⱼ worked here, not on the board).\n\nIndependent columns in A ⟹ orthonormal columns in Q, connected by a triangular R.\n\n## Key takeaways\n\n- QᵀQ = I for orthonormal columns; for square Q (an orthogonal matrix), Qᵀ = Q⁻¹.\n- Projection onto C(Q): P = QQᵀ; least squares: x̂ = Qᵀb.\n- Gram–Schmidt: subtract projections onto the earlier directions, then divide by lengths.\n- A = QR with R upper triangular.\n",
+          "contentStatus": "full",
+          "videoId": "0MtwqhIwdrI",
+          "sourceUrl": "https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/resources/lecture-17-orthogonal-matrices-and-gram-schmidt/"
+        }
+      ]
+    },
+    {
+      "id": "part-b-determinants",
+      "title": "Part B: Determinants: properties, formulas, cofactors, Cramer's rule and volume",
+      "lessons": [
+        {
+          "id": "lecture-18-properties-of-determinants",
+          "title": "Lecture 18: Properties of determinants",
+          "startSeconds": 0,
+          "endSeconds": 2929,
+          "chapters": [
+            {
+              "title": "Square matrices: determinants, then eigenvalues",
+              "startSeconds": 0
+            },
+            {
+              "title": "det A ≠ 0 exactly when A is invertible",
+              "startSeconds": 60
+            },
+            {
+              "title": "Property 1: det I = 1",
+              "startSeconds": 120
+            },
+            {
+              "title": "Property 2: a row exchange reverses the sign",
+              "startSeconds": 180
+            },
+            {
+              "title": "Permutations: det P = ±1",
+              "startSeconds": 240
+            },
+            {
+              "title": "The 2 by 2 case and ad − bc",
+              "startSeconds": 300
+            },
+            {
+              "title": "Property 3a: factor t out of one row",
+              "startSeconds": 420
+            },
+            {
+              "title": "Property 3b: linear in each row separately",
+              "startSeconds": 480
+            },
+            {
+              "title": "det(A + B) is not det A + det B",
+              "startSeconds": 540
+            },
+            {
+              "title": "Property 4: two equal rows give det = 0",
+              "startSeconds": 660
+            },
+            {
+              "title": "Property 5: elimination doesn't change det",
+              "startSeconds": 840
+            },
+            {
+              "title": "Proof for 2 by 2 using 3b, 3a and 4",
+              "startSeconds": 960
+            },
+            {
+              "title": "Property 6: a row of zeros gives det = 0",
+              "startSeconds": 1140
+            },
+            {
+              "title": "Property 7: triangular det = product of the diagonal",
+              "startSeconds": 1320
+            },
+            {
+              "title": "How software computes det: multiply the pivots",
+              "startSeconds": 1440
+            },
+            {
+              "title": "Proof: clear the upper part, factor out the d's",
+              "startSeconds": 1500
+            },
+            {
+              "title": "Property 8: det A = 0 exactly when A is singular",
+              "startSeconds": 1680
+            },
+            {
+              "title": "Checking ad − bc from the pivots",
+              "startSeconds": 1860
+            },
+            {
+              "title": "Property 9: det AB = (det A)(det B)",
+              "startSeconds": 1980
+            },
+            {
+              "title": "det A⁻¹ = 1/det A",
+              "startSeconds": 2100
+            },
+            {
+              "title": "det A² and det 2A = 2ⁿ det A",
+              "startSeconds": 2280
+            },
+            {
+              "title": "Property 10: det Aᵀ = det A",
+              "startSeconds": 2460
+            },
+            {
+              "title": "Columns behave like rows",
+              "startSeconds": 2520
+            },
+            {
+              "title": "Proof of 10 through A = LU",
+              "startSeconds": 2640
+            },
+            {
+              "title": "Even and odd permutations",
+              "startSeconds": 2820
+            }
+          ],
+          "summary": "The determinant is a number for every square matrix, written det A or |A|, and A is invertible exactly when det A ≠ 0. It is defined by three properties: (1) det I = 1; (2) exchanging two rows reverses the sign, so a permutation matrix has determinant +1 or −1; (3) the determinant is linear in each row separately: (3a) multiplying a row by t multiplies det by t, and (3b) a sum in one row splits into a sum of determinants (det(A + B) is not det A + det B). From these follow: (4) two equal rows give det 0; (5) subtracting a multiple of one row from another doesn't change det; (6) a row of zeros gives det 0; (7) a triangular matrix has det = d₁d₂⋯dₙ, the product of the diagonal entries, so det A = ± the product of the pivots, which is how software computes it; (8) det A = 0 exactly when A is singular; (9) det AB = (det A)(det B), so det A⁻¹ = 1/det A, det A² = (det A)², and det 2A = 2ⁿ det A; (10) det Aᵀ = det A, so every row property holds for columns too. The 2 by 2 formula ad − bc comes out of the pivots a and d − (c/a)b.",
+          "quiz": [
+            {
+              "question": "A is 3 by 3 with det A = 5. What is det(2A)?",
+              "choices": [
+                "10",
+                "40",
+                "25"
+              ],
+              "correctIndex": 1,
+              "explanation": "A factor 2 comes out of each of the 3 rows (property 3a): det(2A) = 2³ det A = 8 × 5 = 40."
+            },
+            {
+              "question": "Why does subtracting 4 × row 1 from row 3 leave the determinant unchanged?",
+              "choices": [
+                "Because it is the same as a row exchange",
+                "Because the determinant is linear in row 3: the change splits off as −4 times a determinant with two equal rows, which is 0",
+                "Because det(A + B) = det A + det B"
+              ],
+              "correctIndex": 1,
+              "explanation": "By 3b and 3a, det(new) = det A − 4·det(matrix with row 1 copied into row 3), and that last matrix has two equal rows, so its determinant is 0 (property 4)."
+            }
+          ],
+          "exercise": {
+            "prompt": "(a) Find det A for A = [2 4 2; 1 3 1; 3 5 5] by elimination (product of pivots). (b) Use the properties to find det A⁻¹, det Aᵀ, det(A²) and det(−A). (c) Show from properties 1–3 that a 2 by 2 matrix [a b; ta tb] has determinant 0.",
+            "hint": "(a) Row 2 − ½ row 1 = (0, 1, 0); row 3 − 3/2 row 1 = (0, −1, 2); then row 3 + row 2 = (0, 0, 2). Pivots 2, 1, 2: det A = 4. (b) 1/4, 4, 16, (−1)³ · 4 = −4. (c) Factor t out of row 2 (3a): t·det[a b; a b], and two equal rows give 0 (property 4, from property 2)."
+          },
+          "content": "## A new chapter: determinants\n\nSo far much of the course has been about rectangular matrices. Now we concentrate on **square** matrices, and two big topics: the **determinant** and, the big reason we need it, the **eigenvalues**.\n\nEvery square matrix has a number, its determinant, written **det A** or **|A|**. One number can't tell you the whole matrix, but it packs in as much as one number can. The fact you've seen before:\n\n```text\nA is invertible  ⟺  det A ≠ 0        A is singular  ⟺  det A = 0\n```\n\nRather than give a big formula in one gulp, start with **three properties** that define the determinant. Everything else follows from them.\n\n## The three defining properties\n\n**1. det I = 1.**\n\n**2. Exchanging two rows reverses the sign of the determinant.**\n\nFrom 1 and 2 we know the determinant of every **permutation matrix**: **det P = +1 or −1**, depending on whether the number of exchanges is even or odd. For 2 by 2: |1 0; 0 1| = 1 and |0 1; 1 0| = −1.\n\nKeep the 2 by 2 formula in view as a check (the properties will produce it):\n\n```text\n| a  b |\n| c  d |  = ad − bc\n```\n\n**3. The determinant is linear in each row separately** (the other rows staying the same).\n\n(3a) Multiply one row by t: the determinant is multiplied by t.\n\n```text\n| ta  tb |       | a  b |\n|  c   d |  = t  | c  d |\n```\n\n(3b) A sum in one row splits:\n\n```text\n| a + a′  b + b′ |   | a  b |   | a′  b′ |\n|   c       d    | = | c  d | + | c   d  |\n```\n\n**Warning: det(A + B) is not det A + det B.** That would change all the rows at once. The linearity is in **one row at a time**. It holds for every row, not just the first: exchange the row to the top (rule 2), use the property, exchange back.\n\n## Consequences\n\n**4. Two equal rows ⟹ det = 0.** Exchange the two equal rows: the matrix is unchanged, so the determinant is unchanged; but rule 2 says the sign reversed. Only 0 equals its own negative. (This matches: two equal rows means rank < n, not invertible.)\n\n**5. Subtracting ℓ × row i from row k leaves det unchanged.** This is the elimination step, so **det A = det U**. For 2 by 2:\n\n```text\n| a       b    |   | a  b |       | a  b |\n| c − ℓa  d − ℓb | = | c  d | − ℓ  | a  b |  = | a  b | − 0\n                                              | c  d |\n```\n\nusing 3b to split, 3a to factor out −ℓ, and 4 for the two equal rows.\n\n**6. A row of zeros ⟹ det = 0.** Use 3a with t = 0: multiplying the zero row by 0 doesn't change the matrix but multiplies the determinant by 0. (The lecture first tries t = 5, then takes a student's better idea, t = 0.) This is the singular case: elimination producing a zero row.\n\n**7. A triangular matrix has det = product of the diagonal:**\n\n```text\n| d₁  *   *  |\n| 0   d₂  *  |  = d₁ d₂ ⋯ dₙ\n| 0   0   d₃ |\n```\n\nThe entries above the diagonal don't matter. **Proof** (all dᵢ ≠ 0): eliminate upward to clear everything above the diagonal (rule 5); factor d₁ out of row 1, d₂ out of row 2, … (rule 3a); what's left is I, with determinant 1 (rule 1). If some dᵢ = 0, elimination gives a zero row and det = 0 (rule 6).\n\nSo this is how MATLAB or any reasonable software computes a determinant, even of size 100: **eliminate to triangular U and multiply the pivots**. With row exchanges along the way, watch the sign:\n\n```text\ndet A = ± (product of the pivots)\n```\n\n**8. det A = 0 exactly when A is singular.** Elimination takes A to U. Singular: a zero row appears, det = 0. Invertible: a full set of nonzero pivots, det = d₁d₂⋯dₙ ≠ 0.\n\n**Check ad − bc.** Elimination on [a b; c d] with multiplier c/a gives pivots a and d − (c/a)b. Their product is ad − bc. (If a = 0, exchange rows first; if that fails too, the matrix is singular.)\n\n## Two more properties\n\n**9. det AB = (det A)(det B).** It comes somewhat out of the blue: the determinant doesn't respect addition, but it does respect multiplication. Consequences:\n\n- **det A⁻¹ = 1/det A**, from A⁻¹A = I: (det A⁻¹)(det A) = det I = 1. Check with A = diag(2, 3): det A = 6 and A⁻¹ = diag(1/2, 1/3) has det 1/6. If det A = 0, both sides are meaningless: A⁻¹ doesn't exist.\n- **det A² = (det A)².**\n- **det 2A = 2ⁿ det A** (not 2 det A): a factor 2 comes out of **every** row. Like volume: double every side of a box in 3D and the volume is multiplied by 8.\n\n**10. det Aᵀ = det A.** Check: |a c; b d| = ad − bc. Now every property about rows holds for **columns**: a zero column gives det 0, exchanging two columns reverses the sign, and so on (transpose, use the row property, transpose back).\n\n**Proof of 10 (almost every case).** Write A = LU, so Aᵀ = UᵀLᵀ. By rule 9, det A = det L det U and det Aᵀ = det Uᵀ det Lᵀ. L and Lᵀ are triangular with 1s on the diagonal, so their determinants are 1. U and Uᵀ are triangular with the same diagonal, so they have the same determinant. (With row exchanges, PA = LU, and det P = det Pᵀ = ±1.)\n\n## A hidden fact: even and odd permutations\n\nRule 2 would be contradictory if the same permutation could be reached by both 7 and 10 exchanges: (−1)⁷ ≠ (−1)¹⁰. It can't: every permutation is either **odd** (7, 21, 23, 101, … exchanges) or **even**. That takes one more algebraic argument, and it means the determinant is well defined by properties 1–3, with properties 4–10 following.\n\n*Verify:* the OCW transcript of this lecture has fragments out of place in several minutes (around 14–16, 20, 24, 32, 38–39 and 46–47 min). The lesson follows the logical order of the properties; the timestamps are approximate there.\n\n## Key takeaways\n\n- Three defining properties: det I = 1; row exchange flips the sign; linear in each row separately.\n- Then: equal rows or a zero row give 0; elimination doesn't change det; triangular det = product of the diagonal.\n- det A = ± product of pivots; det A = 0 ⟺ A singular.\n- det AB = det A det B; det A⁻¹ = 1/det A; det 2A = 2ⁿ det A; det Aᵀ = det A.\n",
+          "contentStatus": "full",
+          "videoId": "srxexLishgY",
+          "sourceUrl": "https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/resources/lecture-18-properties-of-determinants/"
+        },
+        {
+          "id": "lecture-19-determinant-formulas-and-cofactors",
+          "title": "Lecture 19: Determinant formulas and cofactors",
+          "startSeconds": 0,
+          "endSeconds": 3188,
+          "chapters": [
+            {
+              "title": "Goal: a formula for the determinant",
+              "startSeconds": 0
+            },
+            {
+              "title": "2 by 2 from the three properties",
+              "startSeconds": 60
+            },
+            {
+              "title": "Splitting rows: four pieces, two survivors",
+              "startSeconds": 180
+            },
+            {
+              "title": "3 by 3: 27 pieces",
+              "startSeconds": 360
+            },
+            {
+              "title": "Survivors: one entry from each row and column",
+              "startSeconds": 480
+            },
+            {
+              "title": "The six terms of the 3 by 3 determinant",
+              "startSeconds": 600
+            },
+            {
+              "title": "Why the diagonal trick fails for 4 by 4",
+              "startSeconds": 900
+            },
+            {
+              "title": "The big formula: n! terms",
+              "startSeconds": 960
+            },
+            {
+              "title": "Column numbers α, β, …, ω: a permutation",
+              "startSeconds": 1140
+            },
+            {
+              "title": "det I = 1 from the big formula",
+              "startSeconds": 1200
+            },
+            {
+              "title": "A 4 by 4 example with ones and zeros",
+              "startSeconds": 1320
+            },
+            {
+              "title": "Only two nonzero terms: det = 0",
+              "startSeconds": 1500
+            },
+            {
+              "title": "Rows 1 − 2 + 3 − 4 = 0: singular",
+              "startSeconds": 1680
+            },
+            {
+              "title": "Cofactors: from n to n − 1",
+              "startSeconds": 1740
+            },
+            {
+              "title": "The terms that use a₁₁",
+              "startSeconds": 1800
+            },
+            {
+              "title": "a₁₂ and its minus sign",
+              "startSeconds": 2040
+            },
+            {
+              "title": "Cofactor Cᵢⱼ = ± det of the matrix without row i, column j",
+              "startSeconds": 2160
+            },
+            {
+              "title": "Signs: (−1)^(i+j), a checkerboard",
+              "startSeconds": 2220
+            },
+            {
+              "title": "The cofactor formula along a row",
+              "startSeconds": 2400
+            },
+            {
+              "title": "2 by 2: ad + b(−c)",
+              "startSeconds": 2460
+            },
+            {
+              "title": "Three formulas: pivots, big formula, cofactors",
+              "startSeconds": 2520
+            },
+            {
+              "title": "Tridiagonal matrices of ones",
+              "startSeconds": 2640
+            },
+            {
+              "title": "A₁ = 1, A₂ = 0, A₃ = −1",
+              "startSeconds": 2700
+            },
+            {
+              "title": "|Aₙ| = |Aₙ₋₁| − |Aₙ₋₂|",
+              "startSeconds": 2880
+            },
+            {
+              "title": "Period 6",
+              "startSeconds": 3060
+            }
+          ],
+          "summary": "The three properties of determinants lead to formulas. For 2 by 2, split each row by linearity: of four pieces, two have a zero column and vanish, leaving ad − bc. For n by n, splitting every row gives nⁿ pieces, and the survivors take exactly one entry from each row and each column. That gives the big formula: det A = Σ ± a₁α a₂β ⋯ aₙω, summed over the n! permutations (α, β, …, ω) of the column numbers, with + for even and − for odd permutations. For 3 by 3 there are six terms, a₁₁a₂₂a₃₃ − a₁₁a₂₃a₃₂ − a₁₂a₂₁a₃₃ + a₁₂a₂₃a₃₁ + a₁₃a₂₁a₃₂ − a₁₃a₂₂a₃₁. For a 4 by 4 matrix of ones and zeros, only two of the 24 terms were nonzero, +1 and −1, so det = 0, and indeed row 1 − row 2 + row 3 − row 4 = 0. Cofactors connect n by n to n − 1: the cofactor Cᵢⱼ is (−1)^(i+j) times the determinant of the matrix with row i and column j removed (signs in a checkerboard), and det A = aᵢ₁Cᵢ₁ + aᵢ₂Cᵢ₂ + ⋯ + aᵢₙCᵢₙ along any row (or column). There are three formulas: the product of pivots, the big formula, and cofactors in between. For tridiagonal matrices of ones, cofactors give |Aₙ| = |Aₙ₋₁| − |Aₙ₋₂|, and the determinants 1, 0, −1, −1, 0, 1, 1, 0, … repeat with period 6.",
+          "quiz": [
+            {
+              "question": "How many terms are in the big formula for a 5 by 5 determinant?",
+              "choices": [
+                "3125",
+                "25",
+                "120"
+              ],
+              "correctIndex": 2,
+              "explanation": "One term for each permutation of the 5 column numbers: 5! = 120 (half with + and half with −)."
+            },
+            {
+              "question": "What sign goes with the cofactor C₂₃ (the minor for row 2, column 3)?",
+              "choices": [
+                "−, because 2 + 3 is odd",
+                "It depends on the entries",
+                "+, because 2 + 3 is odd"
+              ],
+              "correctIndex": 0,
+              "explanation": "Cᵢⱼ = (−1)^(i+j) Mᵢⱼ. Here i + j = 5 is odd, so the sign is minus."
+            }
+          ],
+          "exercise": {
+            "prompt": "(a) Compute det [1 1 0; 1 1 1; 0 1 1] by the big formula (six terms) and by cofactors along row 1. (b) Using |Aₙ| = |Aₙ₋₁| − |Aₙ₋₂| for the tridiagonal matrices of ones, find |A₈| and |A₁₀₀|. (c) For A = [0 0 1 1; 0 1 1 0; 1 1 0 0; 1 0 0 1], list the nonzero terms of the big formula with their signs.",
+            "hint": "(a) Terms: a₁₁a₂₂a₃₃ = 1, −a₁₁a₂₃a₃₂ = −1, −a₁₂a₂₁a₃₃ = −1, the rest 0: det = −1. Cofactors: 1·(1 − 1) − 1·(1 − 0) + 0 = −1. (b) Sequence 1, 0, −1, −1, 0, 1, then repeats: |A₈| = |A₂| = 0, |A₁₀₀| = |A₄| = −1. (c) Columns (4, 3, 2, 1): two exchanges, +1; columns (3, 2, 1, 4): one exchange, −1. det = 0."
+          },
+          "content": "## Goal: a formula\n\nDeterminants used to be the big thing and linear algebra the little thing; now determinants are one neat part of linear algebra. Today: a formula for det A from its entries (a messy one, which is why it didn't come first), a second formula using **cofactors**, and an application to matrices with three diagonals.\n\n## The 2 by 2 case from the properties\n\nLinearity in row 1 (row 2 fixed): split (a, b) = (a, 0) + (0, b). Then split row 2 in each piece:\n\n```text\n| a b |   | a 0 |   | a 0 |   | 0 b |   | 0 b |\n| c d | = | c 0 | + | 0 d | + | c 0 | + | 0 d |\n```\n\nTwo pieces have a **column of zeros**: singular, determinant 0. The survivors: |a 0; 0 d| = ad (diagonal), and |0 b; c 0| = −bc (one exchange, then factor out b and c). Total **ad − bc**. It's the method that matters.\n\n## 3 by 3: the survivors\n\nSplitting each of three rows into three pieces gives 3 × 3 × 3 = **27** pieces. Most have a zero column. The **survivors take one entry from each row and each column**: like a permutation matrix with numbers in place of the ones. Factor the numbers out (one from each row), and the sign is that of the permutation:\n\n```text\ndet A =  a₁₁a₂₂a₃₃ − a₁₁a₂₃a₃₂\n       − a₁₂a₂₁a₃₃ + a₁₂a₂₃a₃₁\n       + a₁₃a₂₁a₃₂ − a₁₃a₂₂a₃₁\n```\n\nFor example a₁₁a₂₃a₃₂ (columns 1, 3, 2) is one exchange from the identity: minus. a₁₂a₂₃a₃₁ (columns 2, 3, 1) takes two exchanges: plus.\n\nFor 3 by 3 the plus terms run \"down\" one way and the minus terms the other, but **don't trust that for 4 by 4**: the 4 by 4 anti-diagonal (rows 1↔4 and 2↔3, two exchanges) has determinant **+1**.\n\n## The big formula\n\n```text\ndet A = Σ  ± a₁α a₂β a₃γ ⋯ aₙω\n```\n\nsummed over all permutations (α, β, γ, …, ω) of the column numbers (1, 2, …, n). Why **n!** terms? The entry in row 1 can be chosen n ways, then row 2 has n − 1 columns left, row 3 has n − 2, and so on. 2, 6, 24, 120, 720, … terms, half plus and half minus (sign + for an even permutation, − for odd).\n\nFrom this formula you could, in principle, recover all the properties. **det I = 1**: almost every term has a zero factor; only a₁₁a₂₂⋯aₙₙ = 1 survives, with a plus sign. (det AB = det A det B would take a week this way; det Aᵀ = det A is easier.)\n\n## Example: a 4 by 4 with ones and zeros\n\n```text\nA = [ 0  0  1  1 ]\n    [ 0  1  1  0 ]\n    [ 1  1  0  0 ]\n    [ 1  0  0  1 ]\n```\n\n(The board matrix isn't read out in the transcript; this one matches every step described: the two terms below and the row sums. *Verify.*)\n\nOf 24 terms, which avoid every zero? Start in row 1, column 4: then row 4 must use column 1, row 3 column 2, row 2 column 3. Columns **(4, 3, 2, 1)**: two exchanges, **+1**. Start in row 1, column 3: forced to columns **(3, 2, 1, 4)**: one exchange (swap 1 and 3), **−1**. The other 22 terms are 0.\n\n**det A = +1 − 1 = 0.** So A must be singular. Indeed rows 1 + 3 = (1, 1, 1, 1) = rows 2 + 4, so **row 1 − row 2 + row 3 − row 4 = 0**. Lots of zeros make the big formula practical.\n\n## Cofactors\n\nCofactors connect an n by n determinant to determinants **one size smaller**. Group the 3 by 3 terms by the entry from row 1:\n\n```text\ndet A = a₁₁(a₂₂a₃₃ − a₂₃a₃₂) + a₁₂(−a₂₁a₃₃ + a₂₃a₃₁) + a₁₃(a₂₁a₃₂ − a₂₂a₃₁)\n```\n\nWhat multiplies a₁₁? Once row 1 and column 1 are used, what's left is every way to choose one entry from each remaining row and column: **the determinant of the 2 by 2 matrix without row 1 and column 1**. What multiplies a₁₂ is the determinant without row 1 and column 2, but with a **minus sign** built in.\n\n**Definition.** The **cofactor** of aᵢⱼ is\n\n```text\nCᵢⱼ = (−1)^(i+j) × det(the n − 1 by n − 1 matrix with row i and column j removed)\n```\n\nPlus when i + j is even, minus when odd: a **checkerboard**\n\n```text\n+ − + − +\n− + − + −\n+ − + − +\n```\n\n(Without the sign it's called a minor; build the sign in and call it a cofactor.)\n\n**The cofactor formula** along row i:\n\n```text\ndet A = aᵢ₁Cᵢ₁ + aᵢ₂Cᵢ₂ + ⋯ + aᵢₙCᵢₙ\n```\n\n(and along any column, since det Aᵀ = det A). One could start the whole subject here, building n by n from n − 1, down to 1 by 1.\n\n**2 by 2:** the cofactor of a is d; the cofactor of b is −c (i + j = 3 is odd). So det = ad + b(−c). It works.\n\n**Three formulas so far:**\n\n1. **Product of the pivots** (with ±): elimination builds all the mess in efficiently.\n2. **The big formula**: n! terms, the mess spread out.\n3. **Cofactors**: in between, easy entries times smaller determinants.\n\n## Tridiagonal matrices of ones\n\nAₙ has ones on the main diagonal and the two diagonals beside it, zeros elsewhere:\n\n```text\nA₄ = [ 1  1  0  0 ]\n     [ 1  1  1  0 ]\n     [ 0  1  1  1 ]\n     [ 0  0  1  1 ]\n```\n\n- |A₁| = 1.\n- |A₂| = |1 1; 1 1| = 0.\n- |A₃| = **−1**: by the big formula, a₁₁a₂₂a₃₃ = 1 minus two terms equal to 1. Or subtract row 3 from row 2 (no change), leaving row 2 = (1, 0, 0), and use cofactors along that row: 1 × (−1)^(2+1) × |1 0; 1 1| = −1.\n\n**Cofactors along row 1 of A₄:** a₁₁ = 1 times its cofactor, which is |A₃|. Then a₁₂ = 1 in a minus position, times a 3 by 3 determinant whose first column is (1, 0, 0); expanding that column gives |A₂|. The other entries in row 1 are zero, so their cofactors don't matter. In general:\n\n```text\n|Aₙ| = |Aₙ₋₁| − |Aₙ₋₂|\n```\n\nSo |A₄| = −1 − 0 = −1, |A₅| = −1 − (−1) = 0, |A₆| = 0 − (−1) = 1, |A₇| = 1 − 0 = 1. The sequence\n\n```text\n1, 0, −1, −1, 0, 1,  1, 0, −1, …\n```\n\nrepeats with **period 6**. So |A₆₁| = |A₁| = 1. A non-trivial tridiagonal determinant.\n\n## Key takeaways\n\n- Big formula: det A = Σ ± a₁α⋯aₙω over n! permutations; sign + for even, − for odd.\n- Cofactor Cᵢⱼ = (−1)^(i+j) × (minor without row i, column j); det A = Σⱼ aᵢⱼCᵢⱼ.\n- Pivots, big formula and cofactors are three routes to the same number.\n- Tridiagonal ones: |Aₙ| = |Aₙ₋₁| − |Aₙ₋₂|, period 6.\n",
+          "contentStatus": "full",
+          "videoId": "23LLB9mNJvc",
+          "sourceUrl": "https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/resources/lecture-19-determinant-formulas-and-cofactors/"
+        },
+        {
+          "id": "lecture-20-cramers-rule-inverse-matrix-and-volume",
+          "title": "Lecture 20: Cramer's rule, inverse matrix and volume",
+          "startSeconds": 0,
+          "endSeconds": 3049,
+          "chapters": [
+            {
+              "title": "Applications of the determinant",
+              "startSeconds": 0
+            },
+            {
+              "title": "The 2 by 2 inverse and cofactors",
+              "startSeconds": 60
+            },
+            {
+              "title": "A⁻¹ = Cᵀ / det A",
+              "startSeconds": 180
+            },
+            {
+              "title": "Degrees: n factors over n − 1 factors",
+              "startSeconds": 300
+            },
+            {
+              "title": "Algebra instead of algorithm",
+              "startSeconds": 420
+            },
+            {
+              "title": "Check: A Cᵀ = (det A) I",
+              "startSeconds": 480
+            },
+            {
+              "title": "The diagonal: the cofactor formula",
+              "startSeconds": 540
+            },
+            {
+              "title": "Off the diagonal: a matrix with two equal rows",
+              "startSeconds": 720
+            },
+            {
+              "title": "How A⁻¹ changes when one entry changes",
+              "startSeconds": 1080
+            },
+            {
+              "title": "Ax = b: x = Cᵀb / det A",
+              "startSeconds": 1110
+            },
+            {
+              "title": "Cramer's rule: xⱼ = det Bⱼ / det A",
+              "startSeconds": 1260
+            },
+            {
+              "title": "Why: cofactors down column j",
+              "startSeconds": 1380
+            },
+            {
+              "title": "Is Cramer's rule any good? No",
+              "startSeconds": 1500
+            },
+            {
+              "title": "Determinant = volume of a box",
+              "startSeconds": 1680
+            },
+            {
+              "title": "The box from the rows: a parallelepiped",
+              "startSeconds": 1740
+            },
+            {
+              "title": "The sign: right-handed or left-handed",
+              "startSeconds": 1860
+            },
+            {
+              "title": "A = I: the unit cube",
+              "startSeconds": 1950
+            },
+            {
+              "title": "A = Q: a rotated cube, det Q = ±1",
+              "startSeconds": 2040
+            },
+            {
+              "title": "Rectangular boxes: doubling an edge",
+              "startSeconds": 2340
+            },
+            {
+              "title": "Property 3b and general boxes",
+              "startSeconds": 2460
+            },
+            {
+              "title": "Area of a parallelogram = ad − bc",
+              "startSeconds": 2580
+            },
+            {
+              "title": "Triangle: ½(ad − bc)",
+              "startSeconds": 2760
+            },
+            {
+              "title": "A triangle with any three corners",
+              "startSeconds": 2880
+            }
+          ],
+          "summary": "The determinant gives formulas for things computed earlier without formulas. The inverse is A⁻¹ = Cᵀ / det A, where C is the matrix of cofactors (for 2 by 2: [a b; c d]⁻¹ = [d −b; −c a] / (ad − bc)). det A has products of n entries; cofactors have products of n − 1. To check it, show A Cᵀ = (det A) I: row i of A times the cofactors of row i is the cofactor formula for det A; row i times the cofactors of a different row is the cofactor expansion of a matrix with two equal rows, which is 0. For Ax = b, x = A⁻¹b = Cᵀb / det A, which is Cramer's rule: xⱼ = det Bⱼ / det A, where Bⱼ is A with column j replaced by b (expand det Bⱼ down column j). Cramer's rule needs n + 1 determinants: elegant algebra, disastrous computation; elimination is the way. The determinant is also a volume: |det A| is the volume of the box (parallelepiped) whose edges are the rows of A, and the sign tells right- or left-handed. Checks: A = I gives the unit cube; an orthogonal Q gives a rotated unit cube, and QᵀQ = I gives (det Q)² = 1; doubling an edge doubles the volume (property 3a); property 3b holds too. So the area of the parallelogram with sides (a, b) and (c, d) is ad − bc, with no square roots, and a triangle has half of that. For a triangle with corners (x₁, y₁), (x₂, y₂), (x₃, y₃), the area is ½ det[x₁ y₁ 1; x₂ y₂ 1; x₃ y₃ 1].",
+          "quiz": [
+            {
+              "question": "In Cramer's rule for Ax = b, what is the matrix B₂?",
+              "choices": [
+                "A with column 2 replaced by b",
+                "The cofactor matrix of A",
+                "A with row 2 replaced by b"
+              ],
+              "correctIndex": 0,
+              "explanation": "x₂ = det B₂ / det A, where B₂ is A with its second column replaced by the right-hand side b."
+            },
+            {
+              "question": "Why is det Q = ±1 for an orthogonal matrix Q?",
+              "choices": [
+                "Because QᵀQ = I gives (det Qᵀ)(det Q) = (det Q)² = 1",
+                "Because all entries of Q are ±1",
+                "Because Q is triangular"
+              ],
+              "correctIndex": 0,
+              "explanation": "Take determinants of QᵀQ = I: det Qᵀ det Q = 1 (rule 9), and det Qᵀ = det Q (rule 10). Geometrically, Q's box is a rotated unit cube."
+            }
+          ],
+          "exercise": {
+            "prompt": "(a) For A = [2 1; 1 3], write the cofactor matrix C and A⁻¹ = Cᵀ/det A. (b) Solve 2x + y = 3, x + 3y = 5 by Cramer's rule. (c) Find the area of the triangle with corners (1, 1), (4, 2), (2, 5) using the 3 by 3 determinant.",
+            "hint": "(a) C = [3 −1; −1 2] (symmetric here), det A = 5, A⁻¹ = (1/5)[3 −1; −1 2]. (b) det B₁ = |3 1; 5 3| = 4, det B₂ = |2 3; 1 5| = 7: x = 4/5, y = 7/5. (c) det[1 1 1; 4 2 1; 2 5 1] = −3 − 2 + 16 = 11, area 11/2. (Check: edges (3, 1) and (1, 4) give 12 − 1 = 11.)"
+          },
+          "content": "## The determinant's applications\n\nThe determinant packs a matrix's information into one number. Today it gives formulas for things we've so far computed without formulas: A⁻¹, the solution of Ax = b, and volumes.\n\n## A formula for A⁻¹\n\nFor 2 by 2:\n\n```text\n[ a  b ]⁻¹      1     [  d  −b ]\n[ c  d ]    = ─────── [ −c   a ]\n              ad − bc\n```\n\nDivide by the determinant: fine exactly when det ≠ 0, when the inverse exists. Recognize the entries as **cofactors**: d is the cofactor of a (strike out row 1 and column 1); −b is the cofactor of c (strike out c's row and column, leaving b, with a minus sign since 2 + 1 is odd). The general formula:\n\n```text\nA⁻¹ = (1 / det A) Cᵀ\n```\n\nwhere **C is the cofactor matrix** (Cᵢⱼ is the cofactor of aᵢⱼ), **transposed**. That's why the (1, 2) entry of A⁻¹ is the cofactor of the (2, 1) entry.\n\n**Degrees.** For a 3 by 3 [a b c; d e f; g h i], det A is a sum of products of three entries (aei, bfg, cdh, −ceg, …). A cofactor, such as the cofactor of a, ei − fh, has products of two. In general n factors below and n − 1 above. Gauss–Jordan on [A I] never showed any of this: that was the algorithm, this is the algebra.\n\n## Why it works: A Cᵀ = (det A) I\n\nMultiply A by Cᵀ, whose **columns are the cofactors of the rows of A**:\n\n```text\n[ a₁₁ … a₁ₙ ] [ C₁₁ … Cₙ₁ ]\n[  ⋮      ⋮ ] [  ⋮      ⋮  ]  = (det A) I ?\n[ aₙ₁ … aₙₙ ] [ C₁ₙ … Cₙₙ ]\n```\n\n**Diagonal entries:** row i of A times the cofactors of row i is\n\n```text\naᵢ₁Cᵢ₁ + aᵢ₂Cᵢ₂ + ⋯ + aᵢₙCᵢₙ = det A\n```\n\nthe cofactor formula from last lecture.\n\n**Off-diagonal entries:** row i of A times the cofactors of a **different** row k. Why 0? It's the cofactor expansion along row k of a matrix in which row k has been **replaced by a copy of row i**: the cofactors of row k don't involve row k at all. That matrix has two equal rows, so its determinant is 0.\n\n2 by 2 check: row 1 (a, b) times the cofactors of row 2, (−b, a), gives −ab + ba = 0. It's the expansion of the \"screwed-up\" matrix [a b; a b] along row 2. (The book does this more carefully.)\n\nSo **A Cᵀ = (det A) I**, and A⁻¹ = Cᵀ/det A.\n\nWith the formula you can answer questions like: what happens to A⁻¹ if I add 1 to the (1, 1) entry? Look at what happens to det A and to each cofactor.\n\n## Cramer's rule\n\nAx = b has solution\n\n```text\nx = A⁻¹b = (1 / det A) Cᵀb\n```\n\n(the same x elimination gives). Look at component j. Cᵀb multiplies cofactors by entries of b, and cofactors times numbers is always a determinant of something:\n\n```text\nxⱼ = det Bⱼ / det A,    Bⱼ = A with column j replaced by b\n```\n\n**Why:** expand det B₁ by cofactors **down column 1**. The entries are b₁, …, bₙ, and their cofactors are C₁₁, …, Cₙ₁ (the rest of B₁ is A). So det B₁ = b₁C₁₁ + b₂C₂₁ + ⋯ + bₙCₙ₁ = (Cᵀb)₁. (The book has another proof.)\n\n**Is it any good in practice?** It needs n + 1 determinants. Strang recalls a popular book from his childhood, *Mathematics for the Million* by Bell, which recommended Cramer's rule over a complicated-looking elimination. He now thinks of it as *Mathematics for the Millionaire*: computing all those determinants takes approximately forever, while elimination produces x in an instant. A formula in letters lets you do algebra, and that has value; but **don't use it to compute**. MATLAB never would.\n\n## The determinant is a volume\n\n**Claim:** |det A| is the volume of a **box** in n dimensions. For 3 by 3, the rows (a₁₁, a₁₂, a₁₃), (a₂₁, a₂₂, a₂₃), (a₃₁, a₃₂, a₃₃) are three edges from the origin. Complete the box: every face is a parallelogram (the proper word is **parallelepiped**).\n\n- The **sign** of det A tells whether the box is right-handed or left-handed; exchanging two edges flips it without changing the volume. For volume take |det A|.\n- Rows or columns: det Aᵀ = det A, so either works.\n\n**Proof idea:** show the volume has the three defining properties of the determinant.\n\n**A = I:** the box is the unit cube, volume 1 = det I. Property 1.\n\n**A = Q orthogonal:** orthonormal rows, so the box is the unit cube **rotated** in space: volume 1. Is det Q = ±1? From QᵀQ = I:\n\n```text\ndet(Qᵀ) det(Q) = det I = 1,   det Qᵀ = det Q   ⟹   (det Q)² = 1\n```\n\nRules 9 and 10 pay off.\n\n**Property 2:** exchanging two rows doesn't change the box, only the sign.\n\n**Property 3a:** double one edge of a rectangular box and the volume doubles (two congruent boxes stacked); double a row and the determinant doubles.\n\n**Property 3b:** linearity in one row when the angles aren't 90°. (Time ran out; the book has a carefully drawn figure.)\n\n## Area without square roots\n\nIn 2D: the parallelogram with sides from (0, 0) to (a, b) and to (c, d), fourth corner (a + c, b + d), has\n\n```text\narea = | a  b |\n       | c  d |  = ad − bc\n```\n\nBase times height would bring √(a² + b²) and worse. **No lengths, no angles, no heights**: only the coordinates you have. The triangle with corners (0, 0), (a, b), (c, d) is half the parallelogram: **½(ad − bc)**.\n\n**A triangle with any three corners** (x₁, y₁), (x₂, y₂), (x₃, y₃):\n\n```text\narea = ½ | x₁  y₁  1 |\n         | x₂  y₂  1 |\n         | x₃  y₃  1 |\n```\n\nSubtracting row 1 from rows 2 and 3 kills the 1s and moves the triangle so one corner is at the origin; what's left is the 2 by 2 formula with differences.\n\nNext: eigenvalues, the big stuff.\n\n## Key takeaways\n\n- A⁻¹ = Cᵀ / det A, because A Cᵀ = (det A) I (off-diagonal terms expand a matrix with two equal rows).\n- Cramer's rule: xⱼ = det Bⱼ / det A (b replaces column j). Beautiful algebra, terrible computation.\n- |det A| = volume of the box with edges the rows of A; det Q = ±1.\n- Parallelogram area ad − bc; triangle ½ det[x y 1].\n",
+          "contentStatus": "full",
+          "videoId": "QNpj-gOXW9M",
+          "sourceUrl": "https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/resources/lecture-20-cramers-rule-inverse-matrix-and-volume/"
+        }
+      ]
+    },
+    {
+      "id": "part-c-eigenvalues-and-applications",
+      "title": "Part C: Eigenvalues, diagonalization, differential equations and Markov matrices",
+      "lessons": [
+        {
+          "id": "lecture-21-eigenvalues-and-eigenvectors",
+          "title": "Lecture 21: Eigenvalues and eigenvectors",
+          "startSeconds": 0,
+          "endSeconds": 3082,
+          "chapters": [
+            {
+              "title": "A new big subject",
+              "startSeconds": 0
+            },
+            {
+              "title": "Ax parallel to x: Ax = λx",
+              "startSeconds": 60
+            },
+            {
+              "title": "λ = 0: the nullspace",
+              "startSeconds": 180
+            },
+            {
+              "title": "Two unknowns multiplied: no elimination yet",
+              "startSeconds": 270
+            },
+            {
+              "title": "Example: a projection matrix, λ = 1 and 0",
+              "startSeconds": 300
+            },
+            {
+              "title": "Example: the permutation [0 1; 1 0]",
+              "startSeconds": 600
+            },
+            {
+              "title": "x = (1, 1), λ = 1; x = (−1, 1), λ = −1",
+              "startSeconds": 720
+            },
+            {
+              "title": "The trace: the sum of the eigenvalues",
+              "startSeconds": 840
+            },
+            {
+              "title": "Solving Ax = λx: (A − λI)x = 0",
+              "startSeconds": 960
+            },
+            {
+              "title": "det(A − λI) = 0, the characteristic equation",
+              "startSeconds": 1080
+            },
+            {
+              "title": "Find λ first, then x by elimination",
+              "startSeconds": 1140
+            },
+            {
+              "title": "Example: A = [3 1; 1 3]",
+              "startSeconds": 1260
+            },
+            {
+              "title": "Symmetric: real λ, perpendicular x",
+              "startSeconds": 1320
+            },
+            {
+              "title": "λ² − 6λ + 8: trace and determinant",
+              "startSeconds": 1380
+            },
+            {
+              "title": "λ = 4 and 2",
+              "startSeconds": 1500
+            },
+            {
+              "title": "Eigenvectors (1, 1) and (−1, 1)",
+              "startSeconds": 1560
+            },
+            {
+              "title": "Adding 3I adds 3 to each λ",
+              "startSeconds": 1740
+            },
+            {
+              "title": "A + B and AB: eigenvalues don't add or multiply",
+              "startSeconds": 1980
+            },
+            {
+              "title": "Rotation by 90°: no real eigenvector",
+              "startSeconds": 2220
+            },
+            {
+              "title": "λ² + 1 = 0: λ = i and −i",
+              "startSeconds": 2460
+            },
+            {
+              "title": "Complex conjugate pairs; antisymmetric Q",
+              "startSeconds": 2580
+            },
+            {
+              "title": "A triangular matrix: read λ off the diagonal",
+              "startSeconds": 2760
+            },
+            {
+              "title": "Repeated λ = 3 with only one eigenvector",
+              "startSeconds": 2880
+            }
+          ],
+          "summary": "A matrix acts on vectors: x goes in, Ax comes out. Eigenvectors are the special vectors with Ax parallel to x: Ax = λx, where the eigenvalue λ can be positive, negative, zero or even complex. λ = 0 means Ax = 0, so the eigenvectors are the nullspace: a singular matrix has eigenvalue 0. For a projection P onto a plane, vectors in the plane have λ = 1 and vectors perpendicular to it have λ = 0. The permutation [0 1; 1 0] has x = (1, 1) with λ = 1 and x = (−1, 1) with λ = −1. The sum of the eigenvalues equals the trace (the sum of the diagonal), and their product equals the determinant. To solve Ax = λx, write (A − λI)x = 0: A − λI must be singular, so det(A − λI) = 0, the characteristic equation. Find the n eigenvalues from it, then each eigenvector from the nullspace of A − λI. For A = [3 1; 1 3], det(A − λI) = λ² − 6λ + 8 = (λ − 4)(λ − 2), with λ = 4, x = (1, 1) and λ = 2, x = (−1, 1): real eigenvalues and perpendicular eigenvectors, as for every symmetric matrix. Adding 3I adds 3 to every eigenvalue and keeps the eigenvectors, but in general the eigenvalues of A + B and AB are not sums or products of those of A and B. The 90° rotation Q = [0 −1; 1 0] has λ² + 1 = 0, so λ = ±i: a real matrix can have complex conjugate eigenvalues (here Q is antisymmetric). A triangular matrix has its eigenvalues on the diagonal; [3 1; 0 3] has λ = 3 twice but only one independent eigenvector, (1, 0).",
+          "quiz": [
+            {
+              "question": "A 2 by 2 matrix has trace 7 and one eigenvalue 2. What is the other eigenvalue, and what is det A?",
+              "choices": [
+                "5, and det A = 10",
+                "9, and det A = 18",
+                "5, and det A = 7"
+              ],
+              "correctIndex": 0,
+              "explanation": "The eigenvalues add to the trace: 2 + λ₂ = 7 gives λ₂ = 5. Their product is the determinant: 2 × 5 = 10."
+            },
+            {
+              "question": "Why does the 90° rotation matrix have no real eigenvector?",
+              "choices": [
+                "Because it is symmetric",
+                "Because its determinant is zero",
+                "Because no nonzero vector comes out parallel to itself after a 90° rotation; algebraically λ² + 1 = 0"
+              ],
+              "correctIndex": 2,
+              "explanation": "Every vector is turned by 90°, so Ax is never a real multiple of x. det(Q − λI) = λ² + 1 = 0 gives λ = i and −i, a complex conjugate pair."
+            }
+          ],
+          "exercise": {
+            "prompt": "(a) Find the eigenvalues and eigenvectors of A = [2 1; 1 2], and check trace and determinant. (b) Use (a) to give the eigenvalues and eigenvectors of A + 5I without computing. (c) Find the eigenvalues of B = [1 4; 0 3] and its eigenvectors. (d) What are the eigenvalues of a projection onto a line in R³, and their multiplicities?",
+            "hint": "(a) λ² − 4λ + 3 = 0: λ = 3 with x = (1, 1), λ = 1 with x = (−1, 1). 3 + 1 = 4 = trace, 3 × 1 = 3 = det. (b) 8 and 6, same eigenvectors. (c) Triangular: λ = 1 and 3. λ = 1: B − I = [0 4; 0 2], x = (1, 0). λ = 3: B − 3I = [−2 4; 0 0], x = (2, 1). (d) λ = 1 once (the line), λ = 0 twice (the perpendicular plane)."
+          },
+          "content": "## Eigenvectors: Ax parallel to x\n\nEigenvalues and eigenvectors will take up most of the rest of the course. Matrices are square again, and we look for special numbers and special vectors.\n\nA matrix **acts on vectors**: in goes x, out comes Ax (like a function f(x), but in more dimensions). Most vectors come out pointing in a new direction. The **eigenvectors** are the vectors that come out **parallel** to x:\n\n```text\nA x = λ x\n```\n\nThe multiplier λ is the **eigenvalue**. \"Same direction\" allows the opposite direction: λ can be negative, zero, or even complex.\n\n**λ = 0:** Ax = 0x = 0. The eigenvectors for λ = 0 are the nonzero vectors in the **nullspace**. If A is singular, λ = 0 is an eigenvalue. From the eigenvalue point of view, 0 is no special deal.\n\nHow to find them? Ax = λx isn't Ax = b: λ and x are **both unknown and multiplied together**, so elimination can't start. First, examples where we know what the matrix does.\n\n## Example: a projection matrix\n\nP projects onto a plane in R³. Is a typical b an eigenvector? No: Pb points in a different direction.\n\n- **Any x in the plane:** Px = x. Eigenvalue **λ = 1**, a whole plane of eigenvectors (two independent ones).\n- **Any x perpendicular to the plane:** Px = 0. Eigenvalue **λ = 0** (the nullspace).\n\nThree independent eigenvectors in R³, eigenvalues 1, 1, 0, found from the picture without the formula A(AᵀA)⁻¹Aᵀ.\n\n## Example: a permutation\n\n```text\nA = [ 0  1 ]\n    [ 1  0 ]\n```\n\nA swaps the two components. Which x come out as multiples of themselves?\n\n- x = (1, 1): Ax = (1, 1). **λ = 1.**\n- x = (−1, 1): Ax = (1, −1) = −x. **λ = −1.** A perfectly nonnegative matrix with a negative eigenvalue.\n\n## The trace\n\nAn n by n matrix has n eigenvalues, and for n = 3, 4, … they solve a cubic, quartic, … equation. One pleasant fact:\n\n```text\nλ₁ + λ₂ + ⋯ + λₙ = a₁₁ + a₂₂ + ⋯ + aₙₙ   (the trace)\n```\n\nHere the trace is 0, so once λ = 1 was found, the other had to be −1. (And as we'll see, λ₁λ₂⋯λₙ = det A.)\n\n## How to find eigenvalues: det(A − λI) = 0\n\nBring λx to the left:\n\n```text\n(A − λI) x = 0\n```\n\nFor a nonzero x (x = 0 is a useless eigenvector), **A − λI must be singular**, so\n\n```text\ndet(A − λI) = 0\n```\n\nthe **characteristic equation** (eigenvalue equation). x has dropped out: **find λ first**. There will be n of them, though some may be repeated (repeated eigenvalues are the source of all trouble in 18.06). Then for each λ, **find x by elimination**: x is in the nullspace of the singular matrix A − λI; usually there's one free variable, set it to 1.\n\n## Example: A = [3 1; 1 3]\n\nEasy on purpose: 2 by 2, **symmetric**, constant diagonal. Symmetric matrices have real eigenvalues (and perpendicular eigenvectors: (1, 1) and (−1, 1) above had dot product 0).\n\n```text\ndet(A − λI) = | 3−λ   1  |\n              |  1   3−λ | = (3 − λ)² − 1 = λ² − 6λ + 8\n```\n\nλ is subtracted **only on the diagonal** (it's λI). The 6 is the **trace** (3 + 3), and the 8 is the **determinant**. For 2 by 2, always: λ² − (trace)λ + det.\n\n```text\nλ² − 6λ + 8 = (λ − 4)(λ − 2)    ⟹    λ₁ = 4,  λ₂ = 2\n```\n\nCheck: 4 + 2 = 6 = trace; 4 × 2 = 8 = det.\n\n**Eigenvectors.** A − 4I = [−1 1; 1 −1] is singular (as it must be): **x₁ = (1, 1)**. A − 2I = [1 1; 1 1]: **x₂ = (−1, 1)**. Strictly, each eigenvalue has a whole **line** of eigenvectors; pick a reasonable basis vector.\n\n## Adding a multiple of I\n\nThis A is the permutation matrix plus **3I**. Its eigenvalues 4, 2 are the permutation's 1, −1 plus 3; the eigenvectors are unchanged. In general:\n\n```text\nAx = λx   ⟹   (A + 3I)x = λx + 3x = (λ + 3)x\n```\n\n**But not for general B.** If Ax = λx and Bx = αx, then (A + B)x = (λ + α)x. What's wrong? There's no reason that x is also an eigenvector of B: B normally has different eigenvectors y. **The eigenvalues of A + B are not the sums, and the eigenvalues of AB are not the products**, in general. Eigenvalues aren't linear. (B = 3I works because every vector is its eigenvector.)\n\n## Trouble 1: complex eigenvalues\n\nRotation by 90° (an orthogonal matrix, so call it Q):\n\n```text\nQ = [ 0  −1 ]       (cos 90°, sin 90° in column 1)\n    [ 1   0 ]\n```\n\nTrace 0, so λ₁ + λ₂ = 0; det 1, so λ₁λ₂ = 1. A plus and a minus with product +1: trouble. Geometrically: **what vector comes out parallel to itself after a 90° rotation?** None (real).\n\n```text\ndet(Q − λI) = | −λ  −1 |\n              |  1  −λ | = λ² + 1 = 0    ⟹    λ = i,  −i\n```\n\nComplex numbers must enter 18.06. A real matrix can have complex eigenvalues, and they come in **complex conjugate pairs** (flip the sign of the imaginary part). Symmetric (or nearly symmetric) matrices keep real eigenvalues. Q is as far from symmetric as possible: **Qᵀ = −Q, antisymmetric**, and its eigenvalues are pure imaginary. Matrices in between have a symmetric part and an antisymmetric part.\n\n## Trouble 2: too few eigenvectors\n\n```text\nA = [ 3  1 ]\n    [ 0  3 ]\n```\n\n**Triangular: the eigenvalues are on the diagonal.** det(A − λI) = (3 − λ)(3 − λ), so λ = 3, 3: **repeated**.\n\nThe problem is the eigenvectors. A − 3I = [0 1; 0 0] has nullspace spanned by **x₁ = (1, 0)**. For λ₂ = 3 we get the same matrix and the same line: **no second independent eigenvector**. A degenerate matrix: 2 by 2 with only one line of eigenvectors. Next lecture handles all the other matrices.\n\n*Verify:* the OCW transcript of this lecture has stray fragments out of place in many minutes (for example around 6–8, 14–16 and 20–39 min). The lesson follows the board work described; timestamps there are approximate.\n\n## Key takeaways\n\n- Ax = λx: eigenvectors keep their direction; λ = 0 means the nullspace.\n- det(A − λI) = 0 gives the eigenvalues; the nullspace of A − λI gives the eigenvectors.\n- Sum of λ's = trace; product = det. For 2 by 2: λ² − (trace)λ + det = 0.\n- A + cI shifts every λ by c; A + B and AB don't work that way in general.\n- Real matrices can have complex conjugate eigenvalues (rotation); repeated λ can leave too few eigenvectors.\n",
+          "contentStatus": "full",
+          "videoId": "cdZnhQjJu4I",
+          "sourceUrl": "https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/resources/lecture-21-eigenvalues-and-eigenvectors/"
+        },
+        {
+          "id": "lecture-22-diagonalization-and-powers-of-a",
+          "title": "Lecture 22: Diagonalization and powers of A",
+          "startSeconds": 0,
+          "endSeconds": 3110,
+          "chapters": [
+            {
+              "title": "Using eigenvalues: diagonalize A",
+              "startSeconds": 0
+            },
+            {
+              "title": "The eigenvector matrix S",
+              "startSeconds": 60
+            },
+            {
+              "title": "AS = SΛ, a column at a time",
+              "startSeconds": 120
+            },
+            {
+              "title": "The eigenvalue matrix Λ",
+              "startSeconds": 300
+            },
+            {
+              "title": "S⁻¹AS = Λ and A = SΛS⁻¹",
+              "startSeconds": 420
+            },
+            {
+              "title": "A²: same eigenvectors, squared eigenvalues",
+              "startSeconds": 540
+            },
+            {
+              "title": "Aᵏ = SΛᵏS⁻¹",
+              "startSeconds": 720
+            },
+            {
+              "title": "When does Aᵏ → 0? All |λᵢ| < 1",
+              "startSeconds": 840
+            },
+            {
+              "title": "Which matrices are diagonalizable?",
+              "startSeconds": 1020
+            },
+            {
+              "title": "Distinct eigenvalues ⟹ independent eigenvectors",
+              "startSeconds": 1080
+            },
+            {
+              "title": "Repeated eigenvalues: the identity is fine",
+              "startSeconds": 1200
+            },
+            {
+              "title": "[2 1; 0 2]: too few eigenvectors",
+              "startSeconds": 1320
+            },
+            {
+              "title": "Algebraic and geometric multiplicity",
+              "startSeconds": 1440
+            },
+            {
+              "title": "The difference equation uₖ₊₁ = Auₖ",
+              "startSeconds": 1560
+            },
+            {
+              "title": "uₖ = Aᵏu₀",
+              "startSeconds": 1620
+            },
+            {
+              "title": "Write u₀ as a combination of eigenvectors",
+              "startSeconds": 1740
+            },
+            {
+              "title": "Aᵏu₀ = Σ cᵢλᵢᵏxᵢ = SΛᵏc",
+              "startSeconds": 1860
+            },
+            {
+              "title": "Fibonacci numbers",
+              "startSeconds": 2040
+            },
+            {
+              "title": "A second-order equation as a 2 by 2 system",
+              "startSeconds": 2160
+            },
+            {
+              "title": "A = [1 1; 1 0]",
+              "startSeconds": 2280
+            },
+            {
+              "title": "λ² − λ − 1 = 0",
+              "startSeconds": 2400
+            },
+            {
+              "title": "λ = (1 ± √5)/2 ≈ 1.618 and −0.618",
+              "startSeconds": 2520
+            },
+            {
+              "title": "How fast Fₖ grows: λ₁ᵏ",
+              "startSeconds": 2640
+            },
+            {
+              "title": "Eigenvectors (λ, 1)",
+              "startSeconds": 2880
+            },
+            {
+              "title": "The idea: expand u₀ and follow each eigenvector",
+              "startSeconds": 3000
+            }
+          ],
+          "summary": "If A has n independent eigenvectors, put them in the columns of the eigenvector matrix S. Then AS = SΛ, where Λ is the diagonal eigenvalue matrix, so S⁻¹AS = Λ and A = SΛS⁻¹: diagonalization, the factorization that joins A = LU and A = QR. Powers are easy: A² = SΛ²S⁻¹ and Aᵏ = SΛᵏS⁻¹ (same eigenvectors, eigenvalues to the k-th power), so Aᵏ → 0 when every |λᵢ| < 1. If the eigenvalues are distinct, the eigenvectors are automatically independent. With repeated eigenvalues there may or may not be enough eigenvectors: the identity has λ = 1 repeated but every vector is an eigenvector, while [2 1; 0 2] has λ = 2 twice (algebraic multiplicity 2) and only one eigenvector (geometric multiplicity 1), so it can't be diagonalized. The difference equation uₖ₊₁ = Auₖ has uₖ = Aᵏu₀; to compute it, write u₀ = c₁x₁ + ⋯ + cₙxₙ, and then Aᵏu₀ = c₁λ₁ᵏx₁ + ⋯ + cₙλₙᵏxₙ = SΛᵏc. Fibonacci numbers 0, 1, 1, 2, 3, 5, 8, 13, … become a first-order system with uₖ = (Fₖ₊₁, Fₖ) and A = [1 1; 1 0]. Its eigenvalues solve λ² − λ − 1 = 0: λ = (1 ± √5)/2 ≈ 1.618 and −0.618, with eigenvectors (λ, 1). The large eigenvalue controls the growth: F₁₀₀ ≈ c₁((1 + √5)/2)¹⁰⁰.",
+          "quiz": [
+            {
+              "question": "A = SΛS⁻¹ with eigenvalues 1/2 and 3. What happens to Aᵏ as k grows?",
+              "choices": [
+                "It approaches the identity",
+                "It goes to zero",
+                "It blows up, because one |λ| > 1"
+              ],
+              "correctIndex": 2,
+              "explanation": "Aᵏ = SΛᵏS⁻¹ and Λᵏ = diag((1/2)ᵏ, 3ᵏ). The 3ᵏ term grows without bound; Aᵏ → 0 only if every |λᵢ| < 1."
+            },
+            {
+              "question": "Why can't A = [2 1; 0 2] be diagonalized?",
+              "choices": [
+                "λ = 2 is a double root but A − 2I has only a one-dimensional nullspace, so there is only one independent eigenvector",
+                "Its determinant is zero",
+                "Its eigenvalues are complex"
+              ],
+              "correctIndex": 0,
+              "explanation": "Algebraic multiplicity 2, geometric multiplicity 1: the only eigenvectors are multiples of (1, 0), so S would not be invertible."
+            }
+          ],
+          "exercise": {
+            "prompt": "(a) Diagonalize A = [4 −2; 1 1]: find Λ and S, and check AS = SΛ. (b) Use A = SΛS⁻¹ to describe Aᵏ for large k. (c) For Fibonacci, write u₀ = (F₁, F₀) = (1, 0) as c₁(λ₁, 1) + c₂(λ₂, 1) and deduce a formula for Fₖ.",
+            "hint": "(a) λ² − 5λ + 6 = 0: λ = 2 with x = (1, 1), λ = 3 with x = (2, 1). Λ = diag(2, 3), S = [1 2; 1 1]; AS = [2 6; 2 3] = SΛ. (b) The 3ᵏ term dominates: Aᵏ ≈ 3ᵏ (2, 1)(row 2 of S⁻¹ = (1, −1)), growing like 3ᵏ. (c) c₁ + c₂ = 0 and c₁λ₁ + c₂λ₂ = 1 give c₁ = 1/√5, c₂ = −1/√5, so Fₖ = (λ₁ᵏ − λ₂ᵏ)/√5 with λ = (1 ± √5)/2."
+          },
+          "content": "## Diagonalizing a matrix\n\nJob one was to find eigenvalues and eigenvectors. Now use them: **diagonalize** A.\n\nSuppose A has **n independent eigenvectors**. Put them in the columns of the **eigenvector matrix S**. Multiply a column at a time:\n\n```text\nA S = A [ x₁ x₂ ⋯ xₙ ] = [ λ₁x₁ λ₂x₂ ⋯ λₙxₙ ]\n```\n\nNow factor the λ's out to the **right**: a number multiplying column i comes from a diagonal matrix on the right.\n\n```text\n[ λ₁x₁ ⋯ λₙxₙ ] = [ x₁ ⋯ xₙ ] [ λ₁        ]\n                             [    ⋱      ]  = S Λ\n                             [        λₙ ]\n```\n\nΛ (capital lambda) is the diagonal **eigenvalue matrix**. So\n\n```text\nAS = SΛ     ⟹     S⁻¹AS = Λ     and     A = SΛS⁻¹\n```\n\nS⁻¹ needs S invertible: that's why we need **n independent eigenvectors**. A small number of matrices don't have them; most do. Keep the order straight: **A multiplies its eigenvectors**, so A is next to S in AS.\n\nA = SΛS⁻¹ is the new factorization, alongside A = LU (elimination) and A = QR (Gram–Schmidt). The pattern S ⋯ S⁻¹ runs through the whole chapter.\n\n## Powers of A\n\n**A²:** if Ax = λx, multiply by A: A²x = λAx = λ²x. **Same eigenvectors, eigenvalues squared.** In matrix form:\n\n```text\nA² = SΛS⁻¹ SΛS⁻¹ = S Λ² S⁻¹\n```\n\nThe inner S⁻¹S cancels. Likewise\n\n```text\nAᵏ = S Λᵏ S⁻¹\n```\n\nEigenvalues of A³ are the cubes, and so on. Pivots can't do this: (LU)¹⁰⁰ is a hundred L's and U's going nowhere. Eigenvalues tell you about powers in a way nothing before could.\n\n**Theorem (stability).** Aᵏ → 0 as k → ∞ if **all |λᵢ| < 1**. S and S⁻¹ don't move; Λᵏ goes to zero. (Absolute values, because λ can be negative or complex.) This assumes n independent eigenvectors.\n\n## Which matrices are diagonalizable?\n\n**If all the λ's are different (distinct), the eigenvectors are independent** (proof in the text), and A is diagonalizable. A random matrix, such as `eig(rand(10))` in MATLAB, has ten distinct eigenvalues.\n\n**Repeated eigenvalues: look more closely.** There may or may not be n independent eigenvectors.\n\n- **The identity:** λ = 1 repeated ten times, but **every vector is an eigenvector**. Any S works, and S⁻¹IS = I = Λ. A diagonal matrix already shows its eigenvalues.\n- **A triangular trouble case:**\n\n```text\nA = [ 2  1 ]       det(A − λI) = (2 − λ)²,   λ = 2, 2\n    [ 0  2 ]\n```\n\nA − 2I = [0 1; 0 0] has a **one-dimensional** nullspace: the only eigenvector is (1, 0); (0, 1) isn't one.\n\n**Algebraic multiplicity** = how many times λ is a root of the characteristic polynomial (here 2). **Geometric multiplicity** = the number of independent eigenvectors, the dimension of the nullspace of A − λI (here 1). When geometric < algebraic, A is **not diagonalizable**, and the stability argument above doesn't cover it.\n\n## Difference equations: uₖ₊₁ = Auₖ\n\nStart with u₀ and multiply by A at every step:\n\n```text\nu₁ = Au₀,  u₂ = A²u₀,  …,  uₖ = Aᵏu₀\n```\n\nA first-order system of **difference equations** (next lecture: differential equations). Compact, but how do you actually find u₁₀₀?\n\n**Write u₀ as a combination of eigenvectors:**\n\n```text\nu₀ = c₁x₁ + c₂x₂ + ⋯ + cₙxₙ = S c\n```\n\nEach piece goes its own merry way: A times cᵢxᵢ is cᵢλᵢxᵢ. After 100 steps:\n\n```text\nA¹⁰⁰u₀ = c₁λ₁¹⁰⁰x₁ + c₂λ₂¹⁰⁰x₂ + ⋯ + cₙλₙ¹⁰⁰xₙ = S Λ¹⁰⁰ c\n```\n\nwhich is SΛ¹⁰⁰S⁻¹u₀, since c = S⁻¹u₀.\n\n## Example: Fibonacci numbers\n\n```text\nF₀ = 0, F₁ = 1, 1, 2, 3, 5, 8, 13, 21, 34, …       Fₖ₊₂ = Fₖ₊₁ + Fₖ\n```\n\nWhat's F₁₀₀, and how fast do they grow? Not stable: whatever the matrix is, its eigenvalues aren't all below 1.\n\n**Trick:** a second-order scalar equation becomes a first-order 2 by 2 system. Let\n\n```text\nuₖ = [ Fₖ₊₁ ]\n     [ Fₖ   ]\n```\n\nand add the equation Fₖ₊₁ = Fₖ₊₁:\n\n```text\nuₖ₊₁ = [ Fₖ₊₂ ] = [ 1  1 ] [ Fₖ₊₁ ]\n       [ Fₖ₊₁ ]   [ 1  0 ] [ Fₖ   ]\n```\n\n**A = [1 1; 1 0]**, symmetric, so real eigenvalues and orthogonal eigenvectors. Trace 1, determinant −1, so λ₁ + λ₂ = 1 and λ₁λ₂ = −1:\n\n```text\ndet(A − λI) = (1 − λ)(−λ) − 1 = λ² − λ − 1 = 0\n```\n\n(Compare Fₖ₊₂ − Fₖ₊₁ − Fₖ = 0.) The quadratic formula:\n\n```text\nλ₁ = (1 + √5)/2 ≈ 1.618,     λ₂ = (1 − √5)/2 ≈ −0.618\n```\n\nDistinct, so A is diagonalizable. One eigenvalue is bigger than 1 and one is smaller in size.\n\n**Growth.** The large eigenvalue controls everything:\n\n```text\nF₁₀₀ ≈ c₁ ((1 + √5)/2)¹⁰⁰\n```\n\nEach Fibonacci number is about 1.618 times the previous one. The λ₂¹⁰⁰ term, (−0.618)¹⁰⁰, is extremely small. This is **dynamics**, not the static Ax = b: A, A², A³, … evolving in time, with the eigenvalues as the crucial numbers.\n\n**Eigenvectors.** A − λI = [1−λ 1; 1 −λ] is singular for these λ. Try x = (λ, 1): row 2 gives λ − λ = 0, and row 1 gives (1 − λ)λ + 1 = −(λ² − λ − 1) = 0. So\n\n```text\nx₁ = (λ₁, 1),    x₂ = (λ₂, 1)\n```\n\nThe last step (time ran out in the lecture) is to write u₀ = (F₁, F₀) = (1, 0) = c₁x₁ + c₂x₂.\n\n**The idea:** for a first-order system uₖ₊₁ = Auₖ, find the eigenvalues and eigenvectors of A. The eigenvalues already say whether the solution blows up or goes to zero. For the exact formula, expand u₀ in eigenvectors and follow each one: that's Aᵏ = SΛᵏS⁻¹.\n\n## Key takeaways\n\n- n independent eigenvectors ⟹ A = SΛS⁻¹; Aᵏ = SΛᵏS⁻¹.\n- Aᵏ → 0 when all |λᵢ| < 1 (diagonalizable case).\n- Distinct eigenvalues ⟹ diagonalizable; repeated ones may not be (geometric < algebraic multiplicity).\n- uₖ = Aᵏu₀ = Σ cᵢλᵢᵏxᵢ; Fibonacci grows like ((1 + √5)/2)ᵏ.\n",
+          "contentStatus": "full",
+          "videoId": "13r9QY6cmjc",
+          "sourceUrl": "https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/resources/lecture-22-diagonalization-and-powers-of-a/"
+        },
+        {
+          "id": "lecture-23-differential-equations-and-exp-at",
+          "title": "Lecture 23: Differential equations and exp(At)",
+          "startSeconds": 0,
+          "endSeconds": 3053,
+          "chapters": [
+            {
+              "title": "Constant-coefficient systems: solutions are exponentials",
+              "startSeconds": 0
+            },
+            {
+              "title": "Example: du/dt = Au with A = [−1 2; 1 −2]",
+              "startSeconds": 60
+            },
+            {
+              "title": "A is singular: λ = 0 and, from the trace, λ = −3",
+              "startSeconds": 120
+            },
+            {
+              "title": "Steady state and decay",
+              "startSeconds": 300
+            },
+            {
+              "title": "Eigenvectors (2, 1) and (1, −1)",
+              "startSeconds": 360
+            },
+            {
+              "title": "Pure exponential solutions e^(λt)x",
+              "startSeconds": 480
+            },
+            {
+              "title": "Check: they solve du/dt = Au",
+              "startSeconds": 540
+            },
+            {
+              "title": "Compare: powers λᵏ for difference equations",
+              "startSeconds": 660
+            },
+            {
+              "title": "c₁ and c₂ from u(0)",
+              "startSeconds": 780
+            },
+            {
+              "title": "The answer and the steady state (2/3, 1/3)",
+              "startSeconds": 900
+            },
+            {
+              "title": "Stability: Re λ < 0",
+              "startSeconds": 1000
+            },
+            {
+              "title": "Complex λ: only the real part matters",
+              "startSeconds": 1080
+            },
+            {
+              "title": "Steady state and blow-up",
+              "startSeconds": 1170
+            },
+            {
+              "title": "2 by 2 stability: trace < 0 and det > 0",
+              "startSeconds": 1320
+            },
+            {
+              "title": "Sc = u(0)",
+              "startSeconds": 1600
+            },
+            {
+              "title": "Uncoupling: u = Sv",
+              "startSeconds": 1740
+            },
+            {
+              "title": "dv/dt = Λv",
+              "startSeconds": 1800
+            },
+            {
+              "title": "u(t) = Se^(Λt)S⁻¹u(0)",
+              "startSeconds": 1900
+            },
+            {
+              "title": "The matrix exponential e^(At) as a power series",
+              "startSeconds": 2000
+            },
+            {
+              "title": "The geometric series (I − At)⁻¹",
+              "startSeconds": 2160
+            },
+            {
+              "title": "e^(At) = Se^(Λt)S⁻¹ from the series",
+              "startSeconds": 2340
+            },
+            {
+              "title": "The exponential of a diagonal matrix",
+              "startSeconds": 2580
+            },
+            {
+              "title": "Stability regions: Re λ < 0 versus |λ| < 1",
+              "startSeconds": 2700
+            },
+            {
+              "title": "A second-order equation as a 2 by 2 system",
+              "startSeconds": 2820
+            }
+          ],
+          "summary": "Linear constant-coefficient systems du/dt = Au have exponential solutions, and finding them is linear algebra, parallel to powers of a matrix. Example: A = [−1 2; 1 −2], u(0) = (1, 0). A is singular, so λ₁ = 0; the trace −3 gives λ₂ = −3. The eigenvectors are x₁ = (2, 1) and x₂ = (1, −1). The pure solutions are e^(λt)x (plug in: λe^(λt)x = Ae^(λt)x because Ax = λx), so u(t) = c₁x₁ + c₂e^(−3t)x₂. The initial condition gives Sc = u(0), so c₁ = c₂ = 1/3, and u(t) → u(∞) = (2/3, 1/3), a steady state. In general: stability (u → 0) needs Re λ < 0 for every eigenvalue (the imaginary part only oscillates, since |e^(iωt)| = 1); a steady state needs λ₁ = 0 with the other Re λ < 0; blow-up happens if any Re λ > 0. For 2 by 2, stability means trace < 0 and det > 0 (the trace alone is not enough: diag(−2, 1)). Substituting u = Sv uncouples the system into dv/dt = Λv, so u(t) = Se^(Λt)S⁻¹u(0) = e^(At)u(0). The matrix exponential is defined by the power series e^(At) = I + At + (At)²/2 + (At)³/6 + ⋯, which always converges (unlike the geometric series (I − At)⁻¹ = I + At + (At)² + ⋯). With A = SΛS⁻¹ the series gives e^(At) = Se^(Λt)S⁻¹ (when A is diagonalizable), and e^(Λt) is diagonal with entries e^(λᵢt). Exponentials decay when Re λ < 0 (the left half-plane); powers decay when |λ| < 1 (inside the unit circle). A second-order equation y″ + by′ + ky = 0 becomes a 2 by 2 system with u = (y′, y) and A = [−b −k; 1 0].",
+          "quiz": [
+            {
+              "question": "du/dt = Au where A has eigenvalues 0 and −3. What happens as t → ∞?",
+              "choices": [
+                "u(t) approaches a steady state, the λ = 0 eigenvector part of u(0)",
+                "u(t) blows up",
+                "u(t) → 0"
+              ],
+              "correctIndex": 0,
+              "explanation": "u(t) = c₁x₁ + c₂e^(−3t)x₂. The e^(−3t) term dies out and c₁x₁ (from e^(0t) = 1) remains: a steady state."
+            },
+            {
+              "question": "Which 2 by 2 matrix gives a stable system du/dt = Au?",
+              "choices": [
+                "[−2 0; 0 1] (trace −1)",
+                "[−1 2; −2 −1] (trace −2, det 5)",
+                "[1 0; 0 −3] (det −3)"
+              ],
+              "correctIndex": 1,
+              "explanation": "Stability for 2 by 2 needs trace < 0 and det > 0. [−1 2; −2 −1] has λ = −1 ± 2i, real parts −1 < 0. The others have a positive eigenvalue (1)."
+            }
+          ],
+          "exercise": {
+            "prompt": "Solve du/dt = Au for A = [−2 1; 1 −2] with u(0) = (3, 1). (a) Find the eigenvalues and eigenvectors. (b) Write u(0) = c₁x₁ + c₂x₂. (c) Write u(t) and say what happens as t → ∞. (d) Write y″ + 3y′ + 2y = 0 as a first-order system and find the eigenvalues of its matrix.",
+            "hint": "(a) Trace −4, det 3: λ = −1 with x = (1, 1), λ = −3 with x = (1, −1). (b) c₁ = 2, c₂ = 1. (c) u(t) = 2e^(−t)(1, 1) + e^(−3t)(1, −1) → 0: stable. (d) u = (y′, y), A = [−3 −2; 1 0]; λ² + 3λ + 2 = 0 gives λ = −1, −2."
+          },
+          "content": "## Exponentials and linear algebra\n\nSystems of first-order, constant-coefficient linear differential equations turn directly into linear algebra. The key idea: **solutions are exponentials**. Look for an exponential, and all you need is what goes in the exponent and what multiplies it. The whole thing runs parallel to powers of a matrix (last lecture), with exponentials in place of powers.\n\n## Example\n\n```text\ndu₁/dt = −u₁ + 2u₂\ndu₂/dt =  u₁ − 2u₂        A = [ −1   2 ]     u(0) = [ 1 ]\n                              [  1  −2 ]            [ 0 ]\n```\n\nEverything starts in u₁. Since du₂/dt gets a positive push from u₁, flow moves from u₁ into u₂. The eigenvalues and eigenvectors describe the motion: **job one, before anything else**.\n\n**Eigenvalues.** A is **singular** (column 2 = −2 × column 1), so **λ₁ = 0**. The trace is −3, so **λ₂ = −3**. Check: det(A − λI) = λ² + 3λ + 0 = λ(λ + 3).\n\nThe eigenvalues already tell the story: an e^(−3t) part that dies out, and an e^(0t) = 1 part that stays: a **steady state**.\n\n**Eigenvectors.** λ₁ = 0: the nullspace of A: **x₁ = (2, 1)**. λ₂ = −3: A + 3I = [2 2; 1 1] is singular, with nullspace **x₂ = (1, −1)**.\n\n## Pure exponential solutions\n\n```text\nu(t) = c₁ e^(λ₁t) x₁ + c₂ e^(λ₂t) x₂\n```\n\n**Check** that e^(λt)x solves du/dt = Au: the left side is λe^(λt)x; the right side is Ae^(λt)x = e^(λt)Ax = λe^(λt)x. Equal.\n\nCompare the difference equation uₖ₊₁ = Auₖ: uₖ = c₁λ₁ᵏx₁ + c₂λ₂ᵏx₂. Powers there, exponentials here.\n\nIn the example:\n\n```text\nu(t) = c₁ (2, 1) + c₂ e^(−3t) (1, −1)\n```\n\n**c₁, c₂ from u(0) = (1, 0):** c₁(2, 1) + c₂(1, −1) = (1, 0). Adding the eigenvectors gives (3, 0), so **c₁ = c₂ = 1/3**:\n\n```text\nu(t) = (1/3)(2, 1) + (1/3) e^(−3t) (1, −1)\n```\n\nAs t → ∞ the second part disappears:\n\n```text\nu(∞) = (2/3, 1/3)\n```\n\nThe flow started at (1, 0) and a third of it moved into u₂.\n\nIn matrix form, finding c is **Sc = u(0)**, with S = [2 1; 1 −1], the eigenvector matrix. Start each pure exponential with the right amount, and off it goes on its own.\n\n## Stability, steady state, blow-up\n\n- **Stability (u(t) → 0 for every start):** every eigenvalue has **negative real part**. For complex λ, say λ = −3 + 6i, |e^((−3+6i)t)| = e^(−3t) because e^(6it) = cos 6t + i sin 6t has absolute value 1: it runs around the unit circle and only oscillates between components. **Re λ < 0** is the test.\n- **Steady state:** λ₁ = 0 and all other Re λ < 0 (like the example).\n- **Blow-up:** any Re λ > 0. Change A to −A: the eigenvalues change sign, the trace becomes +3, e^(+3t) appears and the solution takes off (the zero eigenvalue stays zero).\n\n**2 by 2 stability** for A = [a b; c d]: both Re λ < 0 requires\n\n```text\ntrace = a + d = λ₁ + λ₂ < 0    and    det = λ₁λ₂ > 0\n```\n\nA negative trace alone isn't enough: [−2 0; 0 1] has trace −1 but λ = 1 gives e^t. (If the eigenvalues are complex conjugates, the imaginary parts cancel in the trace, and the same two tests work.)\n\n## Uncoupling: u = Sv\n\nA couples u₁ and u₂; eigenvectors uncouple them. Set **u = Sv**:\n\n```text\nS dv/dt = A S v    ⟹    dv/dt = S⁻¹AS v = Λ v\n```\n\nNow dvᵢ/dt = λᵢvᵢ: n separate equations, each solved by vᵢ(t) = e^(λᵢt)vᵢ(0). So v(t) = e^(Λt)v(0) and\n\n```text\nu(t) = S e^(Λt) S⁻¹ u(0) = e^(At) u(0)\n```\n\n## The matrix exponential\n\nDefine e^(At) by the power series for eˣ = 1 + x + x²/2 + x³/6 + ⋯:\n\n```text\ne^(At) = I + At + (At)²/2 + (At)³/6 + ⋯ + (At)ⁿ/n! + ⋯\n```\n\nThe other beautiful series, 1 + x + x² + ⋯ = 1/(1 − x) (geometric), has a matrix version too:\n\n```text\n(I − At)⁻¹ = I + At + (At)² + (At)³ + ⋯\n```\n\nFor small t, (I − At)⁻¹ ≈ I + At. But it converges only if the eigenvalues of At are smaller than 1 in size, while the exponential series **always converges**: the factorials win, for any A and any t.\n\n**Connecting to S and Λ.** Substitute A = SΛS⁻¹; then (At)ⁿ = SΛⁿS⁻¹tⁿ, and write I = SS⁻¹:\n\n```text\ne^(At) = S (I + Λt + (Λt)²/2 + ⋯) S⁻¹ = S e^(Λt) S⁻¹\n```\n\nThis needs **A diagonalizable** (n independent eigenvectors); the series definition itself always works. For the degenerate matrices one can still get to triangular form.\n\n**The exponential of a diagonal matrix** is diagonal:\n\n```text\ne^(Λt) = diag(e^(λ₁t), e^(λ₂t), …, e^(λₙt))\n```\n\nSo e^(At) → 0 exactly when every e^(λᵢt) → 0: **every Re λᵢ < 0**.\n\n## Two stability regions\n\nIn the complex plane:\n\n- **Differential equations** (e^(At) → 0): eigenvalues in the **left half-plane**, Re λ < 0.\n- **Powers** (Aᵏ → 0): eigenvalues **inside the unit circle**, |λ| < 1.\n\n## A second-order equation\n\n```text\ny″ + b y′ + k y = 0\n```\n\nAs with Fibonacci, let u = (y′, y) and add the trivial equation y′ = y′:\n\n```text\nu′ = [ y″ ] = [ −b  −k ] [ y′ ]\n     [ y′ ]   [  1   0 ] [ y  ]\n```\n\nThe first row comes from the equation; the second row is the trivial equation. A fifth-order equation gives a 5 by 5 matrix with the coefficients in row 1 and four trivial equations (ones just below the diagonal). The eigenvalues connect naturally to the differential equation: here det(A − λI) = λ² + bλ + k.\n\n## Key takeaways\n\n- du/dt = Au: u(t) = Σ cᵢ e^(λᵢt) xᵢ, with Sc = u(0).\n- Stable: all Re λ < 0; steady state: λ = 0 and the rest Re λ < 0; blow-up: some Re λ > 0. For 2 by 2: trace < 0 and det > 0.\n- e^(At) = I + At + (At)²/2 + ⋯ = Se^(Λt)S⁻¹ when A is diagonalizable.\n- Higher-order equations become first-order systems.\n",
+          "contentStatus": "full",
+          "videoId": "IZqwi0wJovM",
+          "sourceUrl": "https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/resources/lecture-23-differential-equations-and-exp-at/"
+        },
+        {
+          "id": "lecture-24-markov-matrices-fourier-series",
+          "title": "Lecture 24: Markov matrices; Fourier series",
+          "startSeconds": 0,
+          "endSeconds": 3062,
+          "chapters": [
+            {
+              "title": "Two applications",
+              "startSeconds": 0
+            },
+            {
+              "title": "A Markov matrix: entries ≥ 0, columns add to 1",
+              "startSeconds": 60
+            },
+            {
+              "title": "Steady state comes from λ = 1",
+              "startSeconds": 120
+            },
+            {
+              "title": "Key facts: λ = 1, other |λ| ≤ 1",
+              "startSeconds": 240
+            },
+            {
+              "title": "uₖ = c₁λ₁ᵏx₁ + ⋯ → c₁x₁",
+              "startSeconds": 330
+            },
+            {
+              "title": "The steady-state eigenvector is nonnegative",
+              "startSeconds": 480
+            },
+            {
+              "title": "Why λ = 1: A − I has columns adding to 0",
+              "startSeconds": 540
+            },
+            {
+              "title": "(1, 1, 1) is in the left nullspace",
+              "startSeconds": 780
+            },
+            {
+              "title": "A and Aᵀ have the same eigenvalues",
+              "startSeconds": 960
+            },
+            {
+              "title": "Finding x₁ = (0.6, 33, 0.7)",
+              "startSeconds": 1140
+            },
+            {
+              "title": "Application: populations of California and Massachusetts",
+              "startSeconds": 1260
+            },
+            {
+              "title": "A = [.9 .2; .1 .8]",
+              "startSeconds": 1440
+            },
+            {
+              "title": "Start with (0, 1000); after one year (200, 800)",
+              "startSeconds": 1560
+            },
+            {
+              "title": "Eigenvalues 1 and 0.7",
+              "startSeconds": 1680
+            },
+            {
+              "title": "Steady state (2000/3, 1000/3)",
+              "startSeconds": 1770
+            },
+            {
+              "title": "uₖ = (1000/3)(2, 1) + (2000/3)(0.7)ᵏ(−1, 1)",
+              "startSeconds": 1860
+            },
+            {
+              "title": "Row-vector convention: rows add to 1",
+              "startSeconds": 2040
+            },
+            {
+              "title": "Expanding in an orthonormal basis: xᵢ = qᵢᵀv",
+              "startSeconds": 2100
+            },
+            {
+              "title": "Matrix form: x = Q⁻¹v = Qᵀv",
+              "startSeconds": 2340
+            },
+            {
+              "title": "Fourier series",
+              "startSeconds": 2460
+            },
+            {
+              "title": "Function space: infinite dimensions",
+              "startSeconds": 2520
+            },
+            {
+              "title": "Inner product of functions: ∫ f g dx",
+              "startSeconds": 2640
+            },
+            {
+              "title": "Periodic functions on [0, 2π]",
+              "startSeconds": 2760
+            },
+            {
+              "title": "Orthogonality of sines and cosines",
+              "startSeconds": 2820
+            },
+            {
+              "title": "Fourier coefficient a₁",
+              "startSeconds": 2880
+            }
+          ],
+          "summary": "A Markov matrix has nonnegative entries and columns that add to 1; its powers are Markov too. Key facts: λ = 1 is an eigenvalue, the other eigenvalues have |λ| ≤ 1 (usually < 1), and the eigenvector for λ = 1 has no negative components. So uₖ = Aᵏu₀ = c₁x₁ + c₂λ₂ᵏx₂ + ⋯ approaches the steady state c₁x₁. Why λ = 1: the columns of A − I add to 0, so (1, 1, 1) times the rows of A − I gives the zero row; the rows are dependent and A − I is singular. (1, 1, 1) is in the left nullspace; the eigenvector x₁ is in the nullspace, and A and Aᵀ have the same eigenvalues because det(Aᵀ − λI) = det(A − λI). For the 3 by 3 example, x₁ = (0.6, 33, 0.7). Application: populations moving between California and Massachusetts each year with A = [.9 .2; .1 .8]. The eigenvalues are 1 and 0.7, with eigenvectors (2, 1) and (−1, 1). Starting from (0, 1000), u₁ = (200, 800), and uₖ = (1000/3)(2, 1) + (2000/3)(0.7)ᵏ(−1, 1) → (2000/3, 1000/3). (Some books use row vectors, and then the rows add to 1.) Expanding v in an orthonormal basis is easy: xᵢ = qᵢᵀv, or x = Qᵀv since Q⁻¹ = Qᵀ. Fourier series do the same in an infinite-dimensional function space: f(x) = a₀ + a₁cos x + b₁sin x + a₂cos 2x + ⋯ for 2π-periodic f, with inner product ∫₀^2π f(x)g(x) dx. The sines and cosines are orthogonal, so a₁ = (1/π)∫₀^2π f(x)cos x dx (since ∫cos²x dx = π), and a₀ is the average of f.",
+          "quiz": [
+            {
+              "question": "Why must every Markov matrix (columns adding to 1) have λ = 1 as an eigenvalue?",
+              "choices": [
+                "Because its trace is 1",
+                "Because the columns of A − I add to 0, so the rows of A − I add to the zero row and A − I is singular",
+                "Because all its entries are at most 1"
+              ],
+              "correctIndex": 1,
+              "explanation": "Adding all rows of A − I gives zero in every column. Dependent rows mean A − I is singular, so 1 is an eigenvalue. ((1, …, 1) is an eigenvector of Aᵀ.)"
+            },
+            {
+              "question": "For A = [.9 .2; .1 .8] starting from (0, 1000), what is the long-run population?",
+              "choices": [
+                "(200, 800)",
+                "(500, 500)",
+                "(2000/3, 1000/3)"
+              ],
+              "correctIndex": 2,
+              "explanation": "The steady state is the λ = 1 eigenvector (2, 1), scaled so the total stays 1000: (2000/3, 1000/3). The 0.7ᵏ part dies out."
+            }
+          ],
+          "exercise": {
+            "prompt": "(a) For the Markov matrix A = [.8 .3; .2 .7], find the eigenvalues and eigenvectors. (b) Starting from u₀ = (1000, 0), write uₖ and find the steady state. (c) For the 2π-periodic function equal to x on [0, 2π), compute a₀, a₁ and b₁ (the coefficient of sin x).",
+            "hint": "(a) Trace 1.5, λ = 1 and 0.5. x₁ = (3, 2), x₂ = (1, −1). (b) c₁ = 200, c₂ = 400: uₖ = 200(3, 2) + 400(0.5)ᵏ(1, −1) → (600, 400). (c) a₀ = average = π. a₁ = (1/π)∫x cos x dx = (1/π)[x sin x + cos x]₀^2π = 0. b₁ = (1/π)∫x sin x dx = (1/π)[−x cos x + sin x]₀^2π = −2."
+          },
+          "content": "## Markov matrices\n\nTwo applications today: Markov matrices (eigenvalues), and a first look at Fourier series (projections). A typical, invented Markov matrix:\n\n```text\nA = [ .1  .01  .3 ]\n    [ .2  .99  .3 ]\n    [ .7   0   .4 ]\n```\n\n**Two properties:**\n\n1. **Every entry is ≥ 0** (they're probabilities).\n2. **Every column adds to 1.**\n\nBoth survive squaring: all powers of a Markov matrix are Markov matrices.\n\n**Steady state.** For differential equations a steady state came from λ = 0 (e^(0t) = 1). For **powers**, λ = 0 dies immediately; the all-important eigenvalue is **λ = 1**, and the steady state is its eigenvector.\n\n**Key facts:**\n\n1. **λ = 1 is an eigenvalue** (no determinant needed).\n2. **All other eigenvalues have |λ| ≤ 1** (in exceptional cases another can have |λ| = 1; none is larger).\n3. The eigenvector x₁ for λ = 1 has **no negative components** (proof not given).\n\nWith a full set of eigenvectors,\n\n```text\nuₖ = Aᵏu₀ = c₁ (1)ᵏ x₁ + c₂ λ₂ᵏ x₂ + ⋯ + cₙ λₙᵏ xₙ\n```\n\nand if the other |λ| < 1, every other term goes to zero: **uₖ → c₁x₁**, the x₁ part of u₀.\n\n## Why λ = 1 is an eigenvalue\n\nSubtract I:\n\n```text\nA − I = [ −.9   .01   .3 ]\n        [  .2  −.01   .3 ]\n        [  .7    0   −.6 ]\n```\n\nNow **every column adds to 0**. Why is A − I singular? Rather than a determinant: **add the rows**. Row 1 + row 2 + row 3 = zero row. The rows are dependent, so the square matrix A − I is singular, so 1 is an eigenvalue.\n\n(1, 1, 1) multiplies the rows: it's in the **left nullspace** N((A − I)ᵀ), an eigenvector of **Aᵀ** with λ = 1. The eigenvector x₁ of A itself is in the **nullspace** of A − I: a different vector.\n\n**A and Aᵀ have the same eigenvalues:** det(Aᵀ − λI) = det((A − λI)ᵀ) = det(A − λI) (property 10). Their eigenvectors differ.\n\n**Finding x₁ here.** Try x₁ = (0.6, ?, 0.7) so row 3 works: .7(.6) − .6(.7) = 0. Row 1: −.54 + .21 = −.33, so the middle entry must give +.33: **33**. (Strang first says \"thirty-three hundred\", then corrects it to 33.)\n\n```text\nx₁ = (0.6, 33, 0.7)\n```\n\nAll positive, as the theory predicts. Check row 2: .12 − .33 + .21 = 0.\n\n## Application: moving populations\n\nTwo states, California and Massachusetts. Each year some people move:\n\n```text\n[ u_Cal  ]          [ .9  .2 ] [ u_Cal  ]\n[ u_Mass ]ₖ₊₁   =   [ .1  .8 ] [ u_Mass ]ₖ\n```\n\nColumn 1: of the people in California, 0.9 stay and 0.1 move to Massachusetts. Column 2: of the people in Massachusetts, 0.8 stay and 0.2 move to California (after the Red Sox fail again, Strang jokes). Nonnegative fractions, each column adds to 1: everybody is accounted for, and the **total population is conserved**. (A severe limitation: the same matrix every year.)\n\n**Start:** u₀ = (0, 1000). After one step: 1000 × column 2 = **(200, 800)**. The total always stays 1000.\n\n**Eigenvalues:** λ₁ = 1 (Markov); trace 1.7, so **λ₂ = 0.7** (check: det = .72 − .02 = .70).\n\n**Eigenvectors:** A − I = [−.1 .2; .1 −.2] gives **x₁ = (2, 1)**, positive. A − 0.7I = [.2 .2; .1 .1] gives **x₂ = (−1, 1)**.\n\n**Steady state:** a multiple of (2, 1) totalling 1000: **(2000/3, 1000/3)**.\n\n**After k steps:**\n\n```text\nuₖ = c₁ (1)ᵏ (2, 1) + c₂ (0.7)ᵏ (−1, 1)\n```\n\nAt k = 0: c₁(2, 1) + c₂(−1, 1) = (0, 1000) gives c₁ = 1000/3, c₂ = 2000/3:\n\n```text\nuₖ = (1000/3)(2, 1) + (2000/3)(0.7)ᵏ(−1, 1)\n```\n\nThe 0.7ᵏ part disappears.\n\n**A convention warning:** in many applications (electrical engineering, probability) people use **row vectors** and multiply from the left. Then the matrix is the transpose and **the rows add to 1**.\n\n## Expanding in an orthonormal basis\n\nq₁, …, qₙ orthonormal in Rⁿ: any v is\n\n```text\nv = x₁q₁ + x₂q₂ + ⋯ + xₙqₙ\n```\n\n**Find x₁:** take the inner product of everything with q₁. Every term except the first gives 0, and q₁ᵀq₁ = 1:\n\n```text\nx₁ = q₁ᵀv\n```\n\n**In matrix form:** Qx = v, so x = Q⁻¹v = **Qᵀv** (Q square with orthonormal columns). Row i of Qᵀ times v is qᵢᵀv. Orthonormality is the whole key, and it's what Fourier series are built on.\n\n## Fourier series\n\n```text\nf(x) = a₀ + a₁ cos x + b₁ sin x + a₂ cos 2x + b₂ sin 2x + ⋯\n```\n\nJoseph Fourier's idea: work in **function space**. Vectors become functions; orthogonal vectors become orthogonal functions 1, cos x, sin x, cos 2x, sin 2x, …. Infinitely many, because the space is **infinite dimensional**.\n\n**The inner product of functions.** For vectors, vᵀw = v₁w₁ + ⋯ + vₙwₙ. For functions, multiply f(x)g(x) at every x, and the analog of adding is **integrating**:\n\n```text\nfᵀg = ∫₀^2π f(x) g(x) dx\n```\n\nThe interval is [0, 2π] because all the sines and cosines have period 2π: f(x + 2π) = f(x).\n\n**Orthogonality:** ∫₀^2π sin x cos x dx = [½ sin²x]₀^2π = 0, and similarly (with trig identities) for every other pair.\n\n**The coefficient a₁:** take the inner product of both sides with cos x (multiply by cos x and integrate). Every term but one vanishes:\n\n```text\n∫₀^2π f(x) cos x dx = a₁ ∫₀^2π cos²x dx = a₁ π\n```\n\nso\n\n```text\na₁ = (1/π) ∫₀^2π f(x) cos x dx\n```\n\nExactly an expansion in an orthogonal basis. (The basis functions are orthogonal but not unit length: ∫cos²x dx = π is the squared length, which is why 1/π appears; the lecture calls the basis orthonormal.) **a₀ is the average value of f.**\n\n## Key takeaways\n\n- Markov: entries ≥ 0, columns add to 1 ⟹ λ = 1 is an eigenvalue, other |λ| ≤ 1; uₖ → c₁x₁, the λ = 1 eigenvector.\n- A and Aᵀ share eigenvalues (not eigenvectors).\n- Orthonormal expansion: xᵢ = qᵢᵀv, x = Qᵀv.\n- Fourier: inner product ∫ fg dx on [0, 2π]; a₁ = (1/π)∫ f cos x dx; a₀ = average of f.\n",
+          "contentStatus": "full",
+          "videoId": "lGGDIGizcQ0",
+          "sourceUrl": "https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/resources/lecture-24-markov-matrices-fourier-series/"
+        }
+      ]
+    }
+  ],
+  "summarySource": "transcript"
+}
