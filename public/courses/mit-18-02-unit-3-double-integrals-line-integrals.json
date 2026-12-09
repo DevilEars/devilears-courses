@@ -1,0 +1,1080 @@
+{
+  "id": "mit-18-02-unit-3-double-integrals-line-integrals",
+  "title": "Multivariable Calculus, Unit 3: Double Integrals and Line Integrals in the Plane (MIT 18.02)",
+  "description": "Unit 3 of MIT’s multivariable calculus: double integrals and iterated integrals, polar coordinates, applications (mass, centre of mass, moment of inertia), change of variables and the Jacobian, vector fields and line integrals for work, path independence, gradient fields and potentials, curl, Green’s theorem, flux and the normal form of Green’s theorem, simply connected regions, plus an exam review. Nine written lessons, one per lecture from MIT OpenCourseWare’s 18.02 Multivariable Calculus (Fall 2007) lecture series by Prof. Denis Auroux. Each lesson has notes, a quiz and an exercise, so you can learn without watching the video.",
+  "level": "Intermediate",
+  "category": "Mathematics",
+  "source": {
+    "name": "MIT OpenCourseWare",
+    "channelUrl": "https://www.youtube.com/@mitocw",
+    "creator": "Prof. Denis Auroux",
+    "videoTitle": "MIT 18.02 Multivariable Calculus (Fall 2007), lectures 16–24",
+    "videoId": "YP_B0AapU0c",
+    "videoUrl": "https://www.youtube.com/watch?v=YP_B0AapU0c",
+    "duration": "7:26:59",
+    "durationSeconds": 26819,
+    "kind": "ocw",
+    "courseUrl": "https://ocw.mit.edu/courses/18-02-multivariable-calculus-fall-2007/",
+    "license": {
+      "name": "CC BY-NC-SA 4.0",
+      "url": "https://creativecommons.org/licenses/by-nc-sa/4.0/"
+    }
+  },
+  "thumbnailUrl": "https://ocw.mit.edu/courses/18-02-multivariable-calculus-fall-2007/78c8aad99135431364661fa7434333e2_18-02f07.jpg",
+  "modules": [
+    {
+      "id": "part-a-double-integrals",
+      "title": "Part A: Double integrals, polar coordinates and change of variables",
+      "lessons": [
+        {
+          "id": "lecture-16-double-integrals",
+          "title": "Lecture 16: Double integrals",
+          "startSeconds": 0,
+          "endSeconds": 2878,
+          "chapters": [
+            {
+              "title": "From derivatives to integrals",
+              "startSeconds": 0
+            },
+            {
+              "title": "Recall: the single integral as an area",
+              "startSeconds": 60
+            },
+            {
+              "title": "The double integral as a volume",
+              "startSeconds": 180
+            },
+            {
+              "title": "Definition: Riemann sums over small pieces ΔA",
+              "startSeconds": 360
+            },
+            {
+              "title": "Computing by slicing",
+              "startSeconds": 600
+            },
+            {
+              "title": "Slice area S(x) as an integral in y",
+              "startSeconds": 660
+            },
+            {
+              "title": "Iterated integrals",
+              "startSeconds": 960
+            },
+            {
+              "title": "The most important rule: setting the bounds",
+              "startSeconds": 1020
+            },
+            {
+              "title": "Example: 1 − x² − y² over the unit square",
+              "startSeconds": 1200
+            },
+            {
+              "title": "Inner integral, then outer integral",
+              "startSeconds": 1380
+            },
+            {
+              "title": "dA = dy dx",
+              "startSeconds": 1500
+            },
+            {
+              "title": "Example: over the quarter disk",
+              "startSeconds": 1680
+            },
+            {
+              "title": "Bounds for y depend on x; bounds for x are numbers",
+              "startSeconds": 1800
+            },
+            {
+              "title": "An ugly trig substitution: π/8",
+              "startSeconds": 2040
+            },
+            {
+              "title": "Exchanging the order of integration",
+              "startSeconds": 2460
+            },
+            {
+              "title": "Example: ∫∫ eʸ/y, impossible one way",
+              "startSeconds": 2580
+            },
+            {
+              "title": "Switching the bounds",
+              "startSeconds": 2640
+            },
+            {
+              "title": "The answer: e − 2",
+              "startSeconds": 2760
+            }
+          ],
+          "summary": "The double integral of f over a region R is the volume under the graph z = f(x, y) above R (counted negatively below the xy-plane), defined as the limit of sums Σ f(xᵢ, yᵢ) ΔAᵢ over small pieces of R. To compute it, slice: the volume is ∫ S(x) dx, where the slice area S(x) is itself an integral in y. This gives an iterated integral ∫ (∫ f dy) dx, where the inner bounds for y may depend on x but the outer bounds are numbers. Over the unit square, ∫∫ (1 − x² − y²) dy dx = 1/3; over the quarter disk, the inner bounds are 0 ≤ y ≤ √(1 − x²) and the answer π/8 needs a painful trig substitution (polar coordinates are better). Exchanging the order of integration requires redrawing the region: ∫₀¹ ∫ₓ^√x (eʸ/y) dy dx cannot be done as written, but becomes ∫₀¹ ∫_{y²}^y (eʸ/y) dx dy = ∫₀¹ (eʸ − yeʸ) dy = e − 2.",
+          "quiz": [
+            {
+              "question": "In an iterated integral ∫ (∫ f(x, y) dy) dx over a region R, which statement about the bounds is right?",
+              "choices": [
+                "The outer bounds may depend on y",
+                "Both sets of bounds must be numbers",
+                "The inner (y) bounds may depend on x; the outer (x) bounds must be numbers"
+              ],
+              "correctIndex": 2,
+              "explanation": "For a fixed x (one slice), y ranges between the bottom and top of R on that slice, which can depend on x. The outer integral asks for the first and last slice, which are just numbers."
+            },
+            {
+              "question": "What is ∫₀¹ ∫₀¹ (1 − x² − y²) dy dx?",
+              "choices": [
+                "1/3",
+                "π/8",
+                "2/3"
+              ],
+              "correctIndex": 0,
+              "explanation": "Inner: [y − x²y − y³/3] from 0 to 1 = 2/3 − x². Outer: ∫₀¹ (2/3 − x²) dx = 2/3 − 1/3 = 1/3. (Over the quarter disk instead, the answer is π/8.)"
+            }
+          ],
+          "exercise": {
+            "prompt": "(a) Compute ∫∫_R xy dA over the triangle R with vertices (0, 0), (1, 0) and (1, 1), setting it up as dy dx. (b) Set it up as dx dy instead and check you get the same answer. (c) Exchange the order of integration in ∫₀¹ ∫ₓ^√x (eʸ/y) dy dx and evaluate it.",
+            "hint": "(a) For fixed x, 0 ≤ y ≤ x: ∫₀¹ ∫₀ˣ xy dy dx = ∫₀¹ x³/2 dx = 1/8. (b) For fixed y, y ≤ x ≤ 1: ∫₀¹ ∫ᵧ¹ xy dx dy = ∫₀¹ y(1 − y²)/2 dy = 1/4 − 1/8 = 1/8. (c) The region is between y = x and y = √x (x = y²), 0 ≤ y ≤ 1: ∫₀¹ ∫_{y²}^y (eʸ/y) dx dy = ∫₀¹ (eʸ − yeʸ) dy = [2eʸ − yeʸ]₀¹ = e − 2."
+          },
+          "content": "## From derivatives to integrals\n\nFor a function of one variable, ∫ₐᵇ f(x) dx is the **area** below the graph between a and b (counted negatively where f < 0).\n\nFor a function of two variables, the graph z = f(x, y) is a surface. For a region R in the xy-plane, the **double integral**\n\n```text\n∬_R f(x, y) dA\n```\n\nis the **volume** between the region R and the graph (again counted negatively where f is negative). dA stands for a small piece of area.\n\n### Definition\n\nCut R into small pieces with areas ΔAᵢ, pick a point (xᵢ, yᵢ) in each, and form\n\n```text\nΣᵢ f(xᵢ, yᵢ) ΔAᵢ\n```\n\nEach term is the volume of a thin column. As the pieces get smaller, the sum tends to the double integral. That's the definition; we don't compute this way.\n\n## Computing by slicing\n\nSlice the solid by planes parallel to the yz-plane (x = constant). Let **S(x)** be the area of the slice at x. A thin slice of thickness Δx has volume ≈ S(x) Δx, so\n\n```text\nvolume = ∫ from x_min to x_max of S(x) dx\n```\n\nAnd S(x) is itself an integral, in y: for fixed x, it is the area under the graph of f(x, y), viewed as a function of y, between the lowest and highest y on that slice:\n\n```text\nS(x) = ∫ from y_min(x) to y_max(x) of f(x, y) dy\n```\n\nSo the double integral is an **iterated integral**:\n\n```text\n∬_R f dA = ∫ from x_min to x_max ( ∫ from y_min(x) to y_max(x) of f(x, y) dy ) dx\n```\n\nThe inner integral treats x as a constant. Single-variable calculus comes in handy (review it if you've forgotten).\n\n### The most important thing: the bounds\n\n- **Inner bounds:** for a given x (a given slice), what is the range of y? These can depend on x.\n- **Outer bounds:** what are the first and last slices? These are **just numbers**.\n\n## Example 1: over the unit square\n\nf = 1 − x² − y² over 0 ≤ x ≤ 1, 0 ≤ y ≤ 1 (part of the paraboloid seen before). On a rectangle the bounds are easy: whatever x, y goes from 0 to 1.\n\n```text\ninner:  ∫₀¹ (1 − x² − y²) dy = [y − x²y − y³/3]₀¹ = 2/3 − x²\nouter:  ∫₀¹ (2/3 − x²) dx = 2/3 − 1/3 = 1/3\n```\n\nThe inner result is the area of the slice (which here takes positive and negative values, since the paraboloid dips below the plane near the corner).\n\n**Why dy dx?** Slicing a rectangle into small rectangles, ΔA = Δx Δy, so dA = dy dx (or dx dy); the order says which integral is done first.\n\n## Example 2: over the quarter disk\n\nNow integrate only where the paraboloid is above the plane: the quarter disk x² + y² ≤ 1, x, y ≥ 0. The function is the same; **the bounds change**:\n\n- For fixed x, y goes from 0 to √(1 − x²).\n- x goes from 0 to 1 (not from 0 to √(1 − y²): outer bounds are numbers).\n\n```text\n∫₀¹ ∫₀^√(1−x²) (1 − x² − y²) dy dx\ninner = (1 − x²)√(1 − x²) − (1 − x²)^(3/2)/3 = (2/3)(1 − x²)^(3/2)\n```\n\nThe outer integral ∫₀¹ (2/3)(1 − x²)^(3/2) dx needs the trig substitution x = sin θ, dx = cos θ dθ, giving ∫ cos⁴ θ, which needs the double angle formula twice (or a table of integrals). The answer is **π/8**. This is clearly not the right way: tomorrow, polar coordinates make it easy.\n\n## Exchanging the order of integration\n\nAn integral given as dy dx can be switched to dx dy, but **you must redraw the region** and find new bounds.\n\nFor a rectangle it's easy: 0 ≤ x ≤ 2, 0 ≤ y ≤ 1 either way.\n\n**Example:**\n\n```text\n∫₀¹ ∫ from y = x to y = √x of (eʸ/y) dy dx\n```\n\nThe inner integral ∫ eʸ/y dy has no elementary formula; this way, you are stuck. Draw the region: for 0 ≤ x ≤ 1, y between the line y = x and the curve y = √x, which meet at (0, 0) and (1, 1). For fixed y, x goes from the curve x = y² to the line x = y, and y goes from 0 to 1:\n\n```text\n∫₀¹ ∫ from x = y² to x = y of (eʸ/y) dx dy = ∫₀¹ (eʸ/y)(y − y²) dy = ∫₀¹ (eʸ − y eʸ) dy\n```\n\nAn antiderivative of −yeʸ: guess −yeʸ, whose derivative is −eʸ − yeʸ; fix it by adding 2eʸ. (Or integrate by parts.) So\n\n```text\n∫₀¹ (eʸ − y eʸ) dy = [2eʸ − y eʸ]₀¹ = (2e − e) − 2 = e − 2\n```\n\n## Key takeaways\n\n- ∬_R f dA is the volume under the graph over R; it is the limit of Σ f ΔA.\n- Compute as an iterated integral: slice, integrate in y for fixed x, then integrate in x.\n- Inner bounds can depend on the outer variable; outer bounds are numbers.\n- Unit square: ∫∫(1 − x² − y²) = 1/3; quarter disk: π/8 (easier in polar).\n- To switch the order, redraw the region: ∫₀¹ ∫ₓ^√x eʸ/y dy dx = e − 2.\n",
+          "contentStatus": "full",
+          "videoId": "YP_B0AapU0c",
+          "sourceUrl": "https://ocw.mit.edu/courses/18-02-multivariable-calculus-fall-2007/resources/lecture-16-double-integrals/"
+        },
+        {
+          "id": "lecture-17-polar-coordinates",
+          "title": "Lecture 17: Double integrals in polar coordinates and applications",
+          "startSeconds": 0,
+          "endSeconds": 3089,
+          "chapters": [
+            {
+              "title": "Recap: iterated integrals",
+              "startSeconds": 0
+            },
+            {
+              "title": "Polar coordinates for integration",
+              "startSeconds": 180
+            },
+            {
+              "title": "Slicing by rays from the origin",
+              "startSeconds": 240
+            },
+            {
+              "title": "dA is not dr dθ",
+              "startSeconds": 360
+            },
+            {
+              "title": "dA = r dr dθ",
+              "startSeconds": 420
+            },
+            {
+              "title": "Example: the quarter disk, now easy",
+              "startSeconds": 540
+            },
+            {
+              "title": "Why r and not r + Δr?",
+              "startSeconds": 780
+            },
+            {
+              "title": "Applications: area",
+              "startSeconds": 900
+            },
+            {
+              "title": "Mass with a density",
+              "startSeconds": 1080
+            },
+            {
+              "title": "Average value",
+              "startSeconds": 1200
+            },
+            {
+              "title": "Weighted averages",
+              "startSeconds": 1320
+            },
+            {
+              "title": "Centre of mass",
+              "startSeconds": 1440
+            },
+            {
+              "title": "Centre of mass formulas",
+              "startSeconds": 1560
+            },
+            {
+              "title": "Moment of inertia",
+              "startSeconds": 1860
+            },
+            {
+              "title": "Kinetic energy of a spinning mass",
+              "startSeconds": 2040
+            },
+            {
+              "title": "Moment of inertia about the origin and about an axis",
+              "startSeconds": 2220
+            },
+            {
+              "title": "Example: a disk about its centre",
+              "startSeconds": 2580
+            },
+            {
+              "title": "A disk about a point on its edge",
+              "startSeconds": 2760
+            },
+            {
+              "title": "r = 2a cos θ, and three times harder",
+              "startSeconds": 2940
+            }
+          ],
+          "summary": "In polar coordinates, x = r cos θ and y = r sin θ, a region is sliced by rays from the origin; the small piece of area is approximately a rectangle of sides Δr and r Δθ, so dA = r dr dθ (not dr dθ). The quarter-disk integral becomes ∫₀^(π/2) ∫₀¹ (1 − r²) r dr dθ = π/8, much easier than before. Double integrals compute the area of R (∬ dA), the mass of a flat object with density δ (∬ δ dA), average values f̄ = (1/Area)∬ f dA, weighted averages, the centre of mass x̄ = (1/M)∬ x δ dA, ȳ = (1/M)∬ y δ dA, and moments of inertia, I₀ = ∬ r² δ dA about the origin and I_x = ∬ y² δ dA about the x-axis, which measure how hard it is to spin the object (kinetic energy ½Iω²). A uniform disk of radius a has I = πa⁴/2 about its centre; about a point on its edge, using r = 2a cos θ, it is 3πa⁴/2, three times as much.",
+          "quiz": [
+            {
+              "question": "In polar coordinates, what is the area element dA?",
+              "choices": [
+                "r dr dθ",
+                "r² dr dθ",
+                "dr dθ"
+              ],
+              "correctIndex": 0,
+              "explanation": "The small piece between radii r and r + Δr and angles θ and θ + Δθ is almost a rectangle with sides Δr and r Δθ (an arc of a circle of radius r), so ΔA ≈ r Δr Δθ."
+            },
+            {
+              "question": "What is the x-coordinate of the centre of mass of a flat object with density δ over a region R?",
+              "choices": [
+                "(1/M) ∬_R x δ dA, with M = ∬_R δ dA",
+                "∬_R x dA",
+                "(1/Area) ∬_R δ dA"
+              ],
+              "correctIndex": 0,
+              "explanation": "The centre of mass is the weighted average of position, weighted by mass: x̄ = (1/M)∬ x δ dA, where M = ∬ δ dA is the total mass. With uniform density, it is the plain average of x over R."
+            }
+          ],
+          "exercise": {
+            "prompt": "(a) Use polar coordinates to compute ∬_R (x² + y²) dA over the disk of radius 2 centred at the origin. (b) Find the moment of inertia of a uniform disk (δ = 1) of radius a about its centre. (c) For the disk of radius a whose boundary passes through the origin (r = 2a cos θ), set up and evaluate its moment of inertia about the origin.",
+            "hint": "(a) ∫₀^(2π) ∫₀² r² · r dr dθ = 2π · 4 = 8π. (b) ∫₀^(2π) ∫₀ᵃ r³ dr dθ = πa⁴/2. (c) θ from −π/2 to π/2, r from 0 to 2a cos θ: ∫ (2a cos θ)⁴/4 dθ = 4a⁴ ∫ cos⁴ θ dθ = 4a⁴ · 3π/8 = 3πa⁴/2."
+          },
+          "content": "## Polar coordinates\n\nLast time the quarter-disk integral needed an ugly trig substitution. Use **polar coordinates** instead:\n\n```text\nx = r cos θ,   y = r sin θ\n```\n\nIn rectangular coordinates we sliced by horizontal or vertical grid lines. In polar coordinates we **fix a direction θ**, a ray from the origin, and ask which values of r are in the region along that ray. For the quarter disk: r from 0 to 1 for each θ, and θ from 0 to π/2.\n\n### The area element\n\n**Catch: dA is not dr dθ.** Take the small piece between radii r and r + Δr and angles θ and θ + Δθ. It is almost a rectangle:\n\n- one side has length Δr;\n- the other is an arc of a circle of radius r with angle Δθ, so its length is **r Δθ** (not Δθ).\n\nSo ΔA ≈ r Δr Δθ, and\n\n```text\ndA = r dr dθ\n```\n\n(Whether you use r or r + Δr for the arc doesn't matter in the limit: the difference becomes negligible.)\n\n### The quarter disk, again\n\nWith f = 1 − x² − y² = 1 − r²:\n\n```text\n∫₀^(π/2) ∫₀¹ (1 − r²) r dr dθ = ∫₀^(π/2) [r²/2 − r⁴/4]₀¹ dθ = ∫₀^(π/2) ¼ dθ = π/8\n```\n\nMuch easier. Here we were lucky that f is simple in polar coordinates; x alone becomes r cos θ, with a little trig in the integral.\n\n## Applications of double integrals\n\n### Area\n\nThe area of a region R is\n\n```text\nArea(R) = ∬_R 1 dA\n```\n\nthe volume of a solid with base R and height 1. (Single integrals often find areas too, but the double integral setup is often convenient.)\n\n### Mass\n\nFor a flat object with **density** δ (mass per unit area), possibly varying with position, a small piece has mass Δm = δ ΔA, so\n\n```text\nM = ∬_R δ dA\n```\n\nIf δ is constant, M = δ × Area.\n\n### Average value\n\nThe average of finitely many values is their sum divided by their number. For a function over a region:\n\n```text\nf̄ = (1/Area(R)) ∬_R f dA\n```\n\nA **weighted average** with density δ gives more importance to some parts:\n\n```text\n(1/M) ∬_R f δ dA\n```\n\n### Centre of mass\n\nThe **centre of mass** is where you would put your finger to balance the object. For a symmetric, uniform object it is in the middle; for a strange shape, or uneven density, it is the weighted average of position:\n\n```text\nx̄ = (1/M) ∬_R x δ dA,     ȳ = (1/M) ∬_R y δ dA\n```\n\nwhere δ = δ(x, y) in general. (Careful in polar coordinates: x̄ is the average of x, not of r. For a disk centred at the origin, x̄ = ȳ = 0, but the average of r is not 0.)\n\n### Moment of inertia\n\nThe **moment of inertia** is to rotation what mass is to translation: it measures how hard it is to spin an object about an axis (or about a point in the plane).\n\nFor a point mass m moving on a circle of radius r at angular velocity ω, the speed is rω, so the kinetic energy is\n\n```text\n½ m v² = ½ m r² ω²\n```\n\nand **I = m r²** plays the role of mass: kinetic energy = ½ I ω². For a solid, add up the pieces, Δm = δ ΔA:\n\n```text\nI₀ = ∬_R r² δ dA = ∬_R (x² + y²) δ dA       (about the origin)\n```\n\n**About an axis.** Spinning about the x-axis, a point moves on a circle whose radius is its distance to the x-axis, |y|:\n\n```text\nI_x = ∬_R y² δ dA,     I_y = ∬_R x² δ dA\n```\n\nand similarly for any axis.\n\n### Example: a disk about its centre\n\nUniform disk (δ = 1) of radius a, about its centre. The distance to the centre is r, not a (points inside are closer):\n\n```text\nI₀ = ∫₀^(2π) ∫₀ᵃ r² · r dr dθ = 2π · a⁴/4 = π a⁴/2\n```\n\n### Example: the same disk about a point on its edge\n\nMove the origin to a point on the circumference. Either keep coordinates centred at the disk's centre and use a messier distance formula, or use polar coordinates at the new origin. The circle through the origin with centre (a, 0) has polar equation\n\n```text\nr = 2a cos θ\n```\n\nFor a fixed θ, the ray enters the region at r = 0 and leaves at r = 2a cos θ. The circle is tangent to the y-axis at the origin, so θ goes from −π/2 to π/2 (every direction to the right contains a little piece of the disk). Then\n\n```text\nI₀ = ∫ from −π/2 to π/2 ∫₀^(2a cos θ) r³ dr dθ = ∫ (2a cos θ)⁴/4 dθ = 4a⁴ ∫ cos⁴ θ dθ = 3π a⁴/2\n```\n\n(with ∫ from −π/2 to π/2 of cos⁴ θ dθ = 3π/8, from a table or the double angle formula). It is **three times harder** to spin a disk about a point on its edge than about its centre.\n\n## Key takeaways\n\n- Polar coordinates: x = r cos θ, y = r sin θ, and **dA = r dr dθ**.\n- Slice along rays: for fixed θ, find the range of r; then the range of θ.\n- Area = ∬ dA; mass = ∬ δ dA; average f̄ = (1/Area)∬ f dA.\n- Centre of mass: x̄ = (1/M)∬ x δ dA, ȳ = (1/M)∬ y δ dA.\n- Moment of inertia: I₀ = ∬ r² δ dA, I_x = ∬ y² δ dA; kinetic energy ½Iω².\n- A uniform disk: πa⁴/2 about its centre, 3πa⁴/2 about a point on its edge.\n",
+          "contentStatus": "full",
+          "videoId": "60e4hdCi1D4",
+          "sourceUrl": "https://ocw.mit.edu/courses/18-02-multivariable-calculus-fall-2007/resources/lecture-17-polar-coordinates/"
+        },
+        {
+          "id": "lecture-18-change-of-variables",
+          "title": "Lecture 18: Change of variables in double integrals",
+          "startSeconds": 0,
+          "endSeconds": 2995,
+          "chapters": [
+            {
+              "title": "Beyond rectangular and polar coordinates",
+              "startSeconds": 0
+            },
+            {
+              "title": "Example: the area of an ellipse",
+              "startSeconds": 60
+            },
+            {
+              "title": "Rescaling: u = x/a, v = y/b",
+              "startSeconds": 180
+            },
+            {
+              "title": "du dv = (1/ab) dx dy, area πab",
+              "startSeconds": 240
+            },
+            {
+              "title": "A linear change: u = 3x − 2y, v = x + y",
+              "startSeconds": 420
+            },
+            {
+              "title": "How do areas compare?",
+              "startSeconds": 480
+            },
+            {
+              "title": "The image of the unit square",
+              "startSeconds": 780
+            },
+            {
+              "title": "A parallelogram of area 5: du dv = 5 dx dy",
+              "startSeconds": 900
+            },
+            {
+              "title": "General changes: linear approximation",
+              "startSeconds": 1140
+            },
+            {
+              "title": "The matrix of partial derivatives",
+              "startSeconds": 1260
+            },
+            {
+              "title": "The Jacobian determinant",
+              "startSeconds": 1500
+            },
+            {
+              "title": "du dv = |J| dx dy",
+              "startSeconds": 1620
+            },
+            {
+              "title": "Check: polar coordinates give r dr dθ",
+              "startSeconds": 1740
+            },
+            {
+              "title": "The two Jacobians are inverse",
+              "startSeconds": 1920
+            },
+            {
+              "title": "A deliberately silly example",
+              "startSeconds": 2220
+            },
+            {
+              "title": "The Jacobian of u = x, v = xy",
+              "startSeconds": 2280
+            },
+            {
+              "title": "Rewriting the integrand: v du dv",
+              "startSeconds": 2400
+            },
+            {
+              "title": "Finding the new bounds",
+              "startSeconds": 2520
+            },
+            {
+              "title": "Drawing the region in the uv-plane",
+              "startSeconds": 2880
+            }
+          ],
+          "summary": "A substitution can simplify the integrand or the region. For an ellipse with semi-axes a and b, u = x/a, v = y/b turns it into the unit disk with dx dy = ab du dv, so the area is πab. For a general change of variables, a small rectangle becomes approximately a parallelogram, and the area scale factor is the absolute value of the Jacobian determinant J = ∂(u, v)/∂(x, y) = det[[u_x, u_y], [v_x, v_y]]: du dv = |J| dx dy. For u = 3x − 2y, v = x + y the unit square becomes a parallelogram of area 5, so du dv = 5 dx dy. Polar coordinates check out: ∂(x, y)/∂(r, θ) = r, so dx dy = r dr dθ. The Jacobians ∂(u, v)/∂(x, y) and ∂(x, y)/∂(u, v) are inverses. A deliberately silly example, ∫₀¹ ∫₀¹ x²y dx dy with u = x, v = xy, has J = x, becomes ∬ v du dv, and the new bounds v ≤ u ≤ 1, 0 ≤ v ≤ 1 come from drawing the region: the answer is 1/6 either way.",
+          "quiz": [
+            {
+              "question": "For the change of variables u = 3x − 2y, v = x + y, how are du dv and dx dy related?",
+              "choices": [
+                "du dv = dx dy",
+                "du dv = 5 dx dy",
+                "du dv = (1/5) dx dy"
+              ],
+              "correctIndex": 1,
+              "explanation": "J = ∂(u, v)/∂(x, y) = det[[3, −2], [1, 1]] = 3 + 2 = 5. The unit square in the xy-plane becomes a parallelogram of area 5 in the uv-plane, so du dv = 5 dx dy."
+            },
+            {
+              "question": "Why is the area element in polar coordinates r dr dθ?",
+              "choices": [
+                "Because θ is an angle",
+                "Because ∂(x, y)/∂(r, θ) = r",
+                "Because r is always positive"
+              ],
+              "correctIndex": 1,
+              "explanation": "x = r cos θ and y = r sin θ give det[[cos θ, −r sin θ], [sin θ, r cos θ]] = r cos² θ + r sin² θ = r, so dx dy = |r| dr dθ = r dr dθ."
+            }
+          ],
+          "exercise": {
+            "prompt": "(a) Use u = x/a, v = y/b to show the area of the ellipse x²/a² + y²/b² ≤ 1 is πab. (b) Compute ∫₀¹ ∫₀¹ x²y dx dy directly. (c) Redo (b) with u = x, v = xy: find J, rewrite the integrand, find the bounds, and evaluate.",
+            "hint": "(a) du dv = (1/ab) dx dy, so dx dy = ab du dv, and the region is the unit disk, area π. (b) (1/3)(1/2) = 1/6. (c) J = det[[1, 0], [y, x]] = x, so dx dy = (1/x) du dv and x²y dx dy = xy du dv = v du dv. The square becomes 0 ≤ v ≤ u ≤ 1 (y = 1 becomes u = v; x = 1 becomes u = 1; y = 0 becomes v = 0; x = 0 collapses to the origin): ∫₀¹ ∫ᵥ¹ v du dv = ∫₀¹ v(1 − v) dv = 1/6."
+          },
+          "content": "## Why change variables?\n\nRectangular and polar coordinates are just two of many coordinate systems. A **change of variables** can simplify the **integrand** (if the function involves combinations like 3x − 2y) or the **region** (if its equation is hard to write in x, y but easy in other variables).\n\n## Example: the area of an ellipse\n\nThe ellipse x²/a² + y²/b² ≤ 1 has semi-axes a and b. Its area is ∬ dA (if that's too easy, integrate any function over it). An ellipse is a squished circle, so rescale:\n\n```text\nu = x/a,   v = y/b\n```\n\nThen du = dx/a and dv = dy/b, and here we may write du dv = (1/ab) dx dy, so **dx dy = ab du dv**. The region becomes the unit disk u² + v² ≤ 1:\n\n```text\n∬_ellipse dx dy = ∬_(unit disk) ab du dv = ab · π\n```\n\nThe area is **πab**. (The unit disk integral could also be done in polar coordinates.)\n\n## A linear change of variables\n\nWhat if u and v are more complicated functions of x and y? Take\n\n```text\nu = 3x − 2y,   v = x + y\n```\n\nHow do dx dy and du dv compare: what is the \"exchange rate\" between the two currencies for area?\n\nA small rectangle in the xy-plane becomes something in the uv-plane. For a linear change, straight lines stay straight and parallel lines stay parallel, so rectangles become **parallelograms**, and the exchange rate is the same everywhere. So look at the unit square:\n\n| (x, y) | (u, v) |\n|---|---|\n| (0, 0) | (0, 0) |\n| (1, 0) | (3, 1) |\n| (0, 1) | (−2, 1) |\n| (1, 1) | (1, 2) |\n\nThe image is the parallelogram with sides ⟨3, 1⟩ and ⟨−2, 1⟩, with area\n\n```text\n|det [[3, −2], [1, 1]]| = |3 + 2| = 5\n```\n\nSo **du dv = 5 dx dy**. When integrating f dx dy and switching to u, v, replace dx dy by (1/5) du dv.\n\n## The general case: the Jacobian\n\nFor general functions u(x, y), v(x, y), use the linear approximation:\n\n```text\nΔu ≈ u_x Δx + u_y Δy\nΔv ≈ v_x Δx + v_y Δy\n```\n\nIn matrix form:\n\n```text\n| Δu |   | u_x  u_y | | Δx |\n| Δv | ≈ | v_x  v_y | | Δy |\n```\n\nA small rectangle with sides Δx and Δy becomes approximately a small parallelogram with sides ⟨u_x, v_x⟩Δx and ⟨u_y, v_y⟩Δy, whose shape and size depend on the partial derivatives at that point. Its area is the determinant times ΔxΔy.\n\nThe **Jacobian** of the change of variables is\n\n```text\nJ = ∂(u, v)/∂(x, y) = det | u_x  u_y |\n                          | v_x  v_y |\n```\n\nand\n\n```text\ndu dv = |J| dx dy\n```\n\n(The determinant can be negative, when the change reverses orientation, but area is positive, so take the absolute value.)\n\n### Check: polar coordinates\n\nx = r cos θ, y = r sin θ:\n\n```text\n∂(x, y)/∂(r, θ) = det | cos θ   −r sin θ | = r cos² θ + r sin² θ = r\n                      | sin θ    r cos θ |\n```\n\nSo dx dy = |r| dr dθ = r dr dθ (r ≥ 0), which justifies last lecture's formula another way.\n\n### Two Jacobians\n\nWe can go from x, y to u, v or back. The two Jacobians are **inverses**:\n\n```text\n∂(u, v)/∂(x, y) · ∂(x, y)/∂(u, v) = 1\n```\n\nbecause the two matrices of partial derivatives are inverse matrices, and the determinant of an inverse is the inverse of the determinant. So compute whichever is easier.\n\n## A deliberately silly example\n\nCompute\n\n```text\n∫₀¹ ∫₀¹ x²y dx dy\n```\n\nDirectly it is (1/3)(1/2) = 1/6. For an evil reason, change variables to u = x, v = xy. (Normally you'd only do this if it simplified the integrand or the region, and here neither happens: it's practice.)\n\n**1. The area element.** The Jacobian we can compute easily is\n\n```text\n∂(u, v)/∂(x, y) = det | 1  0 | = x\n                      | y  x |\n```\n\nso du dv = x dx dy (x ≥ 0 in the region), and dx dy = (1/x) du dv.\n\n**2. The integrand.** x²y dx dy = x²y · (1/x) du dv = xy du dv = **v du dv**.\n\n**3. The bounds.** The hard part. Draw the region in the uv-plane by finding where each side of the square goes:\n\n- y = 0 (x from 0 to 1): v = 0, u from 0 to 1.\n- x = 1: u = 1, v = y from 0 to 1.\n- y = 1: v = x = u, so the line **u = v**.\n- x = 0: u = v = 0. This side collapses to a point (as the origin does in polar coordinates).\n\nThe region is the triangle 0 ≤ v ≤ u ≤ 1. Alternatively, in the xy-picture, a curve v = constant is a hyperbola xy = v; it enters the square on the side y = 1 (where u = v) and leaves on x = 1 (u = 1), and the hyperbolas range from v = 0 to v = 1 (the corner). Either way:\n\n```text\n∫₀¹ ∫ from u = v to 1 of v du dv = ∫₀¹ v(1 − v) dv = 1/2 − 1/3 = 1/6\n```\n\nwhich matches.\n\n## Key takeaways\n\n- Change variables to simplify the integrand or the region.\n- Ellipse: u = x/a, v = y/b gives dx dy = ab du dv and area πab.\n- Jacobian J = ∂(u, v)/∂(x, y) = u_x v_y − u_y v_x; du dv = |J| dx dy.\n- Polar: ∂(x, y)/∂(r, θ) = r. The two Jacobians are reciprocal.\n- New bounds: see where each piece of the boundary goes, and draw the region in the new coordinates.\n",
+          "contentStatus": "full",
+          "videoId": "UZb9hZIAvL4",
+          "sourceUrl": "https://ocw.mit.edu/courses/18-02-multivariable-calculus-fall-2007/resources/lecture-18-change-of-variables/"
+        }
+      ]
+    },
+    {
+      "id": "part-b-vector-fields-and-line-integrals",
+      "title": "Part B: Vector fields, line integrals and gradient fields",
+      "lessons": [
+        {
+          "id": "lecture-19-vector-fields",
+          "title": "Lecture 19: Vector fields and line integrals in the plane",
+          "startSeconds": 0,
+          "endSeconds": 3068,
+          "chapters": [
+            {
+              "title": "A new topic: vector fields",
+              "startSeconds": 0
+            },
+            {
+              "title": "Definition: F = M i + N j",
+              "startSeconds": 60
+            },
+            {
+              "title": "Examples: velocity fields and wind maps",
+              "startSeconds": 120
+            },
+            {
+              "title": "Force fields: gravity and electric fields",
+              "startSeconds": 240
+            },
+            {
+              "title": "Drawing vector fields: a constant field",
+              "startSeconds": 300
+            },
+            {
+              "title": "Example: x i",
+              "startSeconds": 360
+            },
+            {
+              "title": "Example: x i + y j, radially outwards",
+              "startSeconds": 540
+            },
+            {
+              "title": "Example: −y i + x j, rotation",
+              "startSeconds": 660
+            },
+            {
+              "title": "Work done by a force",
+              "startSeconds": 960
+            },
+            {
+              "title": "The line integral ∫_C F · dr",
+              "startSeconds": 1200
+            },
+            {
+              "title": "Computing it with a parameter",
+              "startSeconds": 1260
+            },
+            {
+              "title": "Example: −y i + x j along y = x²",
+              "startSeconds": 1380
+            },
+            {
+              "title": "The answer depends on the path",
+              "startSeconds": 1740
+            },
+            {
+              "title": "Notation: ∫ M dx + N dy",
+              "startSeconds": 1920
+            },
+            {
+              "title": "Express everything in one parameter",
+              "startSeconds": 2040
+            },
+            {
+              "title": "Any parametrisation gives the same answer",
+              "startSeconds": 2340
+            },
+            {
+              "title": "Geometric approach: F · T ds",
+              "startSeconds": 2460
+            },
+            {
+              "title": "Example: x i + y j around a circle gives 0",
+              "startSeconds": 2700
+            },
+            {
+              "title": "Example: −y i + x j around a circle gives 2πa²",
+              "startSeconds": 2880
+            }
+          ],
+          "summary": "A vector field F = M i + N j assigns a vector to each point (x, y), like a velocity field (wind) or a force field (gravity, electric fields). Examples: x i is horizontal with length |x|; x i + y j points radially outwards with length equal to the distance from the origin; −y i + x j is perpendicular to the position vector and describes rotation counterclockwise at unit angular velocity. The work done by a force F along a trajectory C is the line integral ∫_C F · dr = ∫ F · (dr/dt) dt, computed by expressing everything in terms of one parameter: ∫_C M dx + N dy. For F = −y i + x j along y = x² from (0, 0) to (1, 1), the work is ∫₀¹ (−t² + 2t²) dt = 1/3; another path gives a different answer, but any parametrisation of the same path gives the same one. Geometrically, F · dr = F · T ds: around a circle of radius a centred at the origin, the radial field x i + y j does zero work, and −y i + x j does 2πa².",
+          "quiz": [
+            {
+              "question": "What is the work done by F = −y i + x j along the parabola y = x² from (0, 0) to (1, 1)?",
+              "choices": [
+                "2/3",
+                "0",
+                "1/3"
+              ],
+              "correctIndex": 2,
+              "explanation": "Parametrise x = t, y = t², 0 ≤ t ≤ 1: dx = dt, dy = 2t dt. Then ∫ −y dx + x dy = ∫₀¹ (−t² + 2t²) dt = ∫₀¹ t² dt = 1/3."
+            },
+            {
+              "question": "Why is ∮ (x i + y j) · dr = 0 around a circle centred at the origin?",
+              "choices": [
+                "Because the field is radial, so it is perpendicular to the tangent vector T everywhere on the circle",
+                "Because the field has length 0",
+                "Because the circle is closed"
+              ],
+              "correctIndex": 0,
+              "explanation": "F · dr = F · T ds, and the radial field x i + y j is perpendicular to the circle's tangent at every point, so F · T = 0 and the integral is 0. (Being closed alone isn't enough: −y i + x j gives 2πa².)"
+            }
+          ],
+          "exercise": {
+            "prompt": "Let F = −y i + x j. (a) Compute ∫_C F · dr along the straight segment from (0, 0) to (1, 1). (b) Compute it around the circle of radius a centred at the origin, counterclockwise, both with x = a cos θ, y = a sin θ and geometrically. (c) Sketch F and explain the sign of the answers.",
+            "hint": "(a) x = y = t: ∫₀¹ (−t + t) dt = 0 (F is perpendicular to the segment). Different from 1/3 along the parabola. (b) dx = −a sin θ dθ, dy = a cos θ dθ: ∫₀²ᵖ (a² sin² θ + a² cos² θ) dθ = 2πa². Geometrically, F is tangent to the circle with |F| = a, so F · T = a and the integral is a · 2πa. (c) F rotates counterclockwise; moving with it gives positive work."
+          },
+          "content": "## Vector fields\n\nAfter double integrals, a new topic: **vector fields** and **line integrals**. A vector field in the plane is\n\n```text\nF = M i + N j = ⟨M, N⟩\n```\n\nwhere the components M and N depend on x and y: at each point of the plane there is a vector F(x, y).\n\n**Examples.**\n\n- **Velocity fields:** at each point, the velocity of a fluid or of the air. Weather maps show wind velocities with arrows (the lecture shows California's Santa Ana winds).\n- **Force fields** (not from Star Wars): gravitational attraction, electric fields. At each point, the force a test particle would feel there.\n\nMathematically we won't usually care what they represent, but we will often think of velocity or force fields.\n\n## Drawing vector fields\n\nDraw the vector F(x, y) at a few points all over the place, starting at each point, until you understand what's going on. We won't need accurate lengths.\n\n- **Constant field**, for example ⟨2, 1⟩: the same vector everywhere.\n- **F = x i:** always horizontal, no j component. Its length depends on x: zero on the y-axis, pointing right and growing for x > 0, pointing left for x < 0.\n- **F = x i + y j:** at (x, y) the vector ⟨x, y⟩, the position vector. It **points away from the origin**, and its length equals the distance from the origin. As a velocity field, everything flows outwards, faster further out.\n- **F = −y i + x j:** the position vector rotated by 90° counterclockwise, so **perpendicular to the position vector**, with the same length. It goes around the origin counterclockwise, zero at the origin, longer further away. As a velocity field it is rotation at **unit angular velocity**: on a circle of radius a, the speed is a, and the arc length 2πa takes time 2π. (A student asked whether it should be ⟨y, −x⟩; that one rotates clockwise.)\n\n## Work and line integrals\n\nIf a force F acts on a particle moving by a displacement Δr, the **work** is\n\n```text\nW = F · Δr\n```\n\n(force times distance, times the cosine of the angle between them). Work measures how much energy the force provides to the motion.\n\nIf the particle moves along a complicated trajectory C and the force changes from point to point, cut the trajectory into small pieces, compute F · Δr on each and add up. In the limit, the work is the **line integral**\n\n```text\nW = ∫_C F · dr\n```\n\n### Computing it\n\nWe don't compute it with small pieces. Parametrise the trajectory by time t: Δr ≈ (dr/dt) Δt, so\n\n```text\n∫_C F · dr = ∫ from t₁ to t₂ of F(x(t), y(t)) · (dr/dt) dt\n```\n\nExpress everything in terms of t: F depends on x and y, which depend on t.\n\n**Example:** F = −y i + x j along the parabola y = x² from (0, 0) to (1, 1), parametrised by x = t, y = t², 0 ≤ t ≤ 1. Then F = ⟨−t², t⟩ and dr/dt = ⟨1, 2t⟩:\n\n```text\nW = ∫₀¹ (−t² · 1 + t · 2t) dt = ∫₀¹ t² dt = 1/3\n```\n\n(The parametrisation isn't something to derive; it is part of the data: how the particle moves.)\n\n**The answer depends on the path.** Going from (0, 0) to (1, 1) another way, for example along the x-axis (where F is perpendicular to the motion, so no work) and then around against the rotation, you would get a different, negative answer.\n\n(If the force itself bends the trajectory, finding the path means solving a differential equation; here we assume the path is given, as if the particle were on a rail.)\n\n### The notation M dx + N dy\n\nWith F = ⟨M, N⟩ and dr = ⟨dx, dy⟩:\n\n```text\n∫_C F · dr = ∫_C M dx + N dy\n```\n\nNow we integrate a differential. To evaluate it, **express everything in terms of one parameter** (t, x, y, θ, whatever you like): you can't integrate M dx with respect to x while y also varies unless y is expressed in terms of x. For the example, x = t, y = t² gives dx = dt and dy = 2t dt:\n\n```text\n∫ −y dx + x dy = ∫₀¹ (−t² + t · 2t) dt = 1/3\n```\n\nthe same computation in different language.\n\n**The parametrisation doesn't matter.** The line integral depends on the trajectory C, not on how fast you travel along it. You could use x itself as the parameter, or even an angle θ with something like x = sin θ, y = sin² θ, 0 ≤ θ ≤ π/2; more work, same answer. Choose the simplest.\n\n## The geometric approach\n\nWith s the arc length and T the unit tangent vector,\n\n```text\ndr = T ds    (since dr/dt = T ds/dt)\n∫_C F · dr = ∫_C (F · T) ds\n```\n\nF · T is the tangential component of the force. This is easier only when the field and the curve are simple and fit together geometrically.\n\n**Example 1.** C the circle of radius a centred at the origin, counterclockwise, and F = x i + y j. F is radial and T is tangent to the circle, so **F · T = 0** and\n\n```text\n∮_C F · dr = 0\n```\n\n**Example 2.** The same circle with F = −y i + x j. F is tangent to the circle, in the same direction as T, with length a. So F · T = |F| = a, and\n\n```text\n∮_C F · dr = ∫ a ds = a · (length of C) = a · 2πa = 2πa²\n```\n\nComputing it instead with x = a cos θ, y = a sin θ: ∫₀²ᵖ (a² sin² θ + a² cos² θ) dθ = 2πa², the same, with more work. Sometimes it is worth thinking geometrically.\n\n## Key takeaways\n\n- A vector field F = M i + N j assigns a vector to each point: velocity fields, force fields.\n- x i + y j is radial; −y i + x j is rotation at unit angular velocity.\n- Work: ∫_C F · dr = ∫_C M dx + N dy = ∫ F · (dr/dt) dt.\n- Express everything in one parameter; the answer depends on the path, not the parametrisation.\n- Geometrically, ∫ F · dr = ∫ F · T ds: 0 for the radial field around a circle, 2πa² for −y i + x j.\n",
+          "contentStatus": "full",
+          "videoId": "xrypSZU8cBE",
+          "sourceUrl": "https://ocw.mit.edu/courses/18-02-multivariable-calculus-fall-2007/resources/lecture-19-vector-fields/"
+        },
+        {
+          "id": "lecture-20-path-independence",
+          "title": "Lecture 20: Path independence and conservative fields",
+          "startSeconds": 0,
+          "endSeconds": 3022,
+          "chapters": [
+            {
+              "title": "Recap: line integrals",
+              "startSeconds": 0
+            },
+            {
+              "title": "Example: F = y i + x j along a closed path",
+              "startSeconds": 120
+            },
+            {
+              "title": "C₁: along the x-axis",
+              "startSeconds": 240
+            },
+            {
+              "title": "C₂: an arc of the unit circle",
+              "startSeconds": 360
+            },
+            {
+              "title": "C₃: back along the diagonal, and −C₃",
+              "startSeconds": 540
+            },
+            {
+              "title": "Avoiding computations: gradient fields",
+              "startSeconds": 840
+            },
+            {
+              "title": "Potentials",
+              "startSeconds": 900
+            },
+            {
+              "title": "The fundamental theorem for line integrals",
+              "startSeconds": 1020
+            },
+            {
+              "title": "Proof via the chain rule",
+              "startSeconds": 1200
+            },
+            {
+              "title": "The example again: f = xy",
+              "startSeconds": 1500
+            },
+            {
+              "title": "Warning: only for gradient fields",
+              "startSeconds": 1680
+            },
+            {
+              "title": "Consequence: path independence",
+              "startSeconds": 1740
+            },
+            {
+              "title": "Conservative fields",
+              "startSeconds": 1980
+            },
+            {
+              "title": "Closed curves give zero work",
+              "startSeconds": 2160
+            },
+            {
+              "title": "−y i + x j is not conservative",
+              "startSeconds": 2220
+            },
+            {
+              "title": "Physics: potential energy and voltage",
+              "startSeconds": 2520
+            },
+            {
+              "title": "Path independent ⟺ conservative",
+              "startSeconds": 2700
+            },
+            {
+              "title": "Conservative ⟹ gradient: building the potential",
+              "startSeconds": 2880
+            }
+          ],
+          "summary": "For F = y i + x j along a closed path (the x-axis to (1, 0), the unit circle to (1/√2, 1/√2), and back along the diagonal), the three pieces give 0, ½ and −½: total work 0. That is no accident: F = ∇f with f = xy. The fundamental theorem for line integrals says that if F = ∇f, then ∫_C F · dr = f(P₁) − f(P₀) for any curve from P₀ to P₁; the proof is the chain rule plus the one-variable fundamental theorem. Consequences, valid only for gradient fields: line integrals are path independent, and the field is conservative (zero work around every closed curve), so energy is conserved. Conversely, path independence and being conservative are equivalent, and a path independent field is a gradient, since the potential can be built by integrating along paths. The rotation field −y i + x j does 2π of work around the unit circle, so it is not conservative and not a gradient.",
+          "quiz": [
+            {
+              "question": "If F = ∇f, what is ∫_C F · dr for a curve C from P₀ to P₁?",
+              "choices": [
+                "f(P₁) − f(P₀)",
+                "It depends on the path",
+                "0"
+              ],
+              "correctIndex": 0,
+              "explanation": "By the fundamental theorem for line integrals, the work of a gradient field is the change in the potential: f(P₁) − f(P₀). It doesn't depend on the path, and around a closed curve it is 0."
+            },
+            {
+              "question": "Is F = −y i + x j a gradient field?",
+              "choices": [
+                "Yes, it is ∇(xy)",
+                "No: its line integral around the unit circle is 2π ≠ 0, so it is not conservative",
+                "Yes, every vector field is a gradient"
+              ],
+              "correctIndex": 1,
+              "explanation": "Around the unit circle counterclockwise, F · T = 1, so the work is 2π. A gradient field gives 0 around any closed curve, so F is not a gradient. (∇(xy) = y i + x j, a different field.)"
+            }
+          ],
+          "exercise": {
+            "prompt": "Let F = y i + x j and f = xy. (a) Check that ∇f = F. (b) Compute ∫_C F · dr along the arc of the unit circle from (1, 0) to (1/√2, 1/√2), directly with x = cos θ, y = sin θ, and with the fundamental theorem. (c) Compute ∫ F · dr along the diagonal from (0, 0) to (1/√2, 1/√2). Explain why the total around the closed path is 0.",
+            "hint": "(a) f_x = y, f_y = x. (b) ∫₀^(π/4) (−sin² θ + cos² θ) dθ = ∫₀^(π/4) cos 2θ dθ = ½. With f: f(1/√2, 1/√2) − f(1, 0) = ½ − 0. (c) x = y = t: ∫₀^(1/√2) 2t dt = ½; going back along the diagonal gives −½. Along the x-axis the work is 0, so the total is 0 + ½ − ½ = 0, as it must be for a gradient field."
+          },
+          "content": "## Recap\n\nThe work done by F along C is ∫_C F · dr = ∫_C M dx + N dy = ∫_C F · T ds.\n\n## Example: a closed path\n\nF = y i + x j (a computer plot shows a hyperbolic flow). Take the closed curve C made of three pieces: along the x-axis from the origin to (1, 0) (C₁), along the unit circle to (1/√2, 1/√2) (C₂, angles 0 to 45°), and straight back to the origin along the diagonal (C₃). Compute ∫ y dx + x dy on each piece.\n\n**C₁:** y = 0 and dy = 0, so the integral is **0**. (Geometrically, F is perpendicular to the x-axis there.)\n\n**C₂:** x = cos θ, y = sin θ, 0 ≤ θ ≤ π/4, dx = −sin θ dθ, dy = cos θ dθ:\n\n```text\n∫₀^(π/4) (sin θ (−sin θ) + cos θ cos θ) dθ = ∫₀^(π/4) cos 2θ dθ = [½ sin 2θ]₀^(π/4) = ½\n```\n\n**C₃:** we could parametrise going down from (1/√2, 1/√2), but it's simpler to go the other way. **−C₃** (C₃ backwards) is x = y = t, 0 ≤ t ≤ 1/√2, and the work along −C₃ is the opposite of the work along C₃:\n\n```text\n∫_(−C₃) y dx + x dy = ∫₀^(1/√2) (t + t) dt = [t²]₀^(1/√2) = ½\n```\n\nSo ∫_(C₃) = **−½**. (Or integrate directly from 1/√2 to 0.)\n\n**Total:** 0 + ½ − ½ = **0**. Is that a coincidence?\n\n## Gradient fields and potentials\n\nHow to avoid computing line integrals? (One way: don't take this class.) Look at fields that are **gradients**:\n\n```text\nF = ∇f = ⟨f_x, f_y⟩\n```\n\nf is called the **potential**, from physics (electric potential, gravitational potential).\n\n### The fundamental theorem of calculus for line integrals\n\nIf C goes from P₀ to P₁,\n\n```text\n∫_C ∇f · dr = f(P₁) − f(P₀)\n```\n\nIn coordinates: ∫_C f_x dx + f_y dy = f(P₁) − f(P₀). In this form it is the same statement as in single-variable calculus: ∫ df = change in f.\n\n**Proof.** Parametrise C by x = x(t), y = y(t), t₀ ≤ t ≤ t₁. Then dx = x′(t) dt and dy = y′(t) dt, and\n\n```text\n∫_C f_x dx + f_y dy = ∫ from t₀ to t₁ of (f_x x′(t) + f_y y′(t)) dt = ∫ from t₀ to t₁ of (d/dt) f(x(t), y(t)) dt\n```\n\nby the chain rule. By the one-variable fundamental theorem, this is f(x(t₁), y(t₁)) − f(x(t₀), y(t₀)) = f(P₁) − f(P₀).\n\n**The example again.** y i + x j is the gradient of **f = xy** (f_x = y, f_y = x). Along C₁ we stay on the level curve f = 0, so no work. Along C₂, f goes from 0 to (1/√2)(1/√2) = ½: work ½. Along C₃, f goes back from ½ to 0: work −½.\n\n## Consequences (only for gradient fields!)\n\n**Big warning:** everything here applies **only if F is a gradient field**. Many fields are not; magnetic fields, for example.\n\n### Path independence\n\nIf F = ∇f and C₁, C₂ have the same start and end points, then\n\n```text\n∫_(C₁) F · dr = ∫_(C₂) F · dr\n```\n\nThe work depends only on the endpoints, not on the path. This is **path independence**.\n\n### Conservative fields\n\nF is **conservative** if the work around **any closed curve** is zero:\n\n```text\n∮_C F · dr = 0\n```\n\nThe word comes from physics: conservation of energy. If F weren't conservative, there would be a loop where the work is positive, and a particle could go around it forever, gaining energy: a perpetual motion machine. (With magnetic fields and transformers, which are not conservative, you do get energy, but not for free.)\n\nA gradient field is conservative: around a closed curve, the endpoints coincide, so f(P₁) − f(P₀) = 0.\n\n**Example: not conservative.** F = −y i + x j around the unit circle counterclockwise: F is tangent with |F| = 1, so F · T = 1 and the work is 2π ≠ 0. So this field is **not conservative**, not path independent, and **not a gradient** of anything. (How to decide in general whether a field is a gradient is next lecture's topic.)\n\n## Physics\n\nIn physics the conventions have a minus sign: the work done by the field equals **minus** the change in **potential energy**. The electric potential is also known as **voltage**, the one that makes it hurt when you stick your fingers in a socket. Conservative forces conserve the sum of kinetic and potential energy: a particle can't keep going faster and faster for free.\n\n## The equivalences\n\nFor a vector field F:\n\n```text\nF is a gradient field  ⟺  F is path independent  ⟺  F is conservative\n```\n\n- **Gradient ⟹ path independent and conservative:** by the fundamental theorem.\n- **Path independent ⟺ conservative:** if path independent, a closed curve has the same endpoints as a curve that doesn't move at all, so the work is 0. Conversely, if C₁ and C₂ share endpoints, C₁ − C₂ (C₁ then C₂ backwards) is closed, so the work on C₁ minus the work on C₂ is 0.\n- **Path independent ⟹ gradient:** define f(P) as the work done moving a particle from a fixed starting point to P along any path (it doesn't matter which). The work tells you how much the potential changed. Then one checks that ∇f = F: the differential M dx + N dy is exactly f_x dx + f_y dy.\n\n## Key takeaways\n\n- Fundamental theorem: ∫_C ∇f · dr = f(P₁) − f(P₀).\n- For gradient fields only: path independent, and conservative (∮ F · dr = 0).\n- Gradient ⟺ path independent ⟺ conservative.\n- y i + x j = ∇(xy); −y i + x j is not a gradient (2π around the unit circle).\n- Reverse a curve to flip the sign of the line integral: ∫_(−C) = −∫_C.\n",
+          "contentStatus": "full",
+          "videoId": "o7UCBjGsRTE",
+          "sourceUrl": "https://ocw.mit.edu/courses/18-02-multivariable-calculus-fall-2007/resources/lecture-20-path-independence/"
+        },
+        {
+          "id": "lecture-21-gradient-fields",
+          "title": "Lecture 21: Gradient fields, potential functions and curl",
+          "startSeconds": 0,
+          "endSeconds": 3011,
+          "chapters": [
+            {
+              "title": "Recap: gradient fields are conservative",
+              "startSeconds": 0
+            },
+            {
+              "title": "Testing whether F is a gradient: M_y = N_x",
+              "startSeconds": 180
+            },
+            {
+              "title": "The condition: F defined everywhere",
+              "startSeconds": 300
+            },
+            {
+              "title": "Example: −y i + x j fails the test",
+              "startSeconds": 420
+            },
+            {
+              "title": "Example: which a makes (4x² + axy) i + (3y² + 4x²) j a gradient?",
+              "startSeconds": 600
+            },
+            {
+              "title": "Finding the potential",
+              "startSeconds": 780
+            },
+            {
+              "title": "Method 1: line integrals along a broken path",
+              "startSeconds": 900
+            },
+            {
+              "title": "Along C₁ (the x-axis) and C₂ (vertical)",
+              "startSeconds": 1200
+            },
+            {
+              "title": "f = (4/3)x³ + 4x²y + y³ + c",
+              "startSeconds": 1380
+            },
+            {
+              "title": "Method 2: antiderivatives",
+              "startSeconds": 1560
+            },
+            {
+              "title": "Integrate f_x, then match f_y",
+              "startSeconds": 1680
+            },
+            {
+              "title": "Pitfalls of guessing and matching",
+              "startSeconds": 1920
+            },
+            {
+              "title": "Recap of the equivalences",
+              "startSeconds": 2100
+            },
+            {
+              "title": "Curl: N_x − M_y",
+              "startSeconds": 2340
+            },
+            {
+              "title": "The test: curl F = 0",
+              "startSeconds": 2400
+            },
+            {
+              "title": "Curl as vorticity of a velocity field",
+              "startSeconds": 2520
+            },
+            {
+              "title": "Examples: constant, radial and rotation fields",
+              "startSeconds": 2580
+            },
+            {
+              "title": "Curl is twice the angular velocity",
+              "startSeconds": 2760
+            },
+            {
+              "title": "Curl of a force field: torque",
+              "startSeconds": 2820
+            }
+          ],
+          "summary": "If F = M i + N j = ∇f, then M = f_x and N = f_y, so M_y = f_xy = f_yx = N_x. Conversely, if M_y = N_x and F is defined (and differentiable) everywhere in the plane, F is a gradient field. −y i + x j fails (M_y = −1, N_x = 1). For F = (4x² + axy) i + (3y² + 4x²) j, the test gives a = 8. To find the potential, either compute the work along a path from the origin (along the x-axis, then vertically) or integrate f_x = 4x² + 8xy in x, giving 4x³/3 + 4x²y + g(y), then match f_y = 3y² + 4x², giving g = y³: f = 4x³/3 + 4x²y + y³ + c. The curl, curl F = N_x − M_y, packages the test: F is conservative (on a simply connected region) exactly when curl F = 0. For a velocity field, curl measures vorticity, twice the angular velocity of the rotation part (−y i + x j has curl 2); for a force field it measures torque per unit moment of inertia.",
+          "quiz": [
+            {
+              "question": "For which a is F = (4x² + axy) i + (3y² + 4x²) j a gradient field?",
+              "choices": [
+                "a = 4",
+                "a = 8",
+                "a = 0"
+              ],
+              "correctIndex": 1,
+              "explanation": "We need M_y = N_x: M_y = ax and N_x = 8x, so a = 8. (F is defined everywhere, so the test is conclusive.)"
+            },
+            {
+              "question": "What is the curl of F = −y i + x j?",
+              "choices": [
+                "−2",
+                "0",
+                "2"
+              ],
+              "correctIndex": 2,
+              "explanation": "curl F = N_x − M_y = 1 − (−1) = 2. This field is rotation at unit angular velocity, and the curl is twice the angular velocity."
+            }
+          ],
+          "exercise": {
+            "prompt": "(a) Show that F = (2xy + y²) i + (x² + 2xy + 3) j is a gradient field. (b) Find its potential by integrating along the x-axis from (0, 0) to (x₁, 0) and then vertically to (x₁, y₁). (c) Find it again by antiderivatives. (d) Compute the curl of the radial field x i + y j.",
+            "hint": "(a) M_y = 2x + 2y = N_x, and F is defined everywhere. (b) On the x-axis y = 0, dy = 0, M = 0: no contribution. Vertically, x = x₁, dx = 0: ∫₀^(y₁) (x₁² + 2x₁y + 3) dy = x₁²y₁ + x₁y₁² + 3y₁. So f = x²y + xy² + 3y + c. (c) ∫ (2xy + y²) dx = x²y + xy² + g(y); f_y = x² + 2xy + g′(y) = x² + 2xy + 3, so g = 3y. (d) curl = ∂y/∂x − ∂x/∂y = 0."
+          },
+          "content": "## Recap\n\nIf F = ∇f is a gradient field, the line integral of F along a curve from P₀ to P₁ is f(P₁) − f(P₀): it depends only on the endpoints, and around a closed curve it is 0. Gradient, path independent and conservative are equivalent. But how can we tell whether a given F = M i + N j is a gradient field?\n\n## The test\n\n**Observation.** If F = ∇f, then M = f_x and N = f_y, so\n\n```text\nM_y = f_xy   and   N_x = f_yx\n```\n\nand mixed partials are equal. So **a gradient field has M_y = N_x**.\n\n**Converse.** If M_y = N_x **and F is defined (and differentiable) everywhere in the plane**, then F is a gradient field. The condition matters: if F is not defined somewhere, there are counterexamples (more about that later, with simply connected regions). If your field satisfies M_y = N_x but isn't defined everywhere, you can still try to find a potential, but something might go wrong.\n\n**Example:** F = −y i + x j has M_y = −1 and N_x = 1. Not equal, so it is **not** a gradient field (as we saw from the 2π work around the unit circle).\n\n**Example:** for which a is\n\n```text\nF = (4x² + axy) i + (3y² + 4x²) j\n```\n\na gradient field? M_y = ax and N_x = 8x, so **a = 8**. (Not \"M_y = N_x when x = 0\": the equality must hold everywhere.)\n\n## Finding the potential\n\nWith a = 8, find f with f_x = 4x² + 8xy and f_y = 3y² + 4x². Guessing works sometimes, but there are examples where guessing will surely fail. Two reliable methods.\n\n### Method 1: line integrals\n\nf(x₁, y₁) − f(0, 0) is the work of F along any path from the origin to (x₁, y₁), and f(0, 0) is just a constant. Choose a path that makes the computation easy: along the x-axis to (x₁, 0) (C₁), then vertically up to (x₁, y₁) (C₂).\n\n**C₁:** y = 0, dy = 0, x from 0 to x₁. The dy term disappears and 8xy is 0:\n\n```text\n∫_(C₁) = ∫₀^(x₁) 4x² dx = (4/3)x₁³\n```\n\n**C₂:** x = x₁, dx = 0, y from 0 to y₁:\n\n```text\n∫_(C₂) = ∫₀^(y₁) (3y² + 4x₁²) dy = y₁³ + 4x₁²y₁\n```\n\nAdding and dropping the subscripts:\n\n```text\nf = (4/3)x³ + 4x²y + y³ + c\n```\n\nCheck: f_x = 4x² + 8xy and f_y = 4x² + 3y². (Going up the y-axis first and then horizontally also works.)\n\n### Method 2: antiderivatives\n\nIntegrate f_x = 4x² + 8xy with respect to x, treating y as a constant:\n\n```text\nf = (4/3)x³ + 4x²y + g(y)\n```\n\nThe \"constant\" of integration is constant with respect to x, so it can be any function g(y). Differentiate with respect to y and match with the given f_y:\n\n```text\nf_y = 4x² + g′(y) = 3y² + 4x²   ⟹   g′(y) = 3y²   ⟹   g(y) = y³ + c\n```\n\nSo f = (4/3)x³ + 4x²y + y³ + c again.\n\n**Pitfall:** don't integrate both f_x and f_y and try to match the two expressions; you can't tell in advance which terms should agree. Integrate one, then differentiate and match.\n\n(Later in the course everything is repeated in three dimensions: triple integrals, line integrals in space and so on.)\n\n## Curl\n\nSummary so far: gradient ⟹ conservative and path independent; the converse is true in suitable regions. The notation ∮_C, with a circle on the integral sign, means the curve is closed.\n\nThe test M_y = N_x is true when F is defined in the entire plane, or in a region that is **simply connected** (more about that later). Package it into one quantity, the **curl**:\n\n```text\ncurl F = N_x − M_y\n```\n\n**Test for conservativeness:** if curl F = 0 (and F is defined everywhere, or on a simply connected region), then F is conservative. If curl F ≠ 0, F is certainly not a gradient field.\n\n### What curl measures\n\nFor a velocity field, curl measures **vorticity**: how much twisting or rotation is taking place at a given point.\n\n- A **constant** field (translation): curl 0.\n- The **radial** field x i + y j: N_x − M_y = 0 − 0 = 0. Everything flows away from the origin without rotating.\n- The **rotation** field −y i + x j: N_x − M_y = 1 − (−1) = **2**. It rotates at unit angular speed.\n\n**Curl is twice the angular velocity** of the rotation component of a velocity field. In a complicated motion, there can be more rotation at some points than others, which is why curl is a function of x and y.\n\nFor a **force field**, curl measures the **torque** exerted on a test object put at a point, per unit moment of inertia. By analogy: force/mass = d(velocity)/dt and torque/moment of inertia = d(angular velocity)/dt. Since the curl of a velocity field measures twice its angular velocity, the curl of a force field measures the rate at which it makes objects spin.\n\nNext time, Green's theorem tells us much more about curl and the failure of conservativeness.\n\n## Key takeaways\n\n- Gradient field ⟹ M_y = N_x. Conversely, M_y = N_x on the whole plane (or a simply connected region) ⟹ gradient.\n- Find potentials by integrating along a broken path from the origin, or by antiderivatives with g(y) and matching.\n- (4x² + 8xy) i + (3y² + 4x²) j = ∇((4/3)x³ + 4x²y + y³).\n- curl F = N_x − M_y; curl F = 0 is the test for conservativeness.\n- Curl is twice the angular velocity (vorticity) of a velocity field, and torque per unit moment of inertia for a force field.\n",
+          "contentStatus": "full",
+          "videoId": "z5TPjZrsp2k",
+          "sourceUrl": "https://ocw.mit.edu/courses/18-02-multivariable-calculus-fall-2007/resources/lecture-21-gradient-fields/"
+        }
+      ]
+    },
+    {
+      "id": "part-c-greens-theorem-and-flux",
+      "title": "Part C: Green's theorem, flux and review",
+      "lessons": [
+        {
+          "id": "lecture-22-greens-theorem",
+          "title": "Lecture 22: Green's theorem",
+          "startSeconds": 0,
+          "endSeconds": 2804,
+          "chapters": [
+            {
+              "title": "Recap: curl",
+              "startSeconds": 0
+            },
+            {
+              "title": "Statement of Green's theorem",
+              "startSeconds": 60
+            },
+            {
+              "title": "In coordinates: ∮ M dx + N dy = ∬ (N_x − M_y) dA",
+              "startSeconds": 180
+            },
+            {
+              "title": "A line integral equals a double integral",
+              "startSeconds": 240
+            },
+            {
+              "title": "Why counterclockwise?",
+              "startSeconds": 360
+            },
+            {
+              "title": "Example: a sadistic line integral",
+              "startSeconds": 480
+            },
+            {
+              "title": "Using Green's theorem instead",
+              "startSeconds": 600
+            },
+            {
+              "title": "∬ x dA via the centre of mass: 2π",
+              "startSeconds": 780
+            },
+            {
+              "title": "Special case: curl F = 0 implies conservative",
+              "startSeconds": 960
+            },
+            {
+              "title": "Justifying the curl test",
+              "startSeconds": 1140
+            },
+            {
+              "title": "The field not defined at the origin",
+              "startSeconds": 1200
+            },
+            {
+              "title": "Why there's no contradiction",
+              "startSeconds": 1320
+            },
+            {
+              "title": "Proof, part 1: reduce to N = 0",
+              "startSeconds": 1500
+            },
+            {
+              "title": "Cutting the region into pieces",
+              "startSeconds": 1740
+            },
+            {
+              "title": "Vertically simple regions",
+              "startSeconds": 1980
+            },
+            {
+              "title": "Computing ∮ M dx along the boundary",
+              "startSeconds": 2160
+            },
+            {
+              "title": "Comparing with −∬ M_y dA",
+              "startSeconds": 2460
+            },
+            {
+              "title": "The planimeter",
+              "startSeconds": 2640
+            }
+          ],
+          "summary": "Green's theorem: if C is a closed curve going counterclockwise around a region R, and F = M i + N j is defined and differentiable everywhere in R, then ∮_C F · dr = ∬_R curl F dA, that is, ∮_C M dx + N dy = ∬_R (N_x − M_y) dA. It turns a line integral into a double integral, which can be much easier: for C the unit circle centred at (2, 0) and F = ye^(−x) i + (½x² − e^(−x)) j, the curl is x, and ∬ x dA = area × x̄ = π · 2 = 2π. If curl F = 0 everywhere in the plane, Green's theorem gives zero work around every closed curve, which proves the curl test for conservativeness. The field from the problem set, with curl 0 but 2π around the unit circle, isn't defined at the origin, so Green's theorem doesn't apply. Proof: it suffices to show ∮ M dx = −∬ M_y dA (and the analogous N statement); cut R into vertically simple pieces, whose shared edges cancel, and on each piece compute both sides directly. Planimeters measure areas using Green's theorem.",
+          "quiz": [
+            {
+              "question": "Green's theorem says ∮_C M dx + N dy equals which double integral (C counterclockwise around R)?",
+              "choices": [
+                "∬_R (M_y − N_x) dA",
+                "∬_R (M_x + N_y) dA",
+                "∬_R (N_x − M_y) dA"
+              ],
+              "correctIndex": 2,
+              "explanation": "The work around C equals the double integral of the curl, N_x − M_y, over the region inside. Going clockwise flips the sign."
+            },
+            {
+              "question": "A vector field has curl 0 everywhere except at the origin, where it is not defined, and its line integral around the unit circle is 2π. Does this contradict Green's theorem?",
+              "choices": [
+                "No: the field isn't defined at the origin, which is inside the circle, so Green's theorem doesn't apply",
+                "No, because the curl is 0",
+                "Yes, the theorem must be wrong"
+              ],
+              "correctIndex": 0,
+              "explanation": "Green's theorem needs F defined and differentiable everywhere in the region R. The origin is a point of the disk where F is undefined, so the theorem can't be used, and the line integral can be nonzero."
+            }
+          ],
+          "exercise": {
+            "prompt": "(a) Use Green's theorem to compute ∮_C ye^(−x) dx + (½x² − e^(−x)) dy, where C is the circle of radius 1 centred at (2, 0), counterclockwise. (b) Use Green's theorem to show that for a counterclockwise closed curve C, ∮_C x dy is the area enclosed. (c) Use (b) to compute the area of the ellipse x = a cos t, y = b sin t.",
+            "hint": "(a) N_x − M_y = (x + e^(−x)) − e^(−x) = x. ∬ x dA = area × x̄ = π · 2 = 2π. (b) M = 0, N = x: curl = 1, so ∮ x dy = ∬ 1 dA. (c) ∮ x dy = ∫₀^(2π) a cos t · b cos t dt = ab · π."
+          },
+          "content": "## Recap: curl\n\nFor F = M i + N j, curl F = N_x − M_y measures how far F is from being conservative. What if the curl is not zero, and we still want a line integral around a closed curve? We could compute it directly, or use Green's theorem.\n\n## Green's theorem\n\n**Statement.** Let C be a closed curve enclosing a region R, going **counterclockwise**, and let F be a vector field defined and differentiable **everywhere in R**. Then\n\n```text\n∮_C F · dr = ∬_R curl F dA\n```\n\nIn coordinates:\n\n```text\n∮_C M dx + N dy = ∬_R (N_x − M_y) dA\n```\n\nThe left side is a line integral: parametrise C with one variable and do a one-variable integral. The right side is a double integral over the region inside, of a function of x and y. It is a perplexing statement at first, but a very powerful tool.\n\n**Why counterclockwise?** Because of the convention for curl, N_x − M_y and not the other way round. Going clockwise changes the sign of the line integral, giving minus the double integral.\n\nIf the curve is **not closed**, Green's theorem doesn't apply: parametrise and compute by hand.\n\n## Example\n\nLet C be the unit circle centred at (2, 0), counterclockwise, and compute (a deliberately sadistic example)\n\n```text\n∮_C ye^(−x) dx + (½x² − e^(−x)) dy\n```\n\n**Directly:** x = 2 + cos θ, y = sin θ, dx = −sin θ dθ, dy = cos θ dθ, θ from 0 to 2π. The e^(−x) terms give integrals you really don't want to do. Doomed.\n\n**With Green's theorem:** M = ye^(−x) and N = ½x² − e^(−x), so\n\n```text\nN_x − M_y = (x + e^(−x)) − e^(−x) = x\n∮_C … = ∬_R x dA\n```\n\nmuch more pleasant (the example was made up to simplify). We could set up the double integral, or shift coordinates, but even faster: use the **centre of mass**. With uniform density 1, x̄ = (1/Area) ∬ x dA, so\n\n```text\n∬_R x dA = Area(R) · x̄ = π · 2 = 2π\n```\n\nsince R is a unit disk (area π) centred at x = 2.\n\n## Special case: curl F = 0\n\nIf F is defined everywhere in the plane and **curl F = 0 everywhere**, then for any closed curve C (counterclockwise; otherwise switch the orientation) Green's theorem gives\n\n```text\n∮_C F · dr = ∬_R 0 dA = 0\n```\n\nSo F is **conservative**. This justifies the test from last time: curl F = 0 everywhere ⟹ conservative ⟹ gradient.\n\n(A student asked about a figure-8 curve, which is neither counterclockwise nor clockwise: cut it into two loops and apply the theorem to each.)\n\n### The field not defined at the origin\n\nOn the problem set (problem set 8, problem 2), a vector field had **curl 0 everywhere**, yet was **not conservative**: around the unit circle its line integral is 2π. No contradiction: Green's theorem would equate the line integral with the double integral of the curl over the unit disk, but the field is **not defined at the origin**, so its curl isn't defined there, and the theorem doesn't apply. Somehow, all the \"curl\" is concentrated at the origin, where you can't compute it.\n\n## Proof of Green's theorem\n\n**Step 1: split into two statements.** It is enough to prove\n\n```text\n∮_C M dx = −∬_R M_y dA\n```\n\n(the case N = 0), and, by the same argument with x and y switched, ∮_C N dy = ∬_R N_x dA. Adding them gives the theorem.\n\n**Step 2: cut the region into pieces.** If R is cut into R₁ and R₂, with boundaries C₁ and C₂ (both counterclockwise), and the theorem holds for each piece, add the two equalities. The double integrals add up to the integral over R. The line integrals over C₁ and C₂ include the cut twice, in **opposite directions**, so those parts cancel, leaving the integral over C. So we may cut R into simpler pieces, for example five pieces that are each **vertically simple**: x runs between a and b, and for each x, y runs between a bottom curve f₁(x) and a top curve f₂(x).\n\n**Step 3: vertically simple regions.** The boundary consists of the bottom C₁ (y = f₁(x), x from a to b), a vertical side C₂ (x = b), the top C₃ (y = f₂(x), x going back from b to a), and possibly a vertical side C₄ (x = a).\n\n- On C₁: ∫ M dx = ∫ₐᵇ M(x, f₁(x)) dx.\n- On vertical sides x is constant, so dx = 0: no contribution.\n- On C₃: ∫ M dx = −∫ₐᵇ M(x, f₂(x)) dx (x decreases).\n\nSo ∮_C M dx = ∫ₐᵇ [M(x, f₁(x)) − M(x, f₂(x))] dx.\n\nThe double integral, set up dy dx:\n\n```text\n−∬_R M_y dA = −∫ₐᵇ ∫ from f₁(x) to f₂(x) of M_y dy dx = −∫ₐᵇ [M(x, f₂(x)) − M(x, f₁(x))] dx\n```\n\nby the fundamental theorem in y. The two sides agree. Gluing pieces together removes the assumption that R is vertically simple.\n\n## The planimeter\n\nExperimental scientists used to measure areas of regions on paper (for example, peaks in a chart recorder's output) with a mechanical device, the **planimeter**: you run its arm around the boundary C, and a system of wheels computes a line integral such as ∮_C x dy. By Green's theorem, with N = x and M = 0, the curl is 1 and the line integral is exactly the **area** inside. (Now you'd use a computer.)\n\n## Key takeaways\n\n- Green: ∮_C M dx + N dy = ∬_R (N_x − M_y) dA, for C counterclockwise around R and F defined everywhere in R.\n- Use it to replace hard line integrals by easier double integrals; ∬ x dA = Area · x̄.\n- curl F = 0 on the whole plane ⟹ F conservative.\n- If F is undefined at a point inside C, Green's theorem doesn't apply.\n- Proof: reduce to ∮ M dx = −∬ M_y dA; cut into vertically simple pieces (shared edges cancel).\n",
+          "contentStatus": "full",
+          "videoId": "tYdoS0tkAHA",
+          "sourceUrl": "https://ocw.mit.edu/courses/18-02-multivariable-calculus-fall-2007/resources/lecture-22-greens-theorem/"
+        },
+        {
+          "id": "lecture-23-flux",
+          "title": "Lecture 23: Flux and the normal form of Green's theorem",
+          "startSeconds": 0,
+          "endSeconds": 3013,
+          "chapters": [
+            {
+              "title": "Flux of a vector field across a curve",
+              "startSeconds": 0
+            },
+            {
+              "title": "Definition: ∫_C F · n ds",
+              "startSeconds": 60
+            },
+            {
+              "title": "The normal vector n: T rotated 90° clockwise",
+              "startSeconds": 120
+            },
+            {
+              "title": "Flux vs work",
+              "startSeconds": 240
+            },
+            {
+              "title": "Interpretation: how much fluid crosses C",
+              "startSeconds": 420
+            },
+            {
+              "title": "What crosses a small piece in unit time: a parallelogram",
+              "startSeconds": 540
+            },
+            {
+              "title": "Counting with signs: net flux",
+              "startSeconds": 780
+            },
+            {
+              "title": "Example: x i + y j across a circle",
+              "startSeconds": 960
+            },
+            {
+              "title": "Flux out of a closed curve: 2πa²",
+              "startSeconds": 1080
+            },
+            {
+              "title": "Example: −y i + x j has zero flux",
+              "startSeconds": 1260
+            },
+            {
+              "title": "Computing with components",
+              "startSeconds": 1380
+            },
+            {
+              "title": "n ds = ⟨dy, −dx⟩",
+              "startSeconds": 1500
+            },
+            {
+              "title": "Flux = ∫ −Q dx + P dy",
+              "startSeconds": 1680
+            },
+            {
+              "title": "Green's theorem for flux",
+              "startSeconds": 1920
+            },
+            {
+              "title": "Divergence: div F = P_x + Q_y",
+              "startSeconds": 2040
+            },
+            {
+              "title": "Proof from the work form",
+              "startSeconds": 2220
+            },
+            {
+              "title": "Example: div(x i + y j) = 2",
+              "startSeconds": 2580
+            },
+            {
+              "title": "Any closed curve: twice the area",
+              "startSeconds": 2700
+            },
+            {
+              "title": "Interpretation of divergence: sources",
+              "startSeconds": 2820
+            }
+          ],
+          "summary": "The flux of F across a curve C is ∫_C F · n ds, where n is the unit normal, T rotated 90° clockwise (pointing out of a region for a counterclockwise closed curve). Work sums the tangential component of F; flux sums the normal component. For a velocity field, flux measures the net amount of fluid crossing C per unit time: across a small piece of length Δs, the fluid crossing in unit time fills a parallelogram of area (F · n) Δs, counted positively in the direction of n and negatively the other way. Around a circle of radius a, the radial field x i + y j has flux 2πa², and the rotation −y i + x j has flux 0. In components, n ds = ⟨dy, −dx⟩, so for F = ⟨P, Q⟩ the flux is ∫_C −Q dx + P dy. Green's theorem in normal form: for C counterclockwise around R, ∮_C F · n ds = ∬_R div F dA, with div F = P_x + Q_y; it follows from the work form applied to −Q i + P j. Since div(x i + y j) = 2, its flux out of any closed curve is twice the enclosed area. Divergence measures the source rate: how much fluid is being created per unit time per unit area.",
+          "quiz": [
+            {
+              "question": "For F = P i + Q j, what is the flux across a curve C in coordinates?",
+              "choices": [
+                "∫_C −Q dx + P dy",
+                "∫_C Q dx − P dy",
+                "∫_C P dx + Q dy"
+              ],
+              "correctIndex": 0,
+              "explanation": "T ds = ⟨dx, dy⟩, and n ds is T ds rotated 90° clockwise, ⟨dy, −dx⟩. So F · n ds = P dy − Q dx."
+            },
+            {
+              "question": "What is the flux of F = x i + y j out of any closed curve enclosing a region R?",
+              "choices": [
+                "0",
+                "Twice the area of R",
+                "The length of the curve"
+              ],
+              "correctIndex": 1,
+              "explanation": "By Green's theorem for flux, the flux out is ∬_R div F dA, and div F = ∂x/∂x + ∂y/∂y = 2. So the flux is 2 × Area(R), for example 2πa² for a circle of radius a."
+            }
+          ],
+          "exercise": {
+            "prompt": "(a) Compute the flux of F = x i + y j out of the circle of radius a centred at the origin directly, using F · n. (b) Compute the flux of −y i + x j out of the same circle. (c) Use Green's theorem for flux to compute the flux of F = x² i + y j out of the unit square [0, 1] × [0, 1].",
+            "hint": "(a) On the circle, n = ⟨x, y⟩/a and F · n = (x² + y²)/a = a, so the flux is a · 2πa = 2πa². (b) The field is tangent to the circle, F · n = 0: flux 0. (c) div F = 2x + 1; ∬ (2x + 1) dA over the unit square = 1 + 1 = 2."
+          },
+          "content": "## Flux across a curve\n\nYou may have seen flux in space in physics; first we do it in the plane. Let C be a curve and F a vector field in the plane. The **flux of F across C** is the line integral\n\n```text\n∫_C F · n ds\n```\n\nwhere **n** is the **unit normal vector** to C. A curve has two unit normals; the convention is that **n is T rotated 90° clockwise**. For a closed curve going counterclockwise, n points **out** of the region enclosed.\n\nAs usual, the flux is the limit, as the pieces get smaller, of Σ F · n Δs: on each small piece of the curve, take the dot product of F with the normal vector and multiply by the length.\n\n### Flux vs work\n\n```text\nwork = ∫_C F · dr = ∫_C F · T ds      (tangential component of F)\nflux = ∫_C F · n ds                    (normal component of F)\n```\n\nWork measures how much you go with or against F as you move along C. Flux measures how much F goes **across** C. For a mathematician, they are two line integrals set up and computed in much the same way.\n\n## Interpretation\n\nThink of F as the velocity field of a fluid (water, say) moving in the plane. **Flux measures how much fluid passes through C per unit time.**\n\nZoom in on a small piece of C of length Δs. In unit time, each particle moves by the vector F. So the fluid that crosses this piece in unit time fills a **parallelogram** with base Δs and the other side F. Its area is base × height, and the height is the **normal component** of F:\n\n```text\narea ≈ Δs (F · n)\n```\n\n(Take the time and length units small enough that F is nearly constant.) Summing over the pieces gives the flux.\n\n**Signs:** stuff flowing across C in the direction of n counts positively, and stuff flowing the other way counts negatively. The flux is the **net** flow; you don't get complete information about how much flowed each way.\n\n## Examples\n\n**F = x i + y j** across the circle C of radius a centred at the origin, counterclockwise (so n points out). F points radially away from the origin, so it is parallel to n, and F · n = |F| = a on the circle:\n\n```text\nflux = ∮_C a ds = a · 2πa = 2πa²\n```\n\npositive, as expected: the fluid flows outwards.\n\n**F = −y i + x j** across the same circle: F is tangent to the circle, so F · n = 0 and the **flux is 0**. Nothing crosses the circle; the fluid just goes around.\n\nFor simple fields you can get a general feeling for the sign geometrically. Most of the time, though, compute in coordinates.\n\n## Computing with components\n\nWrite F = ⟨P, Q⟩ (letters other than M, N, to stress that this is a different line integral). We know T ds = dr = ⟨dx, dy⟩. Since n is T rotated 90° clockwise, n ds is ⟨dx, dy⟩ rotated 90° clockwise:\n\n```text\nn ds = ⟨dy, −dx⟩\n```\n\n(Rotating a vector ⟨a, b⟩ clockwise by 90° gives ⟨b, −a⟩; this is valid and rigorous for the small vector Δr.) So\n\n```text\n∫_C F · n ds = ∫_C P dy − Q dx = ∫_C −Q dx + P dy\n```\n\nFrom there, compute the usual way: express x and y in terms of one variable. If a problem names the components M and N, the flux is ∫ −N dx + M dy. Remember where the minus sign goes.\n\n## Green's theorem for flux\n\n**Statement (normal form).** If C is a closed curve going counterclockwise around a region R, and F = P i + Q j is defined and differentiable everywhere in R, then\n\n```text\n∮_C F · n ds = ∬_R div F dA\n```\n\nwhere the **divergence** is\n\n```text\ndiv F = P_x + Q_y\n```\n\n(easier to remember than curl: the x component differentiated by x plus the y component by y). Some parts of R contribute positively and some negatively. Since n points out, the left side is the **flux out of R**. The old version (work) is the **tangential form**; this is the **normal form**.\n\n**Proof.** In components, ∮ −Q dx + P dy. This is the work integral ∮ M dx + N dy for the field with M = −Q and N = P. Apply Green's theorem for work:\n\n```text\n∮ M dx + N dy = ∬ (N_x − M_y) dA = ∬ (P_x + Q_y) dA\n```\n\nwhich is ∬ div F dA. Either form relates a line integral to a double integral, so in practice we need two skills: line integrals and double integrals (iterated, dx dy, dy dx or r dr dθ).\n\n### Example\n\nF = x i + y j, C the circle of radius a, counterclockwise: div F = 1 + 1 = 2, so\n\n```text\nflux = ∬_R 2 dA = 2 · πa² = 2πa²\n```\n\nwhich matches the direct computation. Even better: if the circle is **not centred at the origin**, the direct computation becomes hard, but Green's theorem still gives 2πa². In fact, for **any closed curve**, the flux of x i + y j out of it is **twice the area** enclosed.\n\n## Interpretation of divergence\n\nFor a constant velocity field everything just translates; div = 0. For the radial flow x i + y j, things move away from the origin and fill out the plane, flowing faster and faster further away: div = 2. Divergence measures **how much fluid is being pumped into the system (created) per unit time per unit area**, the **source rate**. Here, everywhere, more water is being pumped in.\n\n## Key takeaways\n\n- Flux = ∫_C F · n ds, with n = T rotated 90° clockwise (outwards for a counterclockwise closed curve).\n- Work uses the tangential component; flux uses the normal component.\n- Flux = net amount of fluid crossing C per unit time.\n- In components: ∫_C −Q dx + P dy, since n ds = ⟨dy, −dx⟩.\n- Green (normal form): ∮_C F · n ds = ∬_R (P_x + Q_y) dA.\n- div(x i + y j) = 2: flux out of any closed curve is twice the area; divergence = source rate.\n",
+          "contentStatus": "full",
+          "videoId": "_CdoRiNSrqI",
+          "sourceUrl": "https://ocw.mit.edu/courses/18-02-multivariable-calculus-fall-2007/resources/lecture-23-flux/"
+        },
+        {
+          "id": "lecture-24-simply-connected-review",
+          "title": "Lecture 24: Simply connected regions; review",
+          "startSeconds": 0,
+          "endSeconds": 2939,
+          "chapters": [
+            {
+              "title": "Green's theorem needs F defined everywhere in R",
+              "startSeconds": 0
+            },
+            {
+              "title": "The field (−y i + x j)/(x² + y²)",
+              "startSeconds": 180
+            },
+            {
+              "title": "Curves that don't enclose the origin",
+              "startSeconds": 240
+            },
+            {
+              "title": "Extended Green: the region between two curves",
+              "startSeconds": 300
+            },
+            {
+              "title": "Any curve around the origin gives 2π",
+              "startSeconds": 420
+            },
+            {
+              "title": "Why it works: cutting along a slit",
+              "startSeconds": 480
+            },
+            {
+              "title": "Regions with several boundary curves",
+              "startSeconds": 660
+            },
+            {
+              "title": "Simply connected regions",
+              "startSeconds": 720
+            },
+            {
+              "title": "Examples",
+              "startSeconds": 780
+            },
+            {
+              "title": "When Green's theorem always applies",
+              "startSeconds": 840
+            },
+            {
+              "title": "Curl 0 on a simply connected region ⟹ gradient",
+              "startSeconds": 960
+            },
+            {
+              "title": "Topology",
+              "startSeconds": 1080
+            },
+            {
+              "title": "Review: double integrals",
+              "startSeconds": 1140
+            },
+            {
+              "title": "Exchanging the order of integration",
+              "startSeconds": 1260
+            },
+            {
+              "title": "Splitting into two integrals",
+              "startSeconds": 1440
+            },
+            {
+              "title": "Polar coordinates",
+              "startSeconds": 1560
+            },
+            {
+              "title": "Applications: area, mass, centre of mass, moment of inertia",
+              "startSeconds": 1680
+            },
+            {
+              "title": "Integrals you should know",
+              "startSeconds": 1800
+            },
+            {
+              "title": "Change of variables and the Jacobian",
+              "startSeconds": 2160
+            },
+            {
+              "title": "Line integrals for work and flux",
+              "startSeconds": 2400
+            },
+            {
+              "title": "Gradient fields and potentials",
+              "startSeconds": 2640
+            },
+            {
+              "title": "Green's theorem in both forms",
+              "startSeconds": 2760
+            }
+          ],
+          "summary": "Green's theorem needs F defined and differentiable everywhere in the region. The field (−y i + x j)/(x² + y²) has curl 0 but is undefined at the origin: for a closed curve not enclosing the origin, Green gives work 0; for one that does, the theorem doesn't apply directly. The extended version applies to the region between two curves C′ (outside) and C″ (inside), both counterclockwise: ∮_(C′) − ∮_(C″) = ∬ curl F dA = 0, so every counterclockwise curve around the origin gives the same answer as the unit circle, 2π. (Proof: cut a slit joining the curves; the two passes along it cancel.) A region is simply connected if the interior of any closed curve in it is also in it (no holes). If F is defined on a simply connected region and curl F = 0 there, F is a gradient field. Review for exam 3: setting up double integrals (draw the region; exchanging ∫₀¹∫ₓ^(2x) dy dx needs two pieces in dx dy), polar coordinates, area, mass, centre of mass and moment of inertia, change of variables with the Jacobian, line integrals for work and flux, gradient fields and potentials, and Green's theorem in tangential and normal form.",
+          "quiz": [
+            {
+              "question": "Which region is simply connected?",
+              "choices": [
+                "The plane with the origin removed",
+                "The disk x² + y² < 1",
+                "The annulus 1 < x² + y² < 4"
+              ],
+              "correctIndex": 1,
+              "explanation": "A region is simply connected if the interior of every closed curve in it lies in the region. The disk has no holes. A circle around the origin in the punctured plane or the annulus encloses points not in the region."
+            },
+            {
+              "question": "Exchange the order of ∫₀¹ ∫ from x to 2x of f dy dx. Which is correct?",
+              "choices": [
+                "∫₀¹ ∫ from y to 2y of f dx dy",
+                "∫₀² ∫ from y/2 to y of f dx dy",
+                "∫₀¹ ∫ from y/2 to y of f dx dy + ∫₁² ∫ from y/2 to 1 of f dx dy"
+              ],
+              "correctIndex": 2,
+              "explanation": "The region is the triangle between y = x and y = 2x for 0 ≤ x ≤ 1, with corners (0, 0), (1, 1) and (1, 2). For a fixed y, x starts at y/2 (on y = 2x) and ends at x = y if y ≤ 1, or at the vertical side x = 1 if 1 ≤ y ≤ 2."
+            }
+          ],
+          "exercise": {
+            "prompt": "(a) Let F = (−y i + x j)/(x² + y²). Compute ∮ F · dr around the unit circle counterclockwise, check that curl F = 0 away from the origin, and explain why the work around the ellipse x²/4 + y²/9 = 1 (counterclockwise) is also 2π. (b) Check the exchanged integral from the lecture by computing the area of the triangle both ways with f = 1.",
+            "hint": "(a) On the unit circle F = −sin t i + cos t j = T, so F · dr = dt and the work is 2π. M = −y/(x² + y²), M_y = (y² − x²)/(x² + y²)², and N = x/(x² + y²), N_x = (y² − x²)/(x² + y²)², so the curl is 0. Extended Green on the region between the ellipse and the unit circle (curl 0 there) gives equal line integrals. (b) ∫₀¹ x dx = 1/2; ∫₀¹ (y/2) dy + ∫₁² (1 − y/2) dy = 1/4 + 1/4 = 1/2."
+          },
+          "content": "## Green's theorem and where F is defined\n\nBoth forms of Green's theorem (work: ∮ F · dr = ∬ curl F dA; flux: ∮ F · n ds = ∬ div F dA) compare a line integral along a closed curve with a double integral over the region inside. In both cases the vector field must be defined (and differentiable) **not only on the curve but everywhere in the region R**. Otherwise we are in trouble.\n\nExample: F = (−y i + x j)/(x² + y²) has curl 0 everywhere it is defined, which is everywhere except the origin. For a closed curve:\n\n- **Not enclosing the origin:** Green's theorem applies, and the work is ∬ curl F dA = 0.\n- **Enclosing the origin:** F and its curl aren't defined at the origin, so we can't use Green directly. Ignoring the problem and saying \"the curl is 0\" gives the wrong answer: along the unit circle the work is 2π, not 0.\n\n### Extended Green's theorem\n\nWe can still apply Green's theorem to the region **between two curves**. Let C′ be a curve around the origin and C″ a smaller curve (for example a small circle) around the origin, both counterclockwise, and R the region in between (with a hole). Then\n\n```text\n∮_(C′) F · dr − ∮_(C″) F · dr = ∬_R curl F dA\n```\n\nIn our case the right side is 0, since curl F = 0 in R. This doesn't tell us either line integral, but it tells us they are **equal**. Computing the unit circle one shows that **any counterclockwise curve around the origin gives 2π**, no matter what the curve is.\n\n**Why it isn't a new theorem:** cut a slit joining C′ and C″. Go around C′, in along the slit, around C″ clockwise, then back along the slit. This is one closed curve enclosing a region where F is defined, so Green applies. The slit is traversed twice, once each way, so its contributions cancel.\n\nMore generally, Green's theorem works for a region with several boundary curves, as long as the outer boundary goes counterclockwise and the inner boundaries go clockwise (or you put minus signs in front of them, as above).\n\n## Simply connected regions\n\n**Definition.** A region R in the plane is **simply connected** if the interior of any closed curve in R is also contained in R. Informally: no holes. A disk is simply connected; a region with a hole (an annulus, or the plane minus the origin) is not, because a curve going around the hole encloses points outside R.\n\nIf the domain where F is defined and differentiable is simply connected, we can always apply Green's theorem to closed curves in it. The problem with (−y i + x j)/(x² + y²) is precisely that its domain is not simply connected: the origin is a hole.\n\n**The optimal statement:** if F is defined in a simply connected region and curl F = 0 there, then F is conservative, that is, a gradient field. (This is the starting point of **topology**, the branch of maths that studies the shapes of regions.) The lecturer noted that this part wouldn't come up on the exam.\n\n## Review for exam 3\n\nThe main thing is to know how to set up and evaluate **double integrals** ∬_R f dA and **line integrals** ∫_C F · dr (work) or ∫_C F · n ds (flux).\n\n### Setting up double integrals\n\nDraw a picture of R and slice it to get an iterated integral. Example (practice exam 3B, problem 1): exchange the order of\n\n```text\n∫₀¹ ∫ from y = x to y = 2x of f dy dx\n```\n\nThe region lies between the lines y = x and y = 2x for 0 ≤ x ≤ 1: a triangle with corners (0, 0), (1, 1) and (1, 2). For a fixed y, we always enter at y = 2x, that is, x = y/2. But we leave either on y = x (if 0 ≤ y ≤ 1) or on the vertical side x = 1 (if 1 ≤ y ≤ 2). So we need two integrals:\n\n```text\n∫₀¹ ∫ from y/2 to y of f dx dy  +  ∫₁² ∫ from y/2 to 1 of f dx dy\n```\n\n(Check with f = 1: ∫₀¹ x dx = 1/2, and 1/4 + 1/4 = 1/2.)\n\nIn **polar coordinates**, for a fixed θ find where r enters and leaves the region (from 0 if the origin is inside), and remember dA = r dr dθ.\n\n### Applications\n\nArea, mass (with a density), average value, centre of mass (x̄ = (1/M) ∬ x δ dA and so on), and moment of inertia (polar moment about the origin: ∬ (x² + y²) δ dA). If you're stuck in a calculation, do as much as you can; at least set up the integral.\n\n### What you need to integrate\n\nUsual integrals: powers, exponentials, sine and cosine, \"easy trigonometry\", and the double-angle formulas for sin 2x and cos 2x. Integrals that you can't compute by any easy method will be given if needed. If you hit one with no formula given, either you made a mistake or there's a better way (another order or coordinate system).\n\n### Change of variables\n\nFor u = u(x, y), v = v(x, y): find the Jacobian ∂(u, v)/∂(x, y), so du dv = |J| dx dy; substitute for x and y in the integrand; and find the new bounds. On the exam, expect a situation where the bounds are given by simple formulas in u and v. The practice exams each have one change-of-variables problem.\n\n### Line integrals\n\nWork: ∫_C F · dr = ∫_C M dx + N dy. Flux: ∫_C F · n ds = ∫_C −N dx + M dy (with T ds = ⟨dx, dy⟩ and n ds = ⟨dy, −dx⟩; if you blank on the signs, draw the picture). Parametrise: express x and y in terms of a single variable (on a circle, θ; **r is not a variable** there), then integrate.\n\n### Gradient fields\n\nThe fundamental theorem for line integrals, ∫_C ∇f · dr = f(P₁) − f(P₀). Test: N_x = M_y, and the domain is simply connected (or F is defined everywhere) ⟹ gradient. Find the potential by integrating along a path (horizontal, then vertical) or by antiderivatives. **This is only for work**: there is no such statement for flux.\n\n### Green's theorem\n\nWork form ∮_C M dx + N dy = ∬_R (N_x − M_y) dA, and flux form ∮_C −N dx + M dy = ∬_R (M_x + N_y) dA, with C counterclockwise around R. The two sides are computed in very different ways: the line integral with one parameter, the double integral with two variables. That we call N_x − M_y \"curl F\" doesn't change how you compute it: it's just a function of x and y. And know what the symbols mean, not just the formulas.\n\n## Key takeaways\n\n- Green's theorem needs F defined everywhere inside; for (−y i + x j)/(x² + y²), every counterclockwise loop around the origin gives 2π.\n- Extended Green: ∮ outer − ∮ inner = ∬ over the region in between.\n- Simply connected = no holes; curl 0 on a simply connected region ⟹ gradient.\n- Exchanging the order of integration: draw the region, and split when the exit boundary changes.\n",
+          "contentStatus": "full",
+          "videoId": "PnPIqh7Frlw",
+          "sourceUrl": "https://ocw.mit.edu/courses/18-02-multivariable-calculus-fall-2007/resources/lecture-24-simply-connected-regions/"
+        }
+      ]
+    }
+  ],
+  "summarySource": "transcript"
+}
