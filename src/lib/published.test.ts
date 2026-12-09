@@ -91,6 +91,7 @@ describe("isPublishedCourse", () => {
       "mit-18-02-unit-1-vectors-matrices",
       "mit-18-02-unit-2-partial-derivatives",
       "mit-18-02-unit-3-double-integrals-line-integrals",
+      "mit-18-02-unit-4-triple-integrals-surface-integrals",
     ]);
     expect(hidden).toEqual([
       "become-great-engineering-manager",
