@@ -14,6 +14,7 @@ This repository has two licences.
 
    - public/courses/mit-18-01-unit-1-differentiation.json
    - public/courses/mit-18-01-unit-2-applications.json
+   - public/courses/mit-18-01-unit-3-integration.json
 
    Any future course file whose `source.kind` is "ocw" is covered the same
    way, and must be added to this list.
@@ -27,7 +28,7 @@ Attribution for the MIT OpenCourseWare-derived content
 ------------------------------------------------------
 
 - Original work: "18.01 Single Variable Calculus", Fall 2006 (lectures 1 to 7
-  for Unit 1, and lectures 9 to 16 for Unit 2; OCW's 18.01SC Scholar edition
+  for Unit 1, lectures 9 to 16 for Unit 2 and lectures 18 to 25 for Unit 3; OCW's 18.01SC Scholar edition
   draws on the same lecture series), Prof. David Jerison (Unit 1 lecture 4
   given by Prof. Haynes Miller), MIT OpenCourseWare, Massachusetts Institute
   of Technology.

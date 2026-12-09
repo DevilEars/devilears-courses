@@ -1,0 +1,665 @@
+{
+  "id": "mit-18-01-unit-3-integration",
+  "title": "Single Variable Calculus, Unit 3: Integration (MIT 18.01)",
+  "description": "Unit 3 of MIT’s single variable calculus: the definite integral and Riemann sums, the first and second fundamental theorems of calculus, the logarithm and e^x defined through integrals, areas and volumes by disks, washers and shells, average value, weighted averages and probability, numerical integration (trapezoidal rule and Simpson’s rule) and the Gaussian integral. Eight written lessons, one per lecture by Prof. David Jerison from MIT OpenCourseWare’s 18.01 Single Variable Calculus (Fall 2006) lecture series, which the 18.01SC Scholar edition draws on. Each lesson has notes, a quiz and an exercise, so you can learn without watching the video.",
+  "level": "Intermediate",
+  "category": "Mathematics",
+  "source": {
+    "name": "MIT OpenCourseWare",
+    "channelUrl": "https://www.youtube.com/@mitocw",
+    "creator": "Prof. David Jerison",
+    "videoTitle": "MIT 18.01 Single Variable Calculus (Fall 2006), lectures 18–25",
+    "videoId": "hjZhPczMkL4",
+    "videoUrl": "https://www.youtube.com/watch?v=hjZhPczMkL4",
+    "duration": "6:33:25",
+    "durationSeconds": 23605,
+    "kind": "ocw",
+    "courseUrl": "https://ocw.mit.edu/courses/18-01-single-variable-calculus-fall-2006/",
+    "license": {
+      "name": "CC BY-NC-SA 4.0",
+      "url": "https://creativecommons.org/licenses/by-nc-sa/4.0/"
+    }
+  },
+  "thumbnailUrl": "https://ocw.mit.edu/courses/18-01sc-single-variable-calculus-fall-2010/7b739fdc0a8fb0302fdbe037fbaa89a3_CHP_secant.jpg",
+  "modules": [
+    {
+      "id": "part-a-definite-integral-and-the-fundamental-theorems",
+      "title": "Part A: The definite integral and the fundamental theorems",
+      "lessons": [
+        {
+          "id": "lecture-18-definite-integrals",
+          "title": "Lecture 18: Definite integrals",
+          "startSeconds": 0,
+          "endSeconds": 2832,
+          "chapters": [
+            {
+              "title": "Unit 3 begins: the area under a curve",
+              "startSeconds": 8
+            },
+            {
+              "title": "Three steps: divide, add, take the limit",
+              "startSeconds": 264
+            },
+            {
+              "title": "Example: the area under x² with right-hand rectangles",
+              "startSeconds": 458
+            },
+            {
+              "title": "Trapping the sum of squares with a pyramid",
+              "startSeconds": 892
+            },
+            {
+              "title": "Summation notation",
+              "startSeconds": 1464
+            },
+            {
+              "title": "The pattern: x², x and 1, and a guess for x³",
+              "startSeconds": 1719
+            },
+            {
+              "title": "Riemann sums",
+              "startSeconds": 2099
+            },
+            {
+              "title": "Integrals as cumulative sums: a borrowing example",
+              "startSeconds": 2405
+            }
+          ],
+          "summary": "The definite integral of f from a to b is the area under y = f(x). It is computed by cutting the interval into n equal pieces, adding up the areas of rectangles, and taking the limit as the rectangles get thin. For f(x) = x² on [0, b] this gives b³/3, and the pattern with x and 1 suggests b⁴/4 for x³. The same sums, called Riemann sums, also model cumulative quantities such as money borrowed over a year.",
+          "quiz": [
+            {
+              "question": "Using n equal pieces and right-hand rectangles, what is the sum of the rectangle areas for f(x) = x² on [0, b]?",
+              "choices": [
+                "(b/n)³ · (1² + 2² + … + n²)",
+                "(b/n)² · (1 + 2 + … + n)",
+                "(b/n) · (1² + 2² + … + n²)"
+              ],
+              "correctIndex": 0,
+              "explanation": "Each base is b/n and the i-th height is (ib/n)² = i²b²/n². So the i-th area is (b/n)·(ib/n)² = (b/n)³·i², and the total is (b/n)³ times the sum of the squares."
+            },
+            {
+              "question": "Why does 1² + 2² + … + n² divided by n³ tend to 1/3 as n → ∞?",
+              "choices": [
+                "The terms with large i are so small that they can be ignored",
+                "It equals exactly 1/3 for every n",
+                "It is trapped between 1/3 and (1/3)(1 + 1/n)³, and both bounds tend to 1/3"
+              ],
+              "correctIndex": 2,
+              "explanation": "The staircase pyramid contains an ordinary pyramid of volume n³/3 and sits inside a slightly bigger one of volume (n + 1)³/3. Dividing by n³ gives bounds 1/3 and (1/3)(1 + 1/n)³, which squeeze the sum to 1/3."
+            }
+          ],
+          "exercise": {
+            "prompt": "(a) Using right-hand rectangles, the area under f(x) = x² on [0, b] is (b³/n³)·(1² + 2² + … + n²). Use the exact formula 1² + 2² + … + n² = n(n + 1)(2n + 1)/6 to rewrite this as an expression in n and take the limit n → ∞. (b) Without any sums, find ∫ from 0 to 4 of x dx and ∫ from 0 to 4 of 1 dx from the geometry. Then check that the pattern b^(k+1)/(k + 1) works for k = 0 and k = 1.",
+            "hint": "(a) (b³/n³)·n(n + 1)(2n + 1)/6 = (b³/6)·(1 + 1/n)(2 + 1/n), which tends to (b³/6)(1)(2) = b³/3. (b) The area under y = x from 0 to 4 is the triangle ½·4·4 = 8, and under y = 1 it is the rectangle 4·1 = 4. The pattern gives 4²/2 = 8 for k = 1 and 4¹/1 = 4 for k = 0, which agree."
+          },
+          "content": "## Introduction: a new unit\n\nThis lecture starts **Unit 3, Integration**, the second half of single-variable calculus after differentiation. The first idea is the **definite integral**, which is introduced geometrically: the problem is to find the **area under a curve**. A second point of view, integrals as *cumulative sums*, comes at the end of the lecture.\n\nTake a curve y = f(x), a left end a and a right end b. The region of interest is bounded below by the x-axis, above by the curve, and on the sides by x = a and x = b. Its area is written\n\n```text\n∫ from a to b of f(x) dx\n```\n\nand is called a **definite integral**. The only difference from the indefinite integral of the previous unit is that now the start and end points a and b are specified.\n\n## Three steps: divide, add, take the limit\n\nA curvy region cannot be cut exactly into rectangles, so the method deliberately \"cheats\" in three steps:\n\n1. **Divide** the interval from a to b into small pieces and stand a rectangle on each piece. These are only *almost* the region: some rectangles overshoot the curve and some fall short.\n2. **Add** up the areas of the rectangles. The rectangles are used because their areas are easy: base times height.\n3. **Take the limit** as the rectangles get thin. The little bits that were wrongly included or missed shrink to nothing, and the approximate answer becomes exact.\n\nThe point of calculus here is that the rectangle sums are messy, but their limiting value is simple.\n\n## Example: the area under x²\n\nTo keep the algebra short, take f(x) = x² with a = 0 and an arbitrary right end b. Cut [0, b] into **n equal pieces**, so each base has length b/n, and use **right-hand rectangles**, so each rectangle's height is the value of f at the right end of its piece.\n\n| Piece | Right end x | Height f(x) = x² | Area |\n|---|---|---|---|\n| 1 | b/n | (b/n)² | (b/n)(b/n)² |\n| 2 | 2b/n | (2b/n)² | (b/n)(2b/n)² |\n| 3 | 3b/n | (3b/n)² | (b/n)(3b/n)² |\n| n | nb/n = b | b² | (b/n)(nb/n)² |\n\nAdding the areas and factoring out the common (b/n)³ leaves\n\n```text\ntotal = (b/n)³ · (1² + 2² + 3² + … + n²)\n```\n\nWhatever can be factored out should be: what remains is a sum, 1² + 2² + … + n², whose size is the only thing still unknown.\n\n### Trapping the sum of squares\n\nThe lecture estimates that sum with a picture. Build a **staircase pyramid** from square blocks: a bottom layer of n by n blocks, then n − 1 by n − 1, and so on up to a single block. Every layer has height 1, so the number of blocks is exactly 1² + 2² + … + n². (The layers are honest blocks, so counting area-like terms as a volume is legitimate.)\n\n- An ordinary smooth pyramid with base n by n and height n fits inside the staircase. A pyramid has volume ⅓ · base · height, which is ⅓n³. So the sum is **greater than ⅓n³**.\n- A slightly larger ordinary pyramid, with base (n + 1) by (n + 1) and height n + 1, contains the staircase. So the sum is **less than ⅓(n + 1)³**.\n\nDividing both bounds by n³:\n\n```text\n1/3  <  (1² + 2² + … + n²) / n³  <  (1/3)(1 + 1/n)³\n```\n\nAs n → ∞, the right-hand side tends to 1/3, so the middle is squeezed to 1/3. Multiplying by the b³ that was factored out:\n\n```text\n∫ from 0 to b of x² dx = b³/3\n```\n\nThe lecturer notes that this slow construction is the *last time* such an argument is needed. A much faster method arrives in the next lecture.\n\n## Summation notation\n\nWriting out long sums is clumsy, so mathematicians use the capital sigma:\n\n```text\na₁ + a₂ + … + aₙ = Σ (i = 1 to n) of aᵢ\n```\n\nThe sum above becomes (1/n³) · Σ i², and the whole area sum is Σ (b/n)(ib/n)². Factoring out b³/n³ is just the distributive law. The notation shortens the writing, but the conceptual work is unchanged. The leading 1² was included on purpose to show that the pattern holds from i = 1 with no exception.\n\n## The pattern: x², x and 1\n\nTwo more areas are easy, because they are geometric shapes:\n\n| f(x) | Region from 0 to b | Area |\n|---|---|---|\n| x² | the parabola computation above | b³/3 |\n| x = x¹ | triangle with base b and height b | b²/2 |\n| 1 = x⁰ | rectangle b by 1 | b |\n\nWriting b as b¹/1, the areas are b¹/1, b²/2 and b³/3 for the powers 0, 1 and 2. The natural guess for x³ is **b⁴/4**, and in general x^k gives b^(k+1)/(k + 1). This is a guess here, not a proof. The lecture says Archimedes computed the area under a parabola with a far more intricate method, so intricate that the simple pattern was hard to see, and that calculus will make such areas as fast as differentiating.\n\n## Riemann sums\n\nThe general procedure behind the example is called a **Riemann sum**:\n\n- Cut [a, b] into n equal pieces of width **Δx = (b − a)/n**.\n- In each piece choose any sample point cᵢ and use the height f(cᵢ). The right end (used above) is one choice, the left end or a point in between are others, and any choice works in the limit.\n- Add the areas: the sum of f(cᵢ)·Δx.\n\nIn the limit as Δx → 0 this sum becomes the integral from a to b of f(x) dx. The symbol Δx turns into dx, which matches Leibniz's notation. The long sum computed for x² was a Riemann sum.\n\n## Integrals as cumulative sums\n\nNot every integral is an area. Suppose f(t) is a **borrowing rate in dollars per year**, with t in years. Over one day, Δt = 1/365 years, the amount borrowed is about f(t)·Δt, and the units work: (dollars per year) · (years) = dollars. Adding up the whole year gives about the sum over i from 1 to 365 of f(i/365)·Δt, which is essentially\n\n```text\ntotal borrowed = ∫ from 0 to 1 of f(t) dt\n```\n\nThe factor dx or dt is not decoration: it carries the units and makes changes of variable consistent.\n\nIf the interest is compounded continuously at rate r, a dollar borrowed at time t grows to e^(r(1 − t)) by the end of the year, so the amount owed at year-end is\n\n```text\namount owed = ∫ from 0 to 1 of e^(r(1 − t)) f(t) dt\n```\n\nThis is the kind of integral a financial model has to evaluate.\n\n## Key takeaways\n\n- The definite integral of f from a to b is the area under y = f(x) between a and b.\n- Method: divide into rectangles, add their areas, take the limit as the rectangles get thin.\n- For f(x) = x² on [0, b], the right-hand sum is (b/n)³(1² + 2² + … + n²), and the limit is b³/3.\n- Sums are written with Σ, and the sum of squares is trapped between ⅓n³ and ⅓(n + 1)³.\n- Pattern: the areas under 1, x and x² from 0 to b are b, b²/2 and b³/3, suggesting b^(k+1)/(k + 1).\n- A Riemann sum uses width Δx = (b − a)/n and any sample height f(cᵢ); in the limit Δx becomes dx.\n- Integrals also add up quantities that accumulate over time, with the dt keeping the units consistent.\n",
+          "contentStatus": "full",
+          "videoId": "hjZhPczMkL4",
+          "sourceUrl": "https://ocw.mit.edu/courses/18-01-single-variable-calculus-fall-2006/resources/lecture-18-definite-integrals/"
+        },
+        {
+          "id": "lecture-19-first-fundamental-theorem",
+          "title": "Lecture 19: The first fundamental theorem of calculus",
+          "startSeconds": 0,
+          "endSeconds": 2893,
+          "chapters": [
+            {
+              "title": "The fundamental theorem and the bracket notation",
+              "startSeconds": 60
+            },
+            {
+              "title": "Examples: x², one hump of sin x and x¹⁰⁰",
+              "startSeconds": 244
+            },
+            {
+              "title": "Distance, speed and the odometer",
+              "startSeconds": 622
+            },
+            {
+              "title": "Negative functions and net area",
+              "startSeconds": 992
+            },
+            {
+              "title": "Properties of integrals and the sign convention",
+              "startSeconds": 1309
+            },
+            {
+              "title": "Estimation: proving e^b ≥ 1 + b + b²/2",
+              "startSeconds": 1805
+            },
+            {
+              "title": "Change of variables with limits",
+              "startSeconds": 2180
+            },
+            {
+              "title": "A warning: when u′ changes sign",
+              "startSeconds": 2687
+            }
+          ],
+          "summary": "The first fundamental theorem says that if F′ = f then the integral of f from a to b equals F(b) − F(a), written F(x) evaluated from a to b. It turns the long Riemann-sum computations of the previous lecture into one line, counts area below the x-axis as negative, comes with a short list of properties (sums, constants, splitting at c, reversing the limits, estimation) and changes the limits when a substitution is made.",
+          "quiz": [
+            {
+              "question": "What is the area under one hump of sin x, the integral of sin x from 0 to π?",
+              "choices": [
+                "2",
+                "0",
+                "1"
+              ],
+              "correctIndex": 0,
+              "explanation": "An antiderivative of sin x is −cos x. Then −cos π − (−cos 0) = −(−1) − (−1) = 1 + 1 = 2."
+            },
+            {
+              "question": "In the integral of (x³ + 2)⁵·x² dx from x = 1 to x = 2, you substitute u = x³ + 2. What are the new limits?",
+              "choices": [
+                "u from 3 to 10",
+                "u from 1 to 8",
+                "u from 1 to 2"
+              ],
+              "correctIndex": 0,
+              "explanation": "The limits must be converted: at x = 1, u = 1³ + 2 = 3, and at x = 2, u = 2³ + 2 = 10. The integral becomes the integral of u⁵/3 du from 3 to 10, which is (10⁶ − 3⁶)/18."
+            }
+          ],
+          "exercise": {
+            "prompt": "(a) Evaluate the integral of 3x² + 2x from x = 0 to x = 2 with the fundamental theorem. (b) Evaluate the integral of cos x from 0 to 3π/2, and explain in terms of net area why the answer is negative. (c) Use e^x ≥ 1 + x + x²/2 for x ≥ 0 and the estimation property to show that e^b ≥ 1 + b + b²/2 + b³/6 for b ≥ 0.",
+            "hint": "(a) An antiderivative is x³ + x², so the value is (8 + 4) − 0 = 12. (b) An antiderivative is sin x, so the value is sin(3π/2) − sin 0 = −1. From 0 to π/2 the area above the axis is 1, from π/2 to 3π/2 the area below the axis is 2, and 1 − 2 = −1. (c) Integrate both sides from 0 to b: the left side gives e^b − 1 and the right side gives b + b²/2 + b³/6, so e^b ≥ 1 + b + b²/2 + b³/6."
+          },
+          "content": "## Introduction\n\nThis lecture covers what its lecturer calls probably the most important result in the whole course, the **fundamental theorem of calculus**, abbreviated FTC. There are two versions, and this first one (FTC 1) is the one that will be used the most.\n\n## The theorem\n\n> If F′(x) = f(x), then the integral from a to b of f(x) dx equals F(b) − F(a).\n\nThat is the whole theorem. It connects the two uses of the integral sign: the **indefinite** integral (an antiderivative, a function up to a constant) and the **definite** integral (a number). To evaluate a definite integral, find any antiderivative F and subtract its value at the bottom from its value at the top.\n\nThere is a convenient bracket notation for the difference of a function at two points:\n\n```text\nF(x) evaluated from a to b   means   F(b) − F(a)\n```\n\nIt can be written with the variable shown (x = a to x = b), which matters when there are several variables in a problem. Always take **top minus bottom**.\n\n## Three examples\n\n**1. The parabola, in ten seconds.** Since the derivative of x³/3 is x², the theorem gives the integral from 0 to b of x² dx = b³/3 − 0³/3 = b³/3, the answer that took the whole pyramid argument in the previous lecture. The slow method is still worth understanding because the quick one will later be run in reverse, for example to find volumes of pyramids.\n\n**2. One hump of the sine curve.** The antiderivative of sin x is −cos x:\n\n```text\n∫ from 0 to π of sin x dx = [−cos x] from 0 to π = (−cos π) − (−cos 0) = 1 − (−1) = 2\n```\n\nThe lecturer warns that this easy-looking arithmetic has several places for sign slips, so plug in carefully.\n\n**3. A high power.** The integral from 0 to 1 of x¹⁰⁰ dx = [x¹⁰¹/101] from 0 to 1 = 1/101. Any power is now within reach.\n\n## Why it works: distance, speed and the odometer\n\nLet x(t) be position at time t, so x′(t) = v(t) is the velocity. The theorem says\n\n```text\n∫ from a to b of v(t) dt = x(b) − x(a)\n```\n\nThe right side is what the **odometer** reads for the trip, while the integrand v is what the **speedometer** shows. Imagine checking the speedometer every second: in second i you travel about v(tᵢ)·1 metres, and adding these gives a Riemann sum that is a good approximation to the odometer reading, because the speed hardly changes within one second. The integral is the exact version of that sum, and the theorem says it equals the change in position exactly.\n\n## Negative values and net area\n\nIf you drive out and come back, the position is unchanged and the velocity is positive on the way out and negative on the way back. To keep the theorem true we allow f to take **any sign** and just use the signed values. For example,\n\n```text\n∫ from 0 to 2π of sin x dx = [−cos x] from 0 to 2π = (−1) − (−1) = 0\n```\n\nThe honest geometric statement therefore is: the definite integral is **the area above the x-axis minus the area below it**. The earlier slogan \"area under the curve\" is correct only when the curve is above the axis. Similarly, the integral of velocity is the **net** distance, and the *total* distance travelled would use the integral of |v|. Both can be computed.\n\n## Properties of definite integrals\n\n1. **Sums:** the integral of f + g is the integral of f plus the integral of g.\n2. **Constants:** the integral of c·f is c times the integral of f, but c must be a constant, never a function of x.\n3. **Splitting:** the integral from a to b plus the integral from b to c equals the integral from a to c.\n4. **Empty interval:** the integral from a to a is 0 (no width, no area; equivalently F(a) − F(a)).\n5. **Reversing limits (a definition):** the integral from b to a is **minus** the integral from a to b. This is chosen so that everything stays consistent with F(b) − F(a): reversing a and b turns it into F(a) − F(b). With this convention, rule 3 holds for a, b and c in *any* order.\n6. **Estimation:** if f(x) ≤ g(x), then the integral of f from a to b is at most the integral of g, **provided a < b**. (If you go more slowly than I do, you travel less far.)\n\n### Estimation in action: bounding e^b\n\nStart with e^x ≥ 1 for x ≥ 0 and integrate from 0 to b. The left side is e^b − 1 and the right is b, so\n\n```text\ne^b ≥ 1 + b      for b ≥ 0\n```\n\nNow start from e^x ≥ 1 + x and integrate again. The left is e^b − 1 and the right is b + b²/2, so\n\n```text\ne^b ≥ 1 + b + b²/2      for b ≥ 0\n```\n\nRepeating builds a polynomial that approximates e^b. The condition b ≥ 0 matters: the second inequality is false for negative b, and integrating inequalities needs the lower limit below the upper limit.\n\n## Change of variables in definite integrals\n\nSubstitution u = u(x), du = u′(x) dx works as before, but now the **limits change too**. If x runs from x₁ to x₂, then u runs from u(x₁) to u(x₂).\n\nExample: the integral from 1 to 2 of (x³ + 2)⁵·x² dx.\n\n1. Let u = x³ + 2, so du = 3x² dx and x² dx = (1/3) du.\n2. The limits become u(1) = 1³ + 2 = 3 and u(2) = 2³ + 2 = 10.\n3. The integral becomes the integral from 3 to 10 of (1/3)u⁵ du = [u⁶/18] from 3 to 10 = (10⁶ − 3⁶)/18 = 999271/18.\n\nThe most common mistake is to keep the old limits 1 and 2 for the new variable u. The notation dx or du is what reminds you which variable the limits belong to, which becomes very important in multivariable calculus.\n\n### A warning: u′ must not change sign\n\nTry the integral from −1 to 1 of x² dx with u = x². The new limits are u(−1) = 1 and u(1) = 1, so the integral would run from 1 to 1 and equal 0. But the integral of the positive function x² cannot be 0 (the correct value is 2/3). The failure happens because u′ = 2x is negative for x < 0 and positive for x > 0, so x = ±√u is not a single-valued function of u. The remedy is to break the integral into pieces on which u′ has one sign, or avoid the substitution.\n\n## Key takeaways\n\n- **FTC 1:** if F′ = f, then ∫ from a to b of f(x) dx = F(b) − F(a) = F(x) evaluated from a to b (top minus bottom).\n- The definite integral is the area above the axis **minus** the area below it, and the integral of velocity is net distance.\n- Integrals respect sums and constant factors, can be split at any point, and ∫ from b to a = −∫ from a to b.\n- Estimation (f ≤ g implies ∫f ≤ ∫g) needs a < b, and can be applied repeatedly to bound e^b below by 1 + b + b²/2 + ….\n- In a definite substitution, change the limits to the new variable, and do not substitute when u′ changes sign on the interval.\n",
+          "contentStatus": "full",
+          "videoId": "1RLctDS2hUQ",
+          "sourceUrl": "https://ocw.mit.edu/courses/18-01-single-variable-calculus-fall-2006/resources/lecture-19-first-fundamental-theorem/"
+        },
+        {
+          "id": "lecture-20-second-fundamental-theorem",
+          "title": "Lecture 20: The second fundamental theorem of calculus",
+          "startSeconds": 0,
+          "endSeconds": 2969,
+          "chapters": [
+            {
+              "title": "Reading FTC 1 backwards: the average value",
+              "startSeconds": 63
+            },
+            {
+              "title": "Comparison with the mean value theorem",
+              "startSeconds": 127
+            },
+            {
+              "title": "An exam problem done both ways",
+              "startSeconds": 614
+            },
+            {
+              "title": "FTC 2: G(x) as an integral with a variable upper limit",
+              "startSeconds": 1184
+            },
+            {
+              "title": "Example: the derivative of the integral of 1/t² from 1 to x",
+              "startSeconds": 1436
+            },
+            {
+              "title": "Proof of FTC 2 by a picture",
+              "startSeconds": 1808
+            },
+            {
+              "title": "Proof of FTC 1 from FTC 2",
+              "startSeconds": 1990
+            },
+            {
+              "title": "New functions: ln x and the bell-curve area",
+              "startSeconds": 2549
+            }
+          ],
+          "summary": "The second fundamental theorem says that if f is continuous and G(x) is the integral of f(t) from a to x, then G′(x) = f(x), so G solves y′ = f with y(a) = 0. The lecture proves it with a picture of a thin strip of area, then uses it to prove the first theorem (two functions with the same derivative differ by a constant, which is where the mean value theorem is needed), and shows how it defines new functions such as the logarithm and the integral of e^(−t²).",
+          "quiz": [
+            {
+              "question": "Let G(x) be the integral of 1/t² dt from t = 1 to t = x. What is G′(x)?",
+              "choices": [
+                "−1/x",
+                "1 − 1/x",
+                "1/x²"
+              ],
+              "correctIndex": 2,
+              "explanation": "By the second fundamental theorem, G′(x) is the integrand with t replaced by x, so G′(x) = 1/x². Checking: G(x) = 1 − 1/x and its derivative is 1/x²; the constant 1 disappears."
+            },
+            {
+              "question": "In the proof of FTC 1 from FTC 2, why is F(x) = G(x) + C for some constant C?",
+              "choices": [
+                "Because F and G are both integrals from a",
+                "Because F′ = f = G′, and two functions with the same derivative differ by a constant (a consequence of the mean value theorem)",
+                "Because the constant C is defined to be F(a)"
+              ],
+              "correctIndex": 1,
+              "explanation": "We know F′ = f by hypothesis and G′ = f by FTC 2, so F′ = G′. The fact that functions with equal derivatives differ by a constant rests on the mean value theorem, which is why that theorem is the underlying step of calculus."
+            }
+          ],
+          "exercise": {
+            "prompt": "(a) Find d/dx of the integral from 2 to x of √(t³ + 1) dt. (b) Find d/dx of the integral from x to 5 of sin(t²) dt. (c) F is a function with F(0) = 1 and F′(x) = 1/(1 + x). Using only that 1/(1 + x) is between 1/5 and 1 on [0, 4] and the integral form of the fundamental theorem, find numbers A < B with A < F(4) < B.",
+            "hint": "(a) By FTC 2 the answer is √(x³ + 1), the integrand with t replaced by x. (b) Reverse the limits first: the integral from x to 5 is minus the integral from 5 to x, so the derivative is −sin(x²). (c) F(4) − F(0) is the integral of 1/(1 + x) from 0 to 4, which lies between (1/5)(4) = 4/5 and 1·4 = 4. So F(4) lies between 1 + 4/5 = 9/5 and 1 + 4 = 5."
+          },
+          "content": "## Introduction: reading the theorem backwards\n\nThe first fundamental theorem (FTC 1) says that if F′ = f, then the integral from a to b of f(x) dx = F(b) − F(a). Last time it was used to *evaluate* integrals. This lecture reads the same equation backwards: **use f (the derivative) to understand F**, the function itself. It then states and proves the **second fundamental theorem** (FTC 2) and uses it to prove the first.\n\n## Average value and the mean value theorem\n\nWrite ΔF = F(b) − F(a) and Δx = b − a. Dividing FTC 1 by Δx gives\n\n```text\nΔF / Δx = (1 / (b − a)) · ∫ from a to b of f(x) dx\n```\n\nThe right-hand side is the **average value of f** on the interval. For discrete values, the average of f(1), …, f(n) is their sum divided by n, and the integral is the continuous version of that sum. So FTC 1 says: **the change in F equals the average rate of change F′ times the elapsed length Δx.**\n\nCompare this with the mean value theorem, which says ΔF = F′(c)·Δx for *some unknown* c between a and b. Since c is not known, all it gives is that ΔF lies between (min F′)·Δx and (max F′)·Δx. FTC 1 is the sharper statement, since the average of f lies between its minimum and maximum automatically. In the lecturer's words, once integrals are available the mean value theorem is no longer needed for bounds like this.\n\n### An exam problem both ways\n\nSuppose F′(x) = 1/(1 + x) and F(0) = 1, and we want bounds A < F(4) < B.\n\n- **Mean value theorem:** F(4) − F(0) = F′(c)·4 = 4/(1 + c) for some c between 0 and 4. That number is between 4/5 and 4, so F(4) is between 1 + 4/5 = 9/5 and 1 + 4 = 5.\n- **FTC 1:** F(4) − F(0) = the integral from 0 to 4 of dx/(1 + x). The integrand is at most 1 and at least 1/5 on [0, 4], so the integral is between (1/5)·4 and 1·4. The same bounds follow.\n\nGeometrically these are the simplest possible Riemann sums, a single rectangle above and a single rectangle below the curve y = 1/(1 + x): the **upper** and **lower** sums. They are crude (off by a factor of 5 here), but cutting into more rectangles improves them to any desired accuracy.\n\n## FTC 2: a function defined by an integral\n\nLet f be a continuous function and define\n\n```text\nG(x) = ∫ from a to x of f(t) dt\n```\n\nHere x is the upper limit and is fixed while the integral is computed, whereas t is the **dummy variable** of integration ranging from a to x. Do not mix up x and t. The function G makes sense for any x, since the Riemann sums give a numerical way to compute it. The theorem says:\n\n> **FTC 2:** G′(x) = f(x).\n\nIn the language of differential equations, G solves y′ = f(x) with y(a) = 0, because the integral from a to a is 0. So every equation y′ = f(x) can always be solved, which was assumed earlier in the course.\n\n### Example\n\nWhat is d/dx of the integral from 1 to x of dt/t²? The integral is a function G of the form above, so G′(x) = f(x), where f is the integrand with t replaced by x. The answer is simply **1/x²**. This is an exercise in recopying: integrating and then differentiating returns where you started. As a check, the integral is [−1/t] from t = 1 to t = x = 1 − 1/x, and its derivative is 1/x². There is no \"+ C\" here, since differentiating kills any constant.\n\n## Proof of FTC 2 (by a picture)\n\nDraw the curve y = f(x). The area from a to x is G(x). The thin strip from x to x + Δx has area ΔG = G(x + Δx) − G(x). The strip is almost a rectangle with base Δx and height about f(x), so ΔG ≈ f(x)·Δx. Dividing by Δx and letting Δx → 0:\n\n```text\nΔG / Δx → f(x)\n```\n\nContinuity of f is used here: the values of f near x must be close to f(x). This proves G′ = f.\n\n## Proof of FTC 1 from FTC 2\n\nAssume F′ = f with f continuous, and let G(x) = the integral from a to x of f(t) dt.\n\n1. FTC 2 gives G′ = f, and the hypothesis gives F′ = f. So F′ = G′.\n2. Two functions with the same derivative differ by a constant, so F(x) = G(x) + C.\n3. Then F(b) − F(a) = (G(b) + C) − (G(a) + C) = G(b) − G(a).\n4. G(b) is the integral from a to b of f, and G(a) is the integral from a to a, which is 0.\n\nSo F(b) − F(a) = the integral from a to b of f, which is FTC 1. Step 2 is the one that needs the **mean value theorem**: a function with zero derivative is constant. That is the real foundation underneath calculus, and the reason the mean value theorem was taught at all. In the example above, F(x) = −1/x and G(x) = 1 − 1/x differ by a constant, and the constant cancels when you subtract values at two points, so any antiderivative gives the same answer.\n\n## New functions from integrals\n\nFTC 2 produces functions that were not available before.\n\n- **The logarithm.** Consider L′(x) = 1/x with L(1) = 0. FTC 2 says the solution is L(x) = the integral from 1 to x of dt/t. All powers of x have power-function antiderivatives except 1/x, and this integral gives a **transcendental** function: the lecturer announces that it is the logarithm and that all of its properties will be derived from this definition next time, much more quickly than before.\n- **The bell-curve area.** Solve y′ = e^(−x²) with y(0) = 0. The solution is the integral from 0 to x of e^(−t²) dt, the area under the bell curve between 0 and x, which comes up constantly in probability. It is a perfectly good function with a geometric definition and Riemann-sum values, but it **cannot be written using the functions seen so far** (logs, exponentials, trigonometric functions).\n\nThe lecture compares this with the number π: the area of the unit circle is a geometric definition of a number that is not a root of any polynomial with rational coefficients (it is transcendental), just as the logarithm is outside the realm of algebraic functions.\n\n## Key takeaways\n\n- FTC 1 divided by Δx says that the average value of F′ equals ΔF/Δx, which is sharper than the mean value theorem.\n- Bounds on an integrand give bounds on the integral, which can reproduce mean-value-theorem estimates in one line.\n- **FTC 2:** if f is continuous and G(x) = ∫ from a to x of f(t) dt, then G′(x) = f(x). Replace t by x in the integrand.\n- Keep the dummy variable t separate from the upper limit x.\n- FTC 1 follows from FTC 2 plus the fact that functions with equal derivatives differ by a constant (the mean value theorem).\n- Every y′ = f(x) with y(a) = 0 is solved by the integral from a to x of f(t) dt, which defines new functions such as ln x = ∫ from 1 to x of dt/t.\n",
+          "contentStatus": "full",
+          "videoId": "Pd2xP5zDsRw",
+          "sourceUrl": "https://ocw.mit.edu/courses/18-01-single-variable-calculus-fall-2006/resources/lecture-20-second-fundamental-theorem/"
+        }
+      ]
+    },
+    {
+      "id": "part-b-logarithms-areas-and-volumes",
+      "title": "Part B: Logarithms, areas and volumes",
+      "lessons": [
+        {
+          "id": "lecture-21-applications-to-logarithms-and-geometry",
+          "title": "Lecture 21: Applications to logarithms and geometry",
+          "startSeconds": 0,
+          "endSeconds": 3015,
+          "chapters": [
+            {
+              "title": "A correction about average value",
+              "startSeconds": 0
+            },
+            {
+              "title": "The logarithm defined as an integral",
+              "startSeconds": 122
+            },
+            {
+              "title": "Sketching L(x) and defining e",
+              "startSeconds": 248
+            },
+            {
+              "title": "Why L(x) is negative for x < 1",
+              "startSeconds": 503
+            },
+            {
+              "title": "The product rule L(ab) = L(a) + L(b)",
+              "startSeconds": 626
+            },
+            {
+              "title": "The bell-curve function: derivative, concavity, oddness",
+              "startSeconds": 873
+            },
+            {
+              "title": "The limit √π/2, the error function and other new functions",
+              "startSeconds": 1266
+            },
+            {
+              "title": "Areas between curves: integrand and limits",
+              "startSeconds": 1672
+            },
+            {
+              "title": "Example: vertical slices, the hard way",
+              "startSeconds": 1918
+            },
+            {
+              "title": "Example: horizontal slices, the easy way",
+              "startSeconds": 2664
+            }
+          ],
+          "summary": "Defining L(x) as the integral of dt/t from 1 to x lets the properties of the logarithm be read off from the fundamental theorem: L′ = 1/x, L(1) = 0, L is increasing and concave down, e is the number with L(e) = 1, and L(ab) = L(a) + L(b) by a change of variables. The same approach sketches the bell-curve function, which is odd, and names other new functions. Then integrals are used to find the area between curves by slicing, where choosing horizontal instead of vertical slices can make a problem much shorter.",
+          "quiz": [
+            {
+              "question": "If L(x) is defined as the integral of dt/t from 1 to x, which change of variables proves L(ab) = L(a) + L(b)?",
+              "choices": [
+                "t = u + a, which shifts the limits to 1 and b",
+                "t = a·u, so the integral from a to ab of dt/t becomes the integral from 1 to b of du/u",
+                "t = 1/u, which swaps the limits"
+              ],
+              "correctIndex": 1,
+              "explanation": "Split L(ab) at a: the integral from 1 to a is L(a). In the remaining integral from a to ab, put t = au, so dt = a du, dt/t = du/u, and the limits become u = 1 and u = b. That is L(b)."
+            },
+            {
+              "question": "Find the area between the curves x = y² and y = x − 2 by slicing horizontally. Which integral is correct?",
+              "choices": [
+                "The integral from y = −1 to 2 of (y² − y − 2) dy",
+                "The integral from y = −1 to 2 of (y + 2 − y²) dy",
+                "The integral from y = 0 to 4 of (y² − y − 2) dy"
+              ],
+              "correctIndex": 1,
+              "explanation": "The curves meet where y² = y + 2, at y = −1 and y = 2. On each horizontal slice the right end is x = y + 2 and the left end is x = y², so the length is right minus left, y + 2 − y², which is positive between the crossing points. The value is 9/2."
+            }
+          ],
+          "exercise": {
+            "prompt": "(a) Using only L(x) = ∫ from 1 to x of dt/t and the product rule L(ab) = L(a) + L(b), show that L(1/x) = −L(x) and that L(x²) = 2L(x). (b) Find the area between y = x and y = x² from x = 0 to x = 1 by vertical slices. (c) Find the area between the parabola x = y² and the line x = 4 by horizontal slices, and then check it with vertical slices.",
+            "hint": "(a) Put a = x and b = 1/x: L(1) = L(x) + L(1/x), and L(1) = 0, so L(1/x) = −L(x). Put a = b = x: L(x²) = L(x) + L(x) = 2L(x). (b) On [0, 1] the top curve is y = x, so the area is the integral of (x − x²) dx = [x²/2 − x³/3] from 0 to 1 = 1/2 − 1/3 = 1/6. (c) Horizontal slices: y runs from −2 to 2, right minus left is 4 − y², and the integral is [4y − y³/3] from −2 to 2 = (8 − 8/3) − (−8 + 8/3) = 32/3. Vertical slices: the height is √x − (−√x) = 2√x from x = 0 to 4, and the integral of 2√x is (4/3)x^(3/2), which is (4/3)(8) = 32/3."
+          },
+          "content": "## A correction about averages\n\nThe lecture opens with a correction to the previous one: an average value must include the factor **1/n** (or 1/(b − a) in the continuous case). The average of f(1), …, f(n) is the sum divided by n, and when that sum is viewed as a Riemann sum, the same division carries over to give 1/(b − a) times the integral. Average values will be treated in detail a few lectures later.\n\n## The logarithm defined by an integral\n\nThe second fundamental theorem says that the derivative of an integral gives back the integrand. It can therefore be used to *solve* differential equations. For y′ = 1/x, the solution that starts at 0 when x = 1 is\n\n```text\nL(x) = ∫ from 1 to x of dt/t\n```\n\nThe lecture takes this as the **definition** of the logarithm and checks that its properties can be derived from scratch. Two facts pin it down uniquely:\n\n- L′(x) = 1/x, and\n- L(1) = 0 (an integral from 1 to 1 is always 0).\n\n### What the graph looks like\n\n- L′(x) = 1/x > 0 for x > 0, so L is **strictly increasing**.\n- L″(x) = −1/x² < 0, so L is **concave down** everywhere.\n- At x = 1 the point is (1, 0) and the tangent slope is L′(1) = 1.\n\nThe number **e** is then *defined* as the unique x for which L(e) = 1. It is unique because L is increasing. (The lecture also remarks, without proving it, that L(x) → −∞ as x → 0 and L(x) → +∞ as x → ∞.)\n\n### Why L(x) < 0 when x < 1\n\nThere are two reasons, both from first principles.\n\n1. L(1) = 0 and L is increasing, so just before 1 the values must be negative.\n2. Reverse the limits: L(x) = −∫ from x to 1 of dt/t. For x < 1 this is minus an area (a positive number), so it is negative.\n\n### The product rule L(ab) = L(a) + L(b)\n\nThis is the \"fanciest\" property. Split the integral at a:\n\n```text\nL(ab) = ∫ from 1 to ab of dt/t = ∫ from 1 to a of dt/t + ∫ from a to ab of dt/t\n```\n\nThe first piece is L(a). For the second piece, substitute **t = au**, so dt = a du, and dt/t = du/u. The limits change: t = a corresponds to u = 1 and t = ab corresponds to u = b. So the second piece is the integral from 1 to b of du/u, which is L(b). Therefore\n\n```text\nL(ab) = L(a) + L(b)\n```\n\nThe letter used for the dummy variable (t or u) makes no difference. The homework checks that L(1/x) = −L(x).\n\n## A new function: the area under the bell curve\n\nLet F(x) = ∫ from 0 to x of e^(−t²) dt. This function cannot be written with the functions seen so far, but its graph can be sketched the same way.\n\n- F′(x) = e^(−x²) > 0, so F is **increasing**; and F(0) = 0.\n- F′(0) = e^0 = 1, so the tangent at the origin has slope 1.\n- F″(x) = −2x·e^(−x²): negative for x > 0 (concave down) and positive for x < 0 (concave up), so the origin is an **inflection point**.\n- F is **odd**: F(−x) = −F(x). The integrand e^(−t²) is even, so the area measured backwards from 0 to −x is the same patch as from 0 to x, but counted negatively. This symmetry halves the work of understanding the graph.\n- F has horizontal asymptotes. The lecture states that F(x) tends to **√π/2** as x → ∞ (and −√π/2 as x → −∞). The transcript renders this as \"the square root of pi/2\", which is ambiguous; the standard value is ∫ from 0 to ∞ of e^(−t²) dt = √π / 2 (verify against the video). The lecture says this is far from obvious and will be proved later.\n\nBecause people like the limit to be 1, they use the **error function**, erf(x) = (2/√π)·∫ from 0 to x of e^(−t²) dt, which tends to 1 as x → ∞. It is tabulated widely and is connected to the normal distribution. Other new functions mentioned \"purely culturally\", and not to be memorised, include the **Fresnel integrals** (integrals of sin(t²) and cos(t²)) and the **logarithmic integral** Li(x) = ∫ of dt/ln t, which approximates the number of primes less than x (the precision of that approximation is the Riemann hypothesis). With such functions the only thing required is to track the derivative, second derivative and sketch, like any other function.\n\n## Integrals as answers: area between curves\n\nThe lecture now changes gears: integrals are used as answers to measurement questions (this relates to the first fundamental theorem). To find the area between a top curve y = f(x) and a bottom curve y = g(x) from x = a to x = b, slice it into thin vertical strips of width dx and height f(x) − g(x):\n\n```text\nArea = ∫ from a to b of (f(x) − g(x)) dx\n```\n\nEvery setup problem in the coming lectures has the same goal: identify the **integrand** and the **two limits**. If any one of them is missing, the area is undetermined. A picture is essential.\n\n### Example: the area between x = y² and y = x − 2\n\nThe curve x = y² is a parabola opening to the right and y = x − 2 is a line of slope 1 through (2, 0). Intersections: substitute x = y² into y = x − 2 to get y² − y − 2 = 0, so (y − 2)(y + 1) = 0 and **y = −1 or y = 2**. The points are (1, −1) and (4, 2); the parabola's vertex is (0, 0).\n\n**Method 1 (vertical slices, the hard way).** The bottom boundary changes formula at x = 1, from the lower branch y = −√x to the line y = x − 2, so the region must be split in two:\n\n```text\nArea = ∫ from 0 to 1 of (√x − (−√x)) dx  +  ∫ from 1 to 4 of (√x − (x − 2)) dx\n```\n\nCareful with parentheses around x − 2.\n\n**Method 2 (horizontal slices, the easy way).** Slice horizontally, with thickness dy. Write x as a function of y: the left end is x = y² and the right end is x = y + 2. For the slice at height y, the length is right minus left, and y runs from −1 to 2:\n\n```text\nArea = ∫ from −1 to 2 of (y + 2 − y²) dy = [y²/2 + 2y − y³/3] from −1 to 2 = 9/2\n```\n\nRight minus left must be positive: y + 2 − y² is positive between the crossings and **zero exactly at y = −1 and y = 2**, where the region pinches. Doing it backwards gives a negative number, which is wrong. (The first method gives 4/3 + 19/6 = 9/2 as well.)\n\n## Key takeaways\n\n- L(x) = ∫ from 1 to x of dt/t has L′ = 1/x and L(1) = 0; it is increasing and concave down, and e is defined by L(e) = 1.\n- The product rule L(ab) = L(a) + L(b) comes from splitting the integral and substituting t = au (with new limits 1 and b).\n- F(x) = ∫ from 0 to x of e^(−t²) dt is increasing, odd, has an inflection point at 0 and horizontal asymptotes at ±√π/2.\n- The area between curves is ∫ (top − bottom) dx or ∫ (right − left) dy; first identify the integrand and the limits.\n- Choose the slicing direction that avoids splitting the region: here horizontal slices took one integral instead of two.\n",
+          "contentStatus": "full",
+          "videoId": "_JXPe2J069c",
+          "sourceUrl": "https://ocw.mit.edu/courses/18-01-single-variable-calculus-fall-2006/resources/lecture-21-applications-to-logarithms/"
+        },
+        {
+          "id": "lecture-22-volumes-by-disks-and-shells",
+          "title": "Lecture 22: Volumes by disks and shells",
+          "startSeconds": 0,
+          "endSeconds": 2996,
+          "chapters": [
+            {
+              "title": "Volumes by slicing: the loaf of bread",
+              "startSeconds": 8
+            },
+            {
+              "title": "Solids of revolution and the method of disks",
+              "startSeconds": 241
+            },
+            {
+              "title": "Example: the volume of a ball of radius a",
+              "startSeconds": 549
+            },
+            {
+              "title": "Checking the formula and a real application",
+              "startSeconds": 874
+            },
+            {
+              "title": "The method of shells: the witches' cauldron",
+              "startSeconds": 1238
+            },
+            {
+              "title": "The volume of one shell",
+              "startSeconds": 1434
+            },
+            {
+              "title": "The limits, and why only half the region is used",
+              "startSeconds": 1802
+            },
+            {
+              "title": "Vertical or horizontal slices?",
+              "startSeconds": 2052
+            },
+            {
+              "title": "The units paradox",
+              "startSeconds": 2183
+            },
+            {
+              "title": "Next: heating the cauldron by horizontal slices",
+              "startSeconds": 2751
+            }
+          ],
+          "summary": "The volume of a solid is found by slicing it and adding up the slices: a slice has volume (cross-sectional area) times thickness. For a region rotated about the x-axis, the method of disks gives V = ∫ π y² dx, which for a circle of radius a gives 4πa³/3. For a region rotated about the y-axis, the method of shells gives V = ∫ 2πx · (height) dx, which for the cauldron y = x² up to y = a gives πa²/2. Both need correct integrands and limits, and the answer to the cauldron shows why units must be tracked carefully.",
+          "quiz": [
+            {
+              "question": "A region under y = f(x), for x from a to b, is rotated about the x-axis. In the method of disks, what is the volume of one thin disk?",
+              "choices": [
+                "π·x² dx",
+                "2π·x·f(x) dx",
+                "π·(f(x))² dx"
+              ],
+              "correctIndex": 2,
+              "explanation": "A thin disk perpendicular to the x-axis has radius y = f(x), so its face has area π y² and its thickness is dx. The volume is π (f(x))² dx, and the total is the integral of that from a to b."
+            },
+            {
+              "question": "The region between y = x² and y = a (with x ≥ 0) is rotated about the y-axis to make a cauldron. Which integral gives its volume by shells?",
+              "choices": [
+                "The integral from 0 to a of 2π x (a − x²) dx",
+                "The integral from 0 to √a of π x² (a − x²) dx",
+                "The integral from 0 to √a of 2π x (a − x²) dx"
+              ],
+              "correctIndex": 2,
+              "explanation": "A shell at radius x has circumference 2πx, height a − x² (top minus bottom) and thickness dx. The curve y = x² meets y = a at x = √a, so x runs from 0 to √a. The value is πa²/2."
+            }
+          ],
+          "exercise": {
+            "prompt": "(a) Use disks to find the volume of the cone obtained by rotating the line y = x, 0 ≤ x ≤ h, about the x-axis. (b) Use shells to find the volume obtained by rotating the region under y = x², 0 ≤ x ≤ 1, about the y-axis (the region between the parabola and the x-axis). (c) For the ball of radius a, the volume of the cap of width x measured from the left end is V(x) = π(ax² − x³/3). Check that V(2a) is the volume of the whole ball.",
+            "hint": "(a) V = ∫ from 0 to h of π x² dx = πh³/3, which matches the formula (1/3)·base area·height = (1/3)(πh²)(h). (b) A shell at radius x has height x² (from the x-axis up to the curve), so V = ∫ from 0 to 1 of 2π x · x² dx = 2π[x⁴/4] from 0 to 1 = π/2. (c) V(2a) = π(4a³ − 8a³/3) = π(4a³/3) = 4πa³/3, as it should be."
+          },
+          "content": "## Introduction: setting up integrals by slicing\n\nThis lecture continues the theme of **setting up integrals**: finding something to integrate and the limits of integration. The topic is **volumes by slicing**, with the usual food illustration. A loaf of bread has slices of thickness dx. If the face of the slice at position x has area A(x), then one slice has volume about A(x)·dx, and the whole volume is the sum of the slices, that is, the integral of A(x) dx. This is analogous to a Riemann sum, where the slices are the rectangles.\n\nOnly one systematic type of slicing is studied here: **solids of revolution**, made by rotating a plane region about an axis. The advantage is that you never need to draw a hard three-dimensional picture. Draw the two-dimensional cross-section, and imagine the rotation.\n\n## Method of disks\n\nRotate the region under a curve y = f(x) about the **x-axis**. Only the part above the axis matters, since rotating it already sweeps out the whole solid. A thin vertical slice at x with width dx, swung around the axis on a \"hinge\", traces out a flat **disk**:\n\n- radius = y (the height of the curve, a function of x),\n- face area = π y²,\n- thickness = dx.\n\n```text\ndV = π y² dx        V = ∫ π y² dx\n```\n\nTwo things must still be done: write y in terms of x, and find the limits where the picture starts and ends.\n\n### Example: the volume of a ball\n\nTake a circle of radius a centred at (a, 0), so that it spans x from 0 to 2a, and rotate the upper half about the x-axis. The circle is (x − a)² + y² = a². Only y² is needed, and no square root has to be taken:\n\n```text\ny² = a² − (x − a)² = a² − x² + 2ax − a² = 2ax − x²\n```\n\nThe limits run from the left end of the circle, x = 0, to the right end, x = 2a. So\n\n```text\nV = ∫ from 0 to 2a of π (2ax − x²) dx = π [ax² − x³/3] from 0 to 2a = π (4a³ − 8a³/3) = (4/3) π a³\n```\n\nThis is the familiar volume of a ball, so the method works.\n\n### More than the ball\n\nThe antiderivative also gives the volume of the **cap** of width x measured from the left end:\n\n```text\nV(x) = π (a x² − x³/3)\n```\n\nCheck: V(a) = π(a³ − a³/3) = (2/3)πa³, exactly half of the ball, as it should be. This formula applies to a real problem: big particles (radius about 1 micron) in a fluid with much smaller particles (about 10 nanometres) tend to clump together or stick to the container wall, and how much space each arrangement takes up depends on the volume of the overlap of bands around the spheres, which this cap formula computes.\n\n## Method of shells\n\nFor rotation about the **y-axis**, a different slicing is natural. The example is a witches' cauldron: the region between the parabola y = x² and the line y = a, rotated about the y-axis. How much liquid does it hold?\n\nTake a thin vertical strip at position x (width dx) and sweep it around the y-axis. It does not make a disk, but a thin cylindrical **shell**, like a rolled-up sheet of paper. Unrolled, it is a thin slab with three dimensions:\n\n- thickness dx,\n- height = top − bottom = a − y, where y means y = x² in this formula (the interesting curve) and a is the top line,\n- length = the **circumference** of the shell, 2π x, because the radius is x.\n\n```text\ndV = 2π x · (a − x²) dx = 2π (a x − x³) dx\n```\n\nThe limits come from the 2D picture. Sweeping the right half around already covers the left half, so x only runs from 0 to the right-hand edge, where x² = a, that is **x = √a**:\n\n```text\nV = ∫ from 0 to √a of 2π (ax − x³) dx = 2π [a x²/2 − x⁴/4] from 0 to √a = 2π (a²/2 − a²/4) = π a²/2\n```\n\nWhy not integrate from −√a to √a? Because both halves of the region would then be counted twice. (Rotating by only 180° would cover everything once, and the 2π x would become π x, giving the same final answer, so the 2π with half the region is the consistent choice.) The same reason lets the football example ignore the lower half.\n\n### Vertical or horizontal?\n\nThere is no rule for knowing in advance whether to use vertical or horizontal slices. Either can always be set up, and one is often much easier. Occasionally one is impossible.\n\n## The units paradox\n\nThe formula V = πa²/2 looks wrong dimensionally: a length squared, not cubed. Suppose a = 100 cm. Then V = (π/2)·100² = (π/2)·10⁴ cm³, about 15.7 litres (1000 cm³ is a litre). Suppose instead a = 1 m. Then V = π/2 m³ = (π/2)·10⁶ cm³, about 1570 litres. The two answers differ by a factor of 100.\n\nBoth are correct. The equation y = x² has no built-in units, so it can mean either of two different cauldrons:\n\n| Reading of y = x² | Top height a | Top half-width √a | Volume |\n|---|---|---|---|\n| in centimetres | 100 cm | 10 cm (so 20 cm across at the top) | about 16 litres |\n| in metres | 1 m | 1 m (so 2 m across at the top) | about 1600 litres |\n\nThe equation y = x² itself violates the scaling rules: changing units changes the curve. So, to get a real answer from a real problem, you must know what the symbols mean, and the \"1\" in the metres version is a pure number, not \"1 metre cubed\" to be converted blindly.\n\n## Next: heating the cauldron\n\nThe lecture ends by setting up the next problem. If the water is boiled with the temperature varying from 100 °C at the bottom to 70 °C at the top, say T = 100 − 30y with y between 0 and 1, the heat needed involves temperature times volume, and the temperature is constant only on **horizontal** layers. So the slices must be horizontal disks and the integral will be with respect to dy. The calculation is carried out in the next lecture.\n\n## Key takeaways\n\n- Volume by slicing: dV = (area of face) × (thickness), and the total is the integral of that.\n- **Disks** (rotation about the x-axis): V = ∫ π y² dx, with y written as a function of x.\n- **Shells** (rotation about the y-axis): V = ∫ 2π x · (top − bottom) dx; the factors are circumference, height and thickness.\n- Always get the integrand and the limits from the 2D diagram; the limits are as important as the integrand. For shells only one side of the axis is used.\n- Ball of radius a: V = (4/3)πa³; the cap of width x is π(ax² − x³/3). Cauldron y = x² up to y = a: V = πa²/2.\n- Check dimensions and units: an equation like y = x² only has consistent units once the unit system is specified.\n",
+          "contentStatus": "full",
+          "videoId": "ShGBRUx2ub8",
+          "sourceUrl": "https://ocw.mit.edu/courses/18-01-single-variable-calculus-fall-2006/resources/lecture-22-volumes/"
+        }
+      ]
+    },
+    {
+      "id": "part-c-averages-probability-and-numerical-integration",
+      "title": "Part C: Averages, probability, numerical integration and review",
+      "lessons": [
+        {
+          "id": "lecture-23-average-value-weighted-averages-and-probability",
+          "title": "Lecture 23: Average value, weighted averages and probability",
+          "startSeconds": 0,
+          "endSeconds": 2915,
+          "chapters": [
+            {
+              "title": "Average value of a function",
+              "startSeconds": 8
+            },
+            {
+              "title": "The average of a constant",
+              "startSeconds": 250
+            },
+            {
+              "title": "Average height of a semicircle with respect to x",
+              "startSeconds": 374
+            },
+            {
+              "title": "The same average with respect to arc length",
+              "startSeconds": 562
+            },
+            {
+              "title": "Weighted averages",
+              "startSeconds": 1112
+            },
+            {
+              "title": "A stock-price example",
+              "startSeconds": 1238
+            },
+            {
+              "title": "Heating the cauldron by disks",
+              "startSeconds": 1363
+            },
+            {
+              "title": "The weighted average temperature",
+              "startSeconds": 2055
+            },
+            {
+              "title": "Probability as part over whole",
+              "startSeconds": 2237
+            },
+            {
+              "title": "The general probability formula",
+              "startSeconds": 2764
+            }
+          ],
+          "summary": "The average value of f on [a, b] is (1/(b − a)) times the integral of f; the factor 1/(b − a) makes the average of a constant equal to that constant. The answer depends on the variable you average over: the height of a unit semicircle averages π/4 with respect to x but 2/π with respect to arc length. A weighted average divides ∫ f·w by ∫ w. The cauldron's heating energy is a disk integral, its weighted average temperature is 80 °C, and probability is a weighted average where the integrand is 1 on the event and 0 elsewhere.",
+          "quiz": [
+            {
+              "question": "What is the average value of f(x) = √(1 − x²) on [−1, 1], the height of a point on the unit semicircle averaged with respect to x?",
+              "choices": [
+                "2/π",
+                "π/2",
+                "π/4"
+              ],
+              "correctIndex": 2,
+              "explanation": "The average is (1/2) times the integral of √(1 − x²) from −1 to 1. That integral is the area of the semicircle, π/2. So the average is (1/2)(π/2) = π/4. (With respect to arc length θ the average is 2/π, which is smaller.)"
+            },
+            {
+              "question": "Why is the weighted average (∫ f·w dx)/(∫ w dx) the correct definition?",
+              "choices": [
+                "Because the weight w always equals 1",
+                "Because when f is a constant c, c comes out of the top integral and cancels the bottom, so the average of c is c",
+                "Because it is the same as the ordinary average of f"
+              ],
+              "correctIndex": 1,
+              "explanation": "An average of a constant must be that constant. With f = c, the numerator is c·∫ w and the denominator is ∫ w, so the result is c. The same normalisation explains the 1/n and the 1/(b − a)."
+            }
+          ],
+          "exercise": {
+            "prompt": "(a) Find the average value of f(x) = x² on [0, 3]. (b) A point is picked at random under the parabola y = 1 − x² for −1 ≤ x ≤ 1, with probability proportional to area. Find the probability that x > 1/2. (c) The temperature in a tank is T = 100 − 30y at height y, 0 ≤ y ≤ 1, and the cross-section area at height y is πy. Find the volume-weighted average temperature.",
+            "hint": "(a) (1/3)·∫ from 0 to 3 of x² dx = (1/3)(9) = 3. (b) The part is ∫ from 1/2 to 1 of (1 − x²) dx = [x − x³/3] from 1/2 to 1 = 2/3 − 11/24 = 5/24 and the whole is ∫ from −1 to 1 = 4/3, so the probability is (5/24)/(4/3) = 5/32. (c) The numerator is ∫ (100 − 30y)·πy dy from 0 to 1 = π(50 − 10) = 40π, the denominator is ∫ πy dy = π/2, so the average is 80."
+          },
+          "content": "## Introduction: average value\n\nThe previous lecture's definition of average value needs to be stated carefully (the board had a misprint). Sample a function at equally spaced points y₁, …, yₙ with spacing Δx = (b − a)/n. The Riemann sum is (y₁ + … + yₙ)·Δx, which tends to the integral. Now divide by the length b − a: the factor Δx/(b − a) is exactly 1/n, so\n\n```text\n(y₁ + … + yₙ) / n   →   (1 / (b − a)) · ∫ from a to b of f(x) dx\n```\n\nThe right side is the **continuous average**, or just the average of f. The integral and the average differ only by the division by the length of the interval.\n\n### The average of a constant\n\nIf f(x) = c, the integral is c·(b − a), so the average is c. This is exactly why the factor 1/(b − a) is there (and the 1/n in the discrete case): an average of the constant c, taken n times, must be c.\n\n### Example: height on a semicircle, averaged over x\n\nTake the unit semicircle y = √(1 − x²) for x from −1 to 1. The average height with respect to x is\n\n```text\n(1/2) · ∫ from −1 to 1 of √(1 − x²) dx = (1/2) · (area of the semicircle) = (1/2)(π/2) = π/4\n```\n\nThe integral is not evaluated by an antiderivative here, only through the geometry of a half-disk. (An antiderivative comes in Unit 4.)\n\n### The same height, averaged over arc length\n\nNow average with respect to the angle θ, which runs from 0 to π, and the height is sin θ:\n\n```text\n(1/π) · ∫ from 0 to π of sin θ dθ = (1/π)·[−cos θ] from 0 to π = (1/π)(1 + 1) = 2/π\n```\n\nSince π² > 8, we have 2/π < π/4. This is expected: near the ends of the semicircle a small dx corresponds to a long stretch of arc, so the arc-length average gives more importance to the low points. **An average always needs the variable it is taken over to be specified**; the two numbers answer different questions. In probability terms, π/4 is the average height of a point chosen uniformly along the x-axis and 2/π is for a point chosen uniformly along the arc. Longer intervals do not give bigger averages: you always divide by the total.\n\n## Weighted averages\n\nThe more flexible notion is a **weighted average** with weight w(x):\n\n```text\naverage of f with weight w  =  ∫ from a to b of f(x)·w(x) dx  /  ∫ from a to b of w(x) dx\n```\n\nIt is the right definition because the average of a constant c must be c. With f = c, the factor c comes out of the numerator and the two integrals cancel. For a non-constant f nothing factors out, so two integrals are needed.\n\n### A discrete analogue: stock prices\n\nSuppose you buy shares at $10, $20 and $30, in different numbers w₁, w₂ and w₃. The average price is the total spent divided by the total number of shares, (10w₁ + 20w₂ + 30w₃)/(w₁ + w₂ + w₃). The weights w are the relative importance of the purchases.\n\n## The cauldron revisited: heating by disks\n\nThe cauldron from the previous lecture is y = x², 0 ≤ y ≤ 1 (in metres), revolved about the y-axis, holding about 1600 litres. It starts at 0 °C and is heated so that the final temperature is T = 100 − 30y, from 100 °C at the bottom to 70 °C at the top. How much energy is needed?\n\nTemperature is constant on **horizontal** layers, so use horizontal **disks**. A disk at height y has radius x with x² = y, area πy and thickness dy, and its volume times its temperature rise is T·πy dy:\n\n```text\nEnergy = ∫ from 0 to 1 of (100 − 30y) · π y dy = π [50y² − 10y³] from 0 to 1 = 40π   (degrees × cubic metres)\n```\n\nTo convert, note that one calorie raises 1 millilitre (1 cm³) of water by 1 °C, and 1 m³ is (100)³ = 10⁶ cm³:\n\n```text\n40π × 10⁶ calories ≈ 125,000 kilocalories\n```\n\nAt about 250 kilocalories per candy bar, that is about 500 candy bars. The integral simply adds up, for each little cube of water, the number of degrees it must be raised.\n\n### The weighted average temperature\n\nThe average final temperature, weighted by volume (weight πy), is\n\n```text\n(∫ T·πy dy) / (∫ πy dy) = 40π / (π/2) = 80 °C\n```\n\nThe denominator is a triangle area. The unweighted midpoint (100 + 70)/2 = 85 °C is too high: the cooler water is at the top, where the cauldron is wider, so it counts for more.\n\n## Probability as a weighted average\n\nProbability is a weighted average where the function is 1 on the event and 0 elsewhere. Suppose a point is picked **at random** in the region under y = 1 − x² for −1 ≤ x ≤ 1, \"random\" meaning in proportion to area. What is the chance that x > 1/2? Always:\n\n```text\nprobability = part / whole\n```\n\n```text\nP(x > 1/2) = ∫ from 1/2 to 1 of (1 − x²) dx  /  ∫ from −1 to 1 of (1 − x²) dx\n```\n\nThe weight is 1 − x², the height of the region at each x, since area is what decides the choice. The transcript quotes the answer as 5/18, but the lecturer says it \"looks like it should be less than 1/4\" and to check it; working it out gives (5/24)/(4/3) = **5/32**, which is below 1/4. Treat 5/18 as the lecturer's slip (verify).\n\nThe general formula: for a total range from a to b with weight w, the probability that the random variable falls between x₁ and x₂ is\n\n```text\nP(x₁ < x < x₂) = ∫ from x₁ to x₂ of w dx / ∫ from a to b of w dx\n```\n\nThis is the weighted-average formula with f equal to 1 between x₁ and x₂ and 0 elsewhere. The lecture ends by announcing a target-practice (dartboard) example for next time.\n\n## Key takeaways\n\n- Average value of f on [a, b] is (1/(b − a))·∫ f dx; the 1/(b − a) makes the average of a constant equal to the constant.\n- The average depends on the variable: the unit semicircle's height averages π/4 over x but 2/π over arc length.\n- A weighted average is ∫ f·w / ∫ w; constants factor out, and general f needs two integrals.\n- The cauldron's heating energy, ∫ T·πy dy = 40π degree·m³, is about 125,000 kcal, and its volume-weighted average temperature is 80 °C.\n- Probability is part over whole: the integral of the weight over the event divided by the integral over the whole range (here 5/32, not the quoted 5/18).\n",
+          "contentStatus": "full",
+          "videoId": "R9a_NHXrBcg",
+          "sourceUrl": "https://ocw.mit.edu/courses/18-01-single-variable-calculus-fall-2006/resources/lecture-23-work/"
+        },
+        {
+          "id": "lecture-24-dartboard-probability-and-numerical-integration",
+          "title": "Lecture 24: A dartboard probability and numerical integration",
+          "startSeconds": 0,
+          "endSeconds": 3028,
+          "chapters": [
+            {
+              "title": "Energy, heat and work are the same quantity",
+              "startSeconds": 8
+            },
+            {
+              "title": "The dartboard model: hits proportional to e^(−r²)",
+              "startSeconds": 128
+            },
+            {
+              "title": "The ring probability by shells",
+              "startSeconds": 434
+            },
+            {
+              "title": "Idealising the whole: r from 0 to ∞",
+              "startSeconds": 1170
+            },
+            {
+              "title": "Probability of a ring: e^(−r₁²) − e^(−r₂²)",
+              "startSeconds": 1293
+            },
+            {
+              "title": "The little brother's position",
+              "startSeconds": 1415
+            },
+            {
+              "title": "Computing the chance: about 1%",
+              "startSeconds": 1672
+            },
+            {
+              "title": "The weight w(r) and the paradox of the centre",
+              "startSeconds": 1859
+            },
+            {
+              "title": "Numerical integration and Riemann sums",
+              "startSeconds": 2101
+            },
+            {
+              "title": "The trapezoidal rule",
+              "startSeconds": 2297
+            },
+            {
+              "title": "Simpson's rule",
+              "startSeconds": 2605
+            }
+          ],
+          "summary": "A dartboard model, with hit density proportional to e^(−r²) around the centre, turns the chance of hitting a ring r₁ < r < r₂ into a shell integral, giving e^(−r₁²) − e^(−r₂²) when the whole range is taken as 0 to ∞. With a 1/2 chance of hitting a target of radius a, the chance of landing in the sector where the little brother stands is about 1%. The second half introduces numerical integration: the left and right Riemann sums, the trapezoidal rule (the average of the two) and Simpson's rule with weights 1, 4, 2, 4, …, 4, 1 and Δx/3.",
+          "quiz": [
+            {
+              "question": "In the dartboard model, the number of hits per unit area is c·e^(−r²). What is the probability that a dart lands in the ring r₁ < r < r₂, with the whole range taken as r from 0 to ∞?",
+              "choices": [
+                "e^(−r₂²) − e^(−r₁²)",
+                "e^(−r₁²) − e^(−r₂²)",
+                "2π(e^(−r₁²) − e^(−r₂²))"
+              ],
+              "correctIndex": 1,
+              "explanation": "The part is the integral from r₁ to r₂ of c·2πr·e^(−r²) dr = cπ(e^(−r₁²) − e^(−r₂²)) and the whole is cπ(1 − 0). The cπ cancels, leaving e^(−r₁²) − e^(−r₂²), which is positive because r₂ > r₁."
+            },
+            {
+              "question": "Which weights does Simpson's rule put on y₀, y₁, y₂, …, yₙ, with n even?",
+              "choices": [
+                "1, 1, 1, …, 1 times Δx",
+                "1, 2, 2, …, 2, 1 times Δx/2",
+                "1, 4, 2, 4, …, 2, 4, 1 times Δx/3"
+              ],
+              "correctIndex": 2,
+              "explanation": "Each pair of intervals contributes 2Δx·(y₀ + 4y₁ + y₂)/6 = (Δx/3)(y₀ + 4y₁ + y₂). Adding the pairs, the shared end values y₂, y₄, … are counted twice, giving the pattern 1, 4, 2, 4, …, 2, 4, 1 times Δx/3. The first option is the trapezoidal rule."
+            }
+          ],
+          "exercise": {
+            "prompt": "(a) With the dartboard model and a target of radius a for which the chance of hitting the target is 1/2, find the chance that a dart lands at distance between a and 2a from the centre. (b) Use the trapezoidal rule with n = 4 intervals to estimate the integral of x² from 0 to 1, and compare with the exact value 1/3. (c) Use Simpson's rule with n = 4 for the same integral.",
+            "hint": "(a) The chance of r < a is 1 − e^(−a²) = 1/2, so e^(−a²) = 1/2. The ring probability is e^(−a²) − e^(−4a²) = 1/2 − (1/2)⁴ = 1/2 − 1/16 = 7/16. (b) Δx = 1/4 and y = 0, 1/16, 1/4, 9/16, 1. The trapezoidal sum is (1/4)[(0 + 1)/2 + 1/16 + 1/4 + 9/16] = (1/4)(0.5 + 0.875) = 0.34375, slightly above 1/3 because x² is concave up. (c) Simpson: (Δx/3)[y₀ + 4y₁ + 2y₂ + 4y₃ + y₄] = (1/12)[0 + 4/16 + 2/4 + 36/16 + 1] = (1/12)(4) = 1/3 exactly, since Simpson's rule is exact for parabolas."
+          },
+          "content": "## A correction: energy, heat and work\n\nThe lecture begins with a correction: the cauldron calculation computed **energy, and that is the same thing as heat**. In physics, energy, heat and work are all the same quantity in different units: calories for heat, kilowatt-hours or ergs for energy, foot-pounds for work (a force over a distance). They are all convertible.\n\n## The dartboard problem\n\nThe next example is a probability problem: someone is throwing darts at a target, and the thrower's little brother stands off to the side. How likely is he to be hit? To turn this into a math problem, the lecture makes **modelling assumptions**.\n\n1. The number of hits per unit area at distance r from the centre of the target is proportional to **c·e^(−r²)**, the bell curve as a function of radius. The constant c depends on how many throws there are, and it will cancel, since probability is part over whole.\n2. The \"part\" is a ring between radii r₁ and r₂, and the \"whole\" is everything.\n\n(The lecturer notes that this is a mathematical model that needs justification, and mentions that it matched where V-2 rockets landed on London.)\n\n### The part: a ring, by shells\n\nThe number of hits in the ring r₁ < r < r₂ is a volume of revolution: the height e^(−r²) is the density per unit area, and the ring has area. Using shells, with r playing the role of x, the circumference 2πr, the height e^(−r²) and the thickness dr:\n\n```text\npart = ∫ from r₁ to r₂ of c · 2πr · e^(−r²) dr = cπ [−e^(−r²)] from r₁ to r₂ = cπ (e^(−r₁²) − e^(−r₂²))\n```\n\nThe antiderivative is found by substitution, or by noticing that the derivative of −πe^(−r²) is 2πr·e^(−r²). The area factor 2πr is there because hits are counted per unit **area**, not per unit length of r: a thin ring far from the centre has much more area than one near it.\n\n### The whole: r from 0 to ∞\n\nThe whole is every possible landing place. The lecture idealises this as r from 0 to ∞. That is artificial (a basement wall is not infinitely far away), but the tail of e^(−r²) is so tiny that it hardly matters, and the value at ∞ is the easiest one to compute:\n\n```text\nwhole = cπ (e^0 − e^(−∞)) = cπ (1 − 0) = cπ\n```\n\nSo the probability of landing in a ring is\n\n```text\nP(r₁ < r < r₂) = e^(−r₁²) − e^(−r₂²)\n```\n\nand the total probability for r from 0 to ∞ is 1.\n\n### Putting the little brother in the picture\n\nTwo more assumptions, both stated as realistic but rough:\n\n- The thrower hits the target (radius a) about **half** the time. Then P(0 < r < a) = 1 − e^(−a²) = 1/2, so e^(−a²) = **1/2**. The value of a itself is not needed.\n- The brother stands between distances 2a and 3a from the target centre, in a sector between \"3 o'clock and 5 o'clock\", which is 2 of 12 hours, or **1/6 of the full circle**.\n\nThe chance of landing in the full ring from 2a to 3a is\n\n```text\ne^(−(2a)²) − e^(−(3a)²) = (e^(−a²))⁴ − (e^(−a²))⁹ = (1/2)⁴ − (1/2)⁹ ≈ 1/16\n```\n\nand the ninth-power term is negligible, which shows why the far tail does not matter. The brother occupies a sixth of that ring:\n\n```text\nP ≈ (1/6) · (1/16) ≈ 1/100   (about 1%)\n```\n\n(The exact figure is (1/6)(31/512) ≈ 0.0101.) So after 100 throws he has a fair chance of being hit.\n\n### The weight and the paradox of the centre\n\nThis is the weighted-average idea from the previous lecture. The weight here is **w(r) = 2πc·r·e^(−r²)**, not e^(−r²), because of the shell factor 2πr. The graph of w starts at 0 when r = 0, rises and then falls. So the single most likely *spot* is the centre, but hits in the tiny central disk are rare: the ring a bit farther out has far more area, and so it gets more hits overall. Do not confuse the density (per unit area) with the probability of a band in r.\n\n## Numerical integration\n\nMany integrals have no formula, so they must be computed by machine. The lecture lays out three rules, with y₀, y₁, …, yₙ the values f(x₀), …, f(xₙ) at n + 1 equally spaced points from a = x₀ to b = xₙ, and Δx = (b − a)/n.\n\n### 1. Riemann sums\n\n- **Left sum:** Δx·(y₀ + y₁ + … + yₙ₋₁)\n- **Right sum:** Δx·(y₁ + y₂ + … + yₙ)\n\nThese are very inefficient.\n\n### 2. The trapezoidal rule\n\nReplace the horizontal tops of the rectangles with slanted line segments. One trapezoid from xᵢ to xᵢ₊₁ has area Δx·(yᵢ + yᵢ₊₁)/2 (base times average height). Adding them, each middle value is counted twice with weight 1/2, giving\n\n```text\nT = Δx · ( y₀/2 + y₁ + y₂ + … + yₙ₋₁ + yₙ/2 )\n```\n\nThis equals **(left sum + right sum)/2**, the symmetric compromise between the two Riemann sums. It is much better than either, but still \"pretty lousy\" in practice.\n\n### 3. Simpson's rule\n\nTake n even and handle the intervals in **pairs**. Over each pair, fit a **parabola** through the three points (x₀, y₀), (x₁, y₁), (x₂, y₂). The base is 2Δx and the average height of that parabola turns out to be the weighted average\n\n```text\n(y₀ + 4y₁ + y₂) / 6\n```\n\n(the total weight is 1 + 4 + 1 = 6; the middle counts most). So one pair contributes (Δx/3)(y₀ + 4y₁ + y₂). Adding all the pairs, the shared endpoints are counted twice, and the pattern is\n\n```text\nS = (Δx/3) · ( y₀ + 4y₁ + 2y₂ + 4y₃ + 2y₄ + … + 2yₙ₋₂ + 4yₙ₋₁ + yₙ )\n```\n\nThe weights are 1, 4, 2, 4, …, 2, 4, 1: ones at the ends, 4 at odd positions and 2 at even interior positions. The formula for the parabola's area is on the problem set, and the lecturer says the next lecture will show how much better this rule is.\n\n## Key takeaways\n\n- Energy, heat and work are the same quantity in different units.\n- Dartboard model: hit density c·e^(−r²) per unit area; a ring's probability is a shell integral, e^(−r₁²) − e^(−r₂²) when the whole is r from 0 to ∞.\n- With a 1/2 chance of hitting the target, e^(−a²) = 1/2, and the chance of landing in the 1/6 sector between 2a and 3a is about (1/6)(1/16) ≈ 1%.\n- The weight for r includes the area factor 2πr, which is why the centre is the most likely spot but not the most likely band.\n- Trapezoidal rule = average of left and right sums = Δx(y₀/2 + y₁ + … + yₙ/2).\n- Simpson's rule (n even) = (Δx/3)(y₀ + 4y₁ + 2y₂ + … + 4yₙ₋₁ + yₙ), a weighted average based on fitting parabolas.\n",
+          "contentStatus": "full",
+          "videoId": "jBkXbAgMj6s",
+          "sourceUrl": "https://ocw.mit.edu/courses/18-01-single-variable-calculus-fall-2006/resources/lecture-24-numerical-integration/"
+        },
+        {
+          "id": "lecture-25-simpson-example-gaussian-integral-and-exam-review",
+          "title": "Lecture 25: Numerical example, the integral of e^(−x²) and Unit 3 review",
+          "startSeconds": 0,
+          "endSeconds": 2957,
+          "chapters": [
+            {
+              "title": "Numerical integration example: ∫ dx/x from 1 to 2",
+              "startSeconds": 8
+            },
+            {
+              "title": "The trapezoidal estimate",
+              "startSeconds": 184
+            },
+            {
+              "title": "Simpson's estimate and its accuracy",
+              "startSeconds": 369
+            },
+            {
+              "title": "The f = 1 check for the weights",
+              "startSeconds": 695
+            },
+            {
+              "title": "The loose end: why F(∞) = √π/2",
+              "startSeconds": 818
+            },
+            {
+              "title": "The volume by shells equals π",
+              "startSeconds": 878
+            },
+            {
+              "title": "Q, the area under the whole bell curve",
+              "startSeconds": 1007
+            },
+            {
+              "title": "Slicing the bump: the slice area A(b)",
+              "startSeconds": 1267
+            },
+            {
+              "title": "The miracle: V = Q²",
+              "startSeconds": 1635
+            },
+            {
+              "title": "What is on the exam",
+              "startSeconds": 2179
+            },
+            {
+              "title": "Upper and lower Riemann sums",
+              "startSeconds": 2299
+            },
+            {
+              "title": "Shells or washers? A cubic dead end",
+              "startSeconds": 2670
+            }
+          ],
+          "summary": "Two intervals already show how good Simpson's rule is: for the integral of 1/x from 1 to 2 (exactly ln 2 ≈ 0.6931) the trapezoidal rule gives 17/24 ≈ 0.708 and Simpson's gives 25/36 ≈ 0.6944. The rest of the lecture proves that the area under e^(−x²) over the whole line is √π, so F(∞) = √π/2, by computing the volume under the rotated bell curve in two ways, as shells (V = π) and as slices (V = Q²). It ends with a review of the exam types and a lesson on choosing between shells and washers.",
+          "quiz": [
+            {
+              "question": "With two intervals (Δx = 1/2), what does Simpson's rule give for the integral of 1/x from 1 to 2, using y₀ = 1, y₁ = 2/3 and y₂ = 1/2?",
+              "choices": [
+                "(1/2)(1 + 2/3 + 1/2) ≈ 1.08",
+                "17/24 ≈ 0.708",
+                "25/36 ≈ 0.6944"
+              ],
+              "correctIndex": 2,
+              "explanation": "Simpson's rule is (Δx/3)(y₀ + 4y₁ + y₂) = (1/6)(1 + 8/3 + 1/2) = (1/6)(25/6) = 25/36 ≈ 0.69444, very close to ln 2 ≈ 0.69315. The trapezoidal rule gives (1/2)(1/2 + 2/3 + 1/4) = 17/24 ≈ 0.708."
+            },
+            {
+              "question": "Why does V = Q² when V is the volume under the surface e^(−(x² + y²)) over the whole plane and Q is the integral of e^(−x²) over the whole line?",
+              "choices": [
+                "Because the surface is a sphere of radius Q",
+                "Because the shells method gives π, which is Q²",
+                "Because the slice at y = b has area e^(−b²)·Q, and then the integral of e^(−y²)·Q dy is Q times Q"
+              ],
+              "correctIndex": 2,
+              "explanation": "Since e^(−(x² + b²)) = e^(−b²)·e^(−x²), the slice at y = b has area e^(−b²)·Q. Adding the slices gives the integral over y of e^(−y²)·Q dy = Q·Q = Q². The shells computation separately gives V = π, so Q² = π and Q = √π. (The third choice is true as a consequence, but it is not why V = Q².)"
+            }
+          ],
+          "exercise": {
+            "prompt": "(a) Use the trapezoidal rule with n = 2 to estimate the integral of x² from 0 to 2 and check that Simpson's rule with n = 2 gives the exact value 8/3. (b) The region 0 ≤ y ≤ x − x³, 0 ≤ x ≤ 1, is rotated about the y-axis. Set up and evaluate the volume by shells. (c) If ∫ from −∞ to ∞ of e^(−x²) dx = √π, find ∫ from 0 to ∞ of e^(−x²) dx and ∫ from −∞ to ∞ of e^(−4x²) dx.",
+            "hint": "(a) Δx = 1 and y = 0, 1, 4. Trapezoid: 1·(0/2 + 1 + 4/2) = 3. Simpson: (1/3)(0 + 4·1 + 4) = 8/3, exact because Simpson's rule is exact for parabolas. (b) V = ∫ from 0 to 1 of 2πx(x − x³) dx = 2π(1/3 − 1/5) = 4π/15. (c) By symmetry, half: √π/2. For e^(−4x²), substitute u = 2x, dx = du/2: the integral is (1/2)√π."
+          },
+          "content": "## A numerical example: ln 2 with two intervals\n\nThe lecture finishes the previous topic with one example. The integral from 1 to 2 of dx/x is known exactly: it is ln 2 ≈ 0.693147. Numerical rules can only be as accurate as the function values, and 1/x is easy to evaluate. To keep the work small, use just **two intervals**: a = 1, b = 2, n = 2, so Δx = (b − a)/n = 1/2. The values are\n\n```text\ny₀ = f(1) = 1,    y₁ = f(3/2) = 2/3,    y₂ = f(2) = 1/2\n```\n\n**Trapezoidal rule:** Δx(y₀/2 + y₁ + y₂/2) = (1/2)(1/2 + 2/3 + 1/4) = 17/24 ≈ **0.708**. The transcript has the lecturer saying \"about 0.96\" for this step, which does not match the arithmetic, so I have used the computed value (verify against the video). It is noticeably too high because the straight lines lie above the convex curve.\n\n**Simpson's rule:** (Δx/3)(y₀ + 4y₁ + y₂) = (1/6)(1 + 8/3 + 1/2) = 25/36 ≈ **0.69444**. This is very good for two intervals: the lecturer calls it \"even a little more than it deserves to be\".\n\nFor exam purposes, simplify to a short exact expression (like the fractions above) but there is no need to do long decimal additions.\n\n### How accurate is Simpson's rule?\n\nIn general |Simpson − exact| is about the size of (Δx)⁴. With Δx = 1/10, that is about 10⁻⁴, four digits, and it is feasible by hand. The reason is that Simpson's rule is **exact for every polynomial of degree up to 2** (parabolas, lines, constants), and by a lucky accident also for cubics, which explains the fourth-order accuracy. The trapezoidal rule is exact only for straight lines. A warning: these statements need a smooth function. Near a singularity such as 1/x at x = 0, or where derivatives are badly behaved, all bets are off, and the precise error bounds depend on bounds on derivatives (not covered).\n\n### A memory check: apply the rule to f = 1\n\nTo remember the weights, test the rule on f(x) = 1. For the trapezoidal rule: Δx(1/2 + (n − 1) + 1/2) = Δx·n = b − a, which is the exact area of a rectangle of height 1. A set of weights that fails this test is wrong. The same test works for Simpson's rule.\n\n## The loose end: where √π/2 comes from\n\nLast time the function F(x) = ∫ from 0 to x of e^(−t²) dt was stated to have the limit √π/2 as x → ∞. The proof is \"one of the most famous computations in calculus\", and a clever trick that is not expected to be re-invented. The unit's theme, slicing, is used on a three-dimensional volume.\n\n### Step 1: the volume by shells\n\nRotate the bell curve e^(−r²) about the vertical axis. By shells (circumference 2πr, height e^(−r²), thickness dr), from r = 0 to ∞:\n\n```text\nV = ∫ from 0 to ∞ of 2π r e^(−r²) dr = [−π e^(−r²)] from 0 to ∞ = π (1 − 0) = π\n```\n\n### Step 2: the target quantity Q\n\nLet Q = ∫ from −∞ to ∞ of e^(−x²) dx, the area under the whole bell curve. Because the curve is symmetric, **Q = 2F(∞)**. The plan is to compute V a second way and find **V = Q²**. Since V = π is known, Q² = π, Q = √π, and F(∞) = Q/2 = **√π/2**.\n\n### Step 3: the volume by slices\n\nThink of the surface of height e^(−r²) above the xy-plane, where r² = x² + y². Slice it by planes y = b, all parallel. The area of the slice at y = b is A(b). At position (x, b) we have r² = b² + x², so the height is\n\n```text\ne^(−(b² + x²)) = e^(−b²) · e^(−x²)\n```\n\nThe factor e^(−b²) does not depend on x, so it comes out of the integral:\n\n```text\nA(b) = ∫ from −∞ to ∞ of e^(−b²) e^(−x²) dx = e^(−b²) · Q\n```\n\nVolume by slices is the sum of slice areas over y from −∞ to ∞:\n\n```text\nV = ∫ from −∞ to ∞ of A(y) dy = ∫ of e^(−y²) · Q dy = Q · ∫ of e^(−y²) dy = Q · Q = Q²\n```\n\nThe dummy variable's name (t, x, y) does not matter, so the second integral is also Q. Here x and y are independent variables (unlike earlier in the course, where y was a function of x), and slicing the other way would give the same answer with the roles swapped. So **π = Q²**, and Q = √π.\n\n## What is on the exam\n\nThe lecturer lists five question types, parallel to the previous year's exam:\n\n1. Definite integrals by the fundamental theorem.\n2. Numerical approximation by a Riemann sum, the trapezoidal rule and Simpson's rule (all three are guaranteed to appear).\n3. Areas and volumes.\n4. Another cumulative sum: average value, probability or work.\n5. Sketching a function that is defined as an integral.\n\n### Upper and lower Riemann sums\n\nThe lower sum uses the smallest value on each piece (a staircase underneath the curve) and the upper sum uses the largest. For a **decreasing** function such as 1/x, the lower sum is the **right** sum and the upper sum is the left sum. For an **increasing** function it is reversed: lower is left, upper is right. For a function that wiggles, pick whichever end is appropriate, or a point in the middle where the extreme occurs.\n\n### Areas and volumes: choosing the slicing\n\nVolume problems always reduce to a 2D diagram. The main decision is dx or dy, and it may be left to you, with a hint only when one choice would be very hard. Example: rotate the region 0 ≤ y ≤ x − x³, 0 ≤ x ≤ 1 about the y-axis.\n\n- **Shells in dx:** V = ∫ from 0 to 1 of 2πx(x − x³) dx, an easy polynomial integral (it equals 4π/15).\n- **Washers in dy:** V = ∫ π(x₂² − x₁²) dy, where x₁ and x₂ are the left and right ends at height y. They solve x − x³ = y, a **cubic equation** with no formula you know, so this choice is a dead end (\"crash, burn, self-destruct\").\n\n## Key takeaways\n\n- For ∫ from 1 to 2 of dx/x with two intervals, the trapezoidal rule gives 17/24 ≈ 0.708 and Simpson's gives 25/36 ≈ 0.6944 (ln 2 ≈ 0.6931).\n- Simpson's error scales like (Δx)⁴ and it is exact for cubics; the rules need smooth functions. A good test of the weights is that they integrate f = 1 exactly.\n- The area under e^(−x²) over the whole line is √π, so F(∞) = √π/2: shells give the volume π, slices give Q², hence Q² = π.\n- A slice of e^(−(x² + b²)) is e^(−b²) times the same bell-curve area, which is the key step.\n- Decreasing function: lower sum = right sum, upper sum = left sum; increasing is the reverse.\n- When setting up a volume, check which slicing leads to an integral you can actually do.\n",
+          "contentStatus": "full",
+          "videoId": "zUEuKrxgHws",
+          "sourceUrl": "https://ocw.mit.edu/courses/18-01-single-variable-calculus-fall-2006/resources/lecture-25-exam-review/"
+        }
+      ]
+    }
+  ],
+  "summarySource": "transcript"
+}
