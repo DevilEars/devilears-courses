@@ -1,0 +1,693 @@
+{
+  "id": "mit-18-01-unit-2-applications",
+  "title": "Single Variable Calculus, Unit 2: Applications of Differentiation (MIT 18.01)",
+  "description": "Unit 2 of MIT’s single variable calculus: linear and quadratic approximation, curve sketching, max-min word problems, related rates, Newton’s method, the mean value theorem, differentials, antiderivatives, substitution and separable differential equations. Eight written lessons, one per lecture by Prof. David Jerison from MIT OpenCourseWare’s 18.01 Single Variable Calculus (Fall 2006) lecture series, which the 18.01SC Scholar edition draws on. Each lesson has notes, a quiz and an exercise, so you can learn without watching the video.",
+  "level": "Intermediate",
+  "category": "Mathematics",
+  "source": {
+    "name": "MIT OpenCourseWare",
+    "channelUrl": "https://www.youtube.com/@mitocw",
+    "creator": "Prof. David Jerison",
+    "videoTitle": "MIT 18.01 Single Variable Calculus (Fall 2006), lectures 9–16",
+    "videoId": "BSAA0akmPEU",
+    "videoUrl": "https://www.youtube.com/watch?v=BSAA0akmPEU",
+    "duration": "6:35:23",
+    "durationSeconds": 23723,
+    "kind": "ocw",
+    "courseUrl": "https://ocw.mit.edu/courses/18-01-single-variable-calculus-fall-2006/",
+    "license": {
+      "name": "CC BY-NC-SA 4.0",
+      "url": "https://creativecommons.org/licenses/by-nc-sa/4.0/"
+    }
+  },
+  "thumbnailUrl": "https://ocw.mit.edu/courses/18-01sc-single-variable-calculus-fall-2010/7b739fdc0a8fb0302fdbe037fbaa89a3_CHP_secant.jpg",
+  "modules": [
+    {
+      "id": "part-a-approximation-and-curve-sketching",
+      "title": "Part A: Approximation and curve sketching",
+      "lessons": [
+        {
+          "id": "lecture-9-linear-and-quadratic-approximation",
+          "title": "Lecture 9: Linear and quadratic approximation",
+          "startSeconds": 0,
+          "endSeconds": 2807,
+          "chapters": [
+            {
+              "title": "Unit 2 begins: the linear approximation formula",
+              "startSeconds": 48
+            },
+            {
+              "title": "Example: ln x ≈ x − 1 near x = 1",
+              "startSeconds": 138
+            },
+            {
+              "title": "The same formula as Δf ≈ f′(x₀)Δx",
+              "startSeconds": 325
+            },
+            {
+              "title": "The standard list near x = 0",
+              "startSeconds": 540
+            },
+            {
+              "title": "ln(1 + x) and (1 + x)ʳ",
+              "startSeconds": 1022
+            },
+            {
+              "title": "Why approximate: hard side, easy side",
+              "startSeconds": 1238
+            },
+            {
+              "title": "Combining approximations: e^(−3x)/√(1 + x)",
+              "startSeconds": 1488
+            },
+            {
+              "title": "A real application: GPS clocks and time dilation",
+              "startSeconds": 1786
+            },
+            {
+              "title": "Quadratic approximation",
+              "startSeconds": 2334
+            },
+            {
+              "title": "Geometric meaning of the quadratic term",
+              "startSeconds": 2718
+            }
+          ],
+          "summary": "Near a base point x₀, a curve is close to its tangent line: f(x) ≈ f(x₀) + f′(x₀)(x − x₀). Near 0 this gives sin x ≈ x, cos x ≈ 1, eˣ ≈ 1 + x, ln(1 + x) ≈ x and (1 + x)ʳ ≈ 1 + rx, and these can be combined algebraically. The GPS time-dilation example shows a real use, and adding a second-derivative term gives the better quadratic fit.",
+          "quiz": [
+            {
+              "question": "Which formula is the linear approximation of f near the base point x₀?",
+              "choices": [
+                "f(x) ≈ f′(x₀) + f(x₀)(x − x₀)",
+                "f(x) ≈ f(x₀) + f′(x₀)(x − x₀)",
+                "f(x) ≈ f(x₀) + f″(x₀)(x − x₀)²"
+              ],
+              "correctIndex": 1,
+              "explanation": "The right-hand side is the equation of the tangent line at x₀: the value f(x₀) plus the slope f′(x₀) times the horizontal distance x − x₀."
+            },
+            {
+              "question": "Using the standard list near 0, what is the linear approximation of e^(−3x)·(1 + x)^(−1/2)?",
+              "choices": [
+                "1 + 7x/2",
+                "1 − 7x/2",
+                "1 − 5x/2"
+              ],
+              "correctIndex": 1,
+              "explanation": "e^(−3x) ≈ 1 − 3x and (1 + x)^(−1/2) ≈ 1 − x/2. Multiplying gives 1 − 3x − x/2 + (3/2)x², and the x² term is dropped, leaving 1 − 7x/2."
+            }
+          ],
+          "exercise": {
+            "prompt": "(a) Use the linear approximation of (1 + x)ʳ near 0 to estimate √1.04 and 1/1.05. (b) Find the quadratic approximation of cos x near 0 using f(x) ≈ f(0) + f′(0)x + ½f″(0)x², then use it to estimate cos 0.2. Compare with the linear estimate.",
+            "hint": "(a) √1.04 = (1 + 0.04)^(1/2) ≈ 1 + ½(0.04) = 1.02, and 1/1.05 = (1 + 0.05)^(−1) ≈ 1 − 0.05 = 0.95. (b) f″ = −cos x, so f″(0) = −1 and cos x ≈ 1 − x²/2. At x = 0.2 that is 1 − 0.02 = 0.98 (the true value is about 0.9801), whereas the linear approximation gives only 1."
+          },
+          "content": "## Introduction: a new unit\n\nUnit 2 is called **Applications of Differentiation**. Unit 1 taught how to differentiate; now the derivative is put to work. The first application, and the subject of this lecture and the start of the next, is **approximation**: replacing a complicated function with a simple one that is accurate near a point.\n\n## The main formula\n\nChoose a **base point** x₀ where the function and its derivative are known. Then, for x near x₀:\n\n```text\nf(x) ≈ f(x₀) + f′(x₀)·(x − x₀)\n```\n\nThe right-hand side is the equation of the tangent line at x₀. So the formula says in symbols what a picture says directly: **near the point of tangency, a curve is almost the same as its tangent line.** It holds only for x close to x₀. Far away the curve can go anywhere it likes and the tangent line separates from it.\n\n### First example: the logarithm\n\nLet f(x) = ln x, so f′(x) = 1/x, and take x₀ = 1 (practically the only place where we know the logarithm exactly). Then f(1) = 0 and f′(1) = 1, so\n\n```text\nln x ≈ 0 + 1·(x − 1) = x − 1      for x near 1\n```\n\nThe graph of ln x and the line y = x − 1 touch at (1, 0) and stay close in a small neighbourhood, then drift apart.\n\n### The same statement in \"Δ\" language\n\nRecall the definition of the derivative: Δf/Δx tends to f′(x₀) as Δx → 0. Turn that around. When Δx is small, the average rate of change Δf/Δx is close to the limiting rate f′(x₀), so\n\n```text\nΔf ≈ f′(x₀)·Δx\n```\n\nWrite Δf = f(x) − f(x₀) and Δx = x − x₀, and move f(x₀) to the other side: you get exactly the boxed formula again. The two are algebraically the same, and you should be comfortable reading either as \"average rate of change ≈ instantaneous rate of change\".\n\n## The standard list near x = 0\n\nFor a systematic catalogue, always use the simplest base point, x₀ = 0. The formula becomes\n\n```text\nf(x) ≈ f(0) + f′(0)·x          for x near 0\n```\n\nTo fill in each entry you only need two numbers, f(0) and f′(0):\n\n| Function | f(0) | f′(0) | Linear approximation near 0 |\n|---|---|---|---|\n| sin x | 0 | 1 | sin x ≈ x |\n| cos x | 1 | 0 | cos x ≈ 1 |\n| eˣ | 1 | 1 | eˣ ≈ 1 + x |\n| ln(1 + x) | 0 | 1 | ln(1 + x) ≈ x |\n| (1 + x)ʳ | 1 | r | (1 + x)ʳ ≈ 1 + rx |\n\nPictures help you remember the first three: y = x hugs the sine curve at the origin, the tangent line to the cosine at its top is the horizontal line y = 1, and the tangent to eˣ at (0, 1) is the line y = 1 + x with slope 1.\n\nThe last two are the same computation with a shift of variable. The first example said ln u ≈ u − 1 near u = 1. Put u = 1 + x and you get ln(1 + x) ≈ x near x = 0. We shift to the base point 0 because ln x itself and xʳ are badly behaved at 0 (the logarithm goes to −∞ and xʳ can have infinite slope), whereas 1 + x is perfectly tame there.\n\n## Why bother? The easy side and the hard side\n\nEstimate ln 1.1. Write it as ln(1 + 1/10) and apply ln(1 + x) ≈ x with x = 1/10:\n\n```text\nln 1.1 ≈ 1/10\n```\n\nWhich side is harder to evaluate? The left, ln 1.1, needs a calculator; the right, a tenth, you know instantly. In every row of the table, the left column holds the \"hard\" functions and the right column holds simple polynomials. That is the whole benefit: **you trade a complicated function for something much easier to compute with**, at the cost of a small error that you must keep an eye on.\n\n## Combining approximations\n\nFind the linear approximation near 0 of e^(−3x)/√(1 + x). Do no new calculus; reuse the table and do algebra.\n\n1. Write it as a product: e^(−3x)·(1 + x)^(−1/2).\n2. Replace each factor: e^(−3x) ≈ 1 − 3x (substitute −3x for x in eˣ ≈ 1 + x) and (1 + x)^(−1/2) ≈ 1 − x/2 (take r = −1/2).\n3. Multiply: (1 − 3x)(1 − x/2) = 1 − 3x − x/2 + (3/2)x².\n4. **Throw away the x² term.** The factors were already approximations that ignored quadratic and higher terms, so there are many other x² contributions we did not track. We keep only the linear part.\n\nThe result is **1 − (7/2)x**. As a check, differentiating the original function by the product rule and plugging in x = 0 gives f(0) = 1 and f′(0) = −7/2, the same numbers, but with much more work. The shortcut gives the answer faster; the direct route still works, and it shows that higher-order terms never affect the linear coefficients.\n\n## A real application: GPS clocks\n\nA GPS satellite carries a clock reading time T. A clock on the ground reads T′. Special relativity (time dilation) says\n\n```text\nT′ = T / √(1 − v²/c²)\n```\n\nwhere v is the satellite's speed and c is the speed of light. This has the shape (1 − u)^(−1/2) with u = v²/c². Using (1 + x)ʳ ≈ 1 + rx with x = −u and r = −1/2:\n\n```text\nT′ ≈ T·(1 + ½·v²/c²)\n```\n\nFor a GPS satellite, v ≈ 4 km/s and c ≈ 3 × 10⁵ km/s, so v²/c² is about 10⁻¹⁰. The size of the neglected term is u² ≈ 10⁻²⁰, utterly negligible. The lecturer notes that this shift would by itself change a position only by about a millimetre, but the engineers still used exactly this computation: because the satellite clock and the receiver clock run at slightly different rates, they offset the frequency at which the satellite transmits so that your receiver sees the signal at the right frequency. The example shows two things: the quantity you approximate can itself be an expression such as v²/c², and linear approximation is how real engineers estimate whether an effect matters.\n\n## Quadratic approximation\n\nA tangent line can be improved by adding one more term. The **quadratic approximation** near 0 is\n\n```text\nf(x) ≈ f(0) + f′(0)·x + ½·f″(0)·x²\n```\n\nThe first two terms are the linear part and the last is the new, second-derivative term, with the factor ½ (the lecturer promises to explain that factor next time). Extending the table near 0:\n\n| Function | f″(0) | Quadratic approximation near 0 |\n|---|---|---|\n| sin x | −sin 0 = 0 | sin x ≈ x (no x² term at all) |\n| cos x | −cos 0 = −1 | cos x ≈ 1 − ½x² |\n| eˣ | 1 | eˣ ≈ 1 + x + ½x² |\n| ln(1 + x) | −1 | ln(1 + x) ≈ x − ½x² |\n\nThis is why the linear approximation of sine is \"such a terrific approximation\": the next correction vanishes. Revisit ln 1.1 ≈ 1/10 − ½(1/10)² = 0.1 − 0.005 = 0.095, a visible improvement on 0.1 (the true value is about 0.0953).\n\n### What the quadratic term means geometrically\n\nFor the cosine, the tangent line at the top of the curve is the horizontal line y = 1. That tells you almost nothing: you cannot even tell whether the curve lies above or below 1. The quadratic term supplies that missing information, because y = 1 − ½x² is a downward-opening **best-fit parabola** that hugs the cosine much more closely. The sign of f″ tells you which way the curve bends away from its tangent line, a theme that returns in curve sketching.\n\n## Key takeaways\n\n- Near x₀: f(x) ≈ f(x₀) + f′(x₀)(x − x₀), the tangent line, valid only for x near x₀.\n- Near 0: sin x ≈ x, cos x ≈ 1, eˣ ≈ 1 + x, ln(1 + x) ≈ x, (1 + x)ʳ ≈ 1 + rx.\n- Combine these by algebra and discard terms of higher order.\n- The quadratic approximation adds ½f″(0)x² and gives a much better fit, e.g. cos x ≈ 1 − ½x².\n",
+          "contentStatus": "full",
+          "videoId": "BSAA0akmPEU",
+          "sourceUrl": "https://ocw.mit.edu/courses/18-01-single-variable-calculus-fall-2006/resources/lecture-9-linear-and-quadratic-approximations/"
+        },
+        {
+          "id": "lecture-10-approximation-wrap-up-and-curve-sketching",
+          "title": "Lecture 10: Approximation wrap-up and the start of curve sketching",
+          "startSeconds": 0,
+          "endSeconds": 3103,
+          "chapters": [
+            {
+              "title": "Why linear approximation matters in practice (GPS, proportionality)",
+              "startSeconds": 42
+            },
+            {
+              "title": "When linear is not enough: the quadratic formula",
+              "startSeconds": 515
+            },
+            {
+              "title": "Why the factor is ½f″(0)",
+              "startSeconds": 578
+            },
+            {
+              "title": "The full quadratic list near 0",
+              "startSeconds": 705
+            },
+            {
+              "title": "Using approximation to study (1 + 1/k)ᵏ → e",
+              "startSeconds": 915
+            },
+            {
+              "title": "Quadratic approximation of e^(−3x)(1 + x)^(−1/2)",
+              "startSeconds": 1209
+            },
+            {
+              "title": "Deriving the ln(1 + x) and (1 + x)ʳ entries",
+              "startSeconds": 1627
+            },
+            {
+              "title": "Curve sketching: the goal and a warning",
+              "startSeconds": 1818
+            },
+            {
+              "title": "Increasing, decreasing, concave up and down",
+              "startSeconds": 1900
+            },
+            {
+              "title": "Example: f(x) = 3x − x³ and critical points",
+              "startSeconds": 2191
+            },
+            {
+              "title": "Checking the ends and the inflection point",
+              "startSeconds": 2820
+            }
+          ],
+          "summary": "The lecture first finishes approximation. A first-order change in an input produces a proportional change in an output, the factor ½ in ½f″(0)x² is explained by matching a parabola, and the full quadratic list is derived: e^x, cos x, ln(1 + x) and (1 + x)ʳ. It then starts curve sketching: use the signs of f′ and f″ for increasing/decreasing and concave up/down, find critical points and values, check the ends, and mark inflection points, illustrated on f(x) = 3x − x³.",
+          "quiz": [
+            {
+              "question": "Why does the quadratic approximation contain the term ½f″(0)x² rather than f″(0)x²?",
+              "choices": [
+                "Because the first derivative is always twice the second",
+                "A convention chosen to make graphs look nicer",
+                "If f(x) = a + bx + cx², then f″(x) = 2c, so the coefficient c must equal ½f″(0)"
+              ],
+              "correctIndex": 2,
+              "explanation": "For a parabola a + bx + cx², plugging in x = 0 gives f(0) = a, f′(0) = b and f″(0) = 2c. To recover c from the derivatives you need half of f″(0)."
+            },
+            {
+              "question": "For f(x) = 3x − x³, what are the critical points and the critical values?",
+              "choices": [
+                "x = −1 with value −2, and x = 1 with value 2",
+                "x = −1 with value 2, and x = 1 with value −2",
+                "x = 0 with value 0"
+              ],
+              "correctIndex": 0,
+              "explanation": "f′(x) = 3 − 3x² = 3(1 − x)(1 + x) is zero at x = ±1. Then f(−1) = −3 + 1 = −2 and f(1) = 3 − 1 = 2."
+            }
+          ],
+          "exercise": {
+            "prompt": "(a) Use the quadratic approximations near 0 to estimate e^(0.1) and ln(1.1) to four decimal places. (b) For f(x) = x³ − 3x, find the critical points and critical values, say where f is increasing, decreasing, concave up and concave down, and locate the inflection point. Sketch the graph.",
+            "hint": "(a) eˣ ≈ 1 + x + x²/2 gives 1 + 0.1 + 0.005 = 1.1050; ln(1 + x) ≈ x − x²/2 gives 0.1 − 0.005 = 0.0950. (b) f′ = 3x² − 3 = 3(x − 1)(x + 1), so the critical points are x = ±1 with f(−1) = 2 and f(1) = −2. f is increasing for x < −1 and x > 1, decreasing between. f″ = 6x, so f is concave down for x < 0, concave up for x > 0, with an inflection point at (0, 0). It is the mirror image of the lecture's example."
+          },
+          "content": "## Introduction\n\nThis lecture does two jobs. It first finishes the approximation material from the previous lecture, explaining a few things that were left open. Then it moves on to the second application of derivatives in Unit 2, **curve sketching**: drawing the graph of a function using what f′ and f″ tell you.\n\n## Why linear approximation matters in practice\n\nRecall the GPS time-dilation result T′ ≈ T(1 + ½v²/c²). Subtracting T and dividing by T gives the *relative* change:\n\n```text\nΔT / T ≈ ½ · v²/c²\n```\n\nBoth sides are dimensionless (time over time, speed squared over speed squared). The lecturer's point is that engineers are looking for exactly this sort of relationship: a **proportionality** between a small change in an input and the resulting change in an output, with a constant of proportionality (here ½) that is the relevant rate of change. A homework example is the speed of a baseball pitch as a function of the height of the mound: the change in speed is approximately proportional to the change in height, and the constant is a rate of change evaluated at a typical operating point. For practical purposes the approximate relationship is treated as an equality, because the neglected terms are negligible for the problem at hand. Real designs involve dozens of such effects at once (in GPS, also the satellite's acceleration and the difference in gravity), and unless each is simplified like this you cannot make sense of the total.\n\n## When linear is not enough\n\nSometimes a linear estimate is too crude, and you need the next term. People rarely go far beyond the quadratic one, because higher terms become messy. The quadratic approximation with base point 0 is:\n\n```text\nf(x) ≈ f(0) + f′(0)·x + (f″(0)/2)·x²        for x near 0\n```\n\n### Why the factor ½?\n\nTest the formula on a function that is already a quadratic: f(x) = a + bx + cx². Then f′(x) = b + 2cx and f″(x) = 2c. Plug in x = 0:\n\n- f(0) = a,\n- f′(0) = b,\n- f″(0) = 2c, so c = ½f″(0).\n\nThe three derivative values recover the three coefficients of the parabola only if you divide f″(0) by 2. That is exactly the formula, and it is why the quadratic approximation is the *best-fit parabola*: it matches the function's value, slope and second derivative at the base point.\n\n### The full quadratic list near 0\n\n| Function | Quadratic approximation |\n|---|---|\n| sin x | x |\n| cos x | 1 − ½x² |\n| eˣ | 1 + x + ½x² |\n| ln(1 + x) | x − ½x² |\n| (1 + x)ʳ | 1 + rx + ½·r(r − 1)·x² |\n\nThe last two follow from the formula. For ln(1 + x): f′ = 1/(1 + x), f″ = −1/(1 + x)², giving f(0) = 0, f′(0) = 1, f″(0) = −1, hence x − ½x². For (1 + x)ʳ: f′ = r(1 + x)^(r−1), f″ = r(r − 1)(1 + x)^(r−2), so f(0) = 1, f′(0) = r, f″(0) = r(r − 1), and the quadratic coefficient is half of r(r − 1). The lecturer's advice is to memorise this \"pink box\" list and obtain everything else by algebra, not by differentiating complicated expressions twice.\n\n## Using approximation to understand a limit\n\nEarlier in the course we showed that aₖ = (1 + 1/k)ᵏ tends to e as k → ∞, by taking logarithms: ln aₖ = k·ln(1 + 1/k). Linear approximation gives a quick explanation: with x = 1/k, ln(1 + 1/k) ≈ 1/k, so ln aₖ ≈ k·(1/k) = 1 and hence aₖ → e¹ = e. The approximation is trustworthy here because 1/k tends to 0.\n\nTo see how *fast* aₖ converges, you must compute ln aₖ − 1, which tends to 0, and ask how big it is. For that you need one more term, the quadratic one: the neglected terms are of order 1/k², which is what the next level of detail captures. This is the kind of question the homework asks.\n\n## Practice: a quadratic approximation of a product\n\nFind the quadratic approximation near 0 of e^(−3x)·(1 + x)^(−1/2), the function from last time.\n\n- e^(−3x) ≈ 1 − 3x + ½(−3x)² = 1 − 3x + (9/2)x².\n- (1 + x)^(−1/2) ≈ 1 − ½x + ½·(−½)(−3/2)·x² = 1 − ½x + (3/8)x².\n\nMultiply and **drop all terms of degree 3 and higher**, which is the one nice thing about quadratic approximations. The x² terms come from three places: (−3x)(−½x) = (3/2)x², 1·(9/2)x² = (9/2)x², and 1·(3/8)x² = (3/8)x². Their sum is 3/2 + 9/2 + 3/8 = 51/8. So\n\n```text\ne^(−3x)(1 + x)^(−1/2) ≈ 1 − (7/2)x + (51/8)x²\n```\n\nThe linear part is what we found last time and the new information is the 51/8. Why may we ignore cubic and quartic terms? If x is about 1/100, those terms are around 10⁻⁶ or smaller, and we are only claiming accuracy to about four decimal places. A lesson from the arithmetic: problems with many terms always involve some awkward fractions. In real life nobody will tell you whether a linear or a quadratic approximation is required; the lecturer is doing so for now, but you should learn to judge.\n\n## Curve sketching: the goal\n\nThe goal is to **draw the graph of f using f′ and f″**, specifically whether they are positive or negative. Two warnings come first.\n\n1. **Don't abandon pre-calculus skills or common sense.** Calculus supplies the details you could not otherwise know; common sense (symmetry, known values, behaviour at the ends) often trumps it.\n2. Many textbook treatments are careless with terminology, so the lecture introduces the vocabulary carefully.\n\n### Increasing, decreasing, concave up, concave down\n\nThis is the tangent-line idea again. If f′ > 0 the tangent line points upward, so f is **increasing**. If f′ < 0, f is **decreasing**. One step up, f″ is the derivative of f′. If f″ > 0, then f′ is increasing: the slope is getting larger, for example from −3 towards 0 and beyond, so the curve bends upward and is **concave up**. If f″ < 0, f is **concave down**.\n\n## A first example: f(x) = 3x − x³\n\nDifferentiate: f′(x) = 3 − 3x² = 3(1 − x)(1 + x).\n\n- For −1 < x < 1 both factors are positive, so f′ > 0 and f is increasing.\n- For x > 1, the factor 1 − x is negative and 1 + x is positive, so f′ < 0: decreasing.\n- For x < −1, the factor 1 + x is negative, so again f′ < 0: decreasing.\n\nSo the graph goes down, up, down. The interesting places are where f′ changes sign, where it must be 0. The key definition of the subject:\n\n- A **critical point** is an x₀ with f′(x₀) = 0.\n- The corresponding **critical value** is y₀ = f(x₀).\n\nHere the critical points are x = ±1. The critical values are f(−1) = −3 − (−1) = −2 and f(1) = 3 − 1 = 2, so mark the points (−1, −2) and (1, 2). Because the function goes down into the first and up out of it, the graph has a level tangent there and turns around. (A sharp corner is *not* a critical point in this sense. It is something else, important, that comes later.) Notice that this step only used the sign of f′, not f″.\n\nCommon sense adds more: f(0) = 0, and f is an **odd function** (only odd powers), so the right half of the graph mirrors the left half through the origin.\n\n### The ends of the problem\n\nA graphing calculator cannot show you what is off the screen. So check the ends: for large |x| the −x³ term dominates, so f(x) → −∞ as x → +∞ and f(x) → +∞ as x → −∞. That settles that the curve really does turn and head off, not level out.\n\n### Concavity and the inflection point\n\nDifferentiate again: f″(x) = −6x. For x > 0, f″ < 0 so the graph is concave down; for x < 0, f″ > 0 so it is concave up. The place where the concavity changes, here the origin, is an **inflection point**, characterised by f″ = 0 there. Putting it all together gives the correct picture, a smooth S-shaped curve with a local minimum at (−1, −2) and a local maximum at (1, 2).\n\nThe closing remark: all these pieces of information fit together, and functions \"behave themselves\" and turn around appropriately. A systematic strategy, and harder examples, come next lecture.\n\n## Key takeaways\n\n- Quadratic approximation: f(x) ≈ f(0) + f′(0)x + ½f″(0)x², with the ½ coming from matching a parabola.\n- Memorise the list for sin x, cos x, eˣ, ln(1 + x) and (1 + x)ʳ and get other cases by algebra, dropping higher-order terms.\n- Curve sketching uses the sign of f′ (increasing or decreasing) and f″ (concave up or down).\n- Critical point: f′(x₀) = 0. Critical value: f(x₀). Inflection point: concavity changes, f″ = 0.\n- Check the ends, symmetry and known values; don't rely on the derivative alone.\n",
+          "contentStatus": "full",
+          "videoId": "eRCN3daFCmU",
+          "sourceUrl": "https://ocw.mit.edu/courses/18-01-single-variable-calculus-fall-2006/resources/lecture-10-curve-sketching/"
+        },
+        {
+          "id": "lecture-11-curve-sketching-strategy-and-max-min-intro",
+          "title": "Lecture 11: A strategy for curve sketching, and the idea of max-min",
+          "startSeconds": 0,
+          "endSeconds": 2981,
+          "chapters": [
+            {
+              "title": "Example (x + 1)/(x + 2): no critical points, so go back to precalculus",
+              "startSeconds": 41
+            },
+            {
+              "title": "Plot the infinite points with one-sided limits",
+              "startSeconds": 209
+            },
+            {
+              "title": "The ends: x → ±∞",
+              "startSeconds": 457
+            },
+            {
+              "title": "Why the graph cannot double back",
+              "startSeconds": 564
+            },
+            {
+              "title": "Double-check with f′, and why \"increasing on all x\" is wrong",
+              "startSeconds": 707
+            },
+            {
+              "title": "The second derivative and concavity",
+              "startSeconds": 915
+            },
+            {
+              "title": "The general sketching strategy (steps 1 to 5)",
+              "startSeconds": 1162
+            },
+            {
+              "title": "Example: f(x) = x/ln x, the ends and critical point",
+              "startSeconds": 1464
+            },
+            {
+              "title": "Checking signs, and the missed flat slope at 0⁺",
+              "startSeconds": 2100
+            },
+            {
+              "title": "Second derivative, inflection point and the wiggle",
+              "startSeconds": 2268
+            },
+            {
+              "title": "Introduction to maxima and minima",
+              "startSeconds": 2644
+            }
+          ],
+          "summary": "A five-step strategy for sketching: plot the infinite points and ends first (with one-sided limits), then critical points and values, then check the sign of f′ on each interval, then f″ and inflection points, then combine. It is illustrated on (x + 1)/(x + 2), which has no critical points, and on x/ln x. The lecture then introduces maximum and minimum problems: look at critical points, end points and points of discontinuity.",
+          "quiz": [
+            {
+              "question": "The function f(x) = (x + 1)/(x + 2) has f′(x) = 1/(x + 2)², which is never 0. What should you do next to sketch it?",
+              "choices": [
+                "Go back to precalculus: examine x = −2 (where f is undefined) from each side, and the ends x → ±∞",
+                "Differentiate again and solve f″ = 0",
+                "Give up, since there are no critical points"
+              ],
+              "correctIndex": 0,
+              "explanation": "With no critical points, the shape is determined by the infinite points and the ends. Near x = −2 the function goes to +∞ from the left and −∞ from the right, and at both ends it levels off at 1."
+            },
+            {
+              "question": "Why is it wrong to say f(x) = (x + 1)/(x + 2) is increasing on (−∞, ∞)?",
+              "choices": [
+                "Because f′ is 0 somewhere",
+                "Because f is not defined at x = −2, so it is increasing on (−∞, −2) and on (−2, ∞) separately",
+                "Because f″ is negative"
+              ],
+              "correctIndex": 1,
+              "explanation": "f jumps from +∞ to −∞ across the break at x = −2, so the function is not increasing across that point. It is increasing on each of the two separate intervals."
+            }
+          ],
+          "exercise": {
+            "prompt": "Sketch f(x) = x/(x − 1) using the strategy. (1) Find the one-sided behaviour at the point where f is undefined and the behaviour as x → ±∞. (2) Find f′ and any critical points. (3) State where f is increasing or decreasing and where it is concave up or down. (4) Draw the graph.",
+            "hint": "At x = 1: as x → 1⁺ the denominator is a small positive number so f → +∞, and as x → 1⁻, f → −∞. As x → ±∞, f → 1. Write f = 1 + 1/(x − 1), so f′ = −1/(x − 1)², which is never 0 (no critical points) and is always negative: f is decreasing on (−∞, 1) and on (1, ∞). f″ = 2/(x − 1)³ is positive for x > 1 (concave up) and negative for x < 1 (concave down). The graph is a hyperbola with asymptotes x = 1 and y = 1."
+          },
+          "content": "## Introduction\n\nThe lecture continues curve sketching with a second example, then lays out a **general strategy** for sketching, tries it on a harder function, and finally introduces **maximum and minimum problems** (the subject of the next lecture). A recurring theme is that sketching is about building the \"scaffolding\" of the graph from the most important points first.\n\n## Example 1: f(x) = (x + 1)/(x + 2)\n\nThe derivative is f′(x) = 1/(x + 2)². (The lecturer just tells you this; it is a quotient-rule computation.) It is never 0, so **this function has no critical points**.\n\nAt this point, the lecturer says, many students \"freeze and give up\", because the usual recipe of solving f′ = 0 has nothing to do. You cannot give up: you go back to **precalculus skills and just plot points**, starting with the most interesting place, where the function is undefined.\n\n### Infinite points and one-sided limits\n\nAt x = −2 the denominator vanishes, so f is not defined there, and you must approach from each side. The lecture introduces notation: **−2⁺** means \"a little more than −2\", and **−2⁻** means \"a little less than −2\".\n\n- Just to the right of −2, x + 2 is a small positive number and the numerator x + 1 is about −1. So f(−2⁺) = (−1)/(0⁺) = −∞.\n- Just to the left, x + 2 is a small negative number, so f(−2⁻) = (−1)/(0⁻) = +∞.\n\nSo the graph plunges to −∞ on the right of the vertical line x = −2 and shoots up to +∞ on the left.\n\n### The ends\n\nFor x → ±∞, divide numerator and denominator by x: f(x) = (1 + 1/x)/(1 + 2/x). Both extra terms tend to 0, so f → 1 at both ends, whichever sign x has. The ends level off at the horizontal line y = 1.\n\n### Finishing the picture\n\nThere is one worry: could the graph wiggle between these pieces? No. Because f′ is never 0 there are **no horizontal tangents**, so the graph cannot turn around and double back. On each side of x = −2 it just moves monotonically from the end value to the infinite value. Everything else is decoration (for instance, the graph crosses the axes at x = −1 and y = 1/2).\n\n### Double-checking with the derivative\n\nRewrite f(x) = 1 − 1/(x + 2). The derivative is then +1/(x + 2)², which agrees with the formula above, and is positive wherever it is defined. So f is increasing, on (−∞, −2) and on (−2, ∞). **You cannot say it is increasing on all x**. The break at x = −2 is like \"ignoring Mount Everest or the Grand Canyon\" in a landscape: it is the most important feature of the function.\n\nThe second derivative is f″(x) = −2/(x + 2)³. For x > −2 it is negative (concave down) and for x < −2 it is positive (concave up). This is consistent with a hyperbola, and it rules out any wiggle.\n\nA student asks whether \"increasing\" is defined by f′ > 0 or by the general definition (any two points). The answer: f′ > 0 implies increasing, but not the reverse. A function can be increasing even if f′ is 0 at a few isolated places (some cubics, for example).\n\n## The general strategy for sketching\n\n1. **Plot the infinite points and ends.** Plot where the function is infinite (the vertical lines), then the ends, namely x → ±∞ or finite end points of the domain. Optionally plot easy points such as axis crossings. This is all precalculus.\n2. **Solve f′ = 0** and plot the critical points and critical values (the step with nothing to do in Example 1).\n3. **Decide whether f′ is positive or negative** on each interval between critical points and discontinuities. This step must be consistent with steps 1 and 2. If it is not, you made an arithmetic error, so use it as a check before you draw. The lecturer's frustration is seeing students make an error in step 3 and then try to force a graph that cannot work.\n4. **Look at the sign of f″** to find concavity and the inflection points (where f″ = 0).\n5. **Combine everything.**\n\nThe lecturer adds a practical warning: step 4 is often optional and usually awful, because second derivatives are messy. Any time you can avoid computing one, do. The example below is one of the rare cases where it is done \"just for illustrative purposes\".\n\n## Example 2: f(x) = x / ln x\n\nThe domain is x > 0, because ln x is undefined for negative x. (It is also undefined in the quotient at x = 1, where ln 1 = 0.)\n\n### Step 1: the infinite points and the ends\n\n- At x = 1, ln x is a small number. For x slightly more than 1 it is a small positive number, so f(1⁺) = 1/0⁺ = +∞. From the left, f(1⁻) = 1/0⁻ = −∞.\n- As x → 0⁺: the numerator is 0⁺ and ln x → −∞, so f(0⁺) = 0 (it is \"0 over infinity\").\n- As x → ∞: the numerator grows far faster than ln x. For example, at x = 10¹⁰⁰ the denominator is only about 230, so f is astronomically large: f → +∞.\n\n### Step 2: critical points\n\nf′(x) = [ln x − 1]/(ln x)², by the quotient rule. The numerator is 0 when ln x = 1, that is, x = e, and the critical value is f(e) = e/ln e = e. So there is one critical point, **(e, e)**, and the picture has to turn around there: the graph descends to a minimum, then climbs to +∞.\n\n### Step 3: signs of f′\n\nThe denominator is positive. On 0 < x < 1 and on 1 < x < e, ln x − 1 is negative, so f is decreasing. For x > e it is positive, so f is increasing. This agrees with the picture: down, down, up.\n\n### A missed flat spot\n\nRewrite f′ = 1/ln x − 1/(ln x)². Now evaluate as x → 0⁺: ln x → −∞, so both terms tend to 0, and **f′(0⁺) = 0**. The graph starts at the origin with a horizontal tangent. This was invisible when solving the numerator for zero, so it is a lesson: pay attention to what happens to the formula at the ends too.\n\n### Steps 4 and 5: concavity\n\nDifferentiating the rewritten form: f″(x) = (2 − ln x)/(x·(ln x)³). The sign changes at ln x = 0 (x = 1) and ln x = 2 (x = e²), which splits the domain into three ranges.\n\n- 0 < x < 1: numerator positive, denominator negative (ln x < 0, cubed), so f″ < 0: concave down.\n- 1 < x < e²: numerator positive, denominator positive: concave up.\n- x > e²: numerator negative, denominator positive: concave down.\n\nSo there is an **inflection point at x = e²**, and the final graph has a \"wiggle\" on the far right: the curve climbs but bends back over before heading off to infinity. That is more detail than we will ever need; the next goal is to avoid being this detailed.\n\n## Maxima and minima: the idea\n\nTo find the greatest and least values of a function you can sketch it, and then reading off the maximum and minimum is easy. The problem is that sketching took twenty minutes and we do not want to do that every time. We want to find extreme values with the minimum of work, **without decorating the graph**.\n\nThe key point is that you only need to look at three kinds of places, not just one:\n\n1. **Critical points** (f′ = 0),\n2. **End points** (including the ends at ±∞), and\n3. **Points of discontinuity.**\n\nMany calculus classes only mention critical points, but that is not the whole sentence. In the x/ln x graph, there are five candidate places for an extreme value: the critical point (e, e), the two infinite points at x = 1, and the two ends of the domain (x → 0⁺ and x → ∞). The most interesting candidate may be a critical point, but you must not forget the others. Examples come next lecture.\n\n## Key takeaways\n\n- With no critical points, fall back on precalculus: plot where f is undefined (with one-sided limits), the ends, and rely on f′ ≠ 0 to rule out wiggles.\n- Five steps: infinite points and ends; critical points; sign of f′ (as a check); sign of f″ and inflection points; combine.\n- Do not say a function is increasing across a break in its domain.\n- For max-min, check critical points, end points and discontinuities.\n",
+          "contentStatus": "full",
+          "videoId": "twzGBqPeW0M",
+          "sourceUrl": "https://ocw.mit.edu/courses/18-01-single-variable-calculus-fall-2006/resources/lecture-11-max-min/"
+        }
+      ]
+    },
+    {
+      "id": "part-b-max-min-related-rates-and-newtons-method",
+      "title": "Part B: Max-min, related rates, Newton’s method and the mean value theorem",
+      "lessons": [
+        {
+          "id": "lecture-12-max-min-problems-and-related-rates-setup",
+          "title": "Lecture 12: Max-min word problems, and setting up related rates",
+          "startSeconds": 0,
+          "endSeconds": 2995,
+          "chapters": [
+            {
+              "title": "Word problems: diagram, variables, formula",
+              "startSeconds": 48
+            },
+            {
+              "title": "Example 1: cutting a wire into two squares",
+              "startSeconds": 150
+            },
+            {
+              "title": "Critical point, end points and what the graph really does",
+              "startSeconds": 245
+            },
+            {
+              "title": "Minimum value vs minimum point",
+              "startSeconds": 630
+            },
+            {
+              "title": "Example 2: the open box with least surface area",
+              "startSeconds": 1134
+            },
+            {
+              "title": "Checking the ends and the second-derivative test",
+              "startSeconds": 1545
+            },
+            {
+              "title": "A more meaningful answer: dimensionless ratios",
+              "startSeconds": 2042
+            },
+            {
+              "title": "Example 2 again, by implicit differentiation",
+              "startSeconds": 2370
+            },
+            {
+              "title": "Related rates: setting up the radar problem",
+              "startSeconds": 2723
+            }
+          ],
+          "summary": "Max-min word problems follow a routine: draw a diagram, choose variables, write the quantity to optimise, reduce to one variable, then compare critical points with end points. The wire-cut problem shows a critical point can be the minimum, and the open-top box problem gives the proportions x = 2y. The lecture also separates min value from min point, solves the box problem by implicit differentiation, and sets up (but does not finish) a related-rates radar problem.",
+          "quiz": [
+            {
+              "question": "A wire of length 1 is cut at distance x from one end, and each piece is bent into a square. The total area is A = (x/4)² + ((1 − x)/4)². What does the critical point x = 1/2 give?",
+              "choices": [
+                "The largest total area, 1/16",
+                "The smallest total area, 1/32",
+                "Neither; it is not a critical point"
+              ],
+              "correctIndex": 1,
+              "explanation": "At x = 1/2 the two squares have side 1/8, so A = 2·(1/8)² = 1/32. At the ends (x → 0 or 1) the area tends to (1/4)² = 1/16, which is larger. The critical point is the minimum. The maximum is only approached, not attained, since the problem requires two pieces."
+            },
+            {
+              "question": "For an open-top box with a square base x by x, height y and fixed volume V, which proportion minimises the surface area?",
+              "choices": [
+                "x/y = 4",
+                "x/y = 1",
+                "x/y = 2"
+              ],
+              "correctIndex": 2,
+              "explanation": "Minimising A = x² + 4xy with x²y = V gives x = (2V)^(1/3), and then y = V/x² is exactly half of x. The best box is a 2:1 box, regardless of the size of V."
+            }
+          ],
+          "exercise": {
+            "prompt": "A closed box with a square base x by x and height y has fixed volume V. (a) Write the surface area A in terms of x alone. (b) Find the value of x that minimises A and the corresponding ratio x/y. (c) Check the ends of the range 0 < x < ∞ to confirm it is a minimum.",
+            "hint": "(a) y = V/x², so A = 2x² + 4xy = 2x² + 4V/x. (b) A′ = 4x − 4V/x² = 0 gives x³ = V, so x = V^(1/3) and y = V/x² = V^(1/3). So x/y = 1: the best closed box is a cube. (c) As x → 0⁺ the term 4V/x → ∞, and as x → ∞ the term 2x² → ∞, so A is large at both ends and the single critical point is the minimum."
+          },
+          "content": "## Introduction\n\nMax-min problems are about **interpreting word problems**. The calculus part is easy (find where a derivative is 0); the real work is turning words into a diagram, variables and a formula. This lecture works two examples in detail, discusses terminology, redoes one problem by implicit differentiation, and then sets up the first related-rates problem. (On OCW this lecture is listed as \"Related Rates\", but most of the time is spent on max-min.)\n\n## The routine for max-min word problems\n\n1. **Draw a diagram** (it can be schematic).\n2. **Choose variables.**\n3. **Write a formula for the quantity to optimise** in terms of those variables.\n4. If there is a constraint, **eliminate variables** until you have a function of one variable.\n5. **Find the critical points** (derivative = 0), then **check the end points** and anything else the previous lecture listed.\n6. **Compare values** to decide which is the maximum and which is the minimum.\n\n## Example 1: a wire cut into two squares\n\nA wire of unit length is cut into two pieces, and each piece is bent to enclose a square. Find the largest area enclosed.\n\nLet x be the length of one piece, so the other is 1 − x. A piece of length x forms a square of side x/4, so\n\n```text\nA(x) = (x/4)² + ((1 − x)/4)² = x²/16 + (1 − x)²/16        0 < x < 1\n```\n\nDifferentiate: A′(x) = x/8 − (1 − x)/8. It is 0 when x = 1 − x, so **x = 1/2**, and the critical value is A(1/2) = (1/8)² + (1/8)² = **1/32**.\n\nWe are not done: we have not checked the **end points**. The allowed cuts lie between 0 and 1, so we evaluate the limits. As x → 0⁺ the area tends to (1/4)² = 1/16, and as x → 1⁻ it also tends to 1/16. So the picture is a curve that starts at level 1/16, dips to 1/32 in the middle, and rises again.\n\nThe critical point was not the largest area. It was the **smallest**. If you only found the critical point, about half the time you would get the wrong answer, and you could end up with the *worst* one. The least area is 1/32, when the two squares are equal; the most is 1/16, approached when one piece shrinks to nothing (a single square, which technically breaks the rules of the problem). You can also confirm with the second derivative: A″ = 1/8 + 1/8 = 1/4 > 0, so the graph is concave up, a parabola opening upward.\n\nA student asks why we looked for the least area when the question was about the largest. The answer: you don't know which candidate is which until you compare values, and you understand the function better if you find both the maximum and the minimum.\n\n### Terminology: minimum value versus minimum point\n\n\"What is the minimum?\" has two different meanings.\n\n- The **minimum value** is the lowest value of the function: here 1/32.\n- The **minimum point** or location is where it occurs: here x = 1/2 (or, as a point on the graph, (1/2, 1/32)).\n\nThe lecturer points out that people are sloppy about this, especially since you usually find the critical point first and the value second. Saying \"the minimum is 1/2\" is literally wrong. When he says \"minimum point\", he will usually mean the point on the graph, and he will be explicit in exams.\n\n## Example 2: the open-top box with least surface area\n\nFind the box without a top with the least surface area for a fixed volume V.\n\nThe best box turns out to have a square base (a fact you would be told, not expected to guess). Let the base be x by x and the height y. Then\n\n- Volume: V = x²y (fixed),\n- Surface area: A = x² (bottom) + 4xy (four sides, no top).\n\nThere are two variables, but the constraint ties them together: y = V/x². Substituting,\n\n```text\nA(x) = x² + 4V/x                 0 < x < ∞\nA′(x) = 2x − 4V/x²\n```\n\nSetting A′ = 0 gives 2x³ = 4V, so x³ = 2V and **x = (2V)^(1/3)**, the critical point.\n\n### Check the ends\n\nAs x → 0⁺, the 4V/x term goes to ∞ (a very tall, thin box). As x → ∞, the x² term goes to ∞ (a huge flat sheet). So A is infinite at both ends, and the single critical point must be the minimum.\n\nAn alternative is the **second-derivative test**: A″ = 2 + 8V/x³ > 0, so the graph is concave up and the critical point is a minimum. The lecturer does not recommend relying on this, and tries to make it hard to apply in problems, but here the function is simple.\n\n### How to present the answer\n\nThe critical point is x = (2V)^(1/3). The height is y = V/x² = 2^(−2/3)·V^(1/3), and the least surface area is A = x² + 4V/x = 3·2^(2/3)·V^(2/3). Those are three numbers that answer the question literally, but the lecturer wants more meaningful answers. Notice that:\n\n- **A/V^(2/3) = 3·2^(2/3)** is a pure number (area measured in square units, V^(2/3) in square units too): it has no dimensions and is true at any scale. It also tells you how the area must scale with the volume: it grows like V^(2/3).\n- **x/y = 2**. The best box is always a 2:1 box, whatever the volume.\n\nThese dimensionless quantities and proportions are universal, independent of V. They are the \"cleanest answer\". (The same idea says the least-perimeter rectangle is a square; the famous circle ratio, circumference²/area, is another dimensionless quantity.) A neat observation: this is really two consecutive one-variable problems (first choose the square base, then optimise).\n\n## Example 2 again: implicit differentiation\n\nStart from V = x²y and A = x² + 4xy, with V constant. Treat y as an implicit function of x.\n\n- Differentiate V = x²y: 0 = 2xy + x²·y′, so y′ = −2y/x.\n- Differentiate A: dA/dx = 2x + 4y + 4x·y′ = 2x + 4y + 4x(−2y/x) = 2x + 4y − 8y = 2x − 4y.\n- Set dA/dx = 0: 2x = 4y, so **x/y = 2**.\n\nThis is faster, and it goes straight to the scale-invariant proportion. The drawback is that it does not tell you whether the critical point is a maximum, a minimum or neither. It only gives a *candidate*. You still need to check, for example by examining the ends or by reasoning about the shape.\n\n## Related rates: setting up the radar problem\n\n**Related rates** is closely linked to implicit differentiation and is \"really just another excuse for getting used to setting up variables and equations\". The lecture sets up one problem today and finishes it next time.\n\nThe story: a police car is parked 30 feet from a straight road. A car comes along the road. The radar reads that the car is 50 feet from the police along the line of sight, and that it is approaching along that line at 80 feet per second. Is the car speeding? (The threshold is 95 feet per second, which is about 65 mph.)\n\nThe set-up:\n\n- Draw a right triangle: the 30 ft from the police to the road is perpendicular to the road, the distance along the road is x, and the radar distance is D = 50.\n- Decide **what is changing and what is not**. The police do not move, so 30 is constant. Both x and D change with time t (in seconds).\n- The question is whether dx/dt (the true speed along the road) is greater or smaller than 95.\n- The 80 ft/s the radar reads is the rate of change of D, i.e. dD/dt, not dx/dt.\n\nNext lecture combines these to compute dx/dt. The lecture notes that you need some knowledge of the real world, for instance that the police are parked while the radar is aimed.\n\n## Key takeaways\n\n- Max-min routine: diagram, variables, formula, one variable, critical points, end points, compare.\n- A critical point may be the minimum even when the question asks for the maximum, so always compare with the ends.\n- Distinguish the minimum **value** from the minimum **point**.\n- Dimensionless ratios (like x/y = 2) are the most meaningful way to report an optimum.\n- Implicit differentiation is a fast way to get candidates, but doesn't classify them.\n- In related rates, rates of change of different quantities are linked by an equation relating the quantities.\n",
+          "contentStatus": "full",
+          "videoId": "YN7k_bXXggY",
+          "sourceUrl": "https://ocw.mit.edu/courses/18-01-single-variable-calculus-fall-2006/resources/lecture-12-related-rates/"
+        },
+        {
+          "id": "lecture-13-related-rates-hanging-string-and-newtons-method",
+          "title": "Lecture 13: Related rates, the hanging weight, and Newton's method",
+          "startSeconds": 0,
+          "endSeconds": 3201,
+          "chapters": [
+            {
+              "title": "Radar problem solved: are you speeding?",
+              "startSeconds": 41
+            },
+            {
+              "title": "The conical tank: how fast is the water rising?",
+              "startSeconds": 377
+            },
+            {
+              "title": "Rates are linked by the chain rule",
+              "startSeconds": 1050
+            },
+            {
+              "title": "The hanging weight on a string: set-up and constraint",
+              "startSeconds": 1130
+            },
+            {
+              "title": "Minimising by implicit differentiation: equal angles",
+              "startSeconds": 1871
+            },
+            {
+              "title": "Newton's method: the idea",
+              "startSeconds": 2466
+            },
+            {
+              "title": "Deriving the tangent-line formula",
+              "startSeconds": 2678
+            },
+            {
+              "title": "Newton’s method for √5",
+              "startSeconds": 2898
+            }
+          ],
+          "summary": "Related rates: write an equation linking the quantities, differentiate with respect to time, and only then plug in numbers. The radar problem gives dx/dt = −100 ft/s (speeding) and the conical tank gives dh/dt = 1/(2π) ft/min. A hanging weight on a fixed-length string settles where the two string segments make equal angles with the horizontal. Newton's method then starts: xₙ₊₁ = xₙ − f(xₙ)/f′(xₙ), shown on x² = 5.",
+          "quiz": [
+            {
+              "question": "In the radar problem the police are 30 ft from the road, the car is D = 50 ft away along the line of sight and approaching at dD/dt = −80 ft/s. What is the car's speed along the road?",
+              "choices": [
+                "50 ft/s",
+                "80 ft/s",
+                "100 ft/s"
+              ],
+              "correctIndex": 2,
+              "explanation": "With x² + 30² = D² we get 2x·dx/dt = 2D·dD/dt. At D = 50 the distance x along the road is 40, so dx/dt = (50/40)(−80) = −100 ft/s. That is faster than the 95 ft/s (about 65 mph) threshold."
+            },
+            {
+              "question": "Newton's method for f(x) = x² − 5 starting at x₀ = 2 produces which next guess x₁?",
+              "choices": [
+                "5/2",
+                "3",
+                "9/4"
+              ],
+              "correctIndex": 2,
+              "explanation": "xₙ₊₁ = xₙ − (xₙ² − 5)/(2xₙ) = xₙ/2 + 5/(2xₙ). With x₀ = 2 this is 1 + 5/4 = 9/4 = 2.25, already close to √5 ≈ 2.236."
+            }
+          ],
+          "exercise": {
+            "prompt": "(a) A spherical balloon is inflated at 100 cm³/s. How fast is its radius growing when r = 5 cm? (Use V = (4/3)πr³.) (b) Apply Newton's method to f(x) = x² − 7 with x₀ = 3: find x₁ and x₂ as fractions and compare x₂ with √7 ≈ 2.64575.",
+            "hint": "(a) dV/dt = 4πr²·dr/dt, so 100 = 4π(25)·dr/dt and dr/dt = 1/π ≈ 0.32 cm/s. (b) xₙ₊₁ = xₙ/2 + 7/(2xₙ). x₁ = 3/2 + 7/6 = 8/3 ≈ 2.6667. x₂ = 4/3 + 21/16 = 127/48 ≈ 2.64583, already within about 10⁻⁴ of √7."
+          },
+          "content": "## Introduction\n\nThis lecture finishes the related-rates problem set up last time, works a second one, solves a surprising max-min problem with a hanging weight, and then starts the next major application: **Newton's method**, a way to solve equations numerically. (On OCW the lecture is titled \"Newton's Method\"; the related-rates material comes first.)\n\n## Related rates: the radar problem\n\nThe set-up from last time: the police are parked 30 ft from a straight road, and the radar reports that your car is D = 50 ft away. Since the triangle with the road is a 3-4-5 right triangle (scaled by 10), your distance along the road from the foot of the perpendicular is x = 40 at this instant. The radar measures how D is changing: dD/dt = −80 ft/s (D is shrinking). The speed limit threshold is about 95 ft/s ≈ 65 mph. Are you speeding?\n\nThe relationship between the changing quantities is the Pythagorean theorem:\n\n```text\nx² + 30² = D²\n```\n\nThe first temptation is to solve for x = √(D² − 900) and differentiate. That is a waste of time. Easier is to differentiate **implicitly with respect to time**, remembering that both x and D depend on t (the 30 is constant because the police are parked):\n\n```text\n2x · dx/dt = 2D · dD/dt\n```\n\nOnly now plug in numbers: 2(40)·dx/dt = 2(50)(−80), so\n\n```text\ndx/dt = (50 · (−80)) / 40 = −100 ft/s\n```\n\nThe car is moving at 100 ft/s along the road (the sign is just direction), which is more than 95 ft/s: **yes, you are speeding**, though probably not enough to be pulled over, since 100 ft/s is a little over 65 mph.\n\n## The conical tank\n\nA conical tank, point down, has radius 4 ft at the top and depth 10 ft. It is being filled with water at dV/dt = 2 cubic feet per minute. How fast is the water level rising when the depth is 5 ft?\n\n1. **Diagram.** Draw the cone, then a half-slice triangle showing the 4 and the 10. Draw the water level in it: let h be the depth of the water and r the radius of its surface.\n2. **Geometry.** By similar triangles, r/h = 4/10, so r = (2/5)h. This is by far the most typical geometric fact you extract from a picture.\n3. **Formula for the volume of water.** A cone is one third of base times height, so V = (1/3)πr²h. Substitute r = (2/5)h:\n\n```text\nV = (1/3)π (2h/5)² h = (4π/75) h³\n```\n\n4. **Differentiate with respect to time.** dV/dt = (4π/25) h² · dh/dt.\n5. **Only then plug in numbers.** With dV/dt = 2 and h = 5: 2 = (4π/25)(25) · dh/dt = 4π · dh/dt, so\n\n```text\ndh/dt = 1/(2π) ft per minute  ≈ 0.16 ft/min\n```\n\n(The lecture first wrote \"per second\" and then corrected it: the units follow from the 2 cubic feet **per minute**.)\n\nTwo useful remarks. First, a rule of this topic: **don't substitute fixed numbers until everything has stopped moving**, that is, until after you have differentiated. Second, you may split the step as dV/dt = (dV/dh)(dh/dt), the chain rule, which is exactly what happened above. The water level does not rise at 2 ft per minute, because the rate at which the level rises depends on how wide the surface is at that height. **Related rates** are rates linked by the chain rule, so if you know one you can find the other once you have an equation relating the quantities.\n\n## A max-min problem with a hanging weight\n\nThe lecturer brings a napkin ring on a flexible parachute cord, held in two hands at different heights, and asks where the ring settles. If the hands are at equal heights the answer is obviously the middle. What if one hand is higher?\n\nThis is a real engineering problem: it is the problem you must solve to build a suspension bridge.\n\n**Set up.** Put one hand at the origin and the other at the point (a, b), with a and b fixed numbers. The weight is at an unknown point (x, y), and y is negative (below the origin). The string has a fixed length L, so the weight is on the **constraint curve**\n\n```text\n√(x² + y²) + √((a − x)² + (b − y)²) = L\n```\n\n(Distances to the two hands, found with right triangles. It is b − y, not b + y, because y is negative.) Physically the weight settles at the **lowest point** of this curve, so we want the minimum of y, where y = y(x) is defined implicitly by the constraint. The lowest point of the curve is where the tangent line is horizontal, y′ = 0. Checking the ends is easy here by observation: the curve rises at both sides, so the critical point is the bottom. (The curve is in fact part of an ellipse, as you can draw with a string and chalk, but we don't need that.)\n\n**Solve it by implicit differentiation.** Differentiate the constraint with respect to x; the right-hand side L is a constant, so its derivative is 0:\n\n```text\n(x + y·y′)/√(x² + y²) + (−(a − x) + (−(b − y))·y′)/√((a − x)² + (b − y)²) = 0\n```\n\nNow set y′ = 0 (horizontal tangent). The terms in y′ disappear, leaving\n\n```text\nx / √(x² + y²)  =  (a − x) / √((a − x)² + (b − y)²)\n```\n\nRead this geometrically. On the left, x is the horizontal leg of the right triangle on the left side of the weight and √(x² + y²) is its hypotenuse, so the left side is the **sine of the angle α** that string makes with the vertical. The right-hand side is the same for the other segment, with angle β. So the equilibrium condition is\n\n```text\nsin α = sin β, so α = β\n```\n\n**The two string segments make equal angles with the horizontal**, however high or low the two hands are. The hidden symmetry also gives the minimum stress when you hang something heavy, because each side carries a share of the load. It is the same law as light reflecting off a mirror: angle of incidence equals angle of reflection. (The actual coordinates of the lowest point and the minimum height are messier, and the lecture defers them to a problem set.)\n\n## Newton's method: the idea\n\n**Newton's method** is one of the greatest applications of calculus and is the heart of how many calculators find roots. The example: solve x² = 5, that is, find √5. Write it as f(x) = x² − 5 = 0.\n\nLinear functions are boring and quadratics are already interesting. For cubics and beyond there are no convenient formulas, so a numerical method like this is the only way to solve them.\n\n1. Start with an **initial guess** x₀ (for us, 2).\n2. **Pretend the function is linear**: replace the curve by its tangent line at (x₀, f(x₀)).\n3. The tangent line crosses the x-axis at a new point x₁. Use it as the **next guess**. The tangent line is a decent stand-in for the curve near x₀, so x₁ will be closer to the true root. Repeat.\n\n### The formula\n\nThe tangent line at (x₀, y₀) with slope m is y − y₀ = m(x − x₀). Here y₀ = f(x₀) and m = f′(x₀). Its x-intercept x₁ is where y = 0: −y₀ = m(x₁ − x₀), so x₁ = x₀ − y₀/m. In general:\n\n```text\nxₙ₊₁ = xₙ − f(xₙ) / f′(xₙ)\n```\n\nThat is **Newton's method**: it has moved from a picture to an honest formula that is easy to implement.\n\n### Example: √5\n\nFor f(x) = x² − 5, f′(x) = 2x, so\n\n```text\nxₙ₊₁ = xₙ − (xₙ² − 5)/(2xₙ) = xₙ/2 + 5/(2xₙ)\n```\n\nStarting from x₀ = 2:\n\n| n | xₙ | Distance from √5 |\n|---|---|---|\n| 0 | 2 | about 2 × 10⁻¹ |\n| 1 | 9/4 | about 10⁻² |\n| 2 | 161/72 | about 4 × 10⁻⁵ |\n| 3 | (even bigger fraction) | about 10⁻¹⁰ |\n\nBy the third step the answer is accurate to roughly ten decimal places, and the digits of accuracy roughly **double** at each step. That is already far past the accuracy you need for most things. (The lecturer leaves it as homework to decide on which side of √5 each guess falls.)\n\n## Key takeaways\n\n- Related rates: get an equation linking the quantities, **differentiate with respect to t first**, then substitute numbers.\n- Similar triangles and a volume formula are the usual geometric ingredients.\n- For the hanging weight, the equilibrium condition is equal angles on both sides: α = β.\n- Newton's method: xₙ₊₁ = xₙ − f(xₙ)/f′(xₙ), the x-intercept of the tangent line. It converges very quickly when the guess is good.\n",
+          "contentStatus": "full",
+          "videoId": "sRIDVAcoG5A",
+          "sourceUrl": "https://ocw.mit.edu/courses/18-01-single-variable-calculus-fall-2006/resources/lecture-13-newtons-method/"
+        },
+        {
+          "id": "lecture-14-newtons-method-errors-and-the-mean-value-theorem",
+          "title": "Lecture 14: How Newton's method behaves, and the mean value theorem",
+          "startSeconds": 0,
+          "endSeconds": 2981,
+          "chapters": [
+            {
+              "title": "Recap of Newton's method and its iteration",
+              "startSeconds": 41
+            },
+            {
+              "title": "Quadratic convergence: the error squares each step",
+              "startSeconds": 253
+            },
+            {
+              "title": "When Newton's method works: conditions on f′, f″ and x₀",
+              "startSeconds": 462
+            },
+            {
+              "title": "How Newton's method can fail",
+              "startSeconds": 545
+            },
+            {
+              "title": "The mean value theorem (MVT) stated",
+              "startSeconds": 912
+            },
+            {
+              "title": "Hypotheses: continuity and differentiability",
+              "startSeconds": 1128
+            },
+            {
+              "title": "A geometric proof by sliding a parallel line",
+              "startSeconds": 1211
+            },
+            {
+              "title": "Why one bad point ruins the proof",
+              "startSeconds": 1483
+            },
+            {
+              "title": "Three consequences: f′ > 0, f′ < 0, f′ = 0",
+              "startSeconds": 1617
+            },
+            {
+              "title": "MVT versus linear approximation",
+              "startSeconds": 2119
+            },
+            {
+              "title": "Using MVT: inequalities such as eˣ > 1 + x",
+              "startSeconds": 2655
+            }
+          ],
+          "summary": "Newton's method roughly squares the error at each step, so the number of correct digits doubles, provided f′ is not small, f″ is not too large, and x₀ starts near the root. It can fail by landing on the wrong root, hitting f′(x₀) = 0, or cycling. The mean value theorem says (f(b) − f(a))/(b − a) = f′(c) for some c between a and b, if f is continuous on [a, b] and differentiable inside. It implies that f′ > 0 means increasing, f′ < 0 decreasing and f′ = 0 constant, and is used to prove inequalities like eˣ > 1 + x + x²/2.",
+          "quiz": [
+            {
+              "question": "Near a good root, if Newton's method has error Eₙ ≈ 10⁻² at one step, roughly what is the error at the next step?",
+              "choices": [
+                "About 10⁻⁴",
+                "About 10⁻²·⁵",
+                "About 10⁻³"
+              ],
+              "correctIndex": 0,
+              "explanation": "The error roughly squares at each step: Eₙ₊₁ is proportional to Eₙ². Squaring 10⁻² gives 10⁻⁴, so the number of correct digits doubles."
+            },
+            {
+              "question": "Which situation is a hypothesis of the mean value theorem (f on the interval [a, b])?",
+              "choices": [
+                "f is continuous on [a, b] and differentiable on (a, b)",
+                "f is increasing on [a, b]",
+                "f′ is continuous on [a, b]"
+              ],
+              "correctIndex": 0,
+              "explanation": "Differentiability inside makes f′(c) meaningful, and continuity on the closed interval links the end values to what happens in between. One bad point (like a corner) can ruin the proof."
+            }
+          ],
+          "exercise": {
+            "prompt": "(a) Use the mean value theorem to show that if f′(x) ≥ 0 for all x then f(b) ≥ f(a) whenever b > a. (b) Prove that eˣ > 1 + x for x > 0 by considering f(x) = eˣ − (1 + x), as in the lecture. (c) Starting from x₀ = −2 for f(x) = x² − 5, which root does Newton's method head for, and why?",
+            "hint": "(a) MVT gives f(b) − f(a) = f′(c)(b − a) for some c in (a, b). Both factors are ≥ 0, so f(b) ≥ f(a). (b) f(0) = 0 and f′(x) = eˣ − 1 > 0 for x > 0, so f is increasing and f(x) > f(0) = 0, which is eˣ > 1 + x. (c) The tangent line at −2 has slope −4 and crosses the axis at x₁ = x₀/2 + 5/(2x₀) = −1 − 5/4 = −9/4, so the iteration heads for −√5, the root on its own side."
+          },
+          "content": "## Introduction\n\nThe lecture opens by looking more closely at how well Newton's method works, and when it does not. It then moves to something more theoretical, the **mean value theorem**, which the lecturer says is the key to everything that follows in calculus, including the second half of the course on integration.\n\n## Newton's method: a reminder\n\nYou want to know where a curve crosses the axis. Take a guess x₀, go to the point (x₀, f(x₀)) on the graph, draw the tangent line, and see where it crosses the axis. That crossing is the next guess x₁, and then you repeat (\"iterate\"):\n\n```text\nxₙ₊₁ = xₙ − f(xₙ) / f′(xₙ)\n```\n\n## Why it works so well: the error squares\n\nLet x be the true root and let the error be Eₙ = |x − xₙ|. Each step replaces the curve by its tangent line. Because a curve touching its tangent line separates from it **quadratically**, the new error is roughly proportional to the *square* of the old one:\n\n```text\nEₙ₊₁ ≈ (constant) · Eₙ²\n```\n\nFrom last time, the errors for √5 started near 10⁻¹, then about 10⁻², then 4 × 10⁻⁵, then about 10⁻¹⁰. So **the number of digits of accuracy doubles at each step**, which is why you very quickly run past the accuracy of your calculator.\n\n### When this good behaviour is guaranteed\n\nTwo conditions, stated roughly:\n\n- **f′ should not be small** (near the root), so the tangent line is not almost horizontal.\n- **f″ should not be too large**, because the second derivative measures how curved the graph is and how far it can move away from its tangent line. If f″ were 0 the graph is the tangent line and Newton's method is exact in one step.\n- And **x₀ must start near the target root.**\n\n## How Newton's method can fail\n\n1. **The wrong root.** For y = x² − 5, if you started far to the left, the iteration would go off to the other root, −√5, rather than √5. It cannot read your mind.\n2. **A large first error.** If the starting error is larger than about 1, \"squaring the error\" makes it worse, not better, so the method may not make progress. (For a parabola it happens to recover, but there is no guarantee in general.) In practice you run it and look at where it is heading: it either marches towards a specific place or it does not, and you must use your head to decide whether it is the root you wanted.\n3. **A horizontal tangent.** If f′(xₙ) = 0, the tangent line never meets the axis and the formula divides by zero. The next point x₁ is undefined.\n4. **Cycling.** For a function with a wiggle (three roots, say), you can start at x₀, jump to x₁, and have the tangent line at x₁ send you right back to x₀. It goes back and forth forever, \"the grass is always greener on the other side of the fence\".\n\n## The mean value theorem (MVT)\n\n### In words\n\nSuppose you drive from Boston to Los Angeles, about 3000 miles, in 6 hours. Your average speed is 3000/6 = 500 miles per hour. Sometimes you must have been going faster than 500 mph, sometimes slower, so **at some moment you were going exactly 500 mph.** \"Mean\" here means \"average\".\n\n### In symbols\n\n```text\n(f(b) − f(a)) / (b − a) = f′(c)       for some c with a < c < b\n```\n\nThe left side is the average rate of change (the difference quotient, distance travelled divided by time elapsed); the right side is the instantaneous rate at some intermediate time c. The hypotheses:\n\n- f is **differentiable** on the open interval a < x < b, so the speed makes sense at each intermediate point, and\n- f is **continuous** on the closed interval a ≤ x ≤ b, so the end values are linked to what happens in between. A jump would break the connection.\n\n### A geometric proof\n\nDraw the graph from (a, f(a)) to (b, f(b)) and the **secant** line joining those points. Its slope is exactly the left side of the formula. Now take a line parallel to it from far away and slide it towards the graph until it **first touches**. At that touching point the line is tangent to the curve, and its slope equals the secant slope. The point of tangency is c, and its tangent slope f′(c) equals the secant slope.\n\nThe picture is only a proof sketch, but it is the heart of the matter. It also shows why the hypotheses matter: **one bad point ruins the proof.** If the graph has a sharp corner where the sliding line first touches, there is no tangent line there and no derivative, and the construction produces no suitable c. (The line must touch from above or below, so a graph that lies entirely on one side of a certain line, or is not continuous, can break the picture.)\n\n## Three consequences\n\nThese facts are familiar, but they all depend on the MVT. The lecturer rewrites the theorem as\n\n```text\nf(b) − f(a) = f′(c) · (b − a)       with b > a\n```\n\nso that b − a > 0, and the sign of f(b) − f(a) is the sign of f′(c).\n\n1. If **f′ > 0** on an interval, then f(b) > f(a) for any a < b: **f is increasing.**\n2. If **f′ < 0**, then f(b) < f(a): **f is decreasing.**\n3. If **f′ = 0**, then f(b) = f(a) for all a and b: **f is constant.** This looks like the simplest, but even it needs proof, and \"it is the key to everything\".\n\nThe MVT is the one link between **infinitesimals** (limits, derivatives) and **actual differences**. The theorem says that c *exists*; it does not say that c is unique, and it never says where c is. (Some homework problems ask you to find c, but only to help you understand the statement. In real life you can never nail down which c it is.)\n\n### MVT versus linear approximation\n\nLinear approximation says (f(b) − f(a))/(b − a) ≈ f′(a) when b is near a: the average speed is *approximately* the initial speed. The MVT says the average speed is *exactly* f′(c) for an unknown c in between. What you can say for certain is that the average speed lies between the **minimum and the maximum** of f′ on the interval. That is intuitively obvious, but it is the form that is proved and it is the one used in arguments. Approximation is reasonable because over a short interval the max and the min of the speed are close together.\n\n## Using MVT: inequalities\n\nThe MVT's best use in this course is to prove **inequalities**. The recipe: build a function that measures the difference between the two sides, show it starts at 0 and has a positive derivative, and conclude it is positive afterwards.\n\n**Claim 1: eˣ > 1 + x for x > 0.** Let f(x) = eˣ − (1 + x). Then f(0) = 1 − 1 = 0, and f′(x) = eˣ − 1, which is positive for x > 0 because eˣ > 1 there. So f is increasing, hence f(x) > f(0) = 0 for x > 0, which says eˣ > 1 + x.\n\n**Claim 2: eˣ > 1 + x + x²/2 for x > 0.** Let g(x) = eˣ − (1 + x + x²/2). Then g(0) = 0, and g′(x) = eˣ − 1 − x, which is positive for x > 0 by Claim 1. So g is increasing and g(x) > 0.\n\nYou can go on this way forever: eˣ > 1 + x + x²/2 + x³/6 and so on. Each polynomial stays below eˣ; the lecturer compares them to a tortoise and a hare: the exponential is always ahead, but if you go infinitely far, the polynomial sums catch up. (That is the topic of power series, near the end of the course.) These inequalities also explain why the approximations eˣ ≈ 1 + x and eˣ ≈ 1 + x + x²/2 from earlier lectures always underestimate for positive x.\n\n## Key takeaways\n\n- Newton's method: error roughly squares each step (digits of accuracy double), if f′ is not small, f″ is not too large and x₀ is close.\n- Failure modes: wrong root, f′(xₙ) = 0, cycling.\n- MVT: (f(b) − f(a))/(b − a) = f′(c) for some c in (a, b), when f is continuous on [a, b] and differentiable on (a, b).\n- Consequences: f′ > 0 means increasing, f′ < 0 means decreasing, f′ = 0 means constant.\n- Prove inequalities by comparing a function with its starting value and using the sign of its derivative.\n",
+          "contentStatus": "full",
+          "videoId": "4Q37iOyBq44",
+          "sourceUrl": "https://ocw.mit.edu/courses/18-01-single-variable-calculus-fall-2006/resources/lecture-14-mean-value-theorem/"
+        }
+      ]
+    },
+    {
+      "id": "part-c-antiderivatives-and-differential-equations",
+      "title": "Part C: Antiderivatives and differential equations",
+      "lessons": [
+        {
+          "id": "lecture-15-differentials-antiderivatives-and-substitution",
+          "title": "Lecture 15: Differentials, antiderivatives and substitution",
+          "startSeconds": 0,
+          "endSeconds": 2932,
+          "chapters": [
+            {
+              "title": "Differentials: dy = f′(x) dx",
+              "startSeconds": 42
+            },
+            {
+              "title": "Leibniz versus Newton notation",
+              "startSeconds": 184
+            },
+            {
+              "title": "Example: estimating the cube root of 64.1",
+              "startSeconds": 395
+            },
+            {
+              "title": "Same answer as linear approximation",
+              "startSeconds": 664
+            },
+            {
+              "title": "Antiderivatives and the indefinite integral",
+              "startSeconds": 835
+            },
+            {
+              "title": "Basic antiderivatives: sin x, xᵃ, 1/x",
+              "startSeconds": 976
+            },
+            {
+              "title": "More standard antiderivatives: sec²x, 1/(1 + x²)",
+              "startSeconds": 1439
+            },
+            {
+              "title": "Uniqueness up to a constant",
+              "startSeconds": 1604
+            },
+            {
+              "title": "Method of substitution: ∫x³(x⁴ + 2)⁵ dx",
+              "startSeconds": 1821
+            },
+            {
+              "title": "Advanced guessing",
+              "startSeconds": 2206
+            },
+            {
+              "title": "Two correct answers that differ by a constant",
+              "startSeconds": 2581
+            },
+            {
+              "title": "A substitution for ∫dx/(x ln x)",
+              "startSeconds": 2755
+            }
+          ],
+          "summary": "A differential is dy = f′(x) dx, and it gives the same estimates as linear approximation, such as ∛64.1 ≈ 4.002. An antiderivative (indefinite integral) of g reverses differentiation. It is unique only up to an added constant, a fact that follows from the mean value theorem. The one technique for now is substitution, with 'advanced guessing' as a shortcut, shown on ∫x³(x⁴ + 2)⁵ dx, ∫x/√(1 + x²) dx, ∫e^(6x) dx and ∫dx/(x ln x).",
+          "quiz": [
+            {
+              "question": "Why can an antiderivative of g(x) = sin x be written as −cos x + c for any constant c?",
+              "choices": [
+                "Because the derivative of a constant is 0, so adding any constant to an antiderivative gives another antiderivative",
+                "Because cos x and sin x are the same function",
+                "Because c is the derivative of −cos x"
+              ],
+              "correctIndex": 0,
+              "explanation": "d/dx(−cos x + c) = sin x for every constant c. Moreover, if two functions have the same derivative they differ by a constant, so this is the only ambiguity."
+            },
+            {
+              "question": "Using the substitution u = x⁴ + 2, what is ∫x³(x⁴ + 2)⁵ dx?",
+              "choices": [
+                "(1/20)(x⁴ + 2)⁶ + c",
+                "(1/24)(x⁴ + 2)⁶ + c",
+                "(1/6)(x⁴ + 2)⁶ + c"
+              ],
+              "correctIndex": 1,
+              "explanation": "du = 4x³ dx, so x³ dx = du/4. The integral becomes ∫u⁵ du/4 = u⁶/24 + c, and putting back u = x⁴ + 2 gives (x⁴ + 2)⁶/24 + c."
+            }
+          ],
+          "exercise": {
+            "prompt": "(a) Use differentials (dy = f′(x) dx) with x = 100 and dx = 1 to estimate √101. (b) Find ∫x² (x³ + 1)⁴ dx by substitution. (c) Guess and check an antiderivative of x e^(−x²), correcting the constant factor by differentiating.",
+            "hint": "(a) y = √x, dy = (1/(2√x)) dx = (1/20)(1) = 0.05, so √101 ≈ 10 + 0.05 = 10.05 (the true value is about 10.0499). (b) Let u = x³ + 1, du = 3x² dx, so the integral is ∫u⁴ du/3 = u⁵/15 + c = (x³ + 1)⁵/15 + c. (c) Guess e^(−x²): its derivative is −2x·e^(−x²), which is −2 times what we want, so the answer is −½e^(−x²) + c."
+          },
+          "content": "## Introduction\n\nToday's lecture introduces a new notation, **differentials**, and uses it to start the subject of **antiderivatives** (integrals as the reverse of differentiation). It then teaches the one integration technique needed for this unit, the **method of substitution**.\n\n## Differentials\n\nIf y = f(x), the **differential** of y is defined to be\n\n```text\ndy = f′(x) dx\n```\n\n(it is also called the differential of f, written df). This is what you get formally by treating dx as a number and multiplying through in dy/dx = f′(x). This is the Leibniz point of view: the derivative is a *ratio of infinitesimals*, infinitely small quantities. The notion is vague, but Leibniz perfected the idea of working with them intuitively, and mathematicians have used them ever since, because the notation is so effective. The lecturer points out a historical lesson: Leibniz's notation was adopted on the continent, while Newton's dominated in Britain, and as a result the British fell behind by one or two hundred years in the development of calculus. Notation matters.\n\nThe picture: from a point on the graph, move forward by a small increment dx; the function rises by a small amount along the **tangent line**, and that rise is dy. This is the same thing as linear approximation written in new letters (Δx and Δy before, dx and dy now).\n\n### Example: the cube root of 64.1\n\nLet y = x^(1/3) and take x = 64, where the cube root is easy: y = 4. Then\n\n```text\ndy = (1/3)·64^(−2/3) dx = (1/3)(1/16) dx = (1/48) dx\n```\n\nNow 64.1 = 64 + dx with dx = 1/10, so\n\n```text\n64.1^(1/3) ≈ y + dy = 4 + (1/48)(1/10) = 4 + 1/480 ≈ 4.002\n```\n\nA caution on notation: dy is really the rise *along the tangent line*, which is only approximately the true change in y. That is a small ambiguity in the notation; \"dy\" is exactly the linear-approximation change.\n\n### It is the same as linear approximation\n\nThe linear approximation formula is f(x) ≈ f(a) + f′(a)(x − a). With a = 64 and f(x) = x^(1/3): f(a) = 4, f′(a) = (1/3)a^(−2/3) = 1/48, so x^(1/3) ≈ 4 + (1/48)(x − 64), and at x = 64.1 this gives the same 4 + (1/48)(1/10). Every number in the differential method has a counterpart in the approximation method: it is **the same method with new notation**.\n\n## Antiderivatives\n\nDifferentials make a new idea convenient. Start with a function g(x) and look for a function G(x) with G′ = g. Then G is called an **antiderivative** of g, and we write\n\n```text\nG(x) = ∫ g(x) dx\n```\n\nThis is also called the **indefinite integral** of g. It is \"indefinite\" because the answer is not a single function: differentiation kills constants, so any constant can be added. The lecturer's plan is to read all the differentiation formulas from the start of the course backwards. \"Thinking backwards is a very important thing to do in math at all stages.\" The more you practise antiderivatives, the more solidly you remember the derivative formulas.\n\n### Basic antiderivatives\n\n| Integral | Result | Why |\n|---|---|---|\n| ∫ sin x dx | −cos x + c | d/dx(−cos x) = sin x |\n| ∫ xᵃ dx | xᵃ⁺¹/(a + 1) + c, for a ≠ −1 | differentiate xᵃ⁺¹ to get (a + 1)xᵃ |\n| ∫ dx/x | ln x + c for x > 0, and ln(−x) + c for x < 0, or together ln\\|x\\| + c | the case a = −1 is the exception, since dividing by a + 1 = 0 is impossible |\n| ∫ sec²x dx | tan x + c | read backwards from (tan x)′ |\n| ∫ dx/(1 + x²) | tan⁻¹ x + c | the derivative of the inverse tangent |\n| ∫ dx/√(1 − x²) | sin⁻¹ x + c | the derivative of the inverse sine |\n\nThe case x < 0 for 1/x: if x is negative, d/dx ln(−x) = (1/(−x))·(−1) = 1/x, so ln(−x) is also an antiderivative. Its graph for x < 0 always has negative slope, steeper and steeper as x approaches 0, which matches 1/x < 0. Often the absolute value signs are dropped and only x > 0 is considered. The lecturer also warns that for a while you will antidifferentiate when you meant to differentiate (and vice versa) on exams; it settles down with practice.\n\n### Uniqueness up to a constant\n\nThe ambiguity \"+ c\" is obvious, since a constant has derivative 0. The important fact is that **it is the only ambiguity**.\n\n> **Theorem.** If F′ = G′, then F(x) = G(x) + c for some constant c.\n\nThe proof is short: the function F − G has derivative F′ − G′ = 0, hence F − G is a constant. That last step is the consequence of the mean value theorem from the previous lecture, \"f′ = 0 implies f is constant\". The lecturer stresses that it is \"the reason why calculus makes sense\" and the basis of the whole subject. It means that the family \"G + c\" gives *all* the antiderivatives.\n\n## The method of substitution\n\nFor the purposes of this unit there is exactly one integration device. Whenever you see an integral, you will either divine the answer immediately or use this method.\n\n**Example:** ∫ x³ (x⁴ + 2)⁵ dx. You could expand the fifth power, but that is a mess. Instead:\n\n1. Choose u to be the messiest piece: u = x⁴ + 2.\n2. Take its differential: du = 4x³ dx, so x³ dx = (1/4) du.\n3. Rewrite the integral in terms of u: ∫ u⁵ · (1/4) du = (1/4)·u⁶/6 + c = u⁶/24 + c.\n4. **Change back to the original variable** (the answer must be in terms of x): (x⁴ + 2)⁶/24 + c.\n\nYou could check by differentiating: the chain rule gives (6/24)(x⁴ + 2)⁵·4x³ = x³(x⁴ + 2)⁵.\n\n### Advanced guessing\n\nWith practice you can see \"two steps ahead\". For ∫ x dx/√(1 + x²), substitution u = 1 + x², du = 2x dx works, and leads to ∫ u^(−1/2) du/2. But the recommended method is **advanced guessing**: you see a power −1/2 and the differential of the inside is present, so guess √(1 + x²). Differentiate to check: (1/2)(1 + x²)^(−1/2)·2x = x/√(1 + x²). It works, so\n\n```text\n∫ x dx / √(1 + x²) = √(1 + x²) + c\n```\n\nSimilarly, ∫ e^(6x) dx: guess e^(6x), differentiate to get 6e^(6x), so fix the factor: **(1/6) e^(6x) + c**. A substitution u = 6x would also work, but is a waste of time.\n\nFor ∫ x e^(−x²) dx, guess e^(−x²); its derivative is −2x e^(−x²), so the answer needs the factor −1/2: **−(1/2) e^(−x²) + c**. The lecturer warns that people who don't write the check make arithmetic mistakes: \"there is a limit to how much people can think ahead\". Another safe approach is to write down the guess with an unknown coefficient and fix the coefficient by differentiating.\n\n### Two different answers that are both right\n\nFor ∫ sin x cos x dx, a student suggests the guess sin²x. Differentiating gives 2 sin x cos x, so the answer is **(1/2) sin²x + c₁**. Another guess is cos²x, whose derivative is −2 sin x cos x, giving **−(1/2) cos²x + c₂**. Both are correct. How can they differ? Subtract them: (1/2)sin²x − (−(1/2)cos²x) = (1/2)(sin²x + cos²x) = 1/2, a **constant**, exactly as the uniqueness theorem says it must be. So the two families of functions are identical, with c₁ − c₂ = 1/2. Moral: with families of functions, formulas that look different can be the same, and trig identities may be needed to see it.\n\n### A substitution that really is needed\n\nFor ∫ dx/(x ln x), it is not obvious, so use substitution: pick the trickiest part, u = ln x. Its differential, du = dx/x, is simpler than u itself (the same device as in logarithmic differentiation). Then dx/(x ln x) = (1/ln x)(dx/x) = du/u, so the integral is ln u + c, which gives\n\n```text\n∫ dx / (x ln x) = ln(ln x) + c\n```\n\n(technically with absolute values). This is the kind of example where you should use the substitution, at least for now. The next lecture covers differential equations and exam review.\n\n## Key takeaways\n\n- Differential: dy = f′(x) dx. It is the same thing as linear approximation.\n- An antiderivative G of g satisfies G′ = g, and the family G + c is *all* of them (consequence of the MVT).\n- ∫xᵃ dx = xᵃ⁺¹/(a + 1) + c for a ≠ −1, and ∫dx/x = ln|x| + c.\n- Substitution: let u be the messiest part, find du, rewrite, integrate, then change back. Check your answer by differentiating.\n",
+          "contentStatus": "full",
+          "videoId": "-MI0b4h3rS0",
+          "sourceUrl": "https://ocw.mit.edu/courses/18-01-single-variable-calculus-fall-2006/resources/lecture-15-antiderivatives/"
+        },
+        {
+          "id": "lecture-16-differential-equations-and-separation-of-variables",
+          "title": "Lecture 16: Differential equations and separation of variables",
+          "startSeconds": 0,
+          "endSeconds": 2723,
+          "chapters": [
+            {
+              "title": "Recap: the two antiderivatives of sin x cos x",
+              "startSeconds": 40
+            },
+            {
+              "title": "What a differential equation is; the simplest kind",
+              "startSeconds": 82
+            },
+            {
+              "title": "Example 2: dy/dx = −xy (the annihilation equation)",
+              "startSeconds": 212
+            },
+            {
+              "title": "Separating variables and integrating",
+              "startSeconds": 377
+            },
+            {
+              "title": "The general method of separation of variables",
+              "startSeconds": 630
+            },
+            {
+              "title": "Remarks: absolute values, y = 0 and combining constants",
+              "startSeconds": 849
+            },
+            {
+              "title": "General solution versus a particular solution",
+              "startSeconds": 1313
+            },
+            {
+              "title": "Example 3: tangent twice as steep as the ray from the origin",
+              "startSeconds": 1562
+            },
+            {
+              "title": "A warning about x = 0",
+              "startSeconds": 1980
+            },
+            {
+              "title": "Example 4: perpendicular curves and ellipses",
+              "startSeconds": 2155
+            },
+            {
+              "title": "Implicit versus explicit solutions",
+              "startSeconds": 2440
+            },
+            {
+              "title": "Exam review pointers",
+              "startSeconds": 2619
+            }
+          ],
+          "summary": "A differential equation relates a function to its derivatives. The simplest, dy/dx = f(x), is solved by an antiderivative. When the rate depends on both variables, separation of variables works for dy/dx = f(x)·g(y): write dy/g(y) = f(x) dx and integrate both sides. dy/dx = −xy gives y = a·e^(−x²/2), dy/dx = 2y/x gives y = ax², and the perpendicular curves satisfy x²/2 + y² = c. Dividing by y or x can lose solutions or hide trouble at x = 0.",
+          "quiz": [
+            {
+              "question": "Solve dy/dx = −xy by separation of variables (for y > 0). What is the general solution?",
+              "choices": [
+                "y = a − x²/2",
+                "y = a·e^(−x²/2)",
+                "y = a·e^(x²/2)"
+              ],
+              "correctIndex": 1,
+              "explanation": "Separate: dy/y = −x dx. Integrate: ln y = −x²/2 + c, so y = e^c·e^(−x²/2) = A·e^(−x²/2). Allowing negative values and y = 0 makes the constant a any real number. Check: y′ = a·e^(−x²/2)·(−x) = −xy."
+            },
+            {
+              "question": "A curve has tangent slope twice the slope of the ray from the origin to the point (x, y) on it. What equation does that give and what are its solutions?",
+              "choices": [
+                "dy/dx = y/(2x), solutions y = a√x",
+                "dy/dx = 2xy, solutions y = ae^(x²)",
+                "dy/dx = 2y/x, solutions y = ax²"
+              ],
+              "correctIndex": 2,
+              "explanation": "The ray's slope is y/x, so the tangent slope is 2y/x. Separating gives dy/y = 2dx/x, so ln y = 2 ln x + c and y = Ax². The family is the parabolas y = ax²."
+            }
+          ],
+          "exercise": {
+            "prompt": "(a) Solve dy/dx = 3y by separating variables, and find the particular solution with y(0) = 5. (b) Solve dy/dx = x/y and describe the family of curves. (c) In (a), which solution does dividing by y fail to find directly, and how do you recover it?",
+            "hint": "(a) dy/y = 3dx, so ln|y| = 3x + c and y = a·e^(3x). With y(0) = 5, a = 5, so y = 5e^(3x). (b) y dy = x dx, so y²/2 = x²/2 + c, i.e. y² − x² = k: hyperbolas (and the lines y = ±x when k = 0). (c) Dividing by y loses the constant solution y = 0, which satisfies dy/dx = 3y trivially. It is recovered by allowing a = 0 in y = a·e^(3x)."
+          },
+          "content": "## Introduction\n\nDifferential equations are, according to the lecturer, one of the most fun topics in the course. There is an entire course on them (18.03), so this is only a small taste, with a single technique that fits in precisely with what we know about antiderivatives. The lecture starts by tying up the two answers ∫sin x cos x dx = (1/2)sin²x + c₁ = −(1/2)cos²x + c₂ from last time: the two constants must differ by c₁ − c₂ = 1/2. (The second half of the lecture time is exam review, which this lesson does not cover.)\n\n## What a differential equation is\n\nA **differential equation** is an equation that involves a function and its derivative(s). Solving it means finding the function. As with algebraic equations, the point is to solve them: usually a differential equation tells you something about the balance between a quantity and its rate of change, and only the solution lets you check it against data.\n\nThe first and simplest kind is\n\n```text\ndy/dx = f(x)\n```\n\nThe rate of change depends only on x, so the solution y is just an antiderivative of f. The only integration techniques we have are substitution and its variant \"advanced guessing\", and that is basically all that you will need.\n\n## The new type: the rate depends on y too\n\n**Example 2:** dy/dx = −xy. (In quantum mechanics this operator, with a plus sign, is called the annihilation operator; the equation governs the ground state of the harmonic oscillator.) Here the right-hand side depends on both x and y, so it is not at all clear that you can solve it. The trick, in Leibniz notation, is to **separate the variables**: put everything involving y with dy on one side and everything involving x with dx on the other.\n\n```text\ndy/y = −x dx\n```\n\nNow the left side involves only y and the right side only x. Take the antiderivative of each, in its own variable:\n\n```text\nln y = −x²/2 + c           (taking the case y > 0 for now)\n```\n\nExponentiate: y = e^c · e^(−x²/2) = **A·e^(−x²/2)**, where A = e^c > 0. The exponential and the constant behave differently here from the additive constant of the earlier lectures: the additive constant in the logarithm becomes a **multiplicative constant** after exponentiating. This is typical, and you should expect something slightly more interesting than just \"+ c\".\n\n**Check:** with y = a·e^(−x²/2), the chain rule gives y′ = a·e^(−x²/2)·(−x) = −xy. It works for a positive, negative or zero. The function e^(−x²/2) is the famous bell curve, the normal distribution, which connects to probability and to the probabilistic interpretation of quantum mechanics.\n\n## The general method: separation of variables\n\nIt applies when the equation has the form\n\n```text\ndy/dx = f(x) · g(y)\n```\n\n(In the example f(x) = −x and g(y) = y.)\n\n1. **Separate:** dy/g(y) = f(x) dx. This is the one conceptually remarkable step, and it works because of Leibniz's notation: it feels like ordinary arithmetic, even though these are differentials.\n2. **Antidifferentiate both sides:** let H(y) = ∫dy/g(y) and F(x) = ∫f(x)dx. Because H(y) and F(x) are antiderivatives of the same thing along the solution, they differ by a constant: **H(y) = F(x) + c**.\n3. This is an **implicit** equation: it defines y but is not a formula for y. To get an **explicit** solution, take the inverse function: y = H⁻¹(F(x) + c), which in real life can be hard or impossible.\n\n### Remarks on the constants and technicalities\n\n- **Absolute values.** It is more careful to write ln|y| = −x²/2 + c, valid for y ≠ 0 (positive and negative). That gives |y| = A·e^(−x²/2) with A > 0, hence y = ±A·e^(−x²/2).\n- **Lost solutions.** We divided by y, so we lost y = 0. It is a boring solution, but it does satisfy the equation (both sides are 0). Whenever you divide by something, the case where it is 0 may be missed. Here y = 0 is recovered by allowing the constant a to be 0, so the full family is y = a·e^(−x²/2) for every real number a.\n- **Two constants are redundant.** If you write ln y + c₁ = −x²/2 + c₂, you can subtract and combine them into a single constant c. You only ever need one arbitrary constant.\n- **General versus particular.** The family with parameter a is the **general solution**, \"not one function but a family\". If you also know the starting value (for example y(0) = 3) that nails down the parameter and picks out one **particular solution**.\n\n## Example 3: a geometry problem\n\nFind all curves such that, at each point, the tangent line is **twice as steep** as the ray from the origin to that point. The ray's slope is y/x and the tangent slope is dy/dx, so\n\n```text\ndy/dx = 2y/x\n```\n\nSeparate: dy/y = 2 dx/x. Integrate: ln y = 2 ln x + c. Exponentiate: y = e^c · (e^(ln x))² = **A·x²**. Allowing all signs and A = 0 gives the family of parabolas **y = a·x²**.\n\n**Check:** y′ = 2ax = 2(ax²)/x = 2y/x ✓, for every a.\n\nA warning, which you will only appreciate in a later differential-equations course: the equation is **undefined at x = 0** (we divided by x). Because of that, knowing the rate of change does not fully determine the function through x = 0: the solution on each side of 0 can use a different constant a. The solutions should be thought of as half-parabolas on each side, not necessarily complete parabolas. It is a subtle point, but it shows that something is going wrong at x = 0.\n\n## Example 4: the perpendicular curves\n\nNow find the curves that cross all those parabolas at right angles. The slope of a perpendicular curve is the negative reciprocal of the parabola's slope 2y/x, so\n\n```text\ndy/dx = −x/(2y)\n```\n\nSeparate: 2y dy = −x dx. Integrate: **y² = −x²/2 + c**, that is,\n\n```text\nx²/2 + y² = c\n```\n\nHere things work differently: **not every constant c works**. Because c must be positive (the left side is a sum of squares), there are *fewer* answers, not more: c > 0 gives ellipses with horizontal semi-axis √(2c) and vertical semi-axis √c. They look like eggs sitting across the parabolas.\n\nAnother caution about the form of the answer. The equation x²/2 + y² = c is the **implicit** solution and tells you the shape. The **explicit** solutions are y = ±√(c − x²/2), and an ellipse is not a function: only the top half (or only the bottom half) is a solution. At y = 0, where x = ±√(2c), the solution comes around and stops with a vertical tangent. That is not unreasonable: the formula has y in the denominator, so at y = 0 the slope should be infinite.\n\n## Exam review\n\nThe remainder of the lecture covers what will be on the exam: six problem types listed on the handout, which are the same types as on the previous year's test. That review is specific to the course, so this lesson stops here. The lecturer's closing theme is a nice summary of the whole unit: we use the first (and perhaps second) derivative to tell us about the function, which is what differential equations do, and what we did at the beginning with approximations.\n\n## Key takeaways\n\n- A differential equation involves a function and its derivatives; the simplest, dy/dx = f(x), is solved by an antiderivative.\n- For dy/dx = f(x)g(y), separate the variables, integrate both sides, then solve for y.\n- The additive constant becomes multiplicative after exponentiating; allow signs and zero by letting the constant be any real number.\n- Dividing by y or x can hide solutions or trouble spots (y = 0, x = 0). Always check the answer in the original equation.\n- General solution = family with a parameter; initial data picks a particular solution.\n- dy/dx = −xy gives y = a·e^(−x²/2); dy/dx = 2y/x gives y = ax²; the perpendicular family is x²/2 + y² = c.\n",
+          "contentStatus": "full",
+          "videoId": "60VGKnYBpbg",
+          "sourceUrl": "https://ocw.mit.edu/courses/18-01-single-variable-calculus-fall-2006/resources/lecture-16-differential-equations/"
+        }
+      ]
+    }
+  ],
+  "summarySource": "transcript"
+}
