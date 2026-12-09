@@ -1,0 +1,40 @@
+import { readFileSync } from "node:fs";
+import { dirname, join } from "node:path";
+import { fileURLToPath } from "node:url";
+import { describe, expect, it } from "vitest";
+import { pageHtml, shorten } from "../../scripts/course-pages.ts";
+
+const root = join(dirname(fileURLToPath(import.meta.url)), "../..");
+const indexHtml = readFileSync(join(root, "index.html"), "utf8");
+
+describe("pageHtml", () => {
+  it("sets the title and keeps the rest of the page", () => {
+    const html = pageHtml(indexHtml, "Lecture 9 · Unit 2");
+    expect(html).toContain("<title>Lecture 9 · Unit 2</title>");
+    expect(html).toContain('id="root"');
+  });
+
+  it("replaces the multi-line meta description when one is given", () => {
+    const html = pageHtml(indexHtml, "T", 'Near x₀, f(x) ≈ f(x₀) & more "quotes"');
+    expect(html).toMatch(
+      /name="description"\s+content="Near x₀, f\(x\) ≈ f\(x₀\) &amp; more &quot;quotes&quot;"/,
+    );
+    expect(html).not.toContain("Structured courses from freeCodeCamp and MIT");
+  });
+
+  it("leaves the default description when none is given", () => {
+    expect(pageHtml(indexHtml, "Course")).toContain(
+      "Structured courses from freeCodeCamp and MIT",
+    );
+  });
+});
+
+describe("shorten", () => {
+  it("keeps short text and cuts long text at a word boundary", () => {
+    expect(shorten("Short summary.")).toBe("Short summary.");
+    const long = "word ".repeat(60);
+    const out = shorten(long);
+    expect(out.length).toBeLessThanOrEqual(160);
+    expect(out.endsWith("word…")).toBe(true);
+  });
+});
