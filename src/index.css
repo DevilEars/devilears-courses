@@ -1362,6 +1362,12 @@ html[data-theme="dark"] .feedback.is-wrong {
   margin-top: var(--space-4);
 }
 
+/* Keep the licence box clear of the button or card directly above it. */
+.actions + .credit,
+.exercise-card + .credit {
+  margin-top: var(--space-5);
+}
+
 @media (max-width: 420px) {
   .lesson-link {
     grid-template-columns: auto minmax(0, 1fr);
