@@ -1,18 +1,18 @@
 {
   "id": "mit-18-06-unit-3-positive-definite-matrices-and-applications",
   "title": "Linear Algebra, Unit 3: Positive Definite Matrices and Applications (MIT 18.06)",
-  "description": "Unit 3 of MIT’s linear algebra: symmetric matrices and positive definiteness, complex matrices and the fast Fourier transform, the tests for positive definite matrices and minima of functions, similar matrices and the Jordan form, the singular value decomposition (SVD), linear transformations and their matrices, change of basis with image compression, and left and right inverses with the pseudoinverse. Eight written lessons, one per lecture from MIT OpenCourseWare’s 18.06 Linear Algebra (Spring 2010) video lectures by Prof. Gilbert Strang. Each lesson has notes, a quiz and an exercise, so you can learn without watching the video.",
+  "description": "Unit 3 of MIT’s linear algebra: symmetric matrices and positive definiteness, complex matrices and the fast Fourier transform, the tests for positive definite matrices and minima of functions, similar matrices and the Jordan form, the singular value decomposition (SVD), linear transformations and their matrices, change of basis with image compression, and left and right inverses with the pseudoinverse. Ten written lessons, one per lecture from MIT OpenCourseWare’s 18.06 Linear Algebra (Spring 2010) video lectures by Prof. Gilbert Strang. Each lesson has notes, a quiz and an exercise, so you can learn without watching the video.",
   "level": "Intermediate",
   "category": "Mathematics",
   "source": {
     "name": "MIT OpenCourseWare",
     "channelUrl": "https://www.youtube.com/@mitocw",
     "creator": "Prof. Gilbert Strang",
-    "videoTitle": "MIT 18.06 Linear Algebra (Spring 2010), lectures 25–31 and 33",
+    "videoTitle": "MIT 18.06 Linear Algebra (Spring 2010), lectures 25–34",
     "videoId": "UCc9q_cAhho",
     "videoUrl": "https://www.youtube.com/watch?v=UCc9q_cAhho",
-    "duration": "6:09:06",
-    "durationSeconds": 22146,
+    "duration": "7:39:15",
+    "durationSeconds": 27555,
     "kind": "ocw",
     "courseUrl": "https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/",
     "license": {
@@ -800,6 +800,117 @@
           "sourceUrl": "https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/resources/lecture-31-change-of-basis-image-compression/"
         },
         {
+          "id": "lecture-32-quiz-3-review",
+          "title": "Lecture 32: Quiz 3 review",
+          "startSeconds": 0,
+          "endSeconds": 2817,
+          "chapters": [
+            {
+              "title": "Quiz 3 review: chapter 6",
+              "startSeconds": 0
+            },
+            {
+              "title": "Symmetric matrices: real eigenvalues, orthogonal eigenvectors",
+              "startSeconds": 60
+            },
+            {
+              "title": "Similar matrices have the same eigenvalues",
+              "startSeconds": 180
+            },
+            {
+              "title": "A differential equation with a skew-symmetric matrix",
+              "startSeconds": 240
+            },
+            {
+              "title": "Eigenvalues 0, ±i√2",
+              "startSeconds": 480
+            },
+            {
+              "title": "Solutions stay the same size; period π√2",
+              "startSeconds": 600
+            },
+            {
+              "title": "Which matrices have orthogonal eigenvectors: AAᵀ = AᵀA",
+              "startSeconds": 720
+            },
+            {
+              "title": "The matrix exponential e^(At)",
+              "startSeconds": 960
+            },
+            {
+              "title": "A matrix given by eigenvalues 0, 2, c and orthogonal eigenvectors",
+              "startSeconds": 1080
+            },
+            {
+              "title": "Diagonalizable for all c; symmetric for real c",
+              "startSeconds": 1140
+            },
+            {
+              "title": "Positive semidefinite for c ≥ 0; never Markov",
+              "startSeconds": 1260
+            },
+            {
+              "title": "A/2 a projection for c = 0 or 2",
+              "startSeconds": 1380
+            },
+            {
+              "title": "The SVD: A = UΣVᵀ",
+              "startSeconds": 1500
+            },
+            {
+              "title": "V from AᵀA, and the sign problem for U",
+              "startSeconds": 1680
+            },
+            {
+              "title": "Choose u from Av = σu",
+              "startSeconds": 1860
+            },
+            {
+              "title": "Reading a matrix from its SVD: rank and nullspace",
+              "startSeconds": 2040
+            },
+            {
+              "title": "Symmetric and orthogonal: eigenvalues ±1",
+              "startSeconds": 2340
+            },
+            {
+              "title": "½(A + I) is a projection",
+              "startSeconds": 2580
+            }
+          ],
+          "summary": "A review for quiz 3 (chapter 6, up to the SVD; linear transformations are for the final). Symmetric matrices have real eigenvalues and a full set of orthogonal eigenvectors: A = QΛQᵀ. Similar matrices have the same eigenvalues. A 3 by 3 skew-symmetric matrix (Aᵀ = −A; entries reconstructed, verify) with zeros on the diagonal has eigenvalues 0, i√2, −i√2; solutions of u′ = Au neither grow nor decay and are periodic with period π√2. A matrix has orthogonal eigenvectors exactly when AAᵀ = AᵀA (normal matrices): symmetric, skew-symmetric and orthogonal matrices qualify. e^(At) = S e^(Λt) S⁻¹ when A is diagonalizable. For a 3 by 3 matrix with eigenvalues 0, 2, c and three orthogonal eigenvectors: diagonalizable for all c; symmetric iff c is real; never positive definite (λ = 0), positive semidefinite iff c ≥ 0; never Markov (eigenvalue 2 is too big); A/2 is a projection iff c = 0 or 2. SVD: A = UΣVᵀ for every matrix; V holds eigenvectors of AᵀA and σᵢ² its eigenvalues; fix the signs of the u's by Avᵢ = σᵢuᵢ (the correction to the earlier lecture's sign slip). If Σ has diagonal entries 3 and 2, A is invertible; if it has 3 and 0, rank 1, and v₂ spans the nullspace. A matrix that is symmetric and orthogonal has eigenvalues ±1; it is not necessarily positive definite, may have repeated eigenvalues but is diagonalizable, and is nonsingular. ½(A + I) is a projection: it is symmetric and (½(A + I))² = ½(A + I) because A² = I.",
+          "quiz": [
+            {
+              "question": "Which condition exactly characterizes matrices with a full set of orthogonal eigenvectors?",
+              "choices": [
+                "A² = I",
+                "AAᵀ = AᵀA",
+                "A = Aᵀ"
+              ],
+              "correctIndex": 1,
+              "explanation": "Normal matrices: symmetric (Aᵀ = A), skew-symmetric (Aᵀ = −A) and orthogonal (AᵀA = I) matrices all satisfy AAᵀ = AᵀA."
+            },
+            {
+              "question": "A 3 by 3 matrix has eigenvalues 0, 2, c and orthogonal eigenvectors. For which c is A/2 a projection matrix?",
+              "choices": [
+                "Only c = 2",
+                "All c",
+                "c = 0 or c = 2"
+              ],
+              "correctIndex": 2,
+              "explanation": "The eigenvectors are orthogonal, so A is symmetric and so is A/2. The eigenvalues of A/2 are 0, 1, c/2, which are 0 or 1 exactly when c = 0 or 2."
+            }
+          ],
+          "exercise": {
+            "prompt": "(a) Find the eigenvalues of A = [0 −1 0; 1 0 −1; 0 1 0]. (b) Show that a skew-symmetric matrix satisfies AAᵀ = AᵀA. (c) Suppose A is symmetric and orthogonal, 2 by 2. Show ½(A + I) is a projection. (d) If the SVD of a 2 by 2 matrix has Σ = diag(3, 0), what are its rank and the dimension of its nullspace?",
+            "hint": "(a) det(A − λI) = −λ³ − 2λ = −λ(λ² + 2): 0, ±i√2. (b) Aᵀ = −A, so AAᵀ = −A² = AᵀA. (c) Symmetric: (½(A + I))ᵀ = ½(A + I). Square: ¼(A² + 2A + I) = ¼(I + 2A + I) = ½(A + I). (d) Rank 1, nullspace dimension 1."
+          },
+          "content": "## Topics for quiz 3\n\nChapter 6: differential equations, symmetric and positive definite matrices, similar matrices, and the SVD. Chapter 7 (linear transformations) is for the final.\n\n- **Symmetric matrices:** real eigenvalues, enough eigenvectors even with repeats, and they can be chosen orthogonal: **A = QΛQᵀ**. Positive definite: eigenvalues positive.\n- **Similar matrices** B = M⁻¹AM: **same eigenvalues**, and Bᵏ = M⁻¹AᵏM. (In chapter 7 language, the same transformation in different bases.)\n\n## Problem 1: a differential equation, u′ = Au\n\nA is 3 by 3 with zeros on the diagonal, −1s above and +1s below (*verify*: the transcript reads the entries aloud; this is the skew-symmetric matrix that fits):\n\n```text\nA = [ 0 −1  0 ]\n    [ 1  0 −1 ]\n    [ 0  1  0 ]\n```\n\n**General solution** u(t) = c₁e^(λ₁t)x₁ + c₂e^(λ₂t)x₂ + c₃e^(λ₃t)x₃.\n\n- **Singular:** row 1 = −row 3, so **λ₁ = 0**.\n- **Skew-symmetric:** Aᵀ = −A, and skew-symmetric matrices have **pure imaginary** eigenvalues.\n- det(A − λI): −λ³ − 2λ = −λ(λ² + 2) = 0 gives **λ = 0, i√2, −i√2**.\n\n**Stability.** e^(i√2 t) has magnitude 1 and goes around the unit circle, so solutions neither blow up nor decay. **Period:** e^(i√2 T) = 1 when √2 T = 2π, so **T = π√2**.\n\n**Orthogonal eigenvectors.** A matrix has orthogonal eigenvectors exactly when **AAᵀ = AᵀA** (normal). Symmetric, skew-symmetric and orthogonal matrices all pass: Aᵀ = A gives A² = A²; Aᵀ = −A gives −A² = −A²; QᵀQ = QQᵀ = I.\n\n**The matrix exponential.** u(t) = e^(At)u(0). If A is diagonalizable, **e^(At) = S e^(Λt) S⁻¹**, with e^(λᵢt) on the diagonal.\n\n## Problem 2: a matrix given by eigenvalues and eigenvectors\n\nA 3 by 3 matrix has eigenvalues 0, 2 and c (unknown), and three eigenvectors that are **orthogonal**.\n\n| Question | Answer |\n|---|---|\n| Diagonalizable? | **Yes, for all c**: three independent eigenvectors (orthogonal). |\n| Symmetric? | **All real c** (orthogonal eigenvectors of a real matrix; if c = i it wouldn't be symmetric). |\n| Positive definite? | **No**: eigenvalue 0. Positive **semi**definite if c ≥ 0. |\n| Markov? | **No**: a Markov matrix has eigenvalue 1 and the others ≤ 1 in size; 2 is too big. |\n| A/2 a projection? | **c = 0 or c = 2**: eigenvalues of A/2 are 0, 1, c/2, which must be 0 or 1 (P² = P ⇒ λ² = λ). |\n\nThe orthogonal eigenvectors carried us a long way: without them symmetry, positive definiteness and the projection property would fail.\n\n## Problem 3: the SVD\n\nA = UΣVᵀ for **every** matrix. AᵀA = VΣᵀΣVᵀ: V is the eigenvector matrix of AᵀA, and σᵢ² are its eigenvalues (take positive square roots).\n\n**The sign problem** (from lecture 29): from AᵀA and AAᵀ you find the v's and u's only up to sign. **Fix the signs with Avᵢ = σᵢuᵢ**: choose the v's, then compute uᵢ = Avᵢ/σᵢ.\n\n**Reading the SVD.** If Σ = diag(3, 2), both singular values are nonzero, so A is invertible. Σ = diag(3, −5) is **not** an SVD (singular values aren't negative). If Σ = diag(3, 0), A is singular of **rank 1**, nullspace dimension 1, and **v₂** (the second column of V) is in the nullspace. Everything about the four subspaces sits in the SVD.\n\n## True or false: A symmetric and orthogonal\n\n- **Eigenvalues?** Symmetric ⇒ real; orthogonal ⇒ magnitude 1 (‖Qx‖ = ‖x‖, so |λ| = 1). So **only ±1**.\n- **Sure to be positive definite?** **False** (could have −1).\n- **No repeated eigenvalues?** **False** (from 3 by 3 on, one of ±1 must repeat).\n- **Diagonalizable?** **True**: all symmetric matrices are, with orthogonal eigenvectors.\n- **Nonsingular?** **True**: no zero eigenvalues.\n- **Prove ½(A + I) is a projection.** Symmetric: yes. Square it: ¼(A² + 2A + I). Since A is symmetric and orthogonal, A⁻¹ = Aᵀ = A, so **A² = I**, and ¼(I + 2A + I) = ½(A + I) ✓. Eigenvalue view: A has ±1, A + I has 0 and 2, half of that has 0 and 1.\n\n## Key takeaways\n\n- Normal matrices (AAᵀ = AᵀA) are the ones with orthogonal eigenvectors.\n- Skew-symmetric: pure imaginary eigenvalues, periodic solutions.\n- SVD signs: use Avᵢ = σᵢuᵢ.\n- Symmetric orthogonal: eigenvalues ±1; ½(A + I) is a projection.\n",
+          "contentStatus": "full",
+          "videoId": "HgC1l_6ySkc",
+          "sourceUrl": "https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/resources/lecture-32-quiz-3-review/"
+        },
+        {
           "id": "lecture-33-left-and-right-inverses-pseudoinverse",
           "title": "Lecture 33: Left and right inverses; pseudoinverse",
           "startSeconds": 0,
@@ -909,6 +1020,139 @@
           "contentStatus": "full",
           "videoId": "Go2aLo7ZOlU",
           "sourceUrl": "https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/resources/lecture-33-left-and-right-inverses-pseudoinverse/"
+        }
+      ]
+    },
+    {
+      "id": "course-review",
+      "title": "Course review",
+      "lessons": [
+        {
+          "id": "lecture-34-final-course-review",
+          "title": "Lecture 34: Final course review",
+          "startSeconds": 0,
+          "endSeconds": 2592,
+          "chapters": [
+            {
+              "title": "Reviewing the whole course with old exams",
+              "startSeconds": 0
+            },
+            {
+              "title": "Given: Ax = (1, 0, 0) has no solution, Ax = (0, 1, 0) has exactly one",
+              "startSeconds": 60
+            },
+            {
+              "title": "m = 3, r = n < 3",
+              "startSeconds": 180
+            },
+            {
+              "title": "Examples of such a matrix",
+              "startSeconds": 300
+            },
+            {
+              "title": "True or false about AᵀA and AAᵀ",
+              "startSeconds": 420
+            },
+            {
+              "title": "AᵀA is invertible; AAᵀ is only semidefinite",
+              "startSeconds": 540
+            },
+            {
+              "title": "det AᵀA = det AAᵀ is false for rectangular A",
+              "startSeconds": 720
+            },
+            {
+              "title": "Aᵀy = c has infinitely many solutions",
+              "startSeconds": 840
+            },
+            {
+              "title": "Columns v₁, v₂, v₃: solving Ax = v₁ − v₂ + v₃",
+              "startSeconds": 1080
+            },
+            {
+              "title": "If v₁ − v₂ + v₃ = 0, solutions are not unique",
+              "startSeconds": 1140
+            },
+            {
+              "title": "Orthonormal columns: closest combination to v₃ is 0",
+              "startSeconds": 1260
+            },
+            {
+              "title": "A Markov matrix and its eigenvalues 0, 1, −0.2",
+              "startSeconds": 1380
+            },
+            {
+              "title": "Steady state: the eigenvector for λ = 1",
+              "startSeconds": 1560
+            },
+            {
+              "title": "(3, 3, 4) and u∞ = (3, 3, 4)",
+              "startSeconds": 1680
+            },
+            {
+              "title": "Give an example: projection onto a line",
+              "startSeconds": 1920
+            },
+            {
+              "title": "Give an example: a matrix from eigenvalues and eigenvectors",
+              "startSeconds": 1980
+            },
+            {
+              "title": "A matrix that is not BᵀB",
+              "startSeconds": 2100
+            },
+            {
+              "title": "Orthogonal eigenvectors but not symmetric",
+              "startSeconds": 2160
+            },
+            {
+              "title": "Least squares with a given answer (11/3, −1)",
+              "startSeconds": 2220
+            },
+            {
+              "title": "The projection of b onto the column space",
+              "startSeconds": 2340
+            },
+            {
+              "title": "The straight-line fitting picture",
+              "startSeconds": 2400
+            },
+            {
+              "title": "A b with least-squares solution zero",
+              "startSeconds": 2460
+            }
+          ],
+          "summary": "The final review of the whole course, using old exams. Given a matrix A with Ax = (1, 0, 0) having no solution and Ax = (0, 1, 0) having exactly one: m = 3, r < 3 and r = n; for example A = [0; 1; 0] (3 by 1) or [0 0; 1 0; 0 1]. True or false: AᵀA is invertible (true, r = n); AAᵀ is positive definite (false, only semidefinite); det AᵀA = det AAᵀ (false for rectangular A, although det(AB) = det(BA) for square matrices). Aᵀy = c has at least one solution for every c and infinitely many, since dim N(Aᵀ) = m − r > 0. If A has columns v₁, v₂, v₃ then Ax = v₁ − v₂ + v₃ has solution x = (1, −1, 1); if that combination is zero, (1, −1, 1) is in the nullspace and solutions are never unique; if the columns are orthonormal, the combination of v₁ and v₂ closest to v₃ is 0. A Markov matrix with eigenvalues 0, 1, −0.2 and steady state (3, 3, 4) for u₀ = (0, 10, 0) (the matrix entries are unreadable in the transcript, verify). Examples: projection onto the line through (4, −3): P = (1/25)[16 −12; −12 9]; a matrix with eigenvalues 0, 3 and eigenvectors (1, 2), (2, 1): A = SΛS⁻¹; a matrix that is not BᵀB: any non-symmetric matrix; orthogonal eigenvectors but not symmetric: skew-symmetric or orthogonal matrices. Least squares with A = [1 0; 1 1; 1 2], b = (3, 4, 1) and solution (11/3, −1): the projection of b onto the column space is (11/3)(1, 1, 1) − (1, 2) = (8/3, 2/3, −4/3); it is the best line C + Dt with C = 11/3, D = −1; a b with least-squares solution zero is one perpendicular to both columns, e.g. (1, −2, 1).",
+          "quiz": [
+            {
+              "question": "Ax = (1, 0, 0) has no solution and Ax = (0, 1, 0) has exactly one. What can you say about m, n and r?",
+              "choices": [
+                "n = 3, and r = m < n",
+                "m = 3, and r = n < 3",
+                "m = 3, and r = m = n"
+              ],
+              "correctIndex": 1,
+              "explanation": "The right-hand side has 3 entries, so m = 3. No solution means r < m. Exactly one solution means the nullspace is {0}, so r = n."
+            },
+            {
+              "question": "For the least squares problem with A = [1 0; 1 1; 1 2] and solution (ĉ, d̂) = (11/3, −1), which b gives least-squares solution (0, 0)?",
+              "choices": [
+                "b = 0 only",
+                "b = (3, 4, 1)",
+                "A b perpendicular to both columns of A, e.g. (1, −2, 1)"
+              ],
+              "correctIndex": 2,
+              "explanation": "The best combination of the columns is zero exactly when b is orthogonal to the column space. Check (1, −2, 1)·(1, 1, 1) = 0 and (1, −2, 1)·(0, 1, 2) = 0."
+            }
+          ],
+          "exercise": {
+            "prompt": "(a) Give a 3 by 2 matrix A such that Ax = (1, 0, 0) has no solution and Ax = (0, 1, 0) has exactly one solution. (b) Find the projection matrix onto the line through (4, −3). (c) Find the matrix with eigenvalues 0 and 3 and eigenvectors (1, 2) and (2, 1). (d) Check that (1, −2, 1) is orthogonal to the columns of [1 0; 1 1; 1 2].",
+            "hint": "(a) Columns (0, 1, 0) and (0, 0, 1). (b) aᵀa = 25, P = (1/25)[16 −12; −12 9]. (c) S = [1 2; 2 1], Λ = diag(0, 3), S⁻¹ = (−1/3)[1 −2; −2 1]; A = SΛS⁻¹ = [4 −2; 2 −1]. Check: A(1, 2) = 0, A(2, 1) = (6, 3) = 3(2, 1). (d) 1 − 2 + 1 = 0 and 0 − 2 + 2 = 0."
+          },
+          "content": "## About this lecture\n\nThe last class reviews the whole course by working old exams. (The transcript says \"at MIT this Fall\"; the OCW edition is Spring 2010, *verify*.)\n\n## Problem 1: what can you tell about m, n, r?\n\n*A is m by n of rank r. Ax = (1, 0, 0) has no solution, and Ax = (0, 1, 0) has exactly one solution.*\n\n- The right-hand sides have 3 entries, so **m = 3**.\n- No solution for some b ⇒ the column space isn't all of Rᵐ ⇒ **r < m = 3**.\n- Exactly one solution ⇒ nullspace = {0} ⇒ **r = n**.\n\nSo **n = r < 3 = m**.\n\n**Examples.** Put (0, 1, 0) in the column space: A = [0; 1; 0] (3 by 1, r = n = 1). Or add (0, 0, 1): A = [0 0; 1 0; 0 1] (3 by 2, r = n = 2). (1, 0, 0) is not in either column space.\n\n**True or false**, for such a matrix:\n1. **det(AᵀA) = det(AAᵀ)?** **False.** True only when A is square. (For square A, B, det(BA) = det(AB); for rectangular A the two products have different sizes, here n by n invertible and 3 by 3 singular.)\n2. **AᵀA is invertible?** **True**: r = n (independent columns). For the 3 by 2 example, AᵀA = I₂.\n3. **AAᵀ is positive definite?** **False.** AAᵀ is 3 by 3 of rank r ≤ 2, so singular: only positive **semidefinite**.\n\n**Prove Aᵀy = c has infinitely many solutions for every c.** Aᵀ is n by 3. A has independent columns, so Aᵀ has independent rows (full row rank): at least one solution. The nullspace of Aᵀ has dimension m − r = 3 − r > 0, so there are free variables: **infinitely many solutions**.\n\n## Problem 2: columns v₁, v₂, v₃\n\n**(a) Solve Ax = v₁ − v₂ + v₃.** Ax is the combination of the columns with coefficients x, so **x = (1, −1, 1)**.\n\n**(b) Suppose v₁ − v₂ + v₃ = 0.** Then A(1, −1, 1) = 0, so (1, −1, 1) is a nonzero nullspace vector: **solutions are never unique**.\n\n**(c) Suppose v₁, v₂, v₃ are orthonormal. What combination of v₁ and v₂ is closest to v₃?** The projection of v₃ on the plane of v₁, v₂ is (v₁ᵀv₃)v₁ + (v₂ᵀv₃)v₂ = **0**. Picture: the z-axis is perpendicular to the xy-plane.\n\n## Problem 3: a Markov matrix\n\nStrang writes a 3 by 3 Markov matrix reading \"point two, point four, point four, point four, point four, point two, point four, point three, point three, point four\" and notes that column 1 + column 2 = 2·column 3. The entries can't be read reliably (*verify*). What he concludes:\n\n- **Eigenvalues 0, 1, −0.2**: 0 because singular (column 1 + column 2 = 2·column 3), 1 because Markov, and −0.2 so that the trace is 0.8.\n- **Steady state** from u₀ = (0, 10, 0): uₖ = c₁·0ᵏx₁ + c₂·1ᵏx₂ + c₃(−0.2)ᵏx₃; as k → ∞ only c₂x₂ survives. The eigenvector for λ = 1 is **(3, 3, 4)**. The total population (10) is conserved, and 3 + 3 + 4 = 10, so c₂ = 1 and **u∞ = (3, 3, 4)**.\n\n## Give an example (2 by 2)\n\n1. **Projection onto the line through a = (4, −3):** P = aaᵀ/(aᵀa) = (1/25)[16 −12; −12 9].\n2. **Eigenvalues 0, 3 with eigenvectors (1, 2), (2, 1):** A = SΛS⁻¹ with S = [1 2; 2 1], Λ = diag(0, 3). S⁻¹ = (−1/3)[1 −2; −2 1], so A = [4 −2; 2 −1]. Check: A(1, 2) = (0, 0); A(2, 1) = (6, 3) = 3(2, 1) ✓.\n3. **A real matrix that can never be BᵀB:** BᵀB is always symmetric, so **any non-symmetric matrix**, e.g. [1 1; 0 1].\n4. **Orthogonal eigenvectors but not symmetric:** skew-symmetric ([0 −1; 1 0]) or orthogonal (a rotation [cos θ sin θ; −sin θ cos θ]). These have complex eigenvectors, but orthogonal ones.\n\n## Least squares, answer given\n\n```text\n[ 1 0 ]             [ 3 ]\n[ 1 1 ] (c, d)  =   [ 4 ]        least-squares solution (ĉ, d̂) = (11/3, −1)\n[ 1 2 ]             [ 1 ]\n```\n\n1. **Projection p of b onto the column space of A** = A(ĉ, d̂) = (11/3)(1, 1, 1) − 1·(0, 1, 2) = **(11/3, 8/3, 5/3)**. (Check with the error b − p = (3 − 11/3, 4 − 8/3, 1 − 5/3) = (−2/3, 4/3, −2/3): it is orthogonal to (1, 1, 1) and (0, 1, 2) ✓.)\n2. **The straight-line problem:** fit C + Dt to points (0, 3), (1, 4), (2, 1). Best line: **C = 11/3, D = −1**.\n3. **A different b, not zero, with least-squares solution zero:** b must be **perpendicular to both columns**, so the best combination is 0. Try (1, −2, 1): (1, −2, 1)·(1, 1, 1) = 0 and (1, −2, 1)·(0, 1, 2) = 0 ✓.\n\n## Key takeaways\n\n- Counting with m, n, r decides existence and uniqueness.\n- AᵀA invertible ⇔ r = n; AAᵀ invertible ⇔ r = m.\n- Markov steady state: the eigenvector for λ = 1, scaled by total population.\n- Least-squares solution zero ⇔ b ⊥ column space.\n",
+          "contentStatus": "full",
+          "videoId": "RWvi4Vx4CDc",
+          "sourceUrl": "https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/resources/lecture-34-final-course-review/"
         }
       ]
     }
