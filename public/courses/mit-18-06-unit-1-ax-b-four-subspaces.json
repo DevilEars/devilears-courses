@@ -1,0 +1,1377 @@
+{
+  "id": "mit-18-06-unit-1-ax-b-four-subspaces",
+  "title": "Linear Algebra, Unit 1: Ax = b and the Four Subspaces (MIT 18.06)",
+  "description": "Unit 1 of MIT’s linear algebra: the geometry of linear equations, elimination and elimination matrices, matrix multiplication and inverses, A = LU, transposes and permutations, vector spaces and subspaces, the column space and nullspace, solving Ax = 0 and Ax = b with the reduced row echelon form, independence, basis and dimension, the four fundamental subspaces, matrix spaces and rank one matrices, and graphs and incidence matrices. Twelve written lessons, one per lecture from MIT OpenCourseWare’s 18.06 Linear Algebra (Spring 2010) video lectures by Prof. Gilbert Strang. Each lesson has notes, a quiz and an exercise, so you can learn without watching the video.",
+  "level": "Intermediate",
+  "category": "Mathematics",
+  "source": {
+    "name": "MIT OpenCourseWare",
+    "channelUrl": "https://www.youtube.com/@mitocw",
+    "creator": "Prof. Gilbert Strang",
+    "videoTitle": "MIT 18.06 Linear Algebra (Spring 2010), lectures 1–12",
+    "videoId": "J7DzL2_Na80",
+    "videoUrl": "https://www.youtube.com/watch?v=J7DzL2_Na80",
+    "duration": "9:17:40",
+    "durationSeconds": 33460,
+    "kind": "ocw",
+    "courseUrl": "https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/",
+    "license": {
+      "name": "CC BY-NC-SA 4.0",
+      "url": "https://creativecommons.org/licenses/by-nc-sa/4.0/"
+    }
+  },
+  "thumbnailUrl": "https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/862a5bbedf159572528b0f0766d1e611_18-06s10.jpg",
+  "modules": [
+    {
+      "id": "part-a-elimination-and-matrices",
+      "title": "Part A: Linear equations, elimination, inverses and A = LU",
+      "lessons": [
+        {
+          "id": "lecture-1-geometry-of-linear-equations",
+          "title": "Lecture 1: The geometry of linear equations",
+          "startSeconds": 0,
+          "endSeconds": 2369,
+          "chapters": [
+            {
+              "title": "The fundamental problem: n equations, n unknowns",
+              "startSeconds": 0
+            },
+            {
+              "title": "Two equations: the matrix form Ax = b",
+              "startSeconds": 120
+            },
+            {
+              "title": "The row picture: two lines meet at (1, 2)",
+              "startSeconds": 240
+            },
+            {
+              "title": "The column picture: a combination of the columns",
+              "startSeconds": 540
+            },
+            {
+              "title": "Drawing 1 column 1 + 2 column 2 = b",
+              "startSeconds": 720
+            },
+            {
+              "title": "All combinations fill the plane",
+              "startSeconds": 840
+            },
+            {
+              "title": "Three equations in three unknowns",
+              "startSeconds": 960
+            },
+            {
+              "title": "Row picture: three planes",
+              "startSeconds": 1080
+            },
+            {
+              "title": "Column picture: x = (0, 0, 1)",
+              "startSeconds": 1320
+            },
+            {
+              "title": "A new right-hand side: x = (1, 1, 0)",
+              "startSeconds": 1560
+            },
+            {
+              "title": "Can we solve Ax = b for every b?",
+              "startSeconds": 1680
+            },
+            {
+              "title": "Singular case: columns in a plane",
+              "startSeconds": 1860
+            },
+            {
+              "title": "Nine dimensions",
+              "startSeconds": 1980
+            },
+            {
+              "title": "Matrix times vector: by columns and by rows",
+              "startSeconds": 2160
+            }
+          ],
+          "summary": "Linear algebra starts with n linear equations in n unknowns, Ax = b, seen three ways. In the row picture each equation is a line (in 2D) or a plane (in 3D), and the solution is where they meet: 2x − y = 0 and −x + 2y = 3 meet at (1, 2). In the column picture, Ax = b asks for the combination of the columns of A that produces b: 1 × (2, −1) + 2 × (−1, 2) = (0, 3). For three equations, 2x − y = 0, −x + 2y − z = −1, −3y + 4z = 4, the three planes are hard to draw, but the column picture shows b is column 3, so (x, y, z) = (0, 0, 1); with b = (1, 1, −3) = column 1 + column 2, the solution is (1, 1, 0). The key question: can we solve Ax = b for every b? Yes exactly when the combinations of the columns fill the whole space; it fails (a singular matrix) when the columns lie in a plane, as when one column is a combination of the others. Ax is a combination of the columns of A: [2 5; 1 3] times (1, 2) is 1(2, 1) + 2(5, 3) = (12, 7), or row by row as dot products.",
+          "quiz": [
+            {
+              "question": "In the column picture, what does Ax = b ask for?",
+              "choices": [
+                "The dot products of the rows of A with b",
+                "The point where the row planes meet",
+                "The combination of the columns of A that gives b"
+              ],
+              "correctIndex": 2,
+              "explanation": "Ax = x₁(column 1) + x₂(column 2) + …; solving Ax = b means finding the right amounts of each column to produce b."
+            },
+            {
+              "question": "When can Ax = b fail to have a solution for some b (A is 3 by 3)?",
+              "choices": [
+                "When A has a zero entry",
+                "When b is the zero vector",
+                "When all three columns lie in the same plane"
+              ],
+              "correctIndex": 2,
+              "explanation": "If the columns lie in one plane, all their combinations stay in that plane, so any b outside the plane is unreachable. The matrix is singular (not invertible)."
+            }
+          ],
+          "exercise": {
+            "prompt": "(a) Solve x + 2y = 5, 3x − y = 1 and draw both the row picture and the column picture. (b) Compute [2 5; 1 3] times (3, −1) by columns and by rows. (c) Give a 3 by 3 matrix whose columns lie in a plane, and a b that Ax = b can't reach.",
+            "hint": "(a) x = 1, y = 2: the lines cross at (1, 2), and 1(1, 3) + 2(2, −1) = (5, 1). (b) 3(2, 1) − 1(5, 3) = (1, 0); rows: 2·3 + 5·(−1) = 1, 1·3 + 3·(−1) = 0. (c) For example columns (1, 0, 0), (0, 1, 0), (1, 1, 0): every combination has third component 0, so b = (0, 0, 1) is unreachable."
+          },
+          "content": "## The fundamental problem\n\nThe fundamental problem of linear algebra is to solve a system of linear equations, starting with the normal case: n equations in n unknowns. There are three ways to look at it: the **row picture**, the **column picture**, and the **matrix form**.\n\n## Two equations, two unknowns\n\n```text\n 2x −  y = 0\n−x  + 2y = 3\n```\n\n**Matrix form:** a matrix is a rectangular array of numbers. Here\n\n```text\nA = [ 2  −1 ]    x = [ x ]    b = [ 0 ]\n    [ −1  2 ]        [ y ]        [ 3 ]\n```\n\nand the system is **Ax = b**: the coefficient matrix A, the vector of unknowns x, and the right-hand side b.\n\n### Row picture\n\nTake the equations one row at a time. 2x − y = 0 is a line through the origin (for example (1, 2) is on it). −x + 2y = 3 is another line (through (−3, 0), (−1, 1) and (1, 2)). The solution is where the lines meet: **x = 1, y = 2**. Check: −1 + 4 = 3.\n\n### Column picture\n\nWrite the system as a combination of the columns:\n\n```text\nx [ 2 ] + y [ −1 ] = [ 0 ]\n  [ −1 ]    [  2 ]   [ 3 ]\n```\n\nNow the question is: what **linear combination** of the columns produces b? We know the answer, x = 1 and y = 2: take one of column 1, (2, −1), and add two of column 2, 2(−1, 2) = (−2, 4). Head to tail, (2, −1) + (−2, 4) = (0, 3) = b. This idea of combining columns is the key one.\n\nIf we took **all** combinations of the two columns, we'd fill the whole plane.\n\n## Three equations, three unknowns\n\n```text\n 2x −  y      =  0\n−x  + 2y −  z = −1\n     −3y + 4z =  4\n```\n\nwith\n\n```text\nA = [  2  −1   0 ]       b = [  0 ]\n    [ −1   2  −1 ]           [ −1 ]\n    [  0  −3   4 ]           [  4 ]\n```\n\n**Row picture:** each equation is a **plane** in three-dimensional space. Two planes meet in a line; the third plane cuts that line at a point, the solution. But this picture is getting hard to draw.\n\n**Column picture:** find x, y, z so that\n\n```text\nx (2, −1, 0) + y (−1, 2, −3) + z (0, −1, 4) = (0, −1, 4)\n```\n\nHere b is exactly column 3 (the example was set up that way), so **x = 0, y = 0, z = 1**. That's the point where the three planes meet, which we couldn't see in the row picture. In general, the systematic method, elimination, comes next lecture; it's what all software uses.\n\n**A different right-hand side.** Keep A and take b = column 1 + column 2 = (1, 1, −3). Then the solution is **x = 1, y = 1, z = 0**. In the row picture, three new planes meet at this point; in the column picture, the same three columns, combined differently.\n\n## Can we solve Ax = b for every b?\n\nEquivalently: **do the linear combinations of the columns fill three-dimensional space?** For this matrix, yes: it is a good matrix, **non-singular**, **invertible**.\n\nWhen does it go wrong? If the three columns all lie in the **same plane**, their combinations stay in that plane. Then Ax = b has a solution when b is in the plane, but most right-hand sides are out of the plane and unreachable. That's a **singular** matrix, for example when column 3 is column 1 + column 2.\n\nThink of 9 equations in 9 unknowns: combinations of nine columns in nine-dimensional space. If the ninth column is the same as the eighth, it contributes nothing new, and the combinations fill only an eight-dimensional \"plane\" inside nine-dimensional space. Those are the cases we have to understand.\n\n## Multiplying a matrix by a vector\n\n```text\n[ 2  5 ] [ 1 ]\n[ 1  3 ] [ 2 ]\n```\n\n**By columns** (Strang's favourite): one of the first column plus two of the second:\n\n```text\n1 (2, 1) + 2 (5, 3) = (2 + 10, 1 + 6) = (12, 7)\n```\n\n**By rows:** each row dotted with x: (2, 5) · (1, 2) = 12 and (1, 3) · (1, 2) = 7. Same answer. So **Ax is a combination of the columns of A**. (If b were (12, 7), the solution would be (1, 2).)\n\n## Key takeaways\n\n- Ax = b has a row picture (lines or planes meeting) and a column picture (combining columns).\n- Ax = x₁(col 1) + x₂(col 2) + … : a linear combination of the columns.\n- Ax = b is solvable for every b exactly when the columns' combinations fill the space (A invertible).\n- Columns in a plane (one a combination of the others) make A singular.\n",
+          "contentStatus": "full",
+          "videoId": "J7DzL2_Na80",
+          "sourceUrl": "https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/resources/lecture-1-the-geometry-of-linear-equations/"
+        },
+        {
+          "id": "lecture-2-elimination-with-matrices",
+          "title": "Lecture 2: Elimination with matrices",
+          "startSeconds": 0,
+          "endSeconds": 2843,
+          "chapters": [
+            {
+              "title": "Elimination: the method software uses",
+              "startSeconds": 0
+            },
+            {
+              "title": "The example system",
+              "startSeconds": 180
+            },
+            {
+              "title": "First step: subtract 3 × row 1 from row 2",
+              "startSeconds": 240
+            },
+            {
+              "title": "The second pivot and the 3, 2 step",
+              "startSeconds": 420
+            },
+            {
+              "title": "U, upper triangular; pivots 1, 2, 5",
+              "startSeconds": 540
+            },
+            {
+              "title": "When elimination fails: zero pivots",
+              "startSeconds": 660
+            },
+            {
+              "title": "Rescued by a row exchange",
+              "startSeconds": 720
+            },
+            {
+              "title": "Complete failure: no third pivot",
+              "startSeconds": 780
+            },
+            {
+              "title": "The augmented matrix",
+              "startSeconds": 900
+            },
+            {
+              "title": "Back substitution: z = −2, y = 1, x = 2",
+              "startSeconds": 1020
+            },
+            {
+              "title": "Matrices enter: rows times matrices",
+              "startSeconds": 1140
+            },
+            {
+              "title": "Row operations as matrix multiplication",
+              "startSeconds": 1320
+            },
+            {
+              "title": "The elimination matrix E₂₁",
+              "startSeconds": 1680
+            },
+            {
+              "title": "E₃₂ and the whole job: E₃₂(E₂₁A) = U",
+              "startSeconds": 1800
+            },
+            {
+              "title": "Associativity: moving the parentheses",
+              "startSeconds": 2100
+            },
+            {
+              "title": "Permutation matrices exchange rows",
+              "startSeconds": 2220
+            },
+            {
+              "title": "Exchanging columns: multiply on the right",
+              "startSeconds": 2340
+            },
+            {
+              "title": "Inverses: undoing E₂₁",
+              "startSeconds": 2580
+            }
+          ],
+          "summary": "Elimination solves Ax = b for A = [1 2 1; 3 8 1; 0 4 1], b = (2, 12, 2). Subtract 3 × row 1 from row 2 (the multiplier is 3), giving row 2 = (0, 2, −2); then subtract 2 × row 2 from row 3, giving (0, 0, 5). The result U = [1 2 1; 0 2 −2; 0 0 5] is upper triangular with pivots 1, 2, 5 (pivots can't be 0). If the 8 had been 6, the second pivot position would hold 0, but a row exchange with row 3 rescues it; if the last entry had been −4, the third pivot would vanish and A would not be invertible. Doing the same operations on the augmented matrix [A b] gives c = (2, 6, −10), and back substitution on Ux = c gives z = −2, y = 1, x = 2. In matrix language, a matrix times a column combines columns, and a row times a matrix combines rows. The step subtracting 3 × row 1 from row 2 is multiplication on the left by the elementary matrix E₂₁ = [1 0 0; −3 1 0; 0 0 1]; then E₃₂ = [1 0 0; 0 1 0; 0 −2 1], and E₃₂(E₂₁A) = U. By associativity, (E₃₂E₂₁)A = U: one matrix does the whole job. A permutation matrix such as [0 1; 1 0] exchanges rows when it multiplies on the left, and columns when it multiplies on the right. The inverse of E₂₁ adds 3 × row 1 back to row 2.",
+          "quiz": [
+            {
+              "question": "What are the pivots when elimination is applied to A = [1 2 1; 3 8 1; 0 4 1]?",
+              "choices": [
+                "1, 8, 1",
+                "1, 3, 4",
+                "1, 2, 5"
+              ],
+              "correctIndex": 2,
+              "explanation": "Row 2 − 3 row 1 = (0, 2, −2), so the second pivot is 2. Row 3 − 2 row 2 = (0, 0, 1 + 4) = (0, 0, 5). Pivots 1, 2, 5."
+            },
+            {
+              "question": "Which matrix subtracts 3 times row 1 from row 2 when it multiplies A on the left?",
+              "choices": [
+                "[1 0 0; 3 1 0; 0 0 1]",
+                "[1 0 0; −3 1 0; 0 0 1]",
+                "[1 −3 0; 0 1 0; 0 0 1]"
+              ],
+              "correctIndex": 1,
+              "explanation": "Row 2 of E₂₁ A is (−3)(row 1) + 1(row 2) of A, so row 2 of E₂₁ is (−3, 1, 0); the other rows are those of the identity."
+            }
+          ],
+          "exercise": {
+            "prompt": "(a) Repeat the elimination of the lecture on [A b] with A = [1 2 1; 3 8 1; 0 4 1], b = (2, 12, 2), and solve by back substitution. (b) Multiply E₃₂E₂₁ to get the single matrix E with EA = U. (c) What is E₂₁⁻¹? Check E₂₁⁻¹E₂₁ = I.",
+            "hint": "(a) [1 2 1 | 2], [0 2 −2 | 6], [0 0 5 | −10]: z = −2, y = 1, x = 2. (b) E = [1 0 0; −3 1 0; 6 −2 1]. (c) E₂₁⁻¹ = [1 0 0; 3 1 0; 0 0 1] (add back 3 × row 1)."
+          },
+          "content": "## Elimination\n\nElimination is the method every piece of software uses to solve Ax = b. If the matrix is a good one, it succeeds. Today: how it works, when it fails, and how to express it in matrix language.\n\n```text\n x + 2y +  z =  2\n3x + 8y +  z = 12\n     4y +  z =  2\n```\n\n```text\nA = [ 1  2  1 ]       b = [  2 ]\n    [ 3  8  1 ]           [ 12 ]\n    [ 0  4  1 ]           [  2 ]\n```\n\nIt's the matrix that matters; writing the x's, pluses and equal signs gets to be a pain.\n\n### Step 1: the (2, 1) position\n\nThe first **pivot** is the 1 in the top-left corner. To knock out the 3 below it, multiply row 1 by the **multiplier 3** and **subtract** from row 2:\n\n```text\n(3, 8, 1) − 3(1, 2, 1) = (0, 2, −2)\n```\n\nRow 3 already has 0 in the (3, 1) position, so the multiplier there is 0.\n\n### Step 2: the (3, 2) position\n\nNow x is gone from the last two equations. The **second pivot** is 2. Subtract **2** × row 2 from row 3:\n\n```text\n(0, 4, 1) − 2(0, 2, −2) = (0, 0, 5)\n```\n\n```text\nU = [ 1  2   1 ]\n    [ 0  2  −2 ]\n    [ 0  0   5 ]\n```\n\n**U** is **upper triangular**, and the **pivots are 1, 2, 5**. Getting from A to U is the most common calculation in scientific computing. **Pivots can't be 0.**\n\n## When elimination fails\n\n- If the first entry were 0, we'd exchange rows (if a non-zero is below).\n- If the 8 were a **6**, the second pivot position would have 0. But a non-zero (the 4) sits below it, so a **row exchange** rescues us.\n- If the last entry, the 1 in row 3, were **−4**: the same steps give −4 − 2(−2) = 0 in the third pivot position, and there's nothing below to exchange with. **No third pivot**: complete failure. The matrix would **not be invertible**.\n\n## The augmented matrix and back substitution\n\nDo the same operations on the right side: tack b on as an extra column, the **augmented matrix** [A b]:\n\n```text\n[ 1 2 1 |  2 ]    [ 1 2  1 |  2 ]    [ 1 2  1 |   2 ]\n[ 3 8 1 | 12 ] →  [ 0 2 −2 |  6 ] →  [ 0 2 −2 |   6 ]\n[ 0 4 1 |  2 ]    [ 0 4  1 |  2 ]    [ 0 0  5 | −10 ]\n```\n\nSo b becomes **c = (2, 6, −10)**, and the equations are Ux = c:\n\n```text\nx + 2y + z = 2,   2y − 2z = 6,   5z = −10\n```\n\n**Back substitution** solves them in reverse order, because the system is triangular: **z = −2**; then 2y + 4 = 6, **y = 1**; then x + 2 − 2 = 2, **x = 2**.\n\n## Matrices enter\n\n**Matrix times a column** is a combination of the columns:\n\n```text\n[ col1 col2 col3 ] [ 3 ]  = 3·col1 + 4·col2 + 5·col3\n                   [ 4 ]\n                   [ 5 ]\n```\n\n**A row times a matrix** is a combination of the **rows**:\n\n```text\n[ 1  2  7 ] [ row1 ]  = 1·row1 + 2·row2 + 7·row3\n            [ row2 ]\n            [ row3 ]\n```\n\nRow operations are what elimination needs, so elimination matrices multiply A **on the left**.\n\n### Elimination matrices\n\nStep 1 (subtract 3 × row 1 from row 2, leave rows 1 and 3 alone):\n\n```text\nE₂₁ = [  1  0  0 ]\n      [ −3  1  0 ]\n      [  0  0  1 ]\n```\n\nRow 1 of E₂₁ is (1, 0, 0): take one of row 1 and none of the others. Row 2 is (−3, 1, 0): −3 × row 1 + row 2. Row 3 is (0, 0, 1). (Everything else is the identity matrix I, which leaves A unchanged.) Then E₂₁A has (0, 2, −2) as its second row.\n\nStep 2 (subtract 2 × row 2 from row 3):\n\n```text\nE₃₂ = [ 1   0  0 ]\n      [ 0   1  0 ]\n      [ 0  −2  1 ]\n```\n\nand\n\n```text\nE₃₂ (E₂₁ A) = U\n```\n\n**Associativity:** (E₃₂E₂₁)A = E₃₂(E₂₁A). We can move the parentheses (but not change the order: matrix multiplication isn't commutative). So the single matrix E = E₃₂E₂₁ does the whole job: EA = U. Associativity is not that easy to prove from the gory details, but it's true for every matrix multiplication.\n\n## Permutation matrices\n\nTo **exchange rows 1 and 2** of a 2 by 2 matrix [a b; c d], multiply on the left by\n\n```text\nP = [ 0  1 ]\n    [ 1  0 ]\n```\n\n(row 1 of the answer should be c d, so take one of row 2; row 2 should be a b, so take one of row 1). P is the identity with its rows exchanged: a **permutation matrix**.\n\nTo **exchange columns**, multiply on the **right**: [a b; c d] P = [b a; d c]. Column operations multiply on the right; row operations multiply on the left.\n\n## A head start on inverses\n\nInstead of how to get from A to U, think about how to get back. E₂₁ subtracted 3 × row 1 from row 2. To undo it, **add** 3 × row 1 back:\n\n```text\nE₂₁⁻¹ = [ 1  0  0 ]       E₂₁⁻¹ E₂₁ = I\n        [ 3  1  0 ]\n        [ 0  0  1 ]\n```\n\n## Key takeaways\n\n- Elimination: subtract multiples of pivot rows to reach upper triangular U (pivots 1, 2, 5 here).\n- A zero pivot can sometimes be fixed by a row exchange; if not, A isn't invertible.\n- Apply the same steps to b (augmented matrix), then back substitute.\n- Row operations = multiplying on the left by elimination matrices; E₃₂E₂₁A = U.\n- Permutation matrices exchange rows (left) or columns (right); E₂₁⁻¹ adds back what E₂₁ subtracted.\n",
+          "contentStatus": "full",
+          "videoId": "QVKj3LADCnA",
+          "sourceUrl": "https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/resources/lecture-2-elimination-with-matrices/"
+        },
+        {
+          "id": "lecture-3-multiplication-and-inverse-matrices",
+          "title": "Lecture 3: Multiplication and inverse matrices",
+          "startSeconds": 0,
+          "endSeconds": 2794,
+          "chapters": [
+            {
+              "title": "Rules for matrix multiplication",
+              "startSeconds": 0
+            },
+            {
+              "title": "Way 1: entry = row of A · column of B",
+              "startSeconds": 60
+            },
+            {
+              "title": "Shapes: (m × n)(n × p) = m × p",
+              "startSeconds": 300
+            },
+            {
+              "title": "Way 2: columns of C are combinations of columns of A",
+              "startSeconds": 420
+            },
+            {
+              "title": "Way 3: rows of C are combinations of rows of B",
+              "startSeconds": 600
+            },
+            {
+              "title": "Way 4: columns times rows",
+              "startSeconds": 720
+            },
+            {
+              "title": "A column times a row: (2, 3, 4)(1, 6)",
+              "startSeconds": 840
+            },
+            {
+              "title": "AB as a sum of column-times-row matrices",
+              "startSeconds": 960
+            },
+            {
+              "title": "Block multiplication",
+              "startSeconds": 1140
+            },
+            {
+              "title": "Inverses of square matrices",
+              "startSeconds": 1320
+            },
+            {
+              "title": "A singular example: [1 3; 2 6]",
+              "startSeconds": 1500
+            },
+            {
+              "title": "Why no inverse: Ax = 0 with x ≠ 0",
+              "startSeconds": 1680
+            },
+            {
+              "title": "Finding A⁻¹ for [1 3; 2 7]",
+              "startSeconds": 1920
+            },
+            {
+              "title": "A × column j of A⁻¹ = column j of I",
+              "startSeconds": 2040
+            },
+            {
+              "title": "Gauss–Jordan: eliminate on [A I]",
+              "startSeconds": 2160
+            },
+            {
+              "title": "Result: A⁻¹ = [7 −3; −2 1]",
+              "startSeconds": 2460
+            },
+            {
+              "title": "Why it works: E[A I] = [I E], so E = A⁻¹",
+              "startSeconds": 2640
+            }
+          ],
+          "summary": "Four ways to multiply C = AB (A is m × n, B is n × p, C is m × p): (1) the entry c_ij is row i of A dotted with column j of B, the sum of a_ik b_kj; (2) each column of C is A times a column of B, a combination of the columns of A; (3) each row of C is a row of A times B, a combination of the rows of B; (4) AB is the sum of (column k of A)(row k of B), each a column times a row, which is a rank-one matrix like (2, 3, 4)(1, 6) = [2 12; 3 18; 4 24]. Blocks multiply like entries when the shapes fit. A square matrix A is invertible if A⁻¹ exists with A⁻¹A = I = AA⁻¹. A = [1 3; 2 6] has no inverse: its columns lie on a line, and Ax = 0 for x = (3, −1); if some nonzero x has Ax = 0, A can't be invertible (A⁻¹Ax = x would have to be 0). For A = [1 3; 2 7], the columns of A⁻¹ solve A x = (1, 0) and A x = (0, 1). Gauss–Jordan elimination does both at once on [A I]: subtract 2 × row 1 from row 2, then 3 × row 2 from row 1, ending with [I A⁻¹], A⁻¹ = [7 −3; −2 1]. It works because the elimination steps multiply to a matrix E with EA = I, so E = A⁻¹ and E I = A⁻¹ appears on the right.",
+          "quiz": [
+            {
+              "question": "Which vector x shows that A = [1 3; 2 6] is not invertible?",
+              "choices": [
+                "x = (1, 2)",
+                "x = (3, −1)",
+                "x = (0, 0)"
+              ],
+              "correctIndex": 1,
+              "explanation": "A(3, −1) = 3(1, 2) − 1(3, 6) = (0, 0). A nonzero x with Ax = 0 means A can't have an inverse: multiplying by A⁻¹ would give x = 0."
+            },
+            {
+              "question": "Gauss–Jordan on [1 3 | 1 0; 2 7 | 0 1] gives which inverse?",
+              "choices": [
+                "[1 −3; −2 7]",
+                "[7 −3; −2 1]",
+                "[7 3; 2 1]"
+              ],
+              "correctIndex": 1,
+              "explanation": "Row 2 − 2 row 1: [0 1 | −2 1]. Row 1 − 3 row 2: [1 0 | 7 −3]. So A⁻¹ = [7 −3; −2 1]. Check: [1 3; 2 7][7 −3; −2 1] = [1 0; 0 1]."
+            }
+          ],
+          "exercise": {
+            "prompt": "(a) Compute AB for A = [1 2; 3 4], B = [5 6; 7 8] in all four ways (entries, columns, rows, columns times rows) and check they agree. (b) Use Gauss–Jordan to invert [2 1; 5 3]. (c) Explain why [1 3; 2 6] has no inverse using the columns of AA⁻¹.",
+            "hint": "(a) AB = [19 22; 43 50]; columns times rows: (1, 3)(5, 6) + (2, 4)(7, 8) = [5 6; 15 18] + [14 16; 28 32]. (b) [2 1 | 1 0; 5 3 | 0 1] → row 2 − 2.5 row 1: [0 0.5 | −2.5 1] → … → [3 −1; −5 2] (determinant 1). (c) Every column of AB is a combination of the columns of A, which all lie on the line through (1, 2); (1, 0) is not on that line, so AB = I is impossible."
+          },
+          "content": "## Rules for matrix multiplication\n\nLet A be m by n and B be n by p (the number of columns of A must equal the number of rows of B). Then C = AB is **m by p**. There are four ways to look at it.\n\n### Way 1: entries (row times column)\n\nThe entry in row i, column j of C is row i of A dotted with column j of B:\n\n```text\nc_ij = a_i1 b_1j + a_i2 b_2j + … + a_in b_nj = Σ_k a_ik b_kj\n```\n\nFor example c₃₄ = (row 3 of A) · (column 4 of B) = a₃₁b₁₄ + a₃₂b₂₄ + … This is the standard rule.\n\n### Way 2: columns\n\nThink of B as p columns sitting side by side. Then A times each column of B gives the corresponding column of C:\n\n```text\nA [ b₁ b₂ … b_p ] = [ Ab₁ Ab₂ … Ab_p ]\n```\n\nSo **the columns of C are combinations of the columns of A**.\n\n### Way 3: rows\n\nEach row of C is a row of A times B: **the rows of C are combinations of the rows of B**.\n\n### Way 4: columns times rows\n\nA row times a column gives a number. What about a **column times a row**? An m by 1 column times a 1 by p row gives a full m by p matrix:\n\n```text\n[ 2 ]              [ 2  12 ]\n[ 3 ] [ 1  6 ]  =  [ 3  18 ]\n[ 4 ]              [ 4  24 ]\n```\n\nIts columns are all multiples of (2, 3, 4), and its rows are all multiples of (1, 6): a very special, minimal matrix (rank one, as we'll say later). The fourth way:\n\n```text\nAB = (column 1 of A)(row 1 of B) + (column 2 of A)(row 2 of B) + … + (column n of A)(row n of B)\n```\n\na sum of n such matrices.\n\n### Blocks\n\nIf A and B are cut into blocks (say 20 by 20 matrices cut into four 10 by 10 blocks) whose shapes fit, then the blocks multiply just like numbers:\n\n```text\n[ A₁ A₂ ] [ B₁ B₂ ]   [ A₁B₁ + A₂B₃   … ]\n[ A₃ A₄ ] [ B₃ B₄ ] = [ …             … ]\n```\n\n## Inverses (square matrices)\n\nIf A is square, the big question is whether it is invertible. If it is, there's a matrix A⁻¹ with\n\n```text\nA⁻¹ A = I   and   A A⁻¹ = I\n```\n\n(For square matrices a left inverse is also a right inverse; that's not automatic for rectangular ones.) Invertible matrices are also called **non-singular**.\n\n### A singular example\n\n```text\nA = [ 1  3 ]\n    [ 2  6 ]\n```\n\nhas no inverse. Reasons:\n\n- Its determinant is 0 (we're not supposed to know determinants yet).\n- **Columns:** both columns lie on the same line (column 2 is 3 × column 1). Every column of AB is a combination of the columns of A, so it stays on that line; the identity's column (1, 0) is not on it, so AB = I is impossible.\n- **The reason Strang likes best:** there's a non-zero x with **Ax = 0**: x = (3, −1), since 3(1, 2) − 1(3, 6) = 0. If A⁻¹ existed, then x = A⁻¹Ax = A⁻¹0 = 0, a contradiction.\n\n**Conclusion:** singular matrices are those where some combination of the columns gives zero.\n\n### Finding an inverse: Gauss–Jordan\n\n```text\nA = [ 1  3 ]\n    [ 2  7 ]\n```\n\n(the 7 instead of 6 makes it invertible). We want A⁻¹ = [a c; b d] with A A⁻¹ = I. Column by column:\n\n```text\nA [ a ] = [ 1 ]      A [ c ] = [ 0 ]\n  [ b ]   [ 0 ]        [ d ]   [ 1 ]\n```\n\nA times column j of A⁻¹ is column j of I: two systems with the same A and two right-hand sides. **Jordan's idea:** solve them at once, carrying both right-hand sides along in the long matrix [A I]:\n\n```text\n[ 1  3 | 1  0 ]\n[ 2  7 | 0  1 ]\n```\n\nSubtract 2 × row 1 from row 2 (Gauss would stop here, upper triangular):\n\n```text\n[ 1  3 |  1  0 ]\n[ 0  1 | −2  1 ]\n```\n\nJordan keeps going upwards: subtract 3 × row 2 from row 1:\n\n```text\n[ 1  0 |  7  −3 ]\n[ 0  1 | −2   1 ]\n```\n\nThe left half is I, and the right half is A⁻¹:\n\n```text\nA⁻¹ = [  7  −3 ]\n      [ −2   1 ]\n```\n\nCheck: [1 3; 2 7][7 −3; −2 1] = [7 − 6, −3 + 3; 14 − 14, −6 + 7] = I.\n\n### Why it works\n\nThe elimination steps are multiplications by elimination matrices; multiplied together they make one matrix E. Applying them to the long matrix:\n\n```text\nE [ A  I ] = [ EA  E ] = [ I  E ]\n```\n\nSince EA = I, **E = A⁻¹**, and it shows up in the right half, because E times I is E. That's Gauss–Jordan elimination.\n\n## Key takeaways\n\n- AB: entries are rows · columns; columns of AB combine columns of A; rows of AB combine rows of B; AB = Σ (column k of A)(row k of B).\n- A column times a row is a full matrix with proportional rows and columns.\n- A is singular if Ax = 0 for some x ≠ 0 (e.g. [1 3; 2 6], x = (3, −1)).\n- Gauss–Jordan: eliminate [A I] to [I A⁻¹]; [1 3; 2 7]⁻¹ = [7 −3; −2 1].\n",
+          "contentStatus": "full",
+          "videoId": "FX4C-JpTFgY",
+          "sourceUrl": "https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/resources/lecture-3-multiplication-and-inverse-matrices/"
+        },
+        {
+          "id": "lecture-4-factorization-into-a-lu",
+          "title": "Lecture 4: Factorization into A = LU",
+          "startSeconds": 0,
+          "endSeconds": 2877,
+          "chapters": [
+            {
+              "title": "The inverse of a product: (AB)⁻¹ = B⁻¹A⁻¹",
+              "startSeconds": 0
+            },
+            {
+              "title": "Transposes: (Aᵀ)⁻¹ = (A⁻¹)ᵀ",
+              "startSeconds": 240
+            },
+            {
+              "title": "A = LU, the most basic factorization",
+              "startSeconds": 420
+            },
+            {
+              "title": "2 by 2: A = [2 1; 8 7]",
+              "startSeconds": 480
+            },
+            {
+              "title": "L is the inverse of E",
+              "startSeconds": 600
+            },
+            {
+              "title": "A = LDU: pulling out the pivots",
+              "startSeconds": 720
+            },
+            {
+              "title": "3 by 3: E = E₃₂E₂₁ has a messy 10",
+              "startSeconds": 840
+            },
+            {
+              "title": "L = E₂₁⁻¹E₃₂⁻¹: the multipliers go straight in",
+              "startSeconds": 1200
+            },
+            {
+              "title": "Why L is the better way round",
+              "startSeconds": 1380
+            },
+            {
+              "title": "How expensive is elimination?",
+              "startSeconds": 1560
+            },
+            {
+              "title": "Counting operations: n² + (n − 1)² + …",
+              "startSeconds": 1860
+            },
+            {
+              "title": "About n³/3 for A",
+              "startSeconds": 2100
+            },
+            {
+              "title": "About n² for each right-hand side",
+              "startSeconds": 2340
+            },
+            {
+              "title": "Row exchanges: permutation matrices",
+              "startSeconds": 2460
+            },
+            {
+              "title": "All six 3 by 3 permutations",
+              "startSeconds": 2520
+            },
+            {
+              "title": "P⁻¹ = Pᵀ",
+              "startSeconds": 2820
+            }
+          ],
+          "summary": "The inverse of a product reverses the order: (AB)⁻¹ = B⁻¹A⁻¹, because ABB⁻¹A⁻¹ = I. Transposing also reverses: (AB)ᵀ = BᵀAᵀ, so (A⁻¹)ᵀ = (Aᵀ)⁻¹. Elimination without row exchanges factors A = LU. For A = [2 1; 8 7], E₂₁ = [1 0; −4 1] gives U = [2 1; 0 3], and L = E₂₁⁻¹ = [1 0; 4 1]. Splitting out the pivots gives A = LDU with D = diag(2, 3) and U = [1 1/2; 0 1]. For 3 by 3 with multipliers 2 (row 2) and 5 (row 3), E = E₃₂E₂₁ = [1 0 0; −2 1 0; 10 −5 1] has a 10 in it (ten of row 1 ended up in row 3), but L = E₂₁⁻¹E₃₂⁻¹ = [1 0 0; 2 1 0; 0 5 1]: if there are no row exchanges, the multipliers go directly into L. Cost: elimination on an n by n matrix takes about n² + (n − 1)² + … + 1² ≈ n³/3 multiply-subtract operations, and each right-hand side costs about n². Row exchanges use permutation matrices. There are 6 permutation matrices of size 3 (n! of size n), they form a family closed under multiplication and inverses, and P⁻¹ = Pᵀ.",
+          "quiz": [
+            {
+              "question": "If A = [2 1; 8 7] = LU with U = [2 1; 0 3], what is L?",
+              "choices": [
+                "[2 0; 8 3]",
+                "[1 0; −4 1]",
+                "[1 0; 4 1]"
+              ],
+              "correctIndex": 2,
+              "explanation": "The step subtracts 4 × row 1 from row 2, so E₂₁ = [1 0; −4 1], and L = E₂₁⁻¹ = [1 0; 4 1]: the multiplier 4 goes into L. Check: [1 0; 4 1][2 1; 0 3] = [2 1; 8 7]."
+            },
+            {
+              "question": "Roughly how many operations does elimination on an n by n matrix A take?",
+              "choices": [
+                "About n³/3",
+                "About n!",
+                "About n²"
+              ],
+              "correctIndex": 0,
+              "explanation": "Step k changes about (n − k + 1)² entries, and n² + (n − 1)² + … + 1² ≈ n³/3. Each right-hand side then costs about n²."
+            }
+          ],
+          "exercise": {
+            "prompt": "(a) Factor A = [1 2 0; 2 5 1; 0 3 4] into LU (no row exchanges). (b) Multiply E₃₂E₂₁ for multipliers ℓ₂₁ = 2 and ℓ₃₂ = 5 and compare with L. (c) List all six 3 by 3 permutation matrices, and check that P⁻¹ = Pᵀ for P = [0 1 0; 0 0 1; 1 0 0].",
+            "hint": "(a) ℓ₂₁ = 2: row 2 → (0, 1, 1); ℓ₃₂ = 3: row 3 → (0, 0, 1). L = [1 0 0; 2 1 0; 0 3 1], U = [1 2 0; 0 1 1; 0 0 1]. (b) E = [1 0 0; −2 1 0; 10 −5 1], L = [1 0 0; 2 1 0; 0 5 1]. (c) I, three single exchanges, and two cyclic shifts. PPᵀ = I since the rows of P are distinct rows of I."
+          },
+          "content": "## The inverse of a product\n\nIf A and B are invertible, what is the inverse of AB? Multiply the separate inverses, **in reverse order**:\n\n```text\n(AB)⁻¹ = B⁻¹A⁻¹\n```\n\nsince (AB)(B⁻¹A⁻¹) = A(BB⁻¹)A⁻¹ = AIA⁻¹ = I (and the same on the other side). Like taking off shoes and socks: you take them off in the opposite order you put them on.\n\n## Transposes\n\nThe transpose Aᵀ has the rows of A as its columns. Transposing a product also reverses the order: (AB)ᵀ = BᵀAᵀ. Transpose A A⁻¹ = I:\n\n```text\n(A⁻¹)ᵀ Aᵀ = I\n```\n\nso **(Aᵀ)⁻¹ = (A⁻¹)ᵀ**: for a single matrix, transpose and inverse can be done in either order.\n\n## A = LU\n\nThis is the most basic factorization of a matrix: elimination, in matrix form. (The course is not just about factorizations, but this one is fundamental.)\n\n### 2 by 2\n\n```text\nA = [ 2  1 ]\n    [ 8  7 ]\n```\n\n(if the 7 were a 4, there'd be no second pivot: singular). Subtract 4 × row 1 from row 2:\n\n```text\nE₂₁ A = [  1  0 ] [ 2  1 ] = [ 2  1 ] = U\n        [ −4  1 ] [ 8  7 ]   [ 0  3 ]\n```\n\nTo get A on one side, multiply by the inverse of E₂₁:\n\n```text\nA = [ 2  1 ] = [ 1  0 ] [ 2  1 ] = L U\n    [ 8  7 ]   [ 4  1 ] [ 0  3 ]\n```\n\n**L** is **lower triangular** with ones on the diagonal, and it holds the multiplier 4. **U** is upper triangular with the pivots 2 and 3 on its diagonal.\n\n### A = LDU\n\nTo make it balanced, divide each row of U by its pivot and put the pivots in a diagonal matrix D:\n\n```text\nA = [ 1  0 ] [ 2  0 ] [ 1  1/2 ]\n    [ 4  1 ] [ 0  3 ] [ 0   1  ]\n```\n\nNow L and the new U both have ones on the diagonal. (MATLAB can produce either form; we'll mostly stay with LU.)\n\n## 3 by 3: why L is better than E\n\nWith no row exchanges, elimination is E₃₂E₃₁E₂₁A = U, so\n\n```text\nA = E₂₁⁻¹ E₃₁⁻¹ E₃₂⁻¹ U = L U\n```\n\n(inverses in the opposite order). Take a typical case: E₂₁ subtracts 2 × row 1 from row 2, E₃₁ = I (already a zero there), and E₃₂ subtracts 5 × row 2 from row 3:\n\n```text\nE₂₁ = [  1  0  0 ]     E₃₂ = [ 1   0  0 ]\n      [ −2  1  0 ]           [ 0   1  0 ]\n      [  0  0  1 ]           [ 0  −5  1 ]\n```\n\n**E = E₃₂E₂₁:**\n\n```text\nE = [  1   0  0 ]\n    [ −2   1  0 ]\n    [ 10  −5  1 ]\n```\n\nThat **10** is right but unwelcome: two of row 1 were removed from row 2, then five of the new row 2 were removed from row 3, so altogether ten of row 1 got added into row 3.\n\n**L = E₂₁⁻¹E₃₂⁻¹** (reverse order, and each inverse just adds back):\n\n```text\nL = [ 1  0  0 ] [ 1  0  0 ]   [ 1  0  0 ]\n    [ 2  1  0 ] [ 0  1  0 ] = [ 2  1  0 ]\n    [ 0  0  1 ] [ 0  5  1 ]   [ 0  5  1 ]\n```\n\nNo 10: in this order, the 2 and the 5 don't interfere. **If there are no row exchanges, the multipliers go directly into L.** So to find L you don't need any multiplication: as you eliminate, save each new row of U and each multiplier you used. Then you can forget A.\n\n## How expensive is elimination?\n\nSuppose A is n by n with n = 100 or a million (no zeros to exploit). Count the operations (one multiplication plus one subtraction each).\n\n- **Step 1:** to clear column 1 below the first pivot, every entry in rows 2 to n changes: about **n²** operations.\n- **Step 2:** the same on an (n − 1) by (n − 1) matrix: about **(n − 1)²**.\n- And so on down to 2² and 1².\n\n```text\nn² + (n − 1)² + … + 2² + 1² ≈ n³/3\n```\n\nIf the numbers weren't getting smaller it would be n · n² = n³; since they shrink, it's about **one third of n³** (just as ∫₀ⁿ x² dx = n³/3). That's the magic operation count. (Bad mark for determinants: computing by the big formula is far worse.)\n\n**The right-hand side:** carrying b through elimination and back substitution costs about **n²** per right-hand side. So with several right-hand sides, pay the price once on A to split it into L and U, then process each b cheaply.\n\n## Permutations\n\nWhat if a zero shows up in a pivot position? Then we need **row exchanges**, done by permutation matrices.\n\nThe **3 by 3 permutation matrices** are the identity with its rows reordered. There are **6** of them:\n\n- I itself,\n- three that exchange a single pair of rows (1↔2, 1↔3, 2↔3),\n- two that cycle all three rows, e.g. [0 1 0; 0 0 1; 1 0 0] and [0 0 1; 1 0 0; 0 1 0].\n\nFor n by n, there are **n!** permutation matrices. They form a little family: products and inverses of permutations are still permutations. And a curious fact:\n\n```text\nP⁻¹ = Pᵀ\n```\n\n## Key takeaways\n\n- (AB)⁻¹ = B⁻¹A⁻¹ and (AB)ᵀ = BᵀAᵀ; (Aᵀ)⁻¹ = (A⁻¹)ᵀ.\n- A = LU: L is lower triangular with ones on the diagonal and the multipliers below; U holds the pivots.\n- A = LDU separates the pivots into D.\n- Without row exchanges the multipliers go straight into L (no messy products like the 10 in E).\n- Elimination costs about n³/3; each right-hand side about n².\n- n by n permutation matrices: n! of them, with P⁻¹ = Pᵀ.\n",
+          "contentStatus": "full",
+          "videoId": "MsIvs_6vC38",
+          "sourceUrl": "https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/resources/lecture-4-factorization-into-a-lu/"
+        }
+      ]
+    },
+    {
+      "id": "part-b-vector-spaces-and-solving",
+      "title": "Part B: Vector spaces, the nullspace and solving Ax = b",
+      "lessons": [
+        {
+          "id": "lecture-5-transposes-permutations-spaces",
+          "title": "Lecture 5: Transposes, permutations, spaces Rⁿ",
+          "startSeconds": 0,
+          "endSeconds": 2852,
+          "chapters": [
+            {
+              "title": "Row exchanges in elimination",
+              "startSeconds": 0
+            },
+            {
+              "title": "PA = LU",
+              "startSeconds": 300
+            },
+            {
+              "title": "Permutation matrices: n! of them, PᵀP = I",
+              "startSeconds": 420
+            },
+            {
+              "title": "Transposes: (Aᵀ)ᵢⱼ = Aⱼᵢ",
+              "startSeconds": 600
+            },
+            {
+              "title": "Symmetric matrices: Aᵀ = A",
+              "startSeconds": 780
+            },
+            {
+              "title": "RᵀR is always symmetric",
+              "startSeconds": 900
+            },
+            {
+              "title": "Why: (RᵀR)ᵀ = RᵀRᵀᵀ = RᵀR",
+              "startSeconds": 1080
+            },
+            {
+              "title": "Vector spaces: R² and R³",
+              "startSeconds": 1200
+            },
+            {
+              "title": "Closed under addition and scalar multiples",
+              "startSeconds": 1500
+            },
+            {
+              "title": "Rⁿ and the rules",
+              "startSeconds": 1620
+            },
+            {
+              "title": "Not a vector space: a quadrant",
+              "startSeconds": 1800
+            },
+            {
+              "title": "Subspaces",
+              "startSeconds": 1920
+            },
+            {
+              "title": "A line must go through the origin",
+              "startSeconds": 2100
+            },
+            {
+              "title": "All subspaces of R²",
+              "startSeconds": 2160
+            },
+            {
+              "title": "Subspaces of R³",
+              "startSeconds": 2340
+            },
+            {
+              "title": "The column space C(A)",
+              "startSeconds": 2400
+            },
+            {
+              "title": "C(A) for a 3 by 2 matrix is a plane",
+              "startSeconds": 2640
+            }
+          ],
+          "summary": "When a zero (or a tiny number) appears in a pivot position, elimination exchanges rows; MATLAB also checks that pivots aren't too small. With row exchanges, A = LU becomes PA = LU for any invertible A, where the permutation P puts the rows in the right order first. There are n! permutation matrices of size n, and PᵀP = I, so P⁻¹ = Pᵀ. The transpose flips across the diagonal: (Aᵀ)ᵢⱼ = Aⱼᵢ, and a 3 by 2 matrix becomes 2 by 3. Symmetric matrices have Aᵀ = A. Multiplying a rectangular matrix by its transpose always gives a symmetric matrix: for the 3 by 2 matrix with columns (1, 2, 4) and (3, 3, 1), the 3 by 3 product with its transpose has entries 10, 11, 7, … with the 11s and 7s matching across the diagonal; in general (RᵀR)ᵀ = RᵀRᵀᵀ = RᵀR. A vector space is a set of vectors closed under addition and multiplication by scalars: R² (the plane), R³, Rⁿ. The first quadrant is not one (multiplying by −1 leaves it). A subspace is a vector space inside another; it must contain the zero vector. The subspaces of R² are R² itself, any line through the origin, and the zero vector alone Z; R³ adds planes through the origin. The column space C(A) is all combinations of the columns of A; for a 3 by 2 matrix with independent columns it is a plane through the origin in R³. Ax = b is solvable exactly when b is in C(A).",
+          "quiz": [
+            {
+              "question": "Which of these is a subspace of R²?",
+              "choices": [
+                "A line through the origin",
+                "A line not through the origin",
+                "The first quadrant (x ≥ 0, y ≥ 0)"
+              ],
+              "correctIndex": 0,
+              "explanation": "A subspace must be closed under addition and scalar multiplication, so it must contain 0. A line through the origin works. The quadrant fails for multiplication by −1, and a line missing the origin doesn't contain 0."
+            },
+            {
+              "question": "Why is RᵀR symmetric for any rectangular matrix R?",
+              "choices": [
+                "Because R is square",
+                "Because (RᵀR)ᵀ = Rᵀ(Rᵀ)ᵀ = RᵀR",
+                "Because all its entries are positive"
+              ],
+              "correctIndex": 1,
+              "explanation": "Transpose the product: the order reverses and each factor is transposed, giving Rᵀ(Rᵀ)ᵀ = RᵀR. A matrix equal to its transpose is symmetric."
+            }
+          ],
+          "exercise": {
+            "prompt": "(a) Let A be the 3 by 2 matrix with columns (1, 2, 4) and (3, 3, 1). Compute AAᵀ (3 by 3) and AᵀA (2 by 2) and check both are symmetric. (b) Is the set of vectors (x, y, z) with x + y + z = 0 a subspace of R³? What about x + y + z = 1? (c) Describe the column space of A from (a).",
+            "hint": "(a) AAᵀ = [10 11 7; 11 13 11; 7 11 17]; AᵀA = [21 13; 13 19]. (b) x + y + z = 0 is a plane through 0, closed under + and scalar multiples: yes. x + y + z = 1 doesn't contain 0: no. (c) All combinations c(1, 2, 4) + d(3, 3, 1): a plane through the origin in R³."
+          },
+          "content": "## Row exchanges: PA = LU\n\nSo far elimination assumed no zero pivots. If a zero shows up in the pivot position, exchange rows to bring a non-zero there. (MATLAB goes further: it doesn't like very small pivots either, since pivots close to zero are numerically bad, so it may exchange rows even then.)\n\nWith row exchanges, A = LU becomes\n\n```text\nPA = LU\n```\n\nwhere the permutation matrix P puts the rows in the right order in advance. This is the general case: **any invertible A** has such a factorization. For almost every matrix we don't need P, but it's there for the hard cases.\n\n### Permutation matrices\n\nP is the identity with its rows reordered. The do-nothing permutation is I itself. There are **n!** of them for size n (3! = 6, 4! = 24, 5! = 120 — listing all the 5 by 5 ones would not be much fun). And\n\n```text\nPᵀP = I,   so   P⁻¹ = Pᵀ\n```\n\n## Transposes\n\nThe transpose flips a matrix across its diagonal: rows become columns. A 3 by 2 matrix becomes 2 by 3:\n\n```text\n[ 1  3 ]ᵀ\n[ 2  3 ]    = [ 1  2  4 ]\n[ 4  1 ]      [ 3  3  1 ]\n```\n\nIn formula: **(Aᵀ)ᵢⱼ = Aⱼᵢ**.\n\n### Symmetric matrices\n\nA is **symmetric** if transposing doesn't change it: **Aᵀ = A**. For example [3 1 7; 1 2 9; 7 9 4]. A very important family.\n\n### RᵀR is always symmetric\n\nTake the 3 by 2 matrix above, with columns (1, 2, 4) and (3, 3, 1), and multiply it by its transpose (3 by 2 times 2 by 3 gives 3 by 3):\n\n```text\n[ 1  3 ]               [ 10  11   7 ]\n[ 2  3 ] [ 1  2  4 ] = [ 11  13  11 ]\n[ 4  1 ] [ 3  3  1 ]   [  7  11  17 ]\n```\n\nThe 11 in row 1, column 2 is (1, 3) · (2, 3), and the 11 in row 2, column 1 is (2, 3) · (1, 3): the same. The 7s come from (1, 3) · (4, 1) both ways. No accident. (In the lecture, the 3 by 2 matrix is named Rᵀ and its transpose R, so this product is written RᵀR; naming as in the video, verify.)\n\n**Proof in matrix language:** transpose RᵀR. The order reverses and each factor is transposed:\n\n```text\n(RᵀR)ᵀ = Rᵀ (Rᵀ)ᵀ = RᵀR\n```\n\nsince transposing twice gives back R. So RᵀR equals its transpose: symmetric. (The same holds for RRᵀ.)\n\n## Vector spaces\n\nChapter 3 starts here: not just vectors but **spaces** of vectors, and **subspaces**. What do we do with vectors? Add them, and multiply them by numbers (scalars). A space is a bunch of vectors where we can do both and **stay in the space**.\n\n**Examples.**\n\n- **R²**: all two-dimensional real vectors, like (3, 2), (0, 0), (π, e). Adding (3, 2) + (π, e) = (3 + π, 2 + e). Geometrically, R² is the xy-plane. Multiplying by any scalar, including 0, must stay in the space, so **the zero vector is in every vector space**.\n- **R³**: all vectors with three real components, such as (3, 2, 0). (Our convention: vectors are columns.)\n- **Rⁿ**: all column vectors with n real components.\n\nAddition and scalar multiplication have to obey the usual rules (commutativity, distributivity and so on), which they do for these.\n\n**Not a vector space:** the first quadrant of R² (x ≥ 0, y ≥ 0). Adding two vectors in it stays in it, but multiplying (3, 2) by −5 goes way outside. Not closed under multiplication.\n\n## Subspaces\n\nA **subspace** is a vector space inside another vector space: a set of vectors closed under addition and scalar multiplication (all linear combinations stay inside).\n\nStart with a vector, say in a little subspace of R². To be closed, all its multiples must be in: a whole **line through the origin**. That line is a subspace (adding two vectors on it stays on it). A line in R² **not through the origin** is not a subspace: it doesn't contain 0.\n\n**All subspaces of R²:**\n\n1. All of R²,\n2. Any line through (0, 0) (this looks like R¹ but isn't R¹: its vectors have two components),\n3. The zero vector alone, Z.\n\n**Subspaces of R³:** all of R³; planes through the origin; lines through the origin; and Z.\n\n## The column space\n\nSubspaces come naturally from matrices. Take\n\n```text\nA = [ 1  3 ]\n    [ 2  3 ]\n    [ 4  1 ]\n```\n\nIts columns are in R³. Two columns alone don't make a subspace; we need all their **linear combinations** (multiply each by a scalar and add). These form a subspace, the **column space C(A)**.\n\nHere C(A) is all c(1, 2, 4) + d(3, 3, 1): a **plane through the origin** in R³ containing both columns. (If the columns were on the same line, we'd only get a line.)\n\nThis is the central idea: **Ax = b has a solution exactly when b is in the column space**, because Ax is a combination of the columns. That's linear algebra at a higher level: next lecture.\n\n## Key takeaways\n\n- With row exchanges, PA = LU; permutation matrices satisfy P⁻¹ = Pᵀ (n! of them).\n- (Aᵀ)ᵢⱼ = Aⱼᵢ; symmetric means Aᵀ = A; RᵀR and RRᵀ are always symmetric.\n- A vector space is closed under addition and scalar multiplication; it contains 0.\n- Subspaces of R²: R², lines through 0, Z. R³ adds planes through 0.\n- C(A) = all combinations of the columns of A.\n",
+          "contentStatus": "full",
+          "videoId": "JibVXBElKL0",
+          "sourceUrl": "https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/resources/lecture-5-transposes-permutations-spaces-r-n/"
+        },
+        {
+          "id": "lecture-6-column-space-and-nullspace",
+          "title": "Lecture 6: Column space and nullspace",
+          "startSeconds": 0,
+          "endSeconds": 2758,
+          "chapters": [
+            {
+              "title": "Recap: vector spaces and subspaces",
+              "startSeconds": 60
+            },
+            {
+              "title": "Subspaces of R³: a plane P and a line L",
+              "startSeconds": 120
+            },
+            {
+              "title": "Is P ∪ L a subspace? No",
+              "startSeconds": 300
+            },
+            {
+              "title": "Is P ∩ L a subspace? Yes",
+              "startSeconds": 420
+            },
+            {
+              "title": "The intersection of two subspaces is a subspace",
+              "startSeconds": 540
+            },
+            {
+              "title": "The column space of a 4 by 3 matrix",
+              "startSeconds": 720
+            },
+            {
+              "title": "C(A) is a subspace of R⁴",
+              "startSeconds": 780
+            },
+            {
+              "title": "Ax = b: four equations, three unknowns",
+              "startSeconds": 960
+            },
+            {
+              "title": "Which b can we solve for?",
+              "startSeconds": 1200
+            },
+            {
+              "title": "Ax = b is solvable exactly when b is in C(A)",
+              "startSeconds": 1380
+            },
+            {
+              "title": "Is the third column independent?",
+              "startSeconds": 1560
+            },
+            {
+              "title": "C(A) is a plane in R⁴",
+              "startSeconds": 1620
+            },
+            {
+              "title": "The nullspace N(A): all x with Ax = 0",
+              "startSeconds": 1740
+            },
+            {
+              "title": "N(A) for the example: the line c(1, 1, −1)",
+              "startSeconds": 1920
+            },
+            {
+              "title": "Why N(A) is a subspace",
+              "startSeconds": 2220
+            },
+            {
+              "title": "Solutions of Ax = b ≠ 0 are not a subspace",
+              "startSeconds": 2520
+            },
+            {
+              "title": "Two ways to describe a subspace",
+              "startSeconds": 2640
+            }
+          ],
+          "summary": "A plane P and a line L through the origin in R³ are subspaces. Their union is not a subspace (adding a vector of P to a vector of L usually leaves both), but their intersection is: for any subspaces S and T, if v and w are in S ∩ T, then v + w and cv are in both. For A = [1 1 2; 2 1 3; 3 1 4; 4 1 5] (4 by 3), the column space C(A) is all combinations of the columns, a subspace of R⁴. Ax = b is four equations in three unknowns, so it can't be solved for every b, but it can be solved exactly when b is in C(A), because Ax is a combination of the columns: b = (1, 2, 3, 4) is column 1, so x = (1, 0, 0) works. Column 3 = column 1 + column 2 contributes nothing new, so C(A) is a two-dimensional plane in R⁴. The nullspace N(A) is all x in R³ with Ax = 0; here it is the line of multiples c(1, 1, −1). N(A) is a subspace: if Av = 0 and Aw = 0 then A(v + w) = 0 and A(cv) = 0. The solutions of Ax = b with b ≠ 0 are not a subspace (0 isn't a solution); for b = (1, 2, 3, 4) they include (1, 0, 0) and (0, −1, 1), a line not through the origin. The column space is described by vectors whose combinations fill it; the nullspace by equations its vectors must satisfy.",
+          "quiz": [
+            {
+              "question": "For A = [1 1 2; 2 1 3; 3 1 4; 4 1 5], what is the nullspace N(A)?",
+              "choices": [
+                "Only the zero vector",
+                "The line of multiples of (1, 1, −1)",
+                "All of R³"
+              ],
+              "correctIndex": 1,
+              "explanation": "Column 1 + column 2 − column 3 = 0, so A(1, 1, −1) = 0, and every multiple works too. Columns 1 and 2 are independent, so there's nothing more: N(A) is a line."
+            },
+            {
+              "question": "When does Ax = b have a solution?",
+              "choices": [
+                "Exactly when b is in the nullspace of A",
+                "Always, if A has more rows than columns",
+                "Exactly when b is in the column space of A"
+              ],
+              "correctIndex": 2,
+              "explanation": "Ax is always a combination of the columns of A, so Ax = b can be solved exactly when b is one of those combinations, that is, when b is in C(A)."
+            }
+          ],
+          "exercise": {
+            "prompt": "(a) For A = [1 1 2; 2 1 3; 3 1 4; 4 1 5], decide whether b = (2, 3, 4, 5), b = (1, 1, 1, 1) and b = (1, 0, 0, 0) are in C(A). (b) Find all solutions of Ax = (1, 2, 3, 4). (c) Show that the union of the x-axis and the y-axis in R² is not a subspace, but their intersection is.",
+            "hint": "(a) (2, 3, 4, 5) is column 3: yes. (1, 1, 1, 1) is column 2: yes. (1, 0, 0, 0): a combination c(1, 2, 3, 4) + d(1, 1, 1, 1) has equal differences between components, which (1, 0, 0, 0) doesn't: no. (b) x = (1, 0, 0) + c(1, 1, −1). (c) (1, 0) + (0, 1) = (1, 1) is on neither axis; the intersection is {0}, a subspace."
+          },
+          "content": "## Recap\n\nA vector space is a bunch of vectors where we can add any two and multiply by any scalar, and stay in the space; equivalently, all linear combinations stay in. A **subspace** is a vector space inside another one.\n\n## Unions and intersections\n\nIn R³, take a plane **P** through the origin and a line **L** through the origin (not in P). Both are subspaces of R³.\n\n**Is P ∪ L (all vectors in either one) a subspace?** No. Add a vector from P to a vector from L, and normally you leave both: the sum isn't in P or in L.\n\n**Is P ∩ L (vectors in both) a subspace?** Here P ∩ L is just the zero vector, which is a subspace.\n\n**In general:** if S and T are subspaces, **S ∩ T is a subspace**. If v and w are in the intersection, they're both in S, so v + w is in S; they're both in T, so v + w is in T; so v + w is in S ∩ T. The same for cv. The intersection is probably smaller, but it is a subspace.\n\n## The column space\n\n```text\nA = [ 1  1  2 ]\n    [ 2  1  3 ]\n    [ 3  1  4 ]\n    [ 4  1  5 ]\n```\n\nA is 4 by 3, so its columns are vectors in **R⁴**, and the column space **C(A)**, all combinations of the columns, is a **subspace of R⁴**. Is it all of R⁴? No: three columns can't fill four-dimensional space.\n\n### The connection with Ax = b\n\n```text\n[ 1  1  2 ] [ x₁ ]   [ b₁ ]\n[ 2  1  3 ] [ x₂ ] = [ b₂ ]\n[ 3  1  4 ] [ x₃ ]   [ b₃ ]\n[ 4  1  5 ]          [ b₄ ]\n```\n\nFour equations, three unknowns: you can't usually solve it. But **for which b can we solve it?**\n\n- b = 0: yes, x = 0.\n- b = (1, 2, 3, 4): yes, it's column 1, so x = (1, 0, 0).\n- b = (1, 1, 1, 1): column 2, x = (0, 1, 0).\n\n**Ax = b can be solved exactly when b is in the column space C(A).** Ax is a combination of the columns, and the column space contains all the Ax's: all the combinations.\n\n### Do the columns all contribute?\n\nColumn 3 = column 1 + column 2, so it contributes nothing new: its combinations are already there. So C(A) is a **two-dimensional plane** inside R⁴. Columns 1 and 2 will be the **pivot columns**; column 3 won't be. (We could equally have kept columns 2 and 3 and called column 1 dependent; elimination's convention keeps the earlier ones.) Some idea of dependence and independence is coming.\n\n## The nullspace\n\nThe **nullspace N(A)** contains not right-hand sides b but **x's**: all solutions of\n\n```text\nAx = 0\n```\n\nFor A (4 by 3), x has three components, so **N(A) is a subspace of R³**.\n\n**For the example:** x = 0 always works. Another solution: (1, 1, −1), since column 1 + column 2 − column 3 = 0. Any multiple c(1, 1, −1) also works (for example (2, 2, −2), or c = 0). So N(A) is the **line** through (1, 1, −1) in R³, and that's all of it.\n\n### Why is N(A) a subspace?\n\nWe must check that solutions of Ax = 0 are closed under addition and scalar multiples:\n\n- If Av = 0 and Aw = 0, then **A(v + w) = Av + Aw = 0**. Matrix multiplication allows us to split A(v + w) into Av + Aw.\n- If Av = 0, then **A(cv) = c Av = 0** (we can bring the 12, or any c, outside).\n\nRidiculously simple, but it's exactly what's needed to use the word space.\n\n## Solutions of Ax = b are not a subspace\n\nIf b ≠ 0, the solutions don't form a subspace: **the zero vector isn't a solution**, so it never even gets started. For b = (1, 2, 3, 4): (1, 0, 0) is a solution, and so is **(0, −1, 1)** (minus column 2 plus column 3). The solutions form a line that doesn't go through the origin: (1, 0, 0) + c(1, 1, −1).\n\n## Two ways to describe a subspace\n\n- **Column space:** give some vectors and take all their combinations; build up the subspace.\n- **Nullspace:** give equations that its vectors must satisfy (Ax = 0), and figure out what's in it.\n\n## Key takeaways\n\n- The intersection of subspaces is a subspace; the union usually isn't.\n- C(A) = all combinations of the columns, a subspace of Rᵐ (A is m by n).\n- Ax = b is solvable ⟺ b ∈ C(A).\n- N(A) = all x with Ax = 0, a subspace of Rⁿ; for the example it's the line c(1, 1, −1).\n- Solutions of Ax = b ≠ 0 don't form a subspace.\n",
+          "contentStatus": "full",
+          "videoId": "8o5Cmfpeo6g",
+          "sourceUrl": "https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/resources/lecture-6-column-space-and-nullspace/"
+        },
+        {
+          "id": "lecture-7-solving-ax-0-pivot-variables-special-solutions",
+          "title": "Lecture 7: Solving Ax = 0: pivot variables, special solutions",
+          "startSeconds": 0,
+          "endSeconds": 2586,
+          "chapters": [
+            {
+              "title": "An algorithm for the nullspace",
+              "startSeconds": 0
+            },
+            {
+              "title": "The example: A = [1 2 2 2; 2 4 6 8; 3 6 8 10]",
+              "startSeconds": 60
+            },
+            {
+              "title": "Elimination doesn't change the nullspace",
+              "startSeconds": 180
+            },
+            {
+              "title": "No pivot in column 2: move on",
+              "startSeconds": 240
+            },
+            {
+              "title": "Echelon form U; rank = number of pivots = 2",
+              "startSeconds": 360
+            },
+            {
+              "title": "Pivot columns and free columns",
+              "startSeconds": 480
+            },
+            {
+              "title": "Free variables x₂ and x₄",
+              "startSeconds": 540
+            },
+            {
+              "title": "Special solution (−2, 1, 0, 0)",
+              "startSeconds": 600
+            },
+            {
+              "title": "Special solution (2, 0, −2, 1)",
+              "startSeconds": 780
+            },
+            {
+              "title": "N(A) = all combinations of the special solutions",
+              "startSeconds": 900
+            },
+            {
+              "title": "n − r free variables",
+              "startSeconds": 1020
+            },
+            {
+              "title": "Reduced row echelon form R",
+              "startSeconds": 1140
+            },
+            {
+              "title": "A zero row: row 3 = row 1 + row 2",
+              "startSeconds": 1200
+            },
+            {
+              "title": "R = [1 2 0 −2; 0 0 1 2; 0 0 0 0]",
+              "startSeconds": 1320
+            },
+            {
+              "title": "The pattern R = [I F; 0 0]",
+              "startSeconds": 1560
+            },
+            {
+              "title": "Nullspace matrix N = [−F; I]",
+              "startSeconds": 1740
+            },
+            {
+              "title": "Second example: the transpose",
+              "startSeconds": 1980
+            },
+            {
+              "title": "Rank 2 again; one free variable",
+              "startSeconds": 2160
+            },
+            {
+              "title": "Special solution (−1, −1, 1)",
+              "startSeconds": 2280
+            },
+            {
+              "title": "R = [1 0 1; 0 1 1; 0 0 0; 0 0 0]",
+              "startSeconds": 2400
+            }
+          ],
+          "summary": "To find the nullspace, do elimination; row operations don't change the solutions of Ax = 0. For A = [1 2 2 2; 2 4 6 8; 3 6 8 10], subtracting multiples of row 1 leaves 0 in the second pivot position with nothing below, so move on to column 3: U = [1 2 2 2; 0 0 2 4; 0 0 0 0], an echelon (staircase) form. The rank r is the number of pivots: 2. Columns 1 and 3 are pivot columns; columns 2 and 4 are free. Give the free variables the values (1, 0) and (0, 1) and back-substitute: the special solutions are (−2, 1, 0, 0) and (2, 0, −2, 1). The nullspace is all their combinations. There are n − r = 4 − 2 = 2 free variables, so two special solutions. Cleaning up further gives the reduced row echelon form R = [1 2 0 −2; 0 0 1 2; 0 0 0 0]: zeros above and below the pivots, pivots equal to 1, and a zero row because row 3 of A = row 1 + row 2. In general R = [I F; 0 0] (after reordering columns), and the nullspace matrix whose columns are the special solutions is N = [−F; I], since Rx = 0 says pivot variables = −F × free variables. For the transpose [1 2 3; 2 4 6; 2 6 8; 2 8 10], the rank is again 2, column 3 is free, the special solution is (−1, −1, 1), and R = [1 0 1; 0 1 1; 0 0 0; 0 0 0].",
+          "quiz": [
+            {
+              "question": "For A = [1 2 2 2; 2 4 6 8; 3 6 8 10] (rank 2), how many special solutions span the nullspace?",
+              "choices": [
+                "3",
+                "1",
+                "2"
+              ],
+              "correctIndex": 2,
+              "explanation": "There are n − r = 4 − 2 = 2 free variables (x₂ and x₄), and each gives one special solution: (−2, 1, 0, 0) and (2, 0, −2, 1)."
+            },
+            {
+              "question": "If R = [I F; 0 0] (pivot columns first), what is the nullspace matrix N whose columns are the special solutions?",
+              "choices": [
+                "[−F; I]",
+                "[I; −F]",
+                "[F; I]"
+              ],
+              "correctIndex": 0,
+              "explanation": "Rx = 0 says x_pivot + F x_free = 0, so x_pivot = −F x_free. Setting x_free to the columns of I gives N = [−F; I], and RN = −F + F = 0."
+            }
+          ],
+          "exercise": {
+            "prompt": "(a) Verify that (−2, 1, 0, 0) and (2, 0, −2, 1) solve Ax = 0 for A = [1 2 2 2; 2 4 6 8; 3 6 8 10]. (b) Reduce A to R, and read off F and N = [−F; I] (reorder rows to match variables x₁, x₂, x₃, x₄). (c) Find the rank and nullspace of B = [1 2 3; 2 4 6; 2 6 8; 2 8 10].",
+            "hint": "(a) Column checks: −2 col1 + col2 = 0, and 2 col1 − 2 col3 + col4 = (2 − 4 + 2, 4 − 12 + 8, 6 − 16 + 10) = 0. (b) R = [1 2 0 −2; 0 0 1 2; 0 0 0 0]; with pivot columns 1, 3 and free columns 2, 4, F = [2 −2; 0 2]. (c) Rank 2; N(B) = multiples of (−1, −1, 1)."
+          },
+          "content": "## An algorithm for the nullspace\n\nLast time we defined the nullspace N(A), all x with Ax = 0. Now: how to compute it. Rectangular matrices from now on.\n\n```text\nA = [ 1  2  2   2 ]\n    [ 2  4  6   8 ]\n    [ 3  6  8  10 ]\n```\n\nNotice already: column 2 is a multiple of column 1 (not independent), and row 3 = row 1 + row 2 (not independent). Elimination should discover all that.\n\n**Elimination doesn't change the nullspace**, since Ax = 0 and the new equations have the same solutions (the right side stays 0). It does change the column space, so pay attention.\n\n### Elimination\n\nSubtract 2 × row 1 from row 2 and 3 × row 1 from row 3:\n\n```text\n[ 1  2  2  2 ]\n[ 0  0  2  4 ]\n[ 0  0  2  4 ]\n```\n\nThe second pivot position has **0**, and there's nothing non-zero below it to exchange with. That signals that column 2 depends on column 1. Don't stop: go on to the next column. The 2 in column 3 is the **second pivot**. Subtract row 2 from row 3:\n\n```text\nU = [ 1  2  2  2 ]\n    [ 0  0  2  4 ]\n    [ 0  0  0  0 ]\n```\n\nNot exactly upper triangular: an **echelon** (staircase) form.\n\n### Rank\n\nThe **rank** r is the number of pivots: here **r = 2**. Only two independent rows (row 3 was row 1 + row 2).\n\n### Pivot variables and free variables\n\nColumns 1 and 3 contain the pivots: **pivot columns**. Columns 2 and 4 are **free columns**, so x₂ and x₄ are **free variables**: we can assign them anything and then solve for the pivot variables x₁ and x₃. The equations Ux = 0 are:\n\n```text\nx₁ + 2x₂ + 2x₃ + 2x₄ = 0\n            2x₃ + 4x₄ = 0\n```\n\n**Special solution 1:** x₂ = 1, x₄ = 0. Then x₃ = 0 and x₁ = −2:\n\n```text\ns₁ = (−2, 1, 0, 0)\n```\n\n(−2 × column 1 + column 2 = 0.) Any multiple c s₁ is also in the nullspace: a line.\n\n**Special solution 2:** x₂ = 0, x₄ = 1. Then 2x₃ + 4 = 0, so x₃ = −2, and x₁ − 4 + 2 = 0, so x₁ = 2:\n\n```text\ns₂ = (2, 0, −2, 1)\n```\n\n**The nullspace is all combinations of the special solutions:**\n\n```text\nx = c s₁ + d s₂\n```\n\nThere is one special solution per free variable. With n unknowns and rank r: **n − r free variables** (here 4 − 2 = 2). There looked like three equations, but there were really only two independent ones.\n\n## Reduced row echelon form R\n\nClean U up further: make zeros **above** the pivots too, and divide each pivot row by its pivot so the pivots are 1. The row of zeros appeared because row 3 was a combination of rows 1 and 2.\n\nSubtract row 2 from row 1 (to clear the 2 above the second pivot), then divide row 2 by 2:\n\n```text\nR = [ 1  2  0  −2 ]\n    [ 0  0  1   2 ]\n    [ 0  0  0   0 ]\n```\n\nMATLAB does this with rref(A). R holds everything: the pivot rows (1 and 2), the pivot columns (1 and 3), and in those columns the **identity** I. The free columns hold the rest, F:\n\n```text\npivot columns 1, 3: [ 1 0; 0 1 ] = I        free columns 2, 4: [ 2 −2; 0 2 ] = F\n```\n\nIn the equations Rx = 0, x₁ + 2x₂ − 2x₄ = 0 and x₃ + 2x₄ = 0: the special solutions have **−F** in the pivot variables. Indeed s₁ has (x₁, x₃) = (−2, 0) and s₂ has (x₁, x₃) = (2, −2).\n\n### The general pattern\n\nWith the pivot columns moved first, R looks like\n\n```text\nR = [ I  F ]   (r pivot rows)\n    [ 0  0 ]   (m − r zero rows)\n```\n\nwith r pivot columns and n − r free columns. Put the special solutions as columns of a **nullspace matrix** N; we need RN = 0:\n\n```text\nN = [ −F ]\n    [  I ]\n```\n\nsince [I F][−F; I] = −F + F = 0. Rx = 0 says **x_pivot = −F x_free**: give the free variables the values in I, and the pivot variables are −F.\n\n## A second example: the transpose\n\n```text\nA = [ 1  2   3 ]\n    [ 2  4   6 ]\n    [ 2  6   8 ]\n    [ 2  8  10 ]\n```\n\nBefore calculating: column 3 = column 1 + column 2, so expect two pivot columns and one free column. Elimination:\n\n```text\n[ 1  2  3 ]      [ 1  2  3 ]\n[ 0  0  0 ]  →   [ 0  2  2 ]  = U\n[ 0  2  2 ]      [ 0  0  0 ]\n[ 0  4  4 ]      [ 0  0  0 ]\n```\n\n(with a row exchange to bring the 2 up). **Rank 2** again: the rank of A and of its transpose agree, no accident. One free variable, x₃. Set x₃ = 1: 2x₂ + 2 = 0 gives x₂ = −1, and x₁ − 2 + 3 = 0 gives x₁ = −1:\n\n```text\nN(A) = all multiples c (−1, −1, 1)\n```\n\nReduced form: subtract row 2 from row 1, divide row 2 by 2:\n\n```text\nR = [ 1  0  1 ]\n    [ 0  1  1 ]\n    [ 0  0  0 ]\n    [ 0  0  0 ]\n```\n\nHere I is 2 by 2 and F = (1, 1), so the special solution is [−F; I] = (−1, −1, 1). That's the nullspace.\n\n## Key takeaways\n\n- Elimination keeps N(A); reduce to echelon U, then R.\n- Rank r = number of pivots; n − r free variables.\n- Special solutions: set one free variable to 1, the others to 0, solve for the pivot variables.\n- N(A) = all combinations of the special solutions.\n- R = [I F; 0 0] gives the nullspace matrix N = [−F; I].\n",
+          "contentStatus": "full",
+          "videoId": "VqP2tREMvt0",
+          "sourceUrl": "https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/resources/lecture-7-solving-ax-0-pivot-variables-special-solutions/"
+        },
+        {
+          "id": "lecture-8-solving-ax-b-row-reduced-form-r",
+          "title": "Lecture 8: Solving Ax = b: row reduced form R",
+          "startSeconds": 0,
+          "endSeconds": 2828,
+          "chapters": [
+            {
+              "title": "Same matrix, now with a right-hand side",
+              "startSeconds": 0
+            },
+            {
+              "title": "Solvability: b₃ = b₁ + b₂",
+              "startSeconds": 120
+            },
+            {
+              "title": "Elimination on the augmented matrix",
+              "startSeconds": 180
+            },
+            {
+              "title": "Example b = (1, 5, 6)",
+              "startSeconds": 360
+            },
+            {
+              "title": "Solvable exactly when b is in C(A)",
+              "startSeconds": 480
+            },
+            {
+              "title": "If a combination of rows gives 0, the same combination of b's must",
+              "startSeconds": 540
+            },
+            {
+              "title": "Step 1: a particular solution (free variables = 0)",
+              "startSeconds": 660
+            },
+            {
+              "title": "x_p = (−2, 0, 3/2, 0)",
+              "startSeconds": 840
+            },
+            {
+              "title": "Step 2: add the nullspace",
+              "startSeconds": 960
+            },
+            {
+              "title": "Complete solution x = x_p + x_n",
+              "startSeconds": 1080
+            },
+            {
+              "title": "The picture: a shifted plane in R⁴",
+              "startSeconds": 1260
+            },
+            {
+              "title": "Rank r ≤ m and r ≤ n",
+              "startSeconds": 1500
+            },
+            {
+              "title": "Full column rank r = n",
+              "startSeconds": 1620
+            },
+            {
+              "title": "Example: columns (1, 2, 6, 5) and (3, 1, 1, 1)",
+              "startSeconds": 1800
+            },
+            {
+              "title": "0 or 1 solutions",
+              "startSeconds": 2040
+            },
+            {
+              "title": "Full row rank r = m: always solvable",
+              "startSeconds": 2100
+            },
+            {
+              "title": "r = m = n: invertible",
+              "startSeconds": 2400
+            },
+            {
+              "title": "The four cases",
+              "startSeconds": 2580
+            }
+          ],
+          "summary": "Solve Ax = b for A = [1 2 2 2; 2 4 6 8; 3 6 8 10]. Elimination on the augmented matrix [A b] gives [1 2 2 2 | b₁; 0 0 2 4 | b₂ − 2b₁; 0 0 0 0 | b₃ − b₂ − b₁], so it is solvable exactly when b₃ = b₁ + b₂, equivalently when b is in the column space: if a combination of rows of A gives the zero row, the same combination of the b's must give 0. For b = (1, 5, 6): set the free variables x₂ = x₄ = 0 and solve x₁ + 2x₃ = 1, 2x₃ = 3, giving the particular solution x_p = (−2, 0, 3/2, 0). The complete solution is x = x_p + x_n, where x_n is any vector in the nullspace: x = (−2, 0, 3/2, 0) + c₁(−2, 1, 0, 0) + c₂(2, 0, −2, 1), a two-dimensional plane in R⁴ shifted away from the origin. For an m by n matrix of rank r, r ≤ m and r ≤ n. Full column rank (r = n): no free variables, N(A) = {0}, and Ax = b has 0 or 1 solutions; for the tall matrix with columns (1, 2, 6, 5) and (3, 1, 1, 1), R = [I; 0], and b = (4, 3, 7, 6) has the unique solution (1, 1). Full row rank (r = m): Ax = b is solvable for every b, with n − r free variables. r = m = n: A is square and invertible, R = I, exactly one solution. The four cases: R = I (1 solution), [I F] (infinitely many), [I; 0] (0 or 1), [I F; 0 0] (0 or infinitely many).",
+          "quiz": [
+            {
+              "question": "What is the complete solution to Ax = b?",
+              "choices": [
+                "x_p plus any vector in the nullspace of A",
+                "Any vector in the column space of A",
+                "x_p alone"
+              ],
+              "correctIndex": 0,
+              "explanation": "A x_p = b and A x_n = 0, so A(x_p + x_n) = b. Every solution has this form: x = x_p + x_n."
+            },
+            {
+              "question": "A is m by n with full column rank r = n. How many solutions can Ax = b have?",
+              "choices": [
+                "Always exactly one",
+                "0 or 1",
+                "Infinitely many"
+              ],
+              "correctIndex": 1,
+              "explanation": "With no free variables, N(A) = {0}, so there's at most one solution. It exists only if b is in C(A), which isn't automatic when m > n."
+            }
+          ],
+          "exercise": {
+            "prompt": "(a) For A = [1 2 2 2; 2 4 6 8; 3 6 8 10] and b = (1, 5, 6), check that x_p = (−2, 0, 3/2, 0) works and write the complete solution. (b) Is b = (1, 2, 4) solvable? (c) For the 4 by 2 matrix with columns (1, 2, 6, 5) and (3, 1, 1, 1), find its rank and solve Ax = (4, 3, 7, 6). (d) Solve [1 2; 3 1] x = (b₁, b₂).",
+            "hint": "(a) −2(1, 2, 3) + (3/2)(2, 6, 8) = (1, 5, 6). x = x_p + c₁(−2, 1, 0, 0) + c₂(2, 0, −2, 1). (b) b₁ + b₂ = 3 ≠ 4: not solvable. (c) Rank 2; x = (1, 1), unique. (d) A⁻¹ = (1/−5)[1 −2; −3 1]: x = ((2b₂ − b₁)/5, (3b₁ − b₂)/5)."
+          },
+          "content": "## Ax = b with the same matrix\n\nLast time, Ax = 0 for\n\n```text\nA = [ 1  2  2   2 ]\n    [ 2  4  6   8 ]\n    [ 3  6  8  10 ]\n```\n\nRemember the main point: row 3 = row 1 + row 2. So if the left sides of equations 1 and 2 add up to the left side of equation 3, the right sides must too: **we need b₁ + b₂ = b₃**.\n\n### Elimination on the augmented matrix\n\nDo the same operations on b, carried along as an extra column:\n\n```text\n[ 1  2  2   2 | b₁ ]      [ 1  2  2  2 | b₁             ]\n[ 2  4  6   8 | b₂ ]  →   [ 0  0  2  4 | b₂ − 2b₁       ]\n[ 3  6  8  10 | b₃ ]      [ 0  0  0  0 | b₃ − b₂ − b₁   ]\n```\n\nThe last equation says 0 = b₃ − b₂ − b₁. **Solvable exactly when b₃ = b₁ + b₂.**\n\nTake an OK b, **b = (1, 5, 6)**. The last column becomes (1, 3, 0): the zero row now says 0 = 0.\n\n### Solvability\n\n**Ax = b is solvable exactly when b is in C(A)**: b must be a combination of the columns. Equivalently: **if a combination of the rows of A gives the zero row, the same combination of the components of b must give zero.** (Here row 3 − row 2 − row 1 = 0, so b₃ − b₂ − b₁ = 0.)\n\n## The complete solution\n\n### Step 1: a particular solution\n\nThere are lots of solutions; here's a systematic way to find one. **Set all free variables to zero** (x₂ = 0, x₄ = 0) and solve for the pivot variables:\n\n```text\nx₁ + 2x₃ = 1\n     2x₃ = 3\n```\n\nSo x₃ = 3/2 and x₁ = 1 − 3 = −2:\n\n```text\nx_p = (−2, 0, 3/2, 0)\n```\n\nCheck in the original system: −2(1, 2, 3) + (3/2)(2, 6, 8) = (−2 + 3, −4 + 9, −6 + 12) = (1, 5, 6).\n\n### Step 2: add the nullspace\n\nIf A x_p = b and A x_n = 0, then A(x_p + x_n) = b + 0 = b. So\n\n```text\nx_complete = x_p + x_n\n```\n\nwhere x_n is anything in the nullspace. From last lecture, N(A) is all combinations of (−2, 1, 0, 0) and (2, 0, −2, 1):\n\n```text\nx = (−2, 0, 3/2, 0) + c₁(−2, 1, 0, 0) + c₂(2, 0, −2, 1)\n```\n\nOne particular solution plus a whole subspace.\n\n### The picture\n\nThe solutions live in R⁴. The nullspace is a two-dimensional plane through the origin. The solutions to Ax = b are that plane **shifted** by x_p: flat like a subspace, but not through the origin, so **not a subspace** (it doesn't contain 0).\n\n## Rank and the shapes of solutions\n\nLet A be **m by n of rank r** (r = number of pivots). Always **r ≤ m** and **r ≤ n** (a row or a column can have at most one pivot).\n\n### Full column rank: r = n\n\nEvery column has a pivot: **no free variables**. So **N(A) = {zero vector}**, and x_complete = x_p: a **unique** solution, **if there is one at all**. So **0 or 1 solutions**.\n\n**Example** (tall and thin):\n\n```text\nA = [ 1  3 ]\n    [ 2  1 ]\n    [ 6  1 ]\n    [ 5  1 ]\n```\n\nRank 2: the two columns head off in different directions. Elimination to the bitter end gives\n\n```text\nR = [ I ]   = [ 1  0 ]\n    [ 0 ]     [ 0  1 ]\n              [ 0  0 ]\n              [ 0  0 ]\n```\n\nAx = b is solvable only for special b: b = 0, or **b = (4, 3, 7, 6)** = column 1 + column 2, with the unique solution **x = (1, 1)**. This is the typical setup in least squares: many equations, few unknowns.\n\n### Full row rank: r = m\n\nEvery row has a pivot: no zero rows in R, so **Ax = b is solvable for every b**. There are **n − r = n − m free variables**. Example: the transpose, rows (1, 2, 6, 5) and (3, 1, 1, 1): rank 2, pivot columns 1 and 2, and R = [I F] with F some numbers in columns 3 and 4. Infinitely many solutions for every b.\n\n### r = m = n: square and invertible\n\nFull rank: A is **invertible**, R = I, and Ax = b has **exactly one solution for every b**. Example: [1 2; 3 1]. No conditions on b₁ and b₂ at all.\n\n### The four cases\n\n| Rank | R | Solutions of Ax = b |\n|---|---|---|\n| r = m = n | I | exactly 1 |\n| r = n < m | [I; 0] | 0 or 1 |\n| r = m < n | [I F] (columns may be mixed) | infinitely many |\n| r < m, r < n | [I F; 0 0] | 0 or infinitely many |\n\nThe rank tells you everything about the number of solutions, except the exact entries.\n\n## Key takeaways\n\n- Ax = b is solvable ⟺ b ∈ C(A) ⟺ combinations of rows giving 0 also give 0 in b.\n- x_p: free variables 0, solve for the pivot variables.\n- Complete solution: x = x_p + (any x_n in N(A)); here (−2, 0, 3/2, 0) + c₁(−2, 1, 0, 0) + c₂(2, 0, −2, 1).\n- r = n: 0 or 1 solutions. r = m: always solvable. r = m = n: invertible, one solution.\n",
+          "contentStatus": "full",
+          "videoId": "9Q1q7s1jTzU",
+          "sourceUrl": "https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/resources/lecture-8-solving-ax-b-row-reduced-form-r/"
+        }
+      ]
+    },
+    {
+      "id": "part-c-basis-dimension-four-subspaces",
+      "title": "Part C: Independence, basis, the four subspaces and graphs",
+      "lessons": [
+        {
+          "id": "lecture-9-independence-basis-and-dimension",
+          "title": "Lecture 9: Independence, basis, and dimension",
+          "startSeconds": 0,
+          "endSeconds": 2998,
+          "chapters": [
+            {
+              "title": "Four ideas: independence, spanning, basis, dimension",
+              "startSeconds": 0
+            },
+            {
+              "title": "Key fact: n > m means Ax = 0 has a nonzero solution",
+              "startSeconds": 60
+            },
+            {
+              "title": "Definition of independence",
+              "startSeconds": 300
+            },
+            {
+              "title": "Examples in the plane",
+              "startSeconds": 420
+            },
+            {
+              "title": "Including the zero vector makes them dependent",
+              "startSeconds": 540
+            },
+            {
+              "title": "Three vectors in R² are always dependent",
+              "startSeconds": 660
+            },
+            {
+              "title": "Independence via N(A): columns independent iff N(A) = {0}",
+              "startSeconds": 780
+            },
+            {
+              "title": "Independent columns: rank r = n",
+              "startSeconds": 960
+            },
+            {
+              "title": "Spanning a space",
+              "startSeconds": 1080
+            },
+            {
+              "title": "Basis: independent and spanning",
+              "startSeconds": 1320
+            },
+            {
+              "title": "Bases for R³",
+              "startSeconds": 1440
+            },
+            {
+              "title": "(1, 1, 2), (2, 2, 5): independent but not spanning R³",
+              "startSeconds": 1620
+            },
+            {
+              "title": "n vectors in Rⁿ: a basis iff the matrix is invertible",
+              "startSeconds": 1800
+            },
+            {
+              "title": "Every basis has the same number of vectors",
+              "startSeconds": 2040
+            },
+            {
+              "title": "Dimension",
+              "startSeconds": 2160
+            },
+            {
+              "title": "Example: columns (1, 1, 1), (2, 1, 2), (3, 2, 3), (1, 1, 1)",
+              "startSeconds": 2280
+            },
+            {
+              "title": "Basis for C(A): the pivot columns",
+              "startSeconds": 2400
+            },
+            {
+              "title": "rank = dim C(A)",
+              "startSeconds": 2460
+            },
+            {
+              "title": "dim N(A) = number of free variables = n − r",
+              "startSeconds": 2760
+            }
+          ],
+          "summary": "If A is m by n with n > m (more unknowns than equations), there are free variables, so Ax = 0 has a nonzero solution. Vectors x₁, …, xₙ are independent if no combination gives the zero vector except the zero combination. Two vectors on a line are dependent (2v₁ − v₂ = 0); any set containing the zero vector is dependent; three vectors in R² are always dependent, because the 2 by 3 matrix with those columns has a nonzero nullspace. In matrix language: the columns of A are independent exactly when N(A) = {0}, that is, rank r = n (no free variables); they are dependent when Ac = 0 for some nonzero c. Vectors span a space if their combinations fill it; the columns of A span C(A). A basis for a space is a set of vectors that are independent and span it. (1, 0, 0), (0, 1, 0), (0, 0, 1) is a basis for R³; (1, 1, 2) and (2, 2, 5) are independent but don't span R³; n vectors in Rⁿ form a basis exactly when the n by n matrix with those columns is invertible. Every basis of a given space has the same number of vectors, the dimension. For A with columns (1, 1, 1), (2, 1, 2), (3, 2, 3), (1, 1, 1), the pivot columns 1 and 2 are a basis for C(A), so rank A = dim C(A) = 2; the special solutions (−1, −1, 1, 0) and (−1, 0, 0, 1) are a basis for N(A), and dim N(A) = number of free variables = n − r = 2.",
+          "quiz": [
+            {
+              "question": "When are the columns of A independent?",
+              "choices": [
+                "When N(A) contains only the zero vector (rank r = n)",
+                "When A has more columns than rows",
+                "When C(A) is all of Rᵐ"
+              ],
+              "correctIndex": 0,
+              "explanation": "A combination of the columns giving zero is a vector c with Ac = 0. Independence means only c = 0 works: N(A) = {0}, equivalently no free variables, r = n."
+            },
+            {
+              "question": "For an m by n matrix of rank r, what is the dimension of the nullspace?",
+              "choices": [
+                "m − r",
+                "r",
+                "n − r"
+              ],
+              "correctIndex": 2,
+              "explanation": "There is one special solution per free variable, and they form a basis for N(A). There are n − r free variables, so dim N(A) = n − r."
+            }
+          ],
+          "exercise": {
+            "prompt": "(a) Are (1, 2, 3), (4, 5, 6), (7, 8, 9) independent? (b) For A with columns (1, 1, 1), (2, 1, 2), (3, 2, 3), (1, 1, 1), find a basis for C(A) and for N(A). (c) Extend (1, 1, 2), (2, 2, 5) to a basis of R³.",
+            "hint": "(a) No: (1, 2, 3) − 2(4, 5, 6) + (7, 8, 9) = 0. (b) C(A): (1, 1, 1), (2, 1, 2) (dimension 2). N(A): (−1, −1, 1, 0), (−1, 0, 0, 1). (c) Any vector not in their plane, e.g. (1, 0, 0): the matrix [1 2 1; 1 2 0; 2 5 0] has nonzero determinant (it's 1)."
+          },
+          "content": "## Four key words\n\nThis is a key lecture: **linear independence**, **spanning** a space, a **basis**, and the **dimension** of a space. Note what they apply to: a bunch of **vectors** is independent, a bunch of vectors spans a space, a bunch of vectors is a basis, and a **space** has a dimension.\n\n## A key fact\n\nSuppose A is m by n with **m < n**: more unknowns than equations. Then **there are nonzero solutions to Ax = 0**. Why? Elimination gives some pivots, but at most m of them, so there are at least n − m **free variables**. Set a free variable to 1 (not 0) and solve for the pivot variables: a non-zero vector in the nullspace.\n\n## Independence\n\n**Definition.** Vectors x₁, x₂, …, xₙ are **independent** if no combination gives the zero vector, except the zero combination (all cᵢ = 0):\n\n```text\nc₁x₁ + c₂x₂ + … + cₙxₙ ≠ 0   unless all cᵢ = 0\n```\n\nIf some combination with not all cᵢ = 0 gives zero, they are **dependent**.\n\n**Examples in R²:**\n\n- v₂ = 2v₁: dependent, since 2v₁ − v₂ = 0.\n- v₁ = (2, 1) and v₂ = 0: dependent, since 0 · v₁ + 6 · v₂ = 0. **Any set containing the zero vector is dependent.**\n- Two vectors in different directions: independent.\n- **Three vectors in R²**, say v₁ ≈ (2, 1), v₂ ≈ (1, 2), v₃ ≈ (2.5, −1): always **dependent**. That's the key fact: the 2 by 3 matrix with these columns has more columns than rows, so its nullspace contains a nonzero c, and Ac = c₁v₁ + c₂v₂ + c₃v₃ = 0.\n\n### Independence in matrix language\n\nPut the vectors in the columns of A. Then:\n\n- The columns are **independent** if the **nullspace of A is only the zero vector**. Then the rank is **r = n**: every column is a pivot column, no free variables.\n- The columns are **dependent** if Ac = 0 for some nonzero c: then **r < n**, and there are free variables.\n\n## Spanning\n\nVectors v₁, …, v_ℓ **span** a space if the space consists of **all their combinations**. For example, the columns of A span the column space C(A). If you take all the combinations of a bunch of vectors, you get the space they span (the smallest space containing them). But they might not be independent.\n\n## Basis\n\nA **basis** for a vector space is a sequence of vectors v₁, …, v_d with two properties:\n\n1. They are **independent**.\n2. They **span** the space.\n\nNot too many (independent), not too few (they span).\n\n**Bases for R³:**\n\n- The obvious one: (1, 0, 0), (0, 1, 0), (0, 0, 1) (the columns of I). Independent: c₁(1, 0, 0) + c₂(0, 1, 0) + c₃(0, 0, 1) = (c₁, c₂, c₃) is zero only if all c's are 0.\n- (1, 1, 2) and (2, 2, 5): **independent** (not on the same line), but they **don't span R³**: just a plane. Add (3, 3, 7) = their sum, and they become dependent (it lies in their plane). The lecture then offered (3, 3, 8) as a third vector to complete a basis, but that was an error, corrected at the start of lecture 10: (3, 3, 8) = −1(1, 1, 2) + 2(2, 2, 5) is also in the plane (all three have first component = second component). A vector off the plane, such as (1, 0, 0), does complete a basis.\n- To test n vectors in Rⁿ: put them in the columns of an n by n matrix and do elimination. They form a basis **exactly when the matrix is invertible** (no free variables, column space all of Rⁿ).\n\nAnd (1, 1, 2), (2, 2, 5) **are** a basis, for the plane they span: the column space of the 3 by 2 matrix with those columns.\n\n## Dimension\n\nThere are many, many bases for a space, but **every basis has the same number of vectors**. For Rⁿ, that's n: with more, they'd be dependent; with fewer, they couldn't span. That number is the **dimension** of the space.\n\n## An example\n\n```text\nA = [ 1  2  3  1 ]\n    [ 1  1  2  1 ]\n    [ 1  2  3  1 ]\n```\n\ncolumns (1, 1, 1), (2, 1, 2), (3, 2, 3) = column 1 + column 2, and (1, 1, 1) again.\n\n- **Do the columns span C(A)?** Yes, by definition.\n- **Are they a basis for C(A)?** No: they're dependent. (−1, −1, 1, 0) is in the nullspace: −column 1 − column 2 + column 3 = 0.\n- **A basis for C(A):** the **pivot columns**, columns 1 and 2. Many other bases exist (for example columns 1 and 3, or any two independent vectors in C(A)). Note: these are columns of A, not of R.\n\n**The great theorem:**\n\n```text\nrank(A) = number of pivot columns = dimension of C(A)\n```\n\nHere **2**. The words merge: a matrix has a rank; a space has a dimension; the rank of A is the dimension of its column space. If you know the dimension is 2, then any 2 independent vectors in C(A) are a basis.\n\n### The nullspace\n\nThe special solutions, one per free variable (x₃ and x₄ free):\n\n```text\n(−1, −1, 1, 0)   and   (−1, 0, 0, 1)\n```\n\nThe second says column 4 = column 1. These vectors tell us in what way the columns are dependent; that's what the nullspace does. They are independent and span N(A), so they form a **basis for the nullspace**:\n\n```text\ndim N(A) = number of free variables = n − r = 4 − 2 = 2\n```\n\n## Key takeaways\n\n- More columns than rows ⟹ Ax = 0 has nonzero solutions.\n- Columns independent ⟺ N(A) = {0} ⟺ r = n.\n- Basis = independent + spanning; every basis has the same size, the dimension.\n- n vectors in Rⁿ are a basis ⟺ the matrix is invertible.\n- dim C(A) = r (pivot columns are a basis); dim N(A) = n − r (special solutions are a basis).\n",
+          "contentStatus": "full",
+          "videoId": "yjBerM5jWsc",
+          "sourceUrl": "https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/resources/lecture-9-independence-basis-and-dimension/"
+        },
+        {
+          "id": "lecture-10-four-fundamental-subspaces",
+          "title": "Lecture 10: The four fundamental subspaces",
+          "startSeconds": 0,
+          "endSeconds": 2951,
+          "chapters": [
+            {
+              "title": "Correcting an error from lecture 9",
+              "startSeconds": 0
+            },
+            {
+              "title": "Why (3, 3, 8) fails: two equal rows",
+              "startSeconds": 120
+            },
+            {
+              "title": "The four subspaces",
+              "startSeconds": 240
+            },
+            {
+              "title": "Row space C(Aᵀ)",
+              "startSeconds": 300
+            },
+            {
+              "title": "Left nullspace N(Aᵀ)",
+              "startSeconds": 420
+            },
+            {
+              "title": "Where they live: Rⁿ and Rᵐ",
+              "startSeconds": 540
+            },
+            {
+              "title": "Bases and dimensions",
+              "startSeconds": 720
+            },
+            {
+              "title": "dim C(A) = r",
+              "startSeconds": 780
+            },
+            {
+              "title": "dim C(Aᵀ) = r too",
+              "startSeconds": 900
+            },
+            {
+              "title": "dim N(A) = n − r",
+              "startSeconds": 1020
+            },
+            {
+              "title": "dim N(Aᵀ) = m − r",
+              "startSeconds": 1200
+            },
+            {
+              "title": "Example: A → R",
+              "startSeconds": 1320
+            },
+            {
+              "title": "Row operations keep the row space",
+              "startSeconds": 1440
+            },
+            {
+              "title": "Basis for the row space: the first r rows of R",
+              "startSeconds": 1620
+            },
+            {
+              "title": "Left nullspace: yᵀA = 0ᵀ",
+              "startSeconds": 1800
+            },
+            {
+              "title": "Finding E with EA = R",
+              "startSeconds": 2040
+            },
+            {
+              "title": "E = [−1 2 0; 1 −1 0; −1 0 1]",
+              "startSeconds": 2340
+            },
+            {
+              "title": "The left nullspace from the last row of E",
+              "startSeconds": 2400
+            },
+            {
+              "title": "A new vector space: 3 by 3 matrices",
+              "startSeconds": 2580
+            },
+            {
+              "title": "Subspaces: upper triangular, symmetric, diagonal",
+              "startSeconds": 2700
+            }
+          ],
+          "summary": "Correction: in lecture 9, (1, 1, 2), (2, 2, 5), (3, 3, 8) were claimed to be a basis of R³, but the matrix with those columns has two equal rows, so it is not invertible and the columns are dependent. For an m by n matrix A of rank r there are four fundamental subspaces: the column space C(A) in Rᵐ, the nullspace N(A) in Rⁿ, the row space C(Aᵀ) in Rⁿ (all combinations of the rows, written as columns), and the left nullspace N(Aᵀ) in Rᵐ. Their dimensions are r, n − r, r and m − r: the row space and column space have the same dimension, and in Rⁿ the dimensions r and n − r add to n, in Rᵐ the dimensions r and m − r add to m. Bases: the pivot columns of A for C(A); the special solutions for N(A); the first r rows of R for the row space (row operations change the column space but not the row space); and for N(Aᵀ), the last m − r rows of the matrix E with EA = R, found by Gauss–Jordan on [A I]. For A = [1 2 3 1; 1 1 2 1; 1 2 3 1], R = [1 0 1 1; 0 1 1 0; 0 0 0 0], E = [−1 2 0; 1 −1 0; −1 0 1], and the left nullspace is spanned by (−1, 0, 1): −row 1 + row 3 = 0. The idea of a vector space extends to matrices: all 3 by 3 matrices form a space M, with subspaces of upper triangular, symmetric and diagonal matrices (diagonal = upper triangular ∩ symmetric, dimension 3).",
+          "quiz": [
+            {
+              "question": "A is 5 by 7 with rank 3. What is the dimension of the left nullspace N(Aᵀ)?",
+              "choices": [
+                "3",
+                "2",
+                "4"
+              ],
+              "correctIndex": 1,
+              "explanation": "N(Aᵀ) is in Rᵐ = R⁵ and has dimension m − r = 5 − 3 = 2. (The nullspace N(A) has dimension n − r = 4.)"
+            },
+            {
+              "question": "Which gives a basis for the row space of A?",
+              "choices": [
+                "The first r rows of R (the nonzero rows)",
+                "The special solutions",
+                "The pivot columns of R"
+              ],
+              "correctIndex": 0,
+              "explanation": "Row operations take combinations of rows, so A and R have the same row space. The nonzero rows of R are independent and span it."
+            }
+          ],
+          "exercise": {
+            "prompt": "For A = [1 2 3 1; 1 1 2 1; 1 2 3 1]: (a) find R and bases for all four subspaces, with their dimensions; (b) check that the left nullspace vector y satisfies yᵀA = 0ᵀ; (c) find the dimensions of the spaces of 3 by 3 upper triangular, symmetric and diagonal matrices.",
+            "hint": "(a) r = 2. C(A): (1, 1, 1), (2, 1, 2). C(Aᵀ): (1, 0, 1, 1), (0, 1, 1, 0). N(A): (−1, −1, 1, 0), (−1, 0, 0, 1). N(Aᵀ): (−1, 0, 1). Dimensions 2, 2, 2, 1. (b) −row 1 + row 3 = 0. (c) 6, 6 and 3."
+          },
+          "content": "## Correcting an error\n\nIn lecture 9, the vectors (1, 1, 2), (2, 2, 5), (3, 3, 8) were offered as a basis for R³. After class, a student pointed out that the third isn't independent of the first two. She didn't need to find the combination: she looked ahead. The matrix with those columns has **two equal rows** (the first two components of every column agree), so it isn't invertible, so its columns can't be independent. The rank is only 2. Today's great conclusion connects the column space with the row space.\n\n## The four fundamental subspaces\n\nFor an m by n matrix A:\n\n1. The **column space C(A)**: all combinations of the columns.\n2. The **nullspace N(A)**: all x with Ax = 0.\n3. The **row space**: all combinations of the rows. Since we like column vectors, write it as the column space of Aᵀ: **C(Aᵀ)**.\n4. The **left nullspace N(Aᵀ)**: all y with Aᵀy = 0. (Why \"left\": see below.)\n\n**Where they live:**\n\n- C(A): columns have m components, so it's in **Rᵐ**.\n- N(A): x has n components, in **Rⁿ**.\n- C(Aᵀ): the rows have n components, in **Rⁿ**.\n- N(Aᵀ): y has m components, in **Rᵐ**.\n\nSo two subspaces in Rⁿ (row space and nullspace) and two in Rᵐ (column space and left nullspace).\n\n## Dimensions and bases\n\n| Subspace | In | Dimension | Basis |\n|---|---|---|---|\n| C(A) | Rᵐ | r | the pivot columns of A |\n| C(Aᵀ) | Rⁿ | r | the first r rows of R |\n| N(A) | Rⁿ | n − r | the special solutions |\n| N(Aᵀ) | Rᵐ | m − r | the last m − r rows of E (EA = R) |\n\n- **dim C(A) = r**, the rank: the r pivot columns are a basis.\n- **dim C(Aᵀ) = r** too. **The row space and the column space have the same dimension.** A wonderful fact.\n- **dim N(A) = n − r**: one special solution for every free variable.\n- **dim N(Aᵀ) = m − r**: Aᵀ is n by m with the same rank r, so its nullspace has dimension m − r.\n\nSo in Rⁿ, r + (n − r) = n; in Rᵐ, r + (m − r) = m.\n\n## Example\n\n```text\nA = [ 1  2  3  1 ]\n    [ 1  1  2  1 ]\n    [ 1  2  3  1 ]\n```\n\nElimination: subtract row 1 from rows 2 and 3, multiply row 2 by −1, subtract 2 × row 2 from row 1:\n\n```text\nR = [ 1  0  1  1 ]\n    [ 0  1  1  0 ]\n    [ 0  0  0  0 ]\n```\n\n### The row space\n\nRow operations change the column space (the columns of R all end in 0, and those of A don't), but **not the row space**: each row of R is a combination of rows of A, and reversing the steps, each row of A is a combination of rows of R. So **C(R) ≠ C(A), but the row spaces are identical**.\n\nThe best basis for the row space: **the first r rows of R**, (1, 0, 1, 1) and (0, 1, 1, 0). They're independent (look at the identity part) and they're in the row space. Starting with the identity and finishing with F: as clean as it can be.\n\n### The left nullspace\n\nN(Aᵀ) contains y with **Aᵀy = 0**. Transpose this equation: **yᵀA = 0ᵀ**. Now the vector y is on the **left** of A (as a row): that's why it's called the left nullspace. It asks which combinations of the **rows** of A give the zero row.\n\nThe trick: row reduction from A to R amounted to multiplying by one matrix E. Find it by Gauss–Jordan on the long matrix [A I] (as in chapter 2 for inverses):\n\n```text\nE [ A  I ] = [ R  E ]\n```\n\nHere (doing the same steps on I):\n\n```text\nE = [ −1   2  0 ]\n    [  1  −1  0 ]\n    [ −1   0  1 ]\n```\n\nEA = R. The last row of R is zero, so the **last row of E** gives a combination of the rows of A equal to zero: **y = (−1, 0, 1)**, that is −row 1 + row 3 = 0. Dimension m − r = 3 − 2 = 1, so this is a basis for N(Aᵀ). (Here, of course, rows 1 and 3 are equal.) This didn't require transposing the matrix and starting over.\n\n(If A were square and invertible, R = I and E = A⁻¹.)\n\n## A new vector space: matrices\n\nAll **3 by 3 matrices** form a vector space, M: we can add them and multiply by scalars (that we can also multiply two matrices is irrelevant to being a vector space). Its \"vectors\" are matrices.\n\n**Subspaces of M:**\n\n- all upper triangular matrices,\n- all symmetric matrices,\n- their intersection: symmetric with zeros below the diagonal must have zeros above too, so **diagonal matrices**.\n\nDimensions (count a basis): diagonal matrices have dimension **3**, for example diag(1, 0, 0), diag(0, 3, 0), diag(0, 0, 7) are independent and any diagonal matrix is a combination of them. (Upper triangular and symmetric: next time; it's like stretching Rⁿ to R^(n×n).)\n\n## Key takeaways\n\n- Four subspaces: C(A), N(Aᵀ) in Rᵐ; C(Aᵀ), N(A) in Rⁿ.\n- Dimensions r, m − r, r, n − r.\n- Row space basis: nonzero rows of R (row operations preserve the row space).\n- Left nullspace: yᵀA = 0ᵀ; read it off the rows of E (from [A I] → [R E]) that sit next to zero rows of R.\n- Matrices form vector spaces too; diagonal = upper triangular ∩ symmetric.\n",
+          "contentStatus": "full",
+          "videoId": "nHlE7EgJFds",
+          "sourceUrl": "https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/resources/lecture-10-the-four-fundamental-subspaces/"
+        },
+        {
+          "id": "lecture-11-matrix-spaces-rank-1-small-world-graphs",
+          "title": "Lecture 11: Matrix spaces; rank 1; small world graphs",
+          "startSeconds": 0,
+          "endSeconds": 2742,
+          "chapters": [
+            {
+              "title": "New vector spaces: matrices",
+              "startSeconds": 0
+            },
+            {
+              "title": "A basis for M, all 3 by 3 matrices: dimension 9",
+              "startSeconds": 180
+            },
+            {
+              "title": "Symmetric matrices: dimension 6",
+              "startSeconds": 300
+            },
+            {
+              "title": "Upper triangular matrices: dimension 6",
+              "startSeconds": 420
+            },
+            {
+              "title": "Intersection S ∩ U = diagonal, dimension 3",
+              "startSeconds": 480
+            },
+            {
+              "title": "The union isn't a subspace; the sum S + U is",
+              "startSeconds": 600
+            },
+            {
+              "title": "dim S + dim U = dim(S ∩ U) + dim(S + U)",
+              "startSeconds": 780
+            },
+            {
+              "title": "Solutions of y″ + y = 0 form a vector space",
+              "startSeconds": 900
+            },
+            {
+              "title": "Basis cos x, sin x: dimension 2",
+              "startSeconds": 1020
+            },
+            {
+              "title": "Rank one matrices",
+              "startSeconds": 1200
+            },
+            {
+              "title": "A = [1 4 5; 2 8 10] = (1, 2)(1, 4, 5)",
+              "startSeconds": 1260
+            },
+            {
+              "title": "A = uvᵀ: building blocks",
+              "startSeconds": 1380
+            },
+            {
+              "title": "Rank four from four rank one matrices",
+              "startSeconds": 1500
+            },
+            {
+              "title": "Rank one matrices aren't a subspace",
+              "startSeconds": 1620
+            },
+            {
+              "title": "Vectors in R⁴ with v₁ + v₂ + v₃ + v₄ = 0",
+              "startSeconds": 1740
+            },
+            {
+              "title": "It's the nullspace of [1 1 1 1]: dimension 3",
+              "startSeconds": 1860
+            },
+            {
+              "title": "The four subspaces of [1 1 1 1]",
+              "startSeconds": 2040
+            },
+            {
+              "title": "Graphs: nodes and edges",
+              "startSeconds": 2340
+            },
+            {
+              "title": "The friendship graph and small worlds",
+              "startSeconds": 2460
+            },
+            {
+              "title": "Six degrees of separation",
+              "startSeconds": 2580
+            }
+          ],
+          "summary": "Matrices form vector spaces too. All 3 by 3 matrices, M, have dimension 9 (a basis: the nine matrices with a single 1). The symmetric matrices S have dimension 6, the upper triangular matrices U have dimension 6, and their intersection, the diagonal matrices, has dimension 3. The union S ∪ U is not a subspace, but the sum S + U (all sums of an element of S and an element of U) is, and here it is all of M, so dim S + dim U = dim(S ∩ U) + dim(S + U): 6 + 6 = 3 + 9. The solutions of the differential equation y″ + y = 0 form a vector space (a nullspace) with basis cos x, sin x: dimension 2, and the complete solution is c₁ cos x + c₂ sin x. Rank one matrices: A = [1 4 5; 2 8 10] has row space and column space of dimension 1, and A = (1, 2)(1, 4, 5) = uvᵀ, a column times a row. Every rank one matrix is uvᵀ; a rank four matrix is a sum of four of them. Rank one matrices (or rank four) do not form a subspace: the sum of two can have a different rank. The vectors in R⁴ whose components add to 0 form a subspace, the nullspace of A = [1 1 1 1], of dimension n − r = 4 − 1 = 3, with basis (−1, 1, 0, 0), (−1, 0, 1, 0), (−1, 0, 0, 1); for this A, the row space has dimension 1, the column space is all of R¹, and N(Aᵀ) = {0}. Graphs are nodes and edges; in the friendship graph, small world questions ask how many steps connect any two people (six degrees of separation).",
+          "quiz": [
+            {
+              "question": "What is the dimension of the space of 3 by 3 symmetric matrices?",
+              "choices": [
+                "6",
+                "9",
+                "3"
+              ],
+              "correctIndex": 0,
+              "explanation": "A symmetric matrix is determined by its 3 diagonal entries and the 3 entries above the diagonal (those below are copies): 3 + 3 = 6."
+            },
+            {
+              "question": "Which describes every rank one matrix?",
+              "choices": [
+                "A diagonal matrix",
+                "A column vector times a row vector, uvᵀ",
+                "A matrix with exactly one nonzero entry"
+              ],
+              "correctIndex": 1,
+              "explanation": "All rows are multiples of one row vᵀ and the multipliers form the column u, so A = uvᵀ: for example [1 4 5; 2 8 10] = (1, 2)(1, 4, 5)."
+            }
+          ],
+          "exercise": {
+            "prompt": "(a) Write [2 6 4; 3 9 6; −1 −3 −2] as uvᵀ. (b) Find a basis for the subspace S of R⁴ with v₁ + v₂ + v₃ + v₄ = 0 and give its dimension. (c) Show that the sum of two rank one matrices can have rank 2, so rank one matrices aren't a subspace. (d) Find the dimension of the space of 3 by 3 matrices whose rows all add to 0.",
+            "hint": "(a) u = (2, 3, −1), v = (1, 3, 2). (b) (−1, 1, 0, 0), (−1, 0, 1, 0), (−1, 0, 0, 1): dimension 3. (c) [1 0; 0 0] + [0 0; 0 1] = I has rank 2. (d) Each row lies in a 2-dimensional subspace of R³, so 3 × 2 = 6."
+          },
+          "content": "## Matrix spaces\n\nThe same ideas work whenever we can add and multiply by scalars. Let **M** be the space of all **3 by 3 matrices**.\n\n**A basis for M:** the nine matrices with a single 1 and zeros elsewhere: [1 0 0; 0 0 0; 0 0 0], [0 1 0; 0 0 0; 0 0 0], and so on. Every 3 by 3 matrix is a combination of them, and they're independent. So **dim M = 9**. (It's like R⁹, with the entries arranged in a square.)\n\n**Symmetric matrices S:** the 3 diagonal entries and the 3 above the diagonal are free (the ones below are copies), so **dim S = 6**.\n\n**Upper triangular matrices U:** 3 on the diagonal + 3 above, **dim U = 6**. A basis: six of the nine basis matrices of M (the ones with the 1 on or above the diagonal). (For S, we can't just take basis matrices of M, since those aren't symmetric.)\n\n**S ∩ U** (symmetric and upper triangular) is the **diagonal matrices D**: **dim 3**.\n\n### Sum, not union\n\nS ∪ U (matrices in S or in U) is not a subspace: adding a symmetric matrix to an upper triangular one usually gives something that's neither. The right idea is the **sum S + U**: all combinations, any element of S plus any element of U. Here every 3 by 3 matrix is such a sum (the lower part comes from a symmetric matrix, the rest from an upper triangular one), so **S + U = M**, dimension 9. And\n\n```text\ndim S + dim U = dim(S ∩ U) + dim(S + U)\n6 + 6 = 3 + 9\n```\n\nKind of satisfying.\n\n## A vector space of functions\n\nThe \"vectors\" don't have to be columns or matrices. Take the differential equation\n\n```text\nd²y/dx² + y = 0\n```\n\ny = cos x and y = sin x are solutions, and so is any combination:\n\n```text\ny = c₁ cos x + c₂ sin x\n```\n\nThat's the complete solution. The solutions form a vector space (it's like a nullspace: the equation is \"something applied to y = 0\"), with **basis cos x, sin x** and **dimension 2**: a second-order equation has two independent solutions. (Five minutes of 18.06 takes care of 18.03, says Strang.) e^(ix) is also a solution, but it's a combination of these.\n\n## Rank one matrices\n\nThe rank is the key number for a matrix. Consider a 2 by 3 matrix of rank one, first row (1, 4, 5). The second row must be a multiple, say (2, 8, 10):\n\n```text\nA = [ 1  4   5 ]\n    [ 2  8  10 ]\n```\n\n- Basis for the row space: (1, 4, 5). Dimension 1.\n- Basis for the column space: (1, 2). Dimension 1 (= rank = dimension of the row space). All columns are multiples of (1, 2).\n\nThe nice way to see it: a column times a row,\n\n```text\nA = [ 1 ] [ 1  4  5 ]\n    [ 2 ]\n```\n\n**Every rank one matrix is A = uvᵀ** (a column times a row). They're the building blocks: a 5 by 17 matrix of rank 4 is a sum of **four** rank one matrices.\n\n### Not a subspace\n\nIn the space M of all 5 by 17 matrices, is the subset of rank 4 matrices a subspace? No: adding two rank 4 matrices can give a different rank (it could even be higher, up to 8, or lower). Same for rank one matrices: [1 0; 0 0] + [0 0; 0 1] = I has rank 2. Also the zero matrix (rank 0) isn't in the set.\n\n## A subspace of R⁴\n\nLet S be all vectors v = (v₁, v₂, v₃, v₄) in R⁴ with\n\n```text\nv₁ + v₂ + v₃ + v₄ = 0\n```\n\nIt's a subspace (multiplying by c or adding two such vectors keeps the sum 0). Its dimension: **3**. Why? S is the **nullspace** of\n\n```text\nA = [ 1  1  1  1 ]\n```\n\n1 by 4 of rank 1, so dim N(A) = n − r = 4 − 1 = 3. A basis: the special solutions. Pivot variable v₁, free variables v₂, v₃, v₄; set each free variable to 1 in turn:\n\n```text\n(−1, 1, 0, 0),   (−1, 0, 1, 0),   (−1, 0, 0, 1)\n```\n\n**All four subspaces of A = [1 1 1 1]:**\n\n- Row space: dimension 1, basis (1, 1, 1, 1).\n- Nullspace: dimension 3, the basis above.\n- Column space: a subspace of R¹ (m = 1), of dimension r = 1: **all of R¹**.\n- Left nullspace N(Aᵀ): dimension m − r = 1 − 1 = 0: just **{0}**, the smallest possible subspace (no combination of the one row gives zero, except 0). Its basis is empty.\n\nDimensions: 1 + 3 = 4 = n and 1 + 0 = 1 = m.\n\n## Small world graphs\n\nA **graph** here (not a curve) is a set of **nodes** and **edges** connecting them: for example 5 nodes and 6 edges. Some 5 by 6 matrix will tell us everything about it (next lecture).\n\nMake every person in the room a node, with an edge between two people who are friends. Or the whole country: hundreds of millions of nodes. **How many steps does it take to get from anybody to anybody?** Strang's distance to the then-President was 2 (he went to college with a senator who knows him), so his students' distance was at most 3. \"Six degrees of separation\" says the largest distance in such graphs is small. On an airplane, you discuss mutual friends and often find you're connected in two, three or four steps: \"it's a small world\". Similar questions apply to the web (nodes = websites, edges = links). The linear algebra of graphs comes next.\n\n## Key takeaways\n\n- 3 by 3 matrices: dim 9; symmetric 6; upper triangular 6; diagonal 3; dim S + dim U = dim(S ∩ U) + dim(S + U).\n- Solutions of y″ + y = 0: a 2-dimensional space with basis cos x, sin x.\n- Rank one matrices are uvᵀ; rank r is a sum of r of them; they don't form a subspace.\n- {v in R⁴ : sum = 0} = N([1 1 1 1]), dimension 3.\n",
+          "contentStatus": "full",
+          "videoId": "2IdtqGM6KWU",
+          "sourceUrl": "https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/resources/lecture-11-matrix-spaces-rank-1-small-world-graphs/"
+        },
+        {
+          "id": "lecture-12-graphs-networks-incidence-matrices",
+          "title": "Lecture 12: Graphs, networks, incidence matrices",
+          "startSeconds": 0,
+          "endSeconds": 2862,
+          "chapters": [
+            {
+              "title": "Applications: graphs and networks",
+              "startSeconds": 0
+            },
+            {
+              "title": "A graph with 4 nodes and 5 edges",
+              "startSeconds": 180
+            },
+            {
+              "title": "Directions on the edges",
+              "startSeconds": 240
+            },
+            {
+              "title": "The incidence matrix A (5 by 4)",
+              "startSeconds": 360
+            },
+            {
+              "title": "Loops give dependent rows",
+              "startSeconds": 480
+            },
+            {
+              "title": "Sparse: two nonzeros per row",
+              "startSeconds": 600
+            },
+            {
+              "title": "Nullspace: Ax gives potential differences",
+              "startSeconds": 660
+            },
+            {
+              "title": "N(A) = constants: (1, 1, 1, 1)",
+              "startSeconds": 900
+            },
+            {
+              "title": "Grounding a node; rank 3",
+              "startSeconds": 1080
+            },
+            {
+              "title": "Aᵀy = 0: Kirchhoff's current law",
+              "startSeconds": 1200
+            },
+            {
+              "title": "dim N(Aᵀ) = m − r = 2",
+              "startSeconds": 1320
+            },
+            {
+              "title": "Ohm's law: y = Ce",
+              "startSeconds": 1440
+            },
+            {
+              "title": "Reading Aᵀy = 0 node by node: balance",
+              "startSeconds": 1620
+            },
+            {
+              "title": "Basis for N(Aᵀ): currents around loops",
+              "startSeconds": 1920
+            },
+            {
+              "title": "The big loop is the sum of the small ones",
+              "startSeconds": 2100
+            },
+            {
+              "title": "Row space: pivot rows form a tree",
+              "startSeconds": 2160
+            },
+            {
+              "title": "Trees have no loops",
+              "startSeconds": 2340
+            },
+            {
+              "title": "Euler's formula: nodes − edges + loops = 1",
+              "startSeconds": 2400
+            },
+            {
+              "title": "The framework: e = Ax, y = Ce, Aᵀy = f",
+              "startSeconds": 2640
+            },
+            {
+              "title": "AᵀCAx = f",
+              "startSeconds": 2760
+            }
+          ],
+          "summary": "A graph has nodes and edges. With 4 nodes and 5 directed edges (1→2, 2→3, 1→3, 1→4, 3→4), the incidence matrix A is 5 by 4: each row has −1 at the edge's start node and +1 at its end. Edges 1, 2, 3 form a loop, and the corresponding rows are dependent (row 1 + row 2 = row 3): loops correspond to dependent rows. A is sparse, with two nonzeros per row. If x holds potentials at the nodes, Ax gives the potential differences across the edges, so Ax = 0 exactly when all potentials are equal: N(A) is the line through (1, 1, 1, 1), dimension 1, and the rank is 4 − 1 = 3 (grounding one node fixes the constant). Aᵀy = 0 is Kirchhoff's current law, the most fundamental equation of applied mathematics: at each node, current in = current out (y₁ + y₃ + y₄ = 0 at node 1 with signs, y₁ = y₂ at node 2, …). Its nullspace has dimension m − r = 5 − 3 = 2, with a basis of currents around the two independent loops: (1, 1, −1, 0, 0) and (0, 0, 1, −1, 1); the big outer loop is their sum. The row space has dimension 3: pivot rows correspond to edges forming a tree, a graph with no loops. Since dim N(Aᵀ) = m − r, the number of independent loops = edges − (nodes − 1), which is Euler's formula: nodes − edges + loops = 1. The framework of applied mathematics: potentials x, differences e = Ax, currents y = Ce (Ohm's law), balance Aᵀy = f, giving AᵀCAx = f.",
+          "quiz": [
+            {
+              "question": "For a connected graph with n nodes, what is the nullspace of the incidence matrix A?",
+              "choices": [
+                "Only the zero vector",
+                "The constant vectors c(1, 1, …, 1)",
+                "All of Rⁿ"
+              ],
+              "correctIndex": 1,
+              "explanation": "Ax lists potential differences across edges. They're all zero exactly when every node has the same potential, so N(A) is the line of constant vectors, and rank A = n − 1."
+            },
+            {
+              "question": "A connected graph has 5 nodes and 7 edges. How many independent loops does it have?",
+              "choices": [
+                "12",
+                "2",
+                "3"
+              ],
+              "correctIndex": 2,
+              "explanation": "Euler's formula: nodes − edges + loops = 1, so loops = 1 − 5 + 7 = 3. In matrix terms, loops = dim N(Aᵀ) = m − r = 7 − 4 = 3."
+            }
+          ],
+          "exercise": {
+            "prompt": "Use the graph with edges 1→2, 2→3, 1→3, 1→4, 3→4. (a) Write the incidence matrix A. (b) Check that (1, 1, 1, 1) is in N(A) and that y = (1, 1, −1, 0, 0) and (0, 0, 1, −1, 1) satisfy Aᵀy = 0. (c) Which three edges form a tree, and which rows of A are independent? (d) Verify Euler's formula.",
+            "hint": "(a) Rows (−1, 1, 0, 0), (0, −1, 1, 0), (−1, 0, 1, 0), (−1, 0, 0, 1), (0, 0, −1, 1). (b) Each row sums to 0; node checks: node 1: −y₁ − y₃ − y₄ = 0, node 2: y₁ − y₂ = 0, node 3: y₂ + y₃ − y₅ = 0, node 4: y₄ + y₅ = 0. (c) E.g. edges 1, 2, 4 (no loop); those rows are independent. (d) 4 − 5 + 2 = 1."
+          },
+          "content": "## Applications\n\nThis lecture is more than the others about applications: graphs and networks, which come up everywhere (electrical circuits, hydraulic networks, structures, the web, telephones, people). The matrices have a lot of structure, and anybody who works with them uses that structure.\n\n## A graph and its incidence matrix\n\nA **graph** is a set of **nodes** and **edges**. Take **n = 4 nodes** and **m = 5 edges**, each given a direction (arbitrary; it just says which way current counts as positive):\n\n- edge 1: node 1 → node 2\n- edge 2: node 2 → node 3\n- edge 3: node 1 → node 3\n- edge 4: node 1 → node 4\n- edge 5: node 3 → node 4\n\nThe **incidence matrix** has a row for every edge and a column for every node: −1 where the edge leaves, +1 where it enters.\n\n```text\n        n1  n2  n3  n4\nA = [ −1   1   0   0 ]   edge 1\n    [  0  −1   1   0 ]   edge 2\n    [ −1   0   1   0 ]   edge 3\n    [ −1   0   0   1 ]   edge 4\n    [  0   0  −1   1 ]   edge 5\n```\n\n**Loops and dependence:** edges 1, 2, 3 form a loop, and row 1 + row 2 = row 3. **Loops correspond to linearly dependent rows.**\n\nA big graph gives a big matrix with lots of zeros: every row has only two non-zeros. A **sparse** matrix.\n\n## The nullspace: potentials\n\nWhat combinations of the columns give zero? Let x = (x₁, x₂, x₃, x₄) be **potentials** at the nodes. Then\n\n```text\nAx = (x₂ − x₁, x₃ − x₂, x₃ − x₁, x₄ − x₁, x₄ − x₃)\n```\n\nthe **potential differences** across the edges. Ax = 0 means all the differences are zero: all potentials equal. So\n\n```text\nN(A) = all multiples c (1, 1, 1, 1),   dimension 1\n```\n\nThe arbitrary constant raises or lowers all potentials together; only differences matter (current flows when there are differences). To fix it, **ground** a node: set its potential to 0, removing that column.\n\n**Rank:** A is 5 by 4 with dim N(A) = 1, so **r = 4 − 1 = 3**. Three independent columns, and three independent rows.\n\n## Aᵀy = 0: Kirchhoff's current law\n\nAᵀ is 4 by 5. Let y = (y₁, …, y₅) be **currents** on the edges.\n\n```text\nAᵀy = 0\n```\n\nis probably the most fundamental equation of applied mathematics. Its dimension: **dim N(Aᵀ) = m − r = 5 − 3 = 2**.\n\nRead it row by row (each row of Aᵀ is a node):\n\n- node 1: −y₁ − y₃ − y₄ = 0 (y₁, y₃, y₄ are the currents leaving node 1)\n- node 2: y₁ − y₂ = 0 (current in = current out)\n- node 3: y₂ + y₃ − y₅ = 0\n- node 4: y₄ + y₅ = 0\n\n**Kirchhoff's current law**: at every node, the net flow is zero. A balance equation, a conservation law: charge doesn't accumulate at the nodes.\n\n### A basis for N(Aᵀ): loops\n\nSend one amp around the loop of edges 1, 2, 3: y₁ = 1, y₂ = 1 (node 2), and back along edge 3 against its arrow, y₃ = −1; y₄ = y₅ = 0:\n\n```text\n(1, 1, −1, 0, 0)\n```\n\nAny current around a loop satisfies the current law. The other small loop (edges 3, 5 and back along 4):\n\n```text\n(0, 0, 1, −1, 1)\n```\n\nThese two are a basis. Current around the **big outer loop** (edges 1, 2, 5, back along 4) is also a solution, but it's not independent: it's the **sum** of the two.\n\n## The row space: trees\n\ndim C(Aᵀ) = r = 3. Which rows are independent? Rows 1, 2, 3 aren't (they come from a loop). Rows 1, 2, 4 are: edges 1, 2, 4 connect all four nodes **without a loop**. A graph with no loops is a **tree**. Independent rows ⟷ edges forming a tree.\n\n## Euler's formula\n\ndim N(Aᵀ) = m − r, and r = n − 1, so\n\n```text\nnumber of loops = number of edges − (number of nodes − 1)\n```\n\nthat is,\n\n```text\nnodes − edges + loops = 1\n```\n\nEuler's formula (nodes are 0-dimensional, edges 1-dimensional, loops 2-dimensional). Check: 4 − 5 + 2 = 1. Another graph with 5 nodes, 7 edges and 3 loops: 5 − 7 + 3 = 1. Euler's right: you always get one.\n\n## The framework of applied mathematics\n\n```text\nx (potentials at nodes)\n   ↓  e = Ax              (potential differences)\ne\n   ↓  y = Ce              (Ohm's law: currents; C holds conductances)\ny\n   ↓  Aᵀy = f             (Kirchhoff's current law, with current sources f)\n```\n\nPut together:\n\n```text\nAᵀCAx = f\n```\n\nthe basic equation of equilibrium. Rectangular matrices appear, but in real applications they lead to the square, symmetric matrix AᵀCA. (Batteries in the edges and current sources at the nodes enter as right-hand sides.) This is the basic problem of numerical linear algebra, because that's how equations come.\n\n## Key takeaways\n\n- Incidence matrix: one row per edge, −1 and +1 at its endpoints; sparse.\n- N(A) = constants (potential differences vanish); rank = nodes − 1.\n- Aᵀy = 0 is Kirchhoff's current law; its basis is currents around independent loops.\n- Independent rows ⟷ trees; loops ⟷ dependent rows.\n- Euler: nodes − edges + loops = 1. Equilibrium: AᵀCAx = f.\n",
+          "contentStatus": "full",
+          "videoId": "6-wh6yvk6uc",
+          "sourceUrl": "https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/resources/lecture-12-graphs-networks-incidence-matrices/"
+        }
+      ]
+    }
+  ],
+  "summarySource": "transcript"
+}
