@@ -1,0 +1,818 @@
+{
+  "id": "mit-18-02-unit-1-vectors-matrices",
+  "title": "Multivariable Calculus, Unit 1: Vectors and Matrices (MIT 18.02)",
+  "description": "Unit 1 of MIT’s multivariable calculus: vectors and the dot product, determinants and the cross product, area and volume, matrices and inverse matrices, square linear systems and equations of planes, parametric equations of lines and curves (the cycloid), velocity and acceleration, and Kepler’s second law, plus an exam review. Seven written lessons, one per lecture from MIT OpenCourseWare’s 18.02 Multivariable Calculus (Fall 2007) lecture series by Prof. Denis Auroux. Each lesson has notes, a quiz and an exercise, so you can learn without watching the video.",
+  "level": "Intermediate",
+  "category": "Mathematics",
+  "source": {
+    "name": "MIT OpenCourseWare",
+    "channelUrl": "https://www.youtube.com/@mitocw",
+    "creator": "Prof. Denis Auroux",
+    "videoTitle": "MIT 18.02 Multivariable Calculus (Fall 2007), lectures 1–7",
+    "videoId": "PxCxlsl_YwY",
+    "videoUrl": "https://www.youtube.com/watch?v=PxCxlsl_YwY",
+    "duration": "5:40:22",
+    "durationSeconds": 20422,
+    "kind": "ocw",
+    "courseUrl": "https://ocw.mit.edu/courses/18-02-multivariable-calculus-fall-2007/",
+    "license": {
+      "name": "CC BY-NC-SA 4.0",
+      "url": "https://creativecommons.org/licenses/by-nc-sa/4.0/"
+    }
+  },
+  "thumbnailUrl": "https://ocw.mit.edu/courses/18-02-multivariable-calculus-fall-2007/78c8aad99135431364661fa7434333e2_18-02f07.jpg",
+  "modules": [
+    {
+      "id": "part-a-vectors-dot-and-cross-products",
+      "title": "Part A: Vectors, dot products, determinants and cross products",
+      "lessons": [
+        {
+          "id": "lecture-1-dot-product",
+          "title": "Lecture 1: Vectors and the dot product",
+          "startSeconds": 0,
+          "endSeconds": 2324,
+          "chapters": [
+            {
+              "title": "Why vectors first",
+              "startSeconds": 0
+            },
+            {
+              "title": "A vector: direction and magnitude",
+              "startSeconds": 60
+            },
+            {
+              "title": "Unit vectors i, j, k and components",
+              "startSeconds": 180
+            },
+            {
+              "title": "The vector from P to Q",
+              "startSeconds": 240
+            },
+            {
+              "title": "Length of ⟨3, 2, 1⟩",
+              "startSeconds": 300
+            },
+            {
+              "title": "Vector addition: geometric and numerical",
+              "startSeconds": 600
+            },
+            {
+              "title": "Multiplying by a scalar",
+              "startSeconds": 780
+            },
+            {
+              "title": "Definition of the dot product",
+              "startSeconds": 900
+            },
+            {
+              "title": "Geometric meaning: |A||B| cos θ",
+              "startSeconds": 1020
+            },
+            {
+              "title": "A · A is the length squared",
+              "startSeconds": 1140
+            },
+            {
+              "title": "Proof via the law of cosines",
+              "startSeconds": 1200
+            },
+            {
+              "title": "Application: angles in a triangle in space",
+              "startSeconds": 1560
+            },
+            {
+              "title": "The sign of the dot product",
+              "startSeconds": 1860
+            },
+            {
+              "title": "Application: detecting perpendicularity, x + 2y + 3z = 0",
+              "startSeconds": 1980
+            },
+            {
+              "title": "Preview: components along a direction",
+              "startSeconds": 2280
+            }
+          ],
+          "summary": "A vector has a direction and a length and can be written in components, A = ⟨a₁, a₂, a₃⟩ = a₁i + a₂j + a₃k, with length |A| = √(a₁² + a₂² + a₃²). Vectors add head to tail (componentwise) and scale by numbers. The dot product A · B = a₁b₁ + a₂b₂ + a₃b₃ equals |A||B| cos θ, which the law of cosines proves. It computes angles (the triangle P(1,0,0), Q(0,1,0), R(0,0,2) has cos θ = 1/√10 at P, about 71.6°), its sign says whether the angle is acute, right or obtuse, and A · B = 0 exactly when A and B are perpendicular, so x + 2y + 3z = 0 is the plane through the origin perpendicular to ⟨1, 2, 3⟩.",
+          "quiz": [
+            {
+              "question": "What is the length of the vector ⟨3, 2, 1⟩?",
+              "choices": [
+                "√13",
+                "6",
+                "√14"
+              ],
+              "correctIndex": 2,
+              "explanation": "|A| = √(3² + 2² + 1²) = √14. Geometrically: the horizontal part ⟨3, 2, 0⟩ has length √13 by Pythagoras, and going up 1 more gives √(13 + 1) = √14."
+            },
+            {
+              "question": "What does A · B < 0 tell you about the angle θ between nonzero vectors A and B?",
+              "choices": [
+                "θ is exactly 90°",
+                "θ is more than 90°",
+                "θ is less than 90°"
+              ],
+              "correctIndex": 1,
+              "explanation": "A · B = |A||B| cos θ and the lengths are positive, so A · B has the sign of cos θ. Negative means cos θ < 0, an obtuse angle: the vectors point more or less in opposite directions."
+            }
+          ],
+          "exercise": {
+            "prompt": "Let P = (1, 0, 0), Q = (0, 1, 0) and R = (0, 0, 2). (a) Find the angle of triangle PQR at P. (b) Find the angle at Q. (c) Describe the set of points (x, y, z) with x + 2y + 3z = 0 and explain why it is a plane.",
+            "hint": "(a) PQ = ⟨−1, 1, 0⟩, PR = ⟨−1, 0, 2⟩, PQ · PR = 1, |PQ| = √2, |PR| = √5, so cos θ = 1/√10 and θ ≈ 71.6°. (b) QP = ⟨1, −1, 0⟩, QR = ⟨0, −1, 2⟩, dot product 1, lengths √2 and √5 again, so the angle at Q is also about 71.6° (the triangle is isosceles, PR = QR = √5). (c) The equation says OP · ⟨1, 2, 3⟩ = 0, where P = (x, y, z): all points P whose position vector is perpendicular to ⟨1, 2, 3⟩, which is the plane through the origin with that normal."
+          },
+          "content": "## Vectors\n\n18.02 starts with vectors, because nearly everything later (functions of several variables, integrals, vector fields) is expressed with them. In this course \"multi\" mostly means two or three variables, but the same mathematics works with any number; only the calculations get longer.\n\nA **vector** is a quantity with a **direction** and a **magnitude** (length). You draw it as an arrow. To compute with vectors, introduce coordinates (x, y axes in the plane; x, y, z in space) and write the vector by its components. With the **unit vectors** i, j, k of length 1 along the x, y and z axes:\n\n```text\nA = ⟨a₁, a₂, a₃⟩ = a₁ i + a₂ j + a₃ k\n```\n\nA vector is written with an arrow on top by hand, or in bold in print. Its length is written |A| (a **scalar**, an ordinary number), and its direction is dir A = A/|A|, the vector scaled to unit length.\n\nFor points P and Q, the vector from P to Q is written PQ. A vector has no fixed starting point: the same arrow moved anywhere, keeping its length and direction, is the same vector.\n\n### Length\n\nWhat is the length of A = ⟨3, 2, 1⟩? It is the vector B = 3i + 2j in the xy-plane, then 1 unit up. In the vertical plane containing A and B there is a right angle, so by Pythagoras |A|² = |B|² + 1². In the xy-plane, |B|² = 3² + 2² = 13. So |A| = √14. In general\n\n```text\n|A| = √(a₁² + a₂² + a₃²)\n```\n\n## Addition and scalar multiplication\n\nEvery vector question has two answers, **geometric** and **numerical**.\n\n- **Addition.** Geometrically, put the tail of B at the head of A; A + B goes from the tail of A to the head of B (head-to-tail). Equivalently, A + B is the diagonal of the parallelogram on A and B, which shows A + B = B + A. Numerically, add componentwise: ⟨a₁ + b₁, a₂ + b₂, a₃ + b₃⟩.\n- **Scalar multiplication.** 2A goes twice as far in the same direction, ½A half as far, −A the same length in the opposite direction. Numerically, multiply each component.\n\n## The dot product\n\nThe **dot product** multiplies two vectors and gives a **scalar**:\n\n```text\nA · B = a₁b₁ + a₂b₂ + a₃b₃\n```\n\nIts geometric meaning: with θ the angle between A and B,\n\n```text\nA · B = |A| |B| cos θ\n```\n\nIt measures lengths and angles at the same time.\n\n**Check with A · A.** A · A = a₁² + a₂² + a₃² = |A|², and the angle between A and itself is 0, so |A||A| cos 0 = |A|² agrees.\n\n**Proof for two vectors.** Let C = A − B, the third side of the triangle with sides A and B. The **law of cosines** says\n\n```text\n|C|² = |A|² + |B|² − 2|A||B| cos θ\n```\n\nExpanding algebraically (the dot product distributes, and A · B = B · A):\n\n```text\n|C|² = C · C = (A − B) · (A − B) = A · A − 2A · B + B · B = |A|² + |B|² − 2 A · B\n```\n\nComparing the two gives A · B = |A||B| cos θ.\n\n## Application 1: lengths and angles\n\nTake P = (1, 0, 0), Q = (0, 1, 0) and R = (0, 0, 2). What is the angle θ of triangle PQR at P? Use\n\n```text\ncos θ = PQ · PR / (|PQ| |PR|)\nPQ = ⟨−1, 1, 0⟩,   PR = ⟨−1, 0, 2⟩\nPQ · PR = (−1)(−1) + (1)(0) + (0)(2) = 1\n|PQ| = √2,   |PR| = √5\ncos θ = 1/√10,   θ ≈ 71.6°\n```\n\n(The lecturer says \"about 71.5°\"; to one decimal place it is 71.57°.) The course mostly uses radians later on.\n\n**The sign of A · B.** Lengths are positive, so A · B has the sign of cos θ:\n\n| A · B | angle | the vectors… |\n|---|---|---|\n| positive | θ < 90° (acute) | point more or less the same way |\n| zero | θ = 90° | are perpendicular |\n| negative | θ > 90° (obtuse) | point more or less opposite ways |\n\nThe dot product measures how much two vectors go along each other.\n\n## Application 2: detecting perpendicularity\n\n**Orthogonal** is the Greek word for perpendicular:\n\n```text\nA · B = 0  ⟺  cos θ = 0  ⟺  A ⊥ B\n```\n\nExample: what is the set of points with x + 2y + 3z = 0? With O = (0, 0, 0) and P = (x, y, z), OP = ⟨x, y, z⟩ and the equation reads\n\n```text\nOP · ⟨1, 2, 3⟩ = 0\n```\n\nSo P is a solution exactly when OP is perpendicular to A = ⟨1, 2, 3⟩: the solutions form the **plane through the origin perpendicular to A**. (Think of a vertical A: being perpendicular to it means being horizontal.)\n\nNext time: using the dot product to find the component of a vector along any direction, and the cross product.\n\n## Key takeaways\n\n- A = ⟨a₁, a₂, a₃⟩ = a₁i + a₂j + a₃k; |A| = √(a₁² + a₂² + a₃²); dir A = A/|A|.\n- Add vectors head to tail (componentwise); scale by multiplying each component.\n- A · B = a₁b₁ + a₂b₂ + a₃b₃ = |A||B| cos θ, proved with the law of cosines.\n- cos θ = A · B/(|A||B|) finds angles; the sign of A · B says acute, right or obtuse.\n- A · B = 0 exactly when A ⊥ B; ax + by + cz = 0 is the plane through O perpendicular to ⟨a, b, c⟩.\n",
+          "contentStatus": "full",
+          "videoId": "PxCxlsl_YwY",
+          "sourceUrl": "https://ocw.mit.edu/courses/18-02-multivariable-calculus-fall-2007/resources/lecture-1-dot-product/"
+        },
+        {
+          "id": "lecture-2-determinants",
+          "title": "Lecture 2: Determinants, area, volume and the cross product",
+          "startSeconds": 0,
+          "endSeconds": 3171,
+          "chapters": [
+            {
+              "title": "Recap: the dot product",
+              "startSeconds": 30
+            },
+            {
+              "title": "Components along a unit vector",
+              "startSeconds": 180
+            },
+            {
+              "title": "Application: forces on a pendulum",
+              "startSeconds": 330
+            },
+            {
+              "title": "Area of a triangle in the plane",
+              "startSeconds": 600
+            },
+            {
+              "title": "Rotating A by 90°",
+              "startSeconds": 780
+            },
+            {
+              "title": "The 2 × 2 determinant is ± the area",
+              "startSeconds": 1020
+            },
+            {
+              "title": "Signed area and absolute value",
+              "startSeconds": 1140
+            },
+            {
+              "title": "Space: the 3 × 3 determinant",
+              "startSeconds": 1440
+            },
+            {
+              "title": "Determinant as ± volume of a parallelepiped",
+              "startSeconds": 1740
+            },
+            {
+              "title": "The cross product",
+              "startSeconds": 1980
+            },
+            {
+              "title": "|A × B| is the area of the parallelogram",
+              "startSeconds": 2220
+            },
+            {
+              "title": "Direction: perpendicular, right-hand rule",
+              "startSeconds": 2280
+            },
+            {
+              "title": "Example: i × j = k",
+              "startSeconds": 2460
+            },
+            {
+              "title": "Volume as A · (B × C)",
+              "startSeconds": 2820
+            }
+          ],
+          "summary": "The dot product with a unit vector u gives the component of A along u, A · u = |A| cos θ, which splits forces such as those on a pendulum into tangential and normal parts. Rotating A = ⟨a₁, a₂⟩ by 90° to A′ = ⟨−a₂, a₁⟩ turns the area formula |A||B| sin θ into a dot product, giving the 2 × 2 determinant a₁b₂ − a₂b₁ = ± the area of the parallelogram (half that for the triangle). The 3 × 3 determinant, expanded along the first row, is ± the volume of the parallelepiped. The cross product A × B, a symbolic determinant with i, j, k in the first row, is a vector whose length is the parallelogram's area and whose direction is perpendicular to it by the right-hand rule; i × j = k. Volume = |A · (B × C)| = |det(A, B, C)|.",
+          "quiz": [
+            {
+              "question": "What is the area of the triangle in the plane with sides A = ⟨2, 1⟩ and B = ⟨1, 3⟩ from a common vertex?",
+              "choices": [
+                "5/2",
+                "7/2",
+                "5"
+              ],
+              "correctIndex": 0,
+              "explanation": "det(A, B) = 2·3 − 1·1 = 5 is the (signed) area of the parallelogram; the triangle is half of it, 5/2."
+            },
+            {
+              "question": "Which statement about A × B is correct?",
+              "choices": [
+                "It is a scalar equal to |A||B| cos θ",
+                "It is a vector perpendicular to A and B with length |A||B| sin θ",
+                "It is a vector in the plane of A and B"
+              ],
+              "correctIndex": 1,
+              "explanation": "The cross product is a vector. Its length is the area of the parallelogram, |A||B| sin θ, and its direction is perpendicular to the plane of A and B, chosen by the right-hand rule."
+            }
+          ],
+          "exercise": {
+            "prompt": "(a) Compute ⟨1, 2, 3⟩ × ⟨0, 1, 1⟩ and check that it is perpendicular to both vectors. (b) Find the area of the triangle with vertices (0, 0, 0), (1, 2, 3) and (0, 1, 1). (c) Find the volume of the parallelepiped with edges ⟨1, 0, 0⟩, ⟨1, 2, 3⟩ and ⟨0, 1, 1⟩.",
+            "hint": "(a) i(2·1 − 3·1) − j(1·1 − 3·0) + k(1·1 − 2·0) = ⟨−1, −1, 1⟩; dot products: −1 − 2 + 3 = 0 and 0 − 1 + 1 = 0. (b) Half the length of that cross product: √3/2. (c) |det| with rows ⟨1, 0, 0⟩, ⟨1, 2, 3⟩, ⟨0, 1, 1⟩ = |1·(2·1 − 3·1)| = 1."
+          },
+          "content": "## Components along a direction\n\nRecall A · B = a₁b₁ + a₂b₂ + a₃b₃ = |A||B| cos θ, and A · B = 0 exactly when A ⊥ B.\n\nTake a direction given by a **unit vector** u. The **component of A along u** is the length of the projection of A onto that direction; from the right triangle it is |A| cos θ. Since |u| = 1,\n\n```text\ncomponent of A along u = |A| cos θ = |A||u| cos θ = A · u\n```\n\nWith u = i this gives the x component a₁; with j, the y component; with k, the z component. The same works for a unit vector in any direction.\n\n**Example: the pendulum.** A pendulum feels its weight F, pointing down, and the tension of the string. Use the unit vector T tangent to the trajectory and the unit vector N along the string. The component F · T along the tangent is what makes the pendulum accelerate along its path and swing back and forth; the component along N is balanced by the string's tension. Calling the angle θ, these become explicit trigonometric expressions.\n\n## Area in the plane and the 2 × 2 determinant\n\nHow do we compute area with vectors? Any polygon can be cut into triangles, so start with a triangle with sides A and B from a common vertex:\n\n```text\narea = ½ · base · height = ½ |A| |B| sin θ\n```\n\nWe could get cos θ from the dot product, then sin θ = √(1 − cos² θ), but that is messy. Better: let **A′** be A rotated **90° counterclockwise**. The angle between A′ and B is θ′ = π/2 − θ, so cos θ′ = sin θ, and |A′| = |A|. Hence\n\n```text\n|A| |B| sin θ = |A′| |B| cos θ′ = A′ · B\n```\n\nRotating ⟨a₁, a₂⟩ by 90° counterclockwise (rotate the box with sides a₁ and a₂ onto its side) gives A′ = ⟨−a₂, a₁⟩. So\n\n```text\nA′ · B = −a₂b₁ + a₁b₂ = | a₁  a₂ |\n                        | b₁  b₂ |  = det(A, B)\n```\n\nThe **determinant** is a₁b₂ − a₂b₁, and\n\n- the area of the **parallelogram** with sides A and B is |det(A, B)|;\n- the area of the **triangle** is ½|det(A, B)|.\n\nThe determinant itself is **± the area**: its sign depends on whether B is counterclockwise or clockwise from A. Take the absolute value to get the area.\n\n## Volume in space and the 3 × 3 determinant\n\nFor three vectors A, B, C in space:\n\n```text\n| a₁ a₂ a₃ |\n| b₁ b₂ b₃ | = a₁ | b₂ b₃ | − a₂ | b₁ b₃ | + a₃ | b₁ b₂ |\n| c₁ c₂ c₃ |      | c₂ c₃ |      | c₁ c₃ |      | c₁ c₂ |\n```\n\nExpand along the first row: each entry multiplies the 2 × 2 determinant left after deleting its row and column, with **alternating signs + − +** (the minus on the middle term is easy to forget). You can expand along other rows or columns, but then the sign rules need care; see 18.06 or the notes.\n\n**Geometric meaning:** det(A, B, C) = **± the volume of the parallelepiped** (a box with parallelogram faces) with edges A, B, C. The sign records orientation, or handedness: swapping two coordinates turns a right-handed system into a left-handed one and flips the sign.\n\n## The cross product\n\nThe cross product is defined only in **three dimensions**, and the result is a **vector** (unlike the dot product, which gives a number). Write the × clearly so it is not mistaken for a dot.\n\n```text\n        | i  j  k  |\nA × B = | a₁ a₂ a₃ | = | a₂ a₃ | i − | a₁ a₃ | j + | a₁ a₂ | k\n        | b₁ b₂ b₃ |   | b₂ b₃ |     | b₁ b₃ |     | b₁ b₂ |\n```\n\nThis is a **symbolic** determinant (its first row holds vectors, so your calculator will not do it), but the expansion along the first row is a genuine formula.\n\n**Geometric meaning:**\n\n- **Length:** |A × B| = area of the parallelogram with sides A and B, = |A||B| sin θ. This finds areas of parallelograms (and triangles) in space directly from coordinates.\n- **Direction:** perpendicular to the plane of the parallelogram, chosen by the **right-hand rule**: point your right hand along A, curl your fingers towards B, and your thumb points along A × B.\n\n**Example: i × j = k.** With i = ⟨1, 0, 0⟩ and j = ⟨0, 1, 0⟩: the i coefficient is 0·0 − 0·1 = 0, the j coefficient is −(1·0 − 0·0) = 0, and the k coefficient is 1·1 − 0·0 = 1. So i × j = k, which the right-hand rule confirms: i towards you, j to the right, thumb up. (If yours points down, you are probably using your left hand.)\n\n## Volume without determinants?\n\nVolume of the parallelepiped = area of base × height.\n\n- The base is the parallelogram with sides B and C, so its area is |B × C|.\n- The height is the component of A along the unit normal n = (B × C)/|B × C|, which is A · n.\n\n```text\nvolume = |B × C| · A · (B × C)/|B × C| = A · (B × C)\n```\n\nup to sign. This **triple product** equals det(A, B, C), as you can check by expanding: the components of B × C are exactly the 2 × 2 determinants in the expansion along the first row. So the geometric route still needs a determinant to compute anything.\n\n## Key takeaways\n\n- Component of A along a unit vector u: A · u.\n- In the plane, det(A, B) = a₁b₂ − a₂b₁ = ± area of the parallelogram; the triangle is half.\n- In space, det(A, B, C), expanded along the first row with signs + − +, = ± volume of the parallelepiped.\n- A × B is a vector: length = area of the parallelogram, direction ⊥ by the right-hand rule; i × j = k.\n- det(A, B, C) = A · (B × C).\n",
+          "contentStatus": "full",
+          "videoId": "9FLItlbBUPY",
+          "sourceUrl": "https://ocw.mit.edu/courses/18-02-multivariable-calculus-fall-2007/resources/lecture-2-determinants/"
+        }
+      ]
+    },
+    {
+      "id": "part-b-matrices-linear-systems-and-planes",
+      "title": "Part B: Matrices, linear systems and planes",
+      "lessons": [
+        {
+          "id": "lecture-3-matrices",
+          "title": "Lecture 3: Matrices and inverse matrices",
+          "startSeconds": 0,
+          "endSeconds": 3063,
+          "chapters": [
+            {
+              "title": "Recap: the cross product",
+              "startSeconds": 0
+            },
+            {
+              "title": "B × A = −A × B and A × A = 0",
+              "startSeconds": 180
+            },
+            {
+              "title": "Application: the plane through three points",
+              "startSeconds": 300
+            },
+            {
+              "title": "Approach 1: the flat parallelepiped",
+              "startSeconds": 420
+            },
+            {
+              "title": "Approach 2: the normal vector N = P₁P₂ × P₁P₃",
+              "startSeconds": 540
+            },
+            {
+              "title": "The two approaches agree",
+              "startSeconds": 780
+            },
+            {
+              "title": "Matrices: linear relations between variables",
+              "startSeconds": 870
+            },
+            {
+              "title": "A change of coordinates as AX = U",
+              "startSeconds": 1020
+            },
+            {
+              "title": "Matrix multiplication",
+              "startSeconds": 1140
+            },
+            {
+              "title": "Sizes of matrix products",
+              "startSeconds": 1320
+            },
+            {
+              "title": "Products as composed transformations",
+              "startSeconds": 1500
+            },
+            {
+              "title": "Associativity, and AB ≠ BA",
+              "startSeconds": 1620
+            },
+            {
+              "title": "The identity matrix",
+              "startSeconds": 1740
+            },
+            {
+              "title": "The 90° rotation matrix",
+              "startSeconds": 1920
+            },
+            {
+              "title": "R² = −I",
+              "startSeconds": 2100
+            },
+            {
+              "title": "The inverse matrix",
+              "startSeconds": 2280
+            },
+            {
+              "title": "Solving AX = B with X = A⁻¹B",
+              "startSeconds": 2400
+            },
+            {
+              "title": "Computing the inverse: minors",
+              "startSeconds": 2640
+            },
+            {
+              "title": "Cofactors: the checkerboard of signs",
+              "startSeconds": 2820
+            },
+            {
+              "title": "Transpose, adjoint and dividing by det A",
+              "startSeconds": 2940
+            }
+          ],
+          "summary": "The cross product is anticommutative (B × A = −A × B) and A × A = 0. The plane through three points P₁, P₂, P₃ is det(P₁P, P₁P₂, P₁P₃) = 0, equivalently P₁P · N = 0 with normal N = P₁P₂ × P₁P₃. Matrices encode linear relations: U = AX, where each entry of a product is a row of the first matrix dotted with a column of the second. The product AB means doing B first, then A; it is associative but not commutative. The identity I does nothing, the rotation R by 90° sends (x, y) to (−y, x), and R² = −I. The inverse A⁻¹ satisfies AA⁻¹ = A⁻¹A = I and solves AX = B as X = A⁻¹B. It is computed as (1/det A) times the adjoint: minors, then cofactor signs, then the transpose.",
+          "quiz": [
+            {
+              "question": "If A is 3 × 4 and B is 4 × 2, what is the size of AB?",
+              "choices": [
+                "4 × 4",
+                "3 × 2",
+                "AB is not defined"
+              ],
+              "correctIndex": 1,
+              "explanation": "The width of A (4) must equal the height of B (4). The product has the height of A and the width of B: 3 × 2. Each entry is a row of A dotted with a column of B."
+            },
+            {
+              "question": "What does the matrix R = [[0, −1], [1, 0]] do to the vector ⟨x, y⟩?",
+              "choices": [
+                "Sends it to ⟨−x, −y⟩",
+                "Sends it to ⟨−y, x⟩, a rotation by 90° counterclockwise",
+                "Sends it to ⟨y, −x⟩, a reflection"
+              ],
+              "correctIndex": 1,
+              "explanation": "R⟨x, y⟩ = ⟨0·x − 1·y, 1·x + 0·y⟩ = ⟨−y, x⟩. Its columns are where i and j go: i ↦ j and j ↦ −i. Applying it twice gives −I, a rotation by 180°."
+            }
+          ],
+          "exercise": {
+            "prompt": "Let A = [[2, 3, 3], [2, 4, 5], [1, 1, 2]]. (a) Compute det A. (b) Compute the matrix of minors, the cofactors and the adjoint, and write A⁻¹. (c) Check that A A⁻¹ = I in the first row. (d) Find the equation of the plane through (1, 0, 0), (0, 1, 0) and (0, 0, 1).",
+            "hint": "(a) 2(8 − 5) − 3(4 − 5) + 3(2 − 4) = 3. (b) Minors [[3, −1, −2], [3, 1, −1], [3, 4, 2]]; cofactors [[3, 1, −2], [−3, 1, 1], [3, −4, 2]]; adjoint (transpose) [[3, −3, 3], [1, 1, −4], [−2, 1, 2]]; A⁻¹ = (1/3) × adjoint. (c) First row of A times the columns of the adjoint: 6 + 3 − 6 = 3, −6 + 3 + 3 = 0, 6 − 12 + 6 = 0; dividing by 3 gives 1, 0, 0. (d) N = ⟨−1, 1, 0⟩ × ⟨−1, 0, 1⟩ = ⟨1, 1, 1⟩, so x + y + z = 1."
+          },
+          "content": "## More on the cross product\n\nA × B is the symbolic determinant with i, j, k in the first row. Two properties:\n\n- **B × A = −A × B.** Swapping the roles of A and B makes the right-hand rule point the other way (or injures you). It also follows from the determinant: swapping two rows changes its sign.\n- **A × A = 0.** The parallelogram is flat and has area zero.\n\n## Application: the plane through three points\n\nFind the equation of the plane through P₁, P₂, P₃: a condition on P = (x, y, z) that says whether P is in the plane.\n\n**Approach 1: volume.** P is in the plane exactly when the parallelepiped on P₁P, P₁P₂, P₁P₃ is completely flat, that is, has volume zero:\n\n```text\ndet(P₁P, P₁P₂, P₁P₃) = 0\n```\n\nWith numbers for the points, expanding this gives an equation ax + by + cz = d.\n\n**Approach 2: the normal vector.** If N is perpendicular to the plane, then P is in the plane exactly when P₁P ⊥ N, that is,\n\n```text\nP₁P · N = 0\n```\n\nWe know two vectors in the plane, P₁P₂ and P₁P₃, and the cross product gives a vector perpendicular to both:\n\n```text\nN = P₁P₂ × P₁P₃\n```\n\n(Another order of the points gives another normal vector, which works too.) Knowing two vectors in a plane, the cross product finds its normal vector, which is what the equation needs. (The transcript says \"one of the main uses of dot product\" here; it is the cross product that gives the normal. Verify.)\n\n**They agree:** P₁P · (P₁P₂ × P₁P₃) is the triple product, which equals det(P₁P, P₁P₂, P₁P₃).\n\n## Matrices\n\nMany quantities are related by **linear formulas**, or can be approximated by them. For example, a change of coordinates:\n\n```text\nu₁ = 2x₁ + 3x₂ + 3x₃\nu₂ = 2x₁ + 4x₂ + 5x₃\nu₃ =  x₁ +  x₂ + 2x₃\n```\n\n(The numbers are made up.) In matrix form, AX = U:\n\n```text\n| 2 3 3 | | x₁ |   | u₁ |\n| 2 4 5 | | x₂ | = | u₂ |\n| 1 1 2 | | x₃ |   | u₃ |\n```\n\nA is a 3 × 3 matrix (three rows, three columns); X is a column vector, a 3 × 1 matrix.\n\n### Matrix multiplication\n\nEach entry of a product is the **dot product of a row of the first matrix with a column of the second**: the entry in row i and column j of AB is (row i of A) · (column j of B). For AX above, the first entry is 2x₁ + 3x₂ + 3x₃, and so on.\n\n**Sizes:** the width of A must equal the height of B. The product has the **height of A** and the **width of B**. So a 3 × 4 matrix times a 4 × 2 matrix is 3 × 2.\n\n### What products mean\n\nA matrix represents a linear **transformation**. The product **AB represents doing B first, then A**, which is counterintuitive because we read left to right. This is because\n\n```text\n(AB)X = A(BX)\n```\n\nwhich is **associativity**, a good property of well-behaved products (the cross product is not associative).\n\nThe order matters: **AB ≠ BA** in general. Converting oranges to bananas, then bananas to carrots, is not the same as doing it the other way round; often only one order even makes sense.\n\n### The identity matrix\n\nThe **identity** I does nothing: IX = X. It has 1s on the diagonal and 0s elsewhere. For example, in I⟨x₁, x₂, x₃⟩, the first entry is ⟨1, 0, 0⟩ · ⟨x₁, x₂, x₃⟩ = x₁.\n\n### Rotation by 90°\n\nRotating the plane by 90° counterclockwise is\n\n```text\nR = | 0  −1 |\n    | 1   0 |\n```\n\nR i = ⟨0, 1⟩ = j and R j = ⟨−1, 0⟩ = −i; in general R⟨x, y⟩ = ⟨−y, x⟩, the rotation formula from last lecture. **The columns of a matrix are where i and j go.** (The transcript reads the board matrix as \"|0, 1; −1, 0|\", that is, column by column; written by rows it is as above. Verify against the video.)\n\nMatrix algebra does what coordinate formulas would do. **R² = −I**: two quarter turns make a half turn, (x, y) ↦ (−x, −y). And R⁴ = I.\n\n## The inverse matrix\n\nTo express the x's in terms of the u's, we need the inverse transformation. The **inverse** A⁻¹ satisfies\n\n```text\nA A⁻¹ = I   and   A⁻¹ A = I\n```\n\n(either one implies the other): applying A then A⁻¹ undoes A.\n\n**Solving a linear system.** A system of equations is AX = B with A and B known. Multiply both sides **on the left** by A⁻¹:\n\n```text\nA⁻¹AX = A⁻¹B   ⟹   X = A⁻¹B\n```\n\nIt must be A⁻¹B, not BA⁻¹ (which has the wrong sizes): reproduce the derivation if in doubt.\n\n### Computing A⁻¹ (the adjoint method)\n\nFor a 3 × 3 matrix (computers use other algorithms for large ones):\n\n```text\nA⁻¹ = (1/det A) · adj(A)\n```\n\nUsing A = [[2, 3, 3], [2, 4, 5], [1, 1, 2]] from above:\n\n1. **Minors.** Replace each entry by the 2 × 2 determinant left after deleting its row and column. Top left: 4·2 − 5·1 = 3. Next: 2·2 − 5·1 = −1. Next: 2·1 − 4·1 = −2. The matrix of minors is\n\n```text\n| 3  −1  −2 |\n| 3   1  −1 |\n| 3   4   2 |\n```\n\n2. **Cofactors.** Flip signs by the **checkerboard** pattern, starting with + in the top left:\n\n```text\n| +  −  + |          |  3   1  −2 |\n| −  +  − |    gives | −3   1   1 |\n| +  −  + |          |  3  −4   2 |\n```\n\n3. **Transpose** (rows become columns) to get the **adjoint**:\n\n```text\nadj(A) = |  3  −3   3 |\n         |  1   1  −4 |\n         | −2   1   2 |\n```\n\n4. **Divide by det A.** det A = 2(4·2 − 5·1) − 3(2·2 − 5·1) + 3(2·1 − 4·1) = 6 + 3 − 6 = **3**. So\n\n```text\nA⁻¹ = (1/3) |  3  −3   3 |\n            |  1   1  −4 |\n            | −2   1   2 |\n```\n\nA gives the u's from the x's; **A⁻¹ gives the x's from the u's**: X = A⁻¹U. (In the transcript the lecturer says \"if you multiply x₁, x₂, x₃ by this you get u₁, u₂, u₃\"; it is the other way round. Verify.)\n\n## Key takeaways\n\n- B × A = −A × B; A × A = 0.\n- Plane through P₁, P₂, P₃: det(P₁P, P₁P₂, P₁P₃) = 0, or P₁P · N = 0 with N = P₁P₂ × P₁P₃.\n- Product entries are row · column; an (m × n)(n × p) product is m × p.\n- AB means B first, then A; it is associative, but AB ≠ BA in general.\n- The columns of a matrix are the images of i, j (and k); the 90° rotation R has R² = −I.\n- A⁻¹ = adj(A)/det A (minors → checkerboard signs → transpose → divide); AX = B gives X = A⁻¹B.\n",
+          "contentStatus": "full",
+          "videoId": "bHdzkFrgRcA",
+          "sourceUrl": "https://ocw.mit.edu/courses/18-02-multivariable-calculus-fall-2007/resources/lecture-3-matrices/"
+        },
+        {
+          "id": "lecture-4-square-systems",
+          "title": "Lecture 4: Square systems and equations of planes",
+          "startSeconds": 0,
+          "endSeconds": 2941,
+          "chapters": [
+            {
+              "title": "Equations of planes: ax + by + cz = d",
+              "startSeconds": 0
+            },
+            {
+              "title": "Plane through the origin with normal ⟨1, 5, 10⟩",
+              "startSeconds": 90
+            },
+            {
+              "title": "Plane through a given point",
+              "startSeconds": 240
+            },
+            {
+              "title": "Only the constant changes",
+              "startSeconds": 420
+            },
+            {
+              "title": "A plane has many equations",
+              "startSeconds": 540
+            },
+            {
+              "title": "The normal vector is what matters",
+              "startSeconds": 600
+            },
+            {
+              "title": "Parallel or perpendicular to a plane?",
+              "startSeconds": 660
+            },
+            {
+              "title": "Linear systems as intersecting planes",
+              "startSeconds": 1020
+            },
+            {
+              "title": "Three planes meet in a point: X = A⁻¹B",
+              "startSeconds": 1200
+            },
+            {
+              "title": "What else can happen?",
+              "startSeconds": 1320
+            },
+            {
+              "title": "Line in the third plane, or parallel to it",
+              "startSeconds": 1440
+            },
+            {
+              "title": "The meaning of d",
+              "startSeconds": 1860
+            },
+            {
+              "title": "A is invertible exactly when det A ≠ 0",
+              "startSeconds": 1980
+            },
+            {
+              "title": "Homogeneous systems: AX = 0",
+              "startSeconds": 2160
+            },
+            {
+              "title": "det A = 0: coplanar normal vectors",
+              "startSeconds": 2400
+            },
+            {
+              "title": "Finding the line of solutions with N₁ × N₂",
+              "startSeconds": 2760
+            },
+            {
+              "title": "The general case AX = B",
+              "startSeconds": 2820
+            }
+          ],
+          "summary": "A plane is ax + by + cz = d, where ⟨a, b, c⟩ is a normal vector: the plane through P₀ with normal N is P₀P · N = 0, and changing the point only changes d. A vector v is parallel to a plane exactly when v · N = 0, and perpendicular to it when v is a multiple of N. A 3 × 3 linear system AX = B is the intersection of three planes. If det A ≠ 0, A is invertible and there is exactly one solution, X = A⁻¹B. If det A = 0, the normal vectors are coplanar, the planes are all parallel to one line, and there are either no solutions or infinitely many. A homogeneous system AX = 0 always has the trivial solution X = 0; it is the only one when det A ≠ 0, and when det A = 0 there is a whole line of solutions, along N₁ × N₂.",
+          "quiz": [
+            {
+              "question": "Is the vector v = ⟨1, 2, −1⟩ parallel to, perpendicular to, or neither, relative to the plane x + y + 3z = 5?",
+              "choices": [
+                "Neither",
+                "Perpendicular to the plane",
+                "Parallel to the plane"
+              ],
+              "correctIndex": 2,
+              "explanation": "The normal is N = ⟨1, 1, 3⟩. v is not a multiple of N, so it is not perpendicular to the plane. But v · N = 1 + 2 − 3 = 0, so v ⊥ N, which means v is parallel to the plane."
+            },
+            {
+              "question": "A 3 × 3 system AX = B has det A = 0. How many solutions can it have?",
+              "choices": [
+                "Either none or infinitely many",
+                "Always infinitely many",
+                "Exactly one"
+              ],
+              "correctIndex": 0,
+              "explanation": "det A = 0 means the three normal vectors are coplanar, so the planes are all parallel to a common line. Depending on B, the planes either share a whole line (infinitely many solutions) or have no common point. A single solution is impossible; that needs det A ≠ 0."
+            }
+          ],
+          "exercise": {
+            "prompt": "(a) Find the equation of the plane through P₀ = (2, 1, −1) with normal vector ⟨1, 5, 10⟩. (b) Solve the system x + z = 1, x + y = 2, x + 2y + 3z = 3, and compute det A to explain why the solution is unique. (c) Explain why the homogeneous system x + z = 0, x + y = 0, x + 2y + 3z = 0 has only the solution (0, 0, 0).",
+            "hint": "(a) (x − 2) + 5(y − 1) + 10(z + 1) = 0, that is, x + 5y + 10z = −3 (check: 2 + 5 − 10 = −3). (b) z = 1 − x and y = 2 − x; substituting, x + 4 − 2x + 3 − 3x = 3, so x = 1, y = 1, z = 0. det [[1, 0, 1], [1, 1, 0], [1, 2, 3]] = 1·3 − 0 + 1·(2 − 1) = 4 ≠ 0, so A is invertible. (c) Since det A = 4 ≠ 0, X = A⁻¹·0 = 0 is the only solution."
+          },
+          "content": "## Equations of planes\n\nA plane is given by an equation\n\n```text\nax + by + cz = d\n```\n\nwhere a, b, c, d are numbers; a point (x, y, z) is in the plane exactly when it satisfies the equation.\n\n**Through the origin.** The plane through O with normal vector N = ⟨1, 5, 10⟩: a point P is in it exactly when OP ⊥ N, that is,\n\n```text\n⟨x, y, z⟩ · ⟨1, 5, 10⟩ = 0   ⟹   x + 5y + 10z = 0\n```\n\n**Through a point P₀.** The plane through P₀ = (2, 1, −1) with the same normal: P₀P = ⟨x − 2, y − 1, z + 1⟩ must be perpendicular to N:\n\n```text\n(x − 2) + 5(y − 1) + 10(z + 1) = 0   ⟹   x + 5y + 10z = −3\n```\n\nOnly the constant d changes; the coefficients of x, y, z are the components of the normal vector. A quick way to get d: plug P₀ into x + 5y + 10z: 2 + 5 − 10 = −3.\n\n**Many equations.** Multiplying by a nonzero number gives another equation of the same plane, for example 2x + 10y + 20z = −6, just as any multiple of N is also a normal vector. What matters most is finding a normal vector; last time we saw how to get one from points in the plane (N = P₁P₂ × P₁P₃).\n\n### Parallel or perpendicular?\n\nIs v = ⟨1, 2, −1⟩ parallel to the plane x + y + 3z = 5, perpendicular to it, or neither? The normal is N = ⟨1, 1, 3⟩.\n\n- **Perpendicular to the plane** would mean v is parallel to N, a multiple of it. It is not.\n- **Parallel to the plane** means v ⊥ N: v · N = 1 + 2 − 3 = **0**. So v is parallel to the plane.\n\nA student noticed that plugging v's components into the left-hand side gives 0. That means v lies in the parallel plane x + y + 3z = 0 through the origin; the vector, moved to start on the plane, stays in it.\n\n## Linear systems and planes\n\nA 3 × 3 linear system, for example\n\n```text\nx + z = 1\nx + y = 2\nx + 2y + 3z = 3\n```\n\nasks for a point on all three planes. Two (non-parallel) planes intersect in a line; that line meets the third plane, typically in a **point**, which is the solution. In matrix form AX = B, and if A is invertible the solution is X = A⁻¹B. (Here x = 1, y = 1, z = 0.)\n\n### What else can happen?\n\nThe first two planes meet in a line. Relative to the third plane, the line can\n\n- **cross it in one point**: one solution;\n- **lie in it**: **infinitely many** solutions (every point of the line). Solving by hand, you end up with 0 = 0;\n- **be parallel to it, outside it**: **no** solutions. Solving by hand, you get a contradiction such as 1 = 2.\n\n(If the first two planes coincide, the solutions can even form a whole plane.) Two solutions or a finite number above one are impossible. Possible answers: one point, none, a line, or a plane.\n\n**The meaning of d.** With the coefficients fixed, changing d moves the plane parallel to itself, roughly how far it is from the origin. For example x + y + z = 1, 2 and 3 are parallel planes.\n\n## Invertibility and the determinant\n\nWhy can't we always say X = A⁻¹B? Because not every matrix has an inverse. From A⁻¹ = adj(A)/det A:\n\n```text\nA is invertible  ⟺  det A ≠ 0\n```\n\nSo if det A ≠ 0, the system AX = B has **exactly one** solution, X = A⁻¹B.\n\n### Homogeneous systems\n\nA **homogeneous** system is AX = 0, for example\n\n```text\nx + z = 0,   x + y = 0,   x + 2y + 3z = 0\n```\n\nAll three planes pass through the origin, so X = 0, the **trivial solution**, always works.\n\n- **det A ≠ 0:** multiply by A⁻¹: X = A⁻¹·0 = 0. The trivial solution is the only one. (For this example det A = 4.)\n- **det A = 0:** the rows of A are the normal vectors N₁, N₂, N₃, and det A = 0 says the parallelepiped they span is flat: the **normal vectors are coplanar**. The line through the origin perpendicular to the plane of N₁, N₂, N₃ is perpendicular to all three normals, so it lies in all three planes (it passes through the origin, which is on all of them). So there are **infinitely many** solutions, a whole line. To find it, take a vector perpendicular to N₁ and N₂: **N₁ × N₂** points along the line of solutions.\n\n### The general case\n\nFor AX = B:\n\n- **det A ≠ 0:** a unique solution X = A⁻¹B.\n- **det A = 0:** the planes are all parallel to one line (the normals are coplanar), so there are **either no solutions or infinitely many**, never exactly one. Which one depends on B.\n\n## Key takeaways\n\n- ax + by + cz = d has normal ⟨a, b, c⟩; through P₀ it is P₀P · N = 0, and d comes from plugging in P₀.\n- v is parallel to a plane when v · N = 0, perpendicular when v is a multiple of N.\n- A 3 × 3 system is three planes; det A ≠ 0 gives exactly one solution, X = A⁻¹B.\n- det A = 0: the normals are coplanar; there is no solution or infinitely many.\n- AX = 0 always has X = 0; when det A = 0 it also has a line of solutions along N₁ × N₂.\n",
+          "contentStatus": "full",
+          "videoId": "YBajUR3EFSM",
+          "sourceUrl": "https://ocw.mit.edu/courses/18-02-multivariable-calculus-fall-2007/resources/lecture-4-square-systems/"
+        }
+      ]
+    },
+    {
+      "id": "part-c-parametric-equations-motion-and-review",
+      "title": "Part C: Parametric equations, motion and exam review",
+      "lessons": [
+        {
+          "id": "lecture-5-parametric-equations",
+          "title": "Lecture 5: Parametric equations for lines and curves",
+          "startSeconds": 0,
+          "endSeconds": 3050,
+          "chapters": [
+            {
+              "title": "From planes to lines",
+              "startSeconds": 0
+            },
+            {
+              "title": "A line as the trajectory of a moving point",
+              "startSeconds": 120
+            },
+            {
+              "title": "The line through Q₀ and Q₁",
+              "startSeconds": 180
+            },
+            {
+              "title": "Parametric equations of the line",
+              "startSeconds": 480
+            },
+            {
+              "title": "Line and plane: same side or opposite sides?",
+              "startSeconds": 660
+            },
+            {
+              "title": "Plugging in Q₀ and Q₁",
+              "startSeconds": 840
+            },
+            {
+              "title": "Where the line meets the plane: t = ½",
+              "startSeconds": 1080
+            },
+            {
+              "title": "When there is no solution: parallel lines",
+              "startSeconds": 1260
+            },
+            {
+              "title": "Parametric equations for any curve",
+              "startSeconds": 1500
+            },
+            {
+              "title": "The cycloid",
+              "startSeconds": 1560
+            },
+            {
+              "title": "Parametrising by the angle θ",
+              "startSeconds": 1920
+            },
+            {
+              "title": "OP = OA + AB + BP",
+              "startSeconds": 2040
+            },
+            {
+              "title": "OA: the distance rolled is aθ",
+              "startSeconds": 2160
+            },
+            {
+              "title": "AB and BP",
+              "startSeconds": 2280
+            },
+            {
+              "title": "The cycloid's equations",
+              "startSeconds": 2460
+            },
+            {
+              "title": "What happens at the bottom?",
+              "startSeconds": 2520
+            },
+            {
+              "title": "Taylor approximations of sin and cos",
+              "startSeconds": 2700
+            },
+            {
+              "title": "A vertical tangent: a cusp",
+              "startSeconds": 2880
+            }
+          ],
+          "summary": "A line can be described as the trajectory of a point moving at constant velocity: through Q₀ = (−1, 2, 2) and Q₁ = (1, 3, −1), Q(t) = Q₀ + t·Q₀Q₁ gives x = −1 + 2t, y = 2 + t, z = 2 − 3t. Plugging into the plane x + 2y + 4z = 7 gives 11 − 8t = 7, so Q₀ (value 11) and Q₁ (value 3) are on opposite sides, and the line crosses the plane at t = ½, the point (0, 5/2, 1/2); if the t terms cancel, the line is parallel to the plane. Parametric equations describe any curve. The cycloid, traced by a point on a rolling wheel of radius a, is OP = OA + AB + BP: x = aθ − a sin θ, y = a − a cos θ. Taylor approximations show x ≈ θ³/6 and y ≈ θ²/2 near θ = 0, so the curve has a vertical tangent (a cusp) at the bottom.",
+          "quiz": [
+            {
+              "question": "The line x = −1 + 2t, y = 2 + t, z = 2 − 3t meets the plane x + 2y + 4z = 7 at which value of t?",
+              "choices": [
+                "t = ½",
+                "It never meets the plane",
+                "t = 1"
+              ],
+              "correctIndex": 0,
+              "explanation": "Substituting: (−1 + 2t) + 2(2 + t) + 4(2 − 3t) = 11 − 8t. Setting 11 − 8t = 7 gives t = ½, the point (0, 5/2, 1/2)."
+            },
+            {
+              "question": "Near θ = 0, the cycloid (with a = 1) has x ≈ θ³/6 and y ≈ θ²/2. What does that say about the curve at the origin?",
+              "choices": [
+                "It has a horizontal tangent",
+                "It has a vertical tangent: a cusp",
+                "It crosses the x-axis at 45°"
+              ],
+              "correctIndex": 1,
+              "explanation": "The slope y/x ≈ (θ²/2)/(θ³/6) = 3/θ → ∞ as θ → 0. The point moves almost straight down and back up: a vertical tangent, a cusp."
+            }
+          ],
+          "exercise": {
+            "prompt": "(a) Write parametric equations for the line through (1, 0, 2) and (3, 1, 1). (b) Where does it meet the plane x + y + z = 6? (c) Derive the cycloid x = aθ − a sin θ, y = a − a cos θ from OP = OA + AB + BP, and find the point after half a turn (θ = π).",
+            "hint": "(a) Direction ⟨2, 1, −1⟩: x = 1 + 2t, y = t, z = 2 − t. (b) (1 + 2t) + t + (2 − t) = 3 + 2t = 6, so t = 3/2: the point (4, 3/2, 1/2). (c) OA = ⟨aθ, 0⟩ (the distance rolled equals the arc length aθ), AB = ⟨0, a⟩ (up to the centre), BP = ⟨−a sin θ, −a cos θ⟩ (length a at angle θ from straight down). At θ = π: (aπ, 2a), the top of the wheel."
+          },
+          "content": "## Lines as trajectories\n\nA line can be seen as the intersection of two planes, but often a better way is **parametric**: think of a point moving along the line, so the line is the **trajectory** of the point as time t varies.\n\nTo specify a line, give two points on it, or one point and a vector parallel to it. Take Q₀ = (−1, 2, 2) and Q₁ = (1, 3, −1). A point moves at constant speed, at Q₀ when t = 0 and at Q₁ when t = 1. Where is it at time t?\n\nThe vector Q₀Q(t) is proportional to Q₀Q₁, and the factor is exactly t:\n\n```text\nQ₀Q(t) = t · Q₀Q₁,      Q₀Q₁ = ⟨2, 1, −3⟩\n```\n\nSo x(t) + 1 = 2t, y(t) − 2 = t, z(t) − 2 = −3t, that is,\n\n```text\nx(t) = −1 + 2t\ny(t) =  2 + t\nz(t) =  2 − 3t\n```\n\nParametric equations of lines always look like this: x, y and z are **linear** functions of t. In vector form, Q(t) = Q₀ + t·v, with v the direction vector.\n\n## A line and a plane\n\nRelative to the plane x + 2y + 4z = 7, are Q₀ and Q₁ on the same side, on opposite sides, or is one on the plane?\n\nPlug in:\n\n```text\nQ₀ = (−1, 2, 2):   −1 + 4 + 8 = 11\nQ₁ = (1, 3, −1):    1 + 6 − 4 = 3\n```\n\nNeither gives 7, so neither is on the plane, but one overshoots (11 > 7) and the other falls short (3 < 7). The plane separates space into the side where x + 2y + 4z > 7 and the side where it is < 7, so going from Q₀ to Q₁ the value must pass through 7: they are on **opposite sides**.\n\n**Where does the line cross?** Plug Q(t) into the equation:\n\n```text\n(−1 + 2t) + 2(2 + t) + 4(2 − 3t) = 11 − 8t = 7   ⟹   t = ½\n```\n\nNot surprising: 7 is halfway between 11 and 3. The intersection is Q(½) = (0, 5/2, 1/2). This is an easy way to intersect a line with a plane.\n\n**What if there's no solution?** If the t terms cancel, the equation becomes \"constant = 7\". If the constant isn't 7, there is **no solution**: the line is **parallel** to the plane and never meets it. If it is 7, every t works and the line lies **in** the plane. The t coefficient is zero exactly when the direction vector is perpendicular to the normal vector.\n\n## Curves: the cycloid\n\nParametric equations describe any trajectory in the plane or space. A famous example is the **cycloid**: the path of a point P on the rim of a wheel of radius a rolling along the x-axis (you can see it at night from a reflector on a bicycle wheel). P starts at the origin. As the wheel rolls, P rises to the top, comes back down, and touches the ground again after a full turn, a distance 2πa further along.\n\nTime is a possible parameter, but the simplest answer uses the **angle θ** the wheel has turned. Split the position into easy pieces, with A the contact point with the ground and B the centre of the wheel:\n\n```text\nOP = OA + AB + BP\n```\n\n- **OA** is horizontal, with length equal to the distance rolled. Rolling without slipping, that equals the arc of the rim that has touched the ground: OA = ⟨aθ, 0⟩.\n- **AB** goes straight up to the centre: AB = ⟨0, a⟩.\n- **BP** has length a and makes angle θ with the downward vertical, pointing back to the left: BP = ⟨−a sin θ, −a cos θ⟩.\n\nAdding:\n\n```text\nx(θ) = aθ − a sin θ\ny(θ) = a − a cos θ\n```\n\n## What happens at the bottom?\n\nDoes the cycloid have a corner, a smooth bottom, or a vertical tangent at the origin? Take a = 1 (measure lengths in wheel radii) and use **Taylor approximations** for small θ. Recall f(t) ≈ f(0) + t f′(0) + (t²/2) f″(0) + (t³/6) f‴(0):\n\n```text\nsin θ ≈ θ − θ³/6,      cos θ ≈ 1 − θ²/2\n```\n\n(The cruder approximations sin θ ≈ θ, cos θ ≈ 1 give x ≈ 0, y ≈ 0, which says nothing.) Then\n\n```text\nx ≈ θ − (θ − θ³/6) = θ³/6\ny ≈ 1 − (1 − θ²/2) = θ²/2\n```\n\nFor small θ, θ³ is much smaller than θ², so |x| is much smaller than y. The slope of approach is\n\n```text\ny/x ≈ (θ²/2)/(θ³/6) = 3/θ → ∞\n```\n\nSo the curve has a **vertical tangent** at the origin: a **cusp**. Near the bottom, the point is moving almost straight down and back up, with only a tiny forward motion.\n\n## Key takeaways\n\n- Line through Q₀ in direction v: Q(t) = Q₀ + t v, with x, y, z linear in t.\n- To intersect a line with a plane, substitute the parametric equations and solve for t.\n- If the t terms cancel, the line is parallel to the plane (or lies in it).\n- Plugging two points into ax + by + cz tells you whether they are on the same side of the plane.\n- Cycloid: x = a(θ − sin θ), y = a(1 − cos θ), built as OA + AB + BP.\n- Taylor approximations show x ≈ θ³/6 and y ≈ θ²/2 near 0, a vertical cusp.\n",
+          "contentStatus": "full",
+          "videoId": "57jzPlxf4fk",
+          "sourceUrl": "https://ocw.mit.edu/courses/18-02-multivariable-calculus-fall-2007/resources/lecture-5-parametric-equations/"
+        },
+        {
+          "id": "lecture-6-keplers-second-law",
+          "title": "Lecture 6: Velocity, acceleration and Kepler's second law",
+          "startSeconds": 0,
+          "endSeconds": 2883,
+          "chapters": [
+            {
+              "title": "Recap: parametric curves",
+              "startSeconds": 0
+            },
+            {
+              "title": "The position vector r(t)",
+              "startSeconds": 120
+            },
+            {
+              "title": "The cycloid at unit speed",
+              "startSeconds": 180
+            },
+            {
+              "title": "Velocity: the vector dr/dt",
+              "startSeconds": 300
+            },
+            {
+              "title": "Velocity of the cycloid",
+              "startSeconds": 360
+            },
+            {
+              "title": "At t = 0 the point is not moving",
+              "startSeconds": 480
+            },
+            {
+              "title": "Speed: |v| = √(2 − 2 cos t)",
+              "startSeconds": 540
+            },
+            {
+              "title": "Acceleration: the vector dv/dt",
+              "startSeconds": 660
+            },
+            {
+              "title": "Acceleration of the cycloid at t = 0",
+              "startSeconds": 780
+            },
+            {
+              "title": "Warning: |dr/dt| is not d|r|/dt",
+              "startSeconds": 900
+            },
+            {
+              "title": "Arc length s",
+              "startSeconds": 960
+            },
+            {
+              "title": "ds/dt = |v|",
+              "startSeconds": 1080
+            },
+            {
+              "title": "The cycloid's arc length integral",
+              "startSeconds": 1200
+            },
+            {
+              "title": "The unit tangent vector T",
+              "startSeconds": 1260
+            },
+            {
+              "title": "v = (ds/dt) T",
+              "startSeconds": 1380
+            },
+            {
+              "title": "Why dr/ds = T",
+              "startSeconds": 1500
+            },
+            {
+              "title": "Kepler's second law (1609)",
+              "startSeconds": 1800
+            },
+            {
+              "title": "Equal areas in equal times",
+              "startSeconds": 1980
+            },
+            {
+              "title": "Area swept as ½|r × v| Δt",
+              "startSeconds": 2160
+            },
+            {
+              "title": "Direction: the plane of motion",
+              "startSeconds": 2460
+            },
+            {
+              "title": "d/dt (r × v) = r × a",
+              "startSeconds": 2640
+            },
+            {
+              "title": "Central forces",
+              "startSeconds": 2820
+            }
+          ],
+          "summary": "For a moving point, the position vector r(t) has velocity v = dr/dt (a vector tangent to the trajectory), speed |v| and acceleration a = dv/dt. For the cycloid at unit speed, r = ⟨t − sin t, 1 − cos t⟩, v = ⟨1 − cos t, sin t⟩, |v| = √(2 − 2 cos t), and a = ⟨sin t, cos t⟩: at t = 0 the point is stopped and accelerating straight up, which explains the vertical cusp. Arc length s satisfies ds/dt = |v|, the unit tangent is T = v/|v|, and v = (ds/dt) T. Kepler's second law (equal areas in equal times) says r × v has constant length; together with planar motion it says r × v is a constant vector. Differentiating with the product rule, d/dt (r × v) = r × a, so the law is equivalent to the acceleration, and so the force, being parallel to r: a central force such as the Sun's gravity.",
+          "quiz": [
+            {
+              "question": "For the cycloid r(t) = ⟨t − sin t, 1 − cos t⟩, what is the speed at t = π, the top of the arch?",
+              "choices": [
+                "0",
+                "2",
+                "√2"
+              ],
+              "correctIndex": 1,
+              "explanation": "v = ⟨1 − cos t, sin t⟩, so |v|² = (1 − cos t)² + sin² t = 2 − 2 cos t. At t = π this is 4, so the speed is 2: the point at the top moves twice as fast as the wheel's centre."
+            },
+            {
+              "question": "Kepler's second law is equivalent to which statement about the acceleration a?",
+              "choices": [
+                "a is constant",
+                "a is perpendicular to r",
+                "a is parallel to r (a central force)"
+              ],
+              "correctIndex": 2,
+              "explanation": "The law says r × v is constant. Its derivative is v × v + r × a = r × a, so the law holds exactly when r × a = 0, that is, a is parallel to r: the force points towards (or away from) the Sun."
+            }
+          ],
+          "exercise": {
+            "prompt": "For r(t) = ⟨cos t, sin t, t⟩ (a helix): (a) find v, the speed and a; (b) find the unit tangent T; (c) find the arc length from t = 0 to t = 2π; (d) compute r × v and say whether this motion obeys Kepler's second law with respect to the origin.",
+            "hint": "(a) v = ⟨−sin t, cos t, 1⟩, |v| = √2, a = ⟨−cos t, −sin t, 0⟩. (b) T = v/√2. (c) s = ∫₀²ᵖ √2 dt = 2π√2. (d) r × v = ⟨sin t − t cos t, −cos t − t sin t, 1⟩, which is not constant (r × a = ⟨t sin t, −t cos t, 0⟩ ≠ 0), so the acceleration is not parallel to r and the law fails."
+          },
+          "content": "## Position, velocity, speed\n\nA point moving in the plane or in space has the **position vector**\n\n```text\nr(t) = ⟨x(t), y(t), z(t)⟩\n```\n\nwhose components are the coordinates of the point (the vector from the origin to the point).\n\n**Example: the cycloid.** For a wheel of radius 1 rolling at unit speed, the angle equals the time, θ = t:\n\n```text\nr(t) = ⟨t − sin t, 1 − cos t⟩\n```\n\n**Velocity** is the derivative of the position vector:\n\n```text\nv = dr/dt = ⟨dx/dt, dy/dt, dz/dt⟩\n```\n\nIt is a **vector**. A car's speedometer gives only its length, the **speed** |v|; the direction (where you are going) is useful too. The velocity is tangent to the trajectory.\n\nFor the cycloid:\n\n```text\nv = ⟨1 − cos t, sin t⟩\n```\n\nAt t = 0, v = ⟨0, 0⟩: at that instant the point is **not moving**; it was moving just before and will be just after.\n\nThe speed is\n\n```text\n|v| = √((1 − cos t)² + sin² t) = √(1 − 2 cos t + cos² t + sin² t) = √(2 − 2 cos t)\n```\n\nIt is 0 at t = 0, when the point touches the ground, and at t = π, √4 = 2: at the top of the arch the point moves fastest, twice the speed of the wheel.\n\n## Acceleration\n\nYou might think acceleration is the derivative of speed, but a car going around a curve at a constant 55 mph is accelerating. The relevant notion, the a in F = ma, is the **vector**\n\n```text\na = dv/dt\n```\n\nIn a straight line it reduces to the rate of change of speed, but in general it also captures changes of direction.\n\nFor the cycloid, a = ⟨sin t, cos t⟩. At t = 0, a = ⟨0, 1⟩: the point is stopped and accelerating **straight up**. That is why the trajectory has a **vertical** tangent there, which we found with Taylor series last time.\n\n**Warning:** the speed |dr/dt| is **not** the same as d|r|/dt, the rate of change of the distance to the origin. For example, moving in a circle around the origin, |r| is constant, so d|r|/dt = 0, but the speed is not zero.\n\n## Arc length and the unit tangent\n\n**Arc length** s is the distance travelled along the curve, from a chosen reference point (for example the origin, or time t = 0). Its rate of change is the speed:\n\n```text\nds/dt = |v|\n```\n\nSo s is the integral of the speed. For one arch of the cycloid, that is ∫₀²ᵖ √(2 − 2 cos t) dt, which the lecturer leaves for later (\"we'll see one later using a cool trick\"). (Not in the lecture: since 2 − 2 cos t = 4 sin²(t/2), the speed is 2 sin(t/2) on [0, 2π] and one arch has length 8.)\n\nThe **unit tangent vector** is the velocity scaled to length 1:\n\n```text\nT = v/|v|\n```\n\nPutting these together:\n\n```text\nv = dr/dt = (dr/ds)(ds/dt) = |v| T,     so   dr/ds = T\n```\n\nThe velocity is the speed times the unit tangent.\n\n**Why dr/ds = T.** Over a small time Δt, the point moves by Δr = r(t + Δt) − r(t). Its length is approximately the distance travelled, Δs, and its direction is approximately tangent to the curve. So Δr ≈ T Δs. Dividing by Δt and letting Δt → 0 turns the approximation into an equality. (Δr is not exactly tangent; but zooming in, the curve looks more and more like a straight line, so the error becomes negligible in the limit.)\n\n## Kepler's second law\n\nIn 1609 Kepler stated, from observations, that planets move on ellipses around the Sun, in a specific way. His **second law**:\n\n> The line from the Sun to the planet sweeps out equal areas in equal times.\n\nSo once you know the orbit, you know how fast the planet moves on it: fast when close to the Sun, slower when far away. Newton later explained this with his law of gravitation; vectors make the explanation short.\n\n### Area as a cross product\n\nPut the Sun at the origin and let r be the planet's position vector. In a short time Δt, the planet moves by Δr ≈ v Δt. The area swept is approximately the triangle with sides r and v Δt:\n\n```text\nΔA ≈ ½ |r × v Δt| = ½ |r × v| Δt\n```\n\nThe area swept is proportional to time exactly when **|r × v| is constant**.\n\n### Direction: the plane of motion\n\nThe direction of r × v is perpendicular to both r and v, so it is **normal to the plane of motion** (the plane containing the Sun and the instantaneous motion). The planet's motion stays in one plane exactly when this direction is constant. Together, Kepler's law and planar motion say:\n\n```text\nr × v = constant vector   ⟺   d/dt (r × v) = 0\n```\n\n### The product rule\n\nThe product rule works for dot and cross products (for cross products, keep the order):\n\n```text\nd/dt (r × v) = (dr/dt) × v + r × (dv/dt) = v × v + r × a = r × a\n```\n\nsince v × v = 0. So\n\n```text\nKepler's second law  ⟺  r × a = 0  ⟺  a is parallel to r\n```\n\nThe acceleration, and so the force, is **parallel to the position vector**: a **central force**. The Sun's gravitational pull, directed towards the Sun, is exactly that.\n\n## Key takeaways\n\n- Velocity v = dr/dt (a vector, tangent); speed |v|; acceleration a = dv/dt (a vector).\n- Cycloid: v = ⟨1 − cos t, sin t⟩, |v| = √(2 − 2 cos t), a = ⟨sin t, cos t⟩; at t = 0 the point is stopped and accelerating upwards.\n- |dr/dt| ≠ d|r|/dt.\n- ds/dt = |v|, T = v/|v|, v = (ds/dt) T, dr/ds = T.\n- Area swept by r: dA/dt = ½|r × v|. Kepler II with planar motion means r × v is constant.\n- d/dt (r × v) = r × a, so Kepler II means a ∥ r: a central force.\n",
+          "contentStatus": "full",
+          "videoId": "0D4BbCa4gHo",
+          "sourceUrl": "https://ocw.mit.edu/courses/18-02-multivariable-calculus-fall-2007/resources/lecture-6-keplers-second-law/"
+        },
+        {
+          "id": "lecture-7-exam-review",
+          "title": "Lecture 7: Review for exam 1",
+          "startSeconds": 0,
+          "endSeconds": 2990,
+          "chapters": [
+            {
+              "title": "Everything is on the exam",
+              "startSeconds": 0
+            },
+            {
+              "title": "Dot product",
+              "startSeconds": 60
+            },
+            {
+              "title": "Cross product, determinants, area and volume",
+              "startSeconds": 180
+            },
+            {
+              "title": "Equations of planes",
+              "startSeconds": 300
+            },
+            {
+              "title": "Lines and where they meet planes",
+              "startSeconds": 360
+            },
+            {
+              "title": "Taylor series: not on the exam",
+              "startSeconds": 480
+            },
+            {
+              "title": "Matrices, linear systems and inverses",
+              "startSeconds": 540
+            },
+            {
+              "title": "Rotating a vector by 90°",
+              "startSeconds": 720
+            },
+            {
+              "title": "Parametric equations, velocity and acceleration",
+              "startSeconds": 780
+            },
+            {
+              "title": "Kepler's law and vector manipulation",
+              "startSeconds": 900
+            },
+            {
+              "title": "Student questions",
+              "startSeconds": 960
+            },
+            {
+              "title": "Practice problem 3: inverting a matrix",
+              "startSeconds": 1440
+            },
+            {
+              "title": "Solving AX = B",
+              "startSeconds": 1680
+            },
+            {
+              "title": "Part C: when is det = 0?",
+              "startSeconds": 1800
+            },
+            {
+              "title": "Mx = 0: three planes through a line",
+              "startSeconds": 1920
+            },
+            {
+              "title": "Finding the solutions with a cross product",
+              "startSeconds": 2100
+            },
+            {
+              "title": "All solutions: a line of multiples",
+              "startSeconds": 2520
+            },
+            {
+              "title": "Problem 5: triangle, plane and line",
+              "startSeconds": 2640
+            },
+            {
+              "title": "Problem 6: R · v when |R| is constant",
+              "startSeconds": 2820
+            }
+          ],
+          "summary": "A review of everything in unit 1 before the first exam: dot and cross products, determinants, area and volume, planes and lines, matrices, inverses and linear systems, parametric equations, velocity and acceleration (Taylor series are not examined). Worked practice problems: invert A = [[1, 3, 2], [2, 0, −1], [1, 1, 0]] (det A = 2) and solve AX = ⟨1, −2, 1⟩, giving X = ⟨−3, 4, −4⟩; replacing the 2 by c makes det = 2c − 2, zero at c = 1, when Mx = 0 has the line of solutions t⟨−3, 3, −6⟩ along the cross product of two rows; find a triangle's area (½|P₀P₁ × P₀P₂| = √6/2), its plane x + y + 2z = 3 and where a line meets it; and show that if |R| is constant then R · v = 0 and R · a = −|v|².",
+          "quiz": [
+            {
+              "question": "For M = [[1, 3, c], [2, 0, −1], [1, 1, 0]], for which value of c is M not invertible?",
+              "choices": [
+                "c = 0",
+                "c = 1",
+                "c = 2"
+              ],
+              "correctIndex": 1,
+              "explanation": "Expanding along the first row: det M = 1(0·0 − (−1)·1) − 3(2·0 − (−1)·1) + c(2·1 − 0·1) = 1 − 3 + 2c = 2c − 2, which is 0 exactly when c = 1."
+            },
+            {
+              "question": "If the position vector R(t) has constant length, which is true?",
+              "choices": [
+                "R × v = 0",
+                "v · v = 0",
+                "R · v = 0, so R ⊥ v"
+              ],
+              "correctIndex": 2,
+              "explanation": "d/dt (R · R) = 2 R · v. If |R|² = R · R is constant, its derivative is 0, so R · v = 0: the velocity is perpendicular to the position vector, as for motion on a circle or sphere."
+            }
+          ],
+          "exercise": {
+            "prompt": "Let A = [[1, 3, 2], [2, 0, −1], [1, 1, 0]]. (a) Find det A and A⁻¹. (b) Solve AX = ⟨1, −2, 1⟩ and check your answer by multiplying. (c) With c = 1 in the top-right corner, find all solutions of Mx = 0. (d) Show that if |R(t)| is constant then R · a = −|v|².",
+            "hint": "(a) det A = 1 − 3 + 4 = 2; A⁻¹ = ½ [[1, 2, −3], [−1, −2, 5], [2, 2, −6]]. (b) X = ½⟨−6, 8, −8⟩ = ⟨−3, 4, −4⟩; check: −3 + 12 − 8 = 1, −6 + 0 + 4 = −2, −3 + 4 + 0 = 1. (c) ⟨1, 3, 1⟩ × ⟨2, 0, −1⟩ = ⟨−3, 3, −6⟩, which is also ⊥ the third row ⟨1, 1, 0⟩; solutions are t⟨−3, 3, −6⟩, or equivalently t⟨1, −1, 2⟩. (d) R · v = 0 for all t; differentiate: v · v + R · a = 0."
+          },
+          "content": "## What's on the exam\n\nEverything so far. The main topics:\n\n| Topic | What to be able to do |\n|---|---|\n| Dot product | A · B = Σ aᵢbᵢ = \\|A\\|\\|B\\| cos θ; lengths, angles, perpendicularity, components |\n| Cross product and determinants | 2 × 2 and 3 × 3 determinants; area = ½\\|A × B\\| for a triangle; volume = \\|det(A, B, C)\\| |\n| Planes | ax + by + cz = d with normal ⟨a, b, c⟩; normal from a cross product; d from plugging in a point |\n| Lines | parametric equations from a point and a direction; where a line meets a plane |\n| Matrices | products, inverses (minors → cofactors → transpose → ÷ det), solving AX = B, det = 0 cases |\n| Parametric curves | position vectors built as sums of simpler vectors; velocity, speed, acceleration, product rule |\n\nNotes from the questions:\n\n- **Taylor series are not on the exam.**\n- Know how to rotate a vector by 90° in the plane; it helps with parametric problems.\n- For linear systems: if det A ≠ 0 there is one solution; if det A = 0 there are none or infinitely many. If B = 0, X = 0 is an obvious solution, so there are infinitely many.\n- You don't need the details of Kepler's law, but you need to manipulate vector quantities the same way (derivatives of dot and cross products).\n- Converting parametric equations to an xy-equation only when it is very easy: ⟨sin t, sin t⟩ is on the line y = x.\n- Formulas proved on the homework may be used; say where they come from.\n- Distances between lines or planes are painful in general and won't be examined on their own.\n- Calculators can invert matrices, but you need to know the method.\n\n## Practice problem 3: a matrix inverse\n\n```text\nA = | 1  3   2 |\n    | 2  0  −1 |\n    | 1  1   0 |\n```\n\n**(a)** det A = 1(0·0 − (−1)·1) − 3(2·0 − (−1)·1) + 2(2·1 − 0·1) = 1 − 3 + 4 = **2**. The problem gives A⁻¹ with two missing entries; find them with minors, cofactor signs (the checkerboard), the transpose and dividing by det A:\n\n```text\nA⁻¹ = ½ |  1   2  −3 |\n        | −1  −2   5 |\n        |  2   2  −6 |\n```\n\n**(b)** Solve AX = B with B = ⟨1, −2, 1⟩: X = A⁻¹B, rows of A⁻¹ dotted with B:\n\n```text\n1 − 4 − 3 = −6,    −1 + 4 + 5 = 8,    2 − 4 − 6 = −8\nX = ½ ⟨−6, 8, −8⟩ = ⟨−3, 4, −4⟩\n```\n\nCheck: A X = ⟨−3 + 12 − 8, −6 + 0 + 4, −3 + 4 + 0⟩ = ⟨1, −2, 1⟩. (In the transcript the lecturer simplifies to \"[−3, 4, −5]\"; −8/2 = −4, so the last entry is −4. Verify.)\n\n**(c)** Replace the 2 in the top right corner by c:\n\n```text\ndet M = 1·1 − 3·1 + c·2 = 2c − 2\n```\n\nSo M is not invertible exactly when **c = 1**. Then Mx = 0 has either no solutions or infinitely many, and x = 0 is an obvious solution, so there are **infinitely many**. Geometrically: three planes through the origin whose normal vectors are coplanar, all containing the same line; one equation is in effect a duplicate of the others.\n\nTo find the solutions, read each equation as a dot product: x must be **perpendicular to each row** ⟨1, 3, 1⟩, ⟨2, 0, −1⟩, ⟨1, 1, 0⟩. A vector perpendicular to the first two is their cross product:\n\n```text\n⟨1, 3, 1⟩ × ⟨2, 0, −1⟩ = ⟨3·(−1) − 1·0, −(1·(−1) − 1·2), 1·0 − 3·2⟩ = ⟨−3, 3, −6⟩\n```\n\nIt is also perpendicular to the third row (−3 + 3 + 0 = 0), as it must be. All solutions are the multiples **t⟨−3, 3, −6⟩** (equivalently t⟨1, −1, 2⟩): the line through the particular solution 0 in that direction. If a problem says to use vector methods, use them, not elimination.\n\n## Problem 5: triangle, plane and line\n\nGiven three points P₀ = (2, 1, 0), P₁ and P₂:\n\n- **Area of the triangle** = ½|P₀P₁ × P₀P₂|. Here the cross product is ⟨1, 1, 2⟩ (from the posted solutions; the transcript does not read out P₁ and P₂), so the area is √6/2.\n- **The plane** has normal ⟨1, 1, 2⟩, so it is x + y + 2z = d; plugging in P₀ gives d = 2 + 1 + 0 = 3. Check with P₁ and P₂: they should also give 3.\n- **A line** through S = (−1, 0, 0) parallel to v = ⟨1, 1, 1⟩: x = −1 + t, y = t, z = t. Plugging in: −1 + t + t + 2t = 3, so t = 1, and the line meets the plane at (0, 1, 1).\n\n## Problem 6: vector calculus manipulations\n\nFor a position vector R(t), the product rule works for dot products:\n\n```text\nd/dt (R · R) = (dR/dt) · R + R · (dR/dt) = 2 R · v\n```\n\n**If R has constant length**, R · R = |R|² is constant, so its derivative is 0: **R · v = 0**. The velocity is perpendicular to the position vector (as for circular motion).\n\nDifferentiating R · v = 0 again:\n\n```text\nv · v + R · a = 0   ⟹   R · a = −|v|²\n```\n\n## Key takeaways\n\n- Know the toolkit: dot and cross products, determinants, planes, lines, matrices, inverses, parametric motion.\n- A⁻¹ = adj(A)/det A; check X = A⁻¹B by multiplying back.\n- det = 0 with B = 0: infinitely many solutions, along the cross product of two rows.\n- Triangle area ½|P₀P₁ × P₀P₂|; plane from that normal plus one point.\n- Constant |R| gives R · v = 0 and R · a = −|v|².\n",
+          "contentStatus": "full",
+          "videoId": "U1EcnfTKXJ0",
+          "sourceUrl": "https://ocw.mit.edu/courses/18-02-multivariable-calculus-fall-2007/resources/lecture-7-exam-review/"
+        }
+      ]
+    }
+  ],
+  "summarySource": "transcript"
+}

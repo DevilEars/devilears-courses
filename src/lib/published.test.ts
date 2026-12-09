@@ -88,6 +88,7 @@ describe("isPublishedCourse", () => {
       "mit-18-01-unit-3-integration",
       "mit-18-01-unit-4-techniques",
       "mit-18-01-unit-5-infinite",
+      "mit-18-02-unit-1-vectors-matrices",
     ]);
     expect(hidden).toEqual([
       "become-great-engineering-manager",

@@ -17,6 +17,7 @@ This repository has two licences.
    - public/courses/mit-18-01-unit-3-integration.json
    - public/courses/mit-18-01-unit-4-techniques.json
    - public/courses/mit-18-01-unit-5-infinite.json
+   - public/courses/mit-18-02-unit-1-vectors-matrices.json
 
    Any future course file whose `source.kind` is "ocw" is covered the same
    way, and must be added to this list.
@@ -38,6 +39,10 @@ Attribution for the MIT OpenCourseWare-derived content
   of Technology.
   https://ocw.mit.edu/courses/18-01-single-variable-calculus-fall-2006/
   Related: https://ocw.mit.edu/courses/18-01sc-single-variable-calculus-fall-2010/
+- Original work: "18.02 Multivariable Calculus", Fall 2007 (lectures 1 to 7
+  for Unit 1), Prof. Denis Auroux, MIT OpenCourseWare, Massachusetts
+  Institute of Technology.
+  https://ocw.mit.edu/courses/18-02-multivariable-calculus-fall-2007/
 - Licence: CC BY-NC-SA 4.0, https://creativecommons.org/licenses/by-nc-sa/4.0/
 - Changes made: the written lessons, summaries, quiz questions, exercises and
   timestamps are new text written for this site, adapted from the lecture
