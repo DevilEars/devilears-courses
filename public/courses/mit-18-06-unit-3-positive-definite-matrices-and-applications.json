@@ -1,0 +1,917 @@
+{
+  "id": "mit-18-06-unit-3-positive-definite-matrices-and-applications",
+  "title": "Linear Algebra, Unit 3: Positive Definite Matrices and Applications (MIT 18.06)",
+  "description": "Unit 3 of MIT’s linear algebra: symmetric matrices and positive definiteness, complex matrices and the fast Fourier transform, the tests for positive definite matrices and minima of functions, similar matrices and the Jordan form, the singular value decomposition (SVD), linear transformations and their matrices, change of basis with image compression, and left and right inverses with the pseudoinverse. Eight written lessons, one per lecture from MIT OpenCourseWare’s 18.06 Linear Algebra (Spring 2010) video lectures by Prof. Gilbert Strang. Each lesson has notes, a quiz and an exercise, so you can learn without watching the video.",
+  "level": "Intermediate",
+  "category": "Mathematics",
+  "source": {
+    "name": "MIT OpenCourseWare",
+    "channelUrl": "https://www.youtube.com/@mitocw",
+    "creator": "Prof. Gilbert Strang",
+    "videoTitle": "MIT 18.06 Linear Algebra (Spring 2010), lectures 25–31 and 33",
+    "videoId": "UCc9q_cAhho",
+    "videoUrl": "https://www.youtube.com/watch?v=UCc9q_cAhho",
+    "duration": "6:09:06",
+    "durationSeconds": 22146,
+    "kind": "ocw",
+    "courseUrl": "https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/",
+    "license": {
+      "name": "CC BY-NC-SA 4.0",
+      "url": "https://creativecommons.org/licenses/by-nc-sa/4.0/"
+    }
+  },
+  "thumbnailUrl": "https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/862a5bbedf159572528b0f0766d1e611_18-06s10.jpg",
+  "modules": [
+    {
+      "id": "part-a-positive-definite-matrices-and-fourier",
+      "title": "Part A: Symmetric and positive definite matrices, complex matrices and the FFT",
+      "lessons": [
+        {
+          "id": "lecture-25-symmetric-matrices-and-positive-definiteness",
+          "title": "Lecture 25: Symmetric matrices and positive definiteness",
+          "startSeconds": 0,
+          "endSeconds": 2622,
+          "chapters": [
+            {
+              "title": "Symmetric matrices: the main facts",
+              "startSeconds": 0
+            },
+            {
+              "title": "Eigenvectors can be chosen perpendicular",
+              "startSeconds": 120
+            },
+            {
+              "title": "A = QΛQᵀ",
+              "startSeconds": 240
+            },
+            {
+              "title": "The spectral theorem and principal axes",
+              "startSeconds": 420
+            },
+            {
+              "title": "Why the eigenvalues are real",
+              "startSeconds": 540
+            },
+            {
+              "title": "Complex conjugates and x̄ᵀx > 0",
+              "startSeconds": 960
+            },
+            {
+              "title": "The good complex matrices: Āᵀ = A",
+              "startSeconds": 1320
+            },
+            {
+              "title": "A = λ₁q₁q₁ᵀ + ⋯ + λₙqₙqₙᵀ",
+              "startSeconds": 1500
+            },
+            {
+              "title": "Sums of projection matrices",
+              "startSeconds": 1620
+            },
+            {
+              "title": "Signs of pivots = signs of eigenvalues",
+              "startSeconds": 1740
+            },
+            {
+              "title": "Computing eigenvalues of a big matrix",
+              "startSeconds": 1800
+            },
+            {
+              "title": "Product of pivots = product of eigenvalues",
+              "startSeconds": 2040
+            },
+            {
+              "title": "Positive definite matrices",
+              "startSeconds": 2100
+            },
+            {
+              "title": "Example: [5 2; 2 3]",
+              "startSeconds": 2220
+            },
+            {
+              "title": "All sub-determinants positive",
+              "startSeconds": 2400
+            },
+            {
+              "title": "Pivots, determinants and eigenvalues come together",
+              "startSeconds": 2520
+            }
+          ],
+          "summary": "For a real symmetric matrix A = Aᵀ, the eigenvalues are real and the eigenvectors can be chosen perpendicular (when an eigenvalue repeats, the eigenspace is a plane or more and orthogonal vectors can be chosen in it). Normalizing them gives orthonormal eigenvectors, so the eigenvector matrix is Q with Q⁻¹ = Qᵀ, and A = QΛQᵀ: the spectral theorem (principal axis theorem in mechanics). The proof of real eigenvalues takes Ax = λx, conjugates it, transposes it, and compares: λx̄ᵀx = λ̄x̄ᵀx, and x̄ᵀx = |x₁|² + ⋯ + |xₙ|² > 0, so λ = λ̄. For complex matrices the right notion of symmetric is Āᵀ = A. Multiplying out columns times rows gives A = λ₁q₁q₁ᵀ + ⋯ + λₙqₙqₙᵀ: every symmetric matrix is a combination of perpendicular projection matrices. The signs of the pivots match the signs of the eigenvalues, and the product of the pivots and the product of the eigenvalues both equal the determinant. A positive definite matrix is a symmetric matrix with all eigenvalues positive, equivalently all pivots positive, equivalently all upper-left sub-determinants positive. Example: [5 2; 2 3] has pivots 5 and 11/5, determinant 11, eigenvalues 4 ± √5. A positive determinant alone is not enough (two negative eigenvalues).",
+          "quiz": [
+            {
+              "question": "What does A = QΛQᵀ say about a symmetric matrix?",
+              "choices": [
+                "Its pivots equal its eigenvalues",
+                "Its eigenvalues are real and it has orthonormal eigenvectors, with Q the matrix of eigenvectors",
+                "Its eigenvalues are all positive"
+              ],
+              "correctIndex": 1,
+              "explanation": "Real λ's go in the diagonal Λ, orthonormal eigenvectors in the columns of Q, and Q⁻¹ = Qᵀ."
+            },
+            {
+              "question": "Why is x̄ᵀx never zero for a nonzero complex vector x?",
+              "choices": [
+                "Because each term x̄ⱼxⱼ = |xⱼ|² is real and nonnegative, and not all are zero",
+                "Because x̄ᵀx is always 1",
+                "Because x̄ᵀx = x₁² + ⋯ + xₙ² for any vector"
+              ],
+              "correctIndex": 0,
+              "explanation": "(a − ib)(a + ib) = a² + b² has no imaginary part. The sum of such terms is positive unless x = 0."
+            }
+          ],
+          "exercise": {
+            "prompt": "(a) For A = [5 2; 2 3] find the pivots, the determinant and the eigenvalues. (b) For A = [2 1; 1 2] find Q and Λ in A = QΛQᵀ, and write A = λ₁q₁q₁ᵀ + λ₂q₂q₂ᵀ. (c) Is [1 3; 3 1] positive definite? Find its pivots and eigenvalues.",
+            "hint": "(a) Pivots 5 and 11/5, det 11, eigenvalues 4 ± √5 (both positive). (b) λ = 3 with q₁ = (1, 1)/√2 and λ = 1 with q₂ = (−1, 1)/√2; A = 3·½[1 1; 1 1] + 1·½[1 −1; −1 1]. (c) Pivots 1 and 1 − 9 = −8, eigenvalues 4 and −2: not positive definite (the sub-determinants are 1 and −8)."
+          },
+          "content": "## The most important class of matrices\n\nSymmetric matrices, A = Aᵀ. We want to know what's special about their eigenvalues and eigenvectors, just as Markov matrices always have λ = 1.\n\n**The two main facts** (for real symmetric A):\n\n1. The **eigenvalues are real**. No more complex pairs like the rotation matrix gave.\n2. The **eigenvectors are perpendicular** (orthogonal). More precisely, they *can be chosen* perpendicular. If the eigenvalues are all different, each has one line of eigenvectors and the lines are automatically perpendicular. If an eigenvalue repeats (the identity: every vector is an eigenvector), there's a whole plane of them and we are free to choose perpendicular ones in that plane.\n\n(The proof of real eigenvalues is below; the perpendicular eigenvectors are left to the book.)\n\n## A = QΛQᵀ\n\nWith a full set of eigenvectors, A = SΛS⁻¹. For symmetric A the eigenvectors can be scaled to unit length, so they are **orthonormal**. The right letter for such an eigenvector matrix is **Q**, and Q⁻¹ = Qᵀ:\n\n```text\nA = Q Λ Qᵀ\n```\n\nThis is one of the famous theorems of linear algebra. It displays the symmetry: transposing QΛQᵀ gives (Qᵀ)ᵀΛᵀQᵀ = QΛQᵀ again. In mathematics it's the **spectral theorem** (the spectrum is the set of eigenvalues, as the spectrum of light is a combination of pure colours). In mechanics it's the **principal axis theorem**: along the right axes the directions don't couple.\n\n## Why the eigenvalues are real\n\nStart with Ax = λx, where, as far as we know, λ and x might be complex.\n\n1. **Conjugate everything.** A is real, so Ax̄ = λ̄x̄. (A real matrix with eigenvalue λ also has λ̄: complex eigenvalues come in conjugate pairs.)\n2. **Transpose** the conjugated equation and use symmetry (Aᵀ = A, the moment symmetry is used): x̄ᵀA = λ̄x̄ᵀ.\n3. Multiply the original equation on the left by x̄ᵀ: x̄ᵀAx = λx̄ᵀx.\n4. Multiply the transposed one on the right by x: x̄ᵀAx = λ̄x̄ᵀx.\n\nThe left sides agree, so λx̄ᵀx = λ̄x̄ᵀx. Is x̄ᵀx ≠ 0? Yes:\n\n```text\nx̄ᵀx = x̄₁x₁ + ⋯ + x̄ₙxₙ = |x₁|² + ⋯ + |xₙ|² > 0\n```\n\nsince (a − ib)(a + ib) = a² + b²: the imaginary part is gone. For a complex vector this, not xᵀx, is the length squared. So cancel it: **λ = λ̄**, and a number equal to its conjugate is real.\n\n**Complex matrices.** If A were complex, step 2 would need Āᵀ. The \"good\" complex matrices (real eigenvalues, perpendicular eigenvectors) satisfy **Āᵀ = A**. For real matrices, that's just A = Aᵀ, which covers 99% of applications.\n\n## Sum of projection matrices\n\nMultiply out QΛQᵀ columns times rows:\n\n```text\nA = λ₁ q₁q₁ᵀ + λ₂ q₂q₂ᵀ + ⋯ + λₙ qₙqₙᵀ\n```\n\nA unit vector times its transpose, qqᵀ, is a **projection matrix**: symmetric, and (qqᵀ)² = q(qᵀq)qᵀ = qqᵀ. So **every symmetric matrix is a combination of mutually perpendicular projection matrices**, another view of the spectral theorem.\n\n## Pivots and eigenvalues\n\nEigenvalues of a big symmetric matrix: finding the roots of det(A − λI), a 50th-degree polynomial, is a very unstable way, and unreliable. (Strang apologizes: it's what he taught you, for 2 by 2 and 3 by 3.) But software can safely and quickly find the 50 pivots, and:\n\n**For a symmetric matrix, the number of positive pivots equals the number of positive eigenvalues** (same for negative). If 28 pivots are positive and 22 negative, then 28 eigenvalues are positive and 22 negative. Shift: the pivots of A − 7I tell how many eigenvalues are above and below 7. That narrows down where the eigenvalues are.\n\nThe pivots are **not** the eigenvalues, but the **product of the pivots = the product of the eigenvalues = det A** (with no row exchanges).\n\n## Positive definite matrices: the start\n\nA **positive definite** matrix is a symmetric matrix with **all eigenvalues positive**: an excellent subclass. Equivalent tests: **all pivots positive**; **all upper-left sub-determinants positive**.\n\n**Example:** A = [5 2; 2 3]. The pivots are 5 and 11/5 (the product is det A = 15 − 4 = 11). Both positive, so both eigenvalues are positive. The eigenvalues: λ² − 8λ + 11 = 0 gives λ = 4 ± √5, fine for 2 by 2 but not so perfect; the pivots are simpler. These are the matrices you want in differential equations, where the signs decide stability.\n\n**A positive determinant isn't enough.** A matrix like [−1 0; 0 −3] (the entries aren't fully audible; *verify*) has determinant 3 > 0, but its eigenvalues are both negative. Test **all sub-determinants from the upper left**: the 1 by 1 (−1) fails. For [5 2; 2 3], 5 and 11 are both positive: it passes.\n\nThis is where the course comes together: **the pivots (week 1), the determinants (middle of the course) and the eigenvalues (most recent) all give the same test** for symmetric matrices. Next: positive definite matrices in full, then everything for n by n matrices that aren't symmetric.\n\n## Key takeaways\n\n- Symmetric: real eigenvalues, orthonormal eigenvectors, A = QΛQᵀ = Σλᵢqᵢqᵢᵀ.\n- Signs of pivots = signs of eigenvalues; product of either = det A.\n- Positive definite: all λ > 0 ⟺ all pivots > 0 ⟺ all upper-left determinants > 0.\n",
+          "contentStatus": "full",
+          "videoId": "UCc9q_cAhho",
+          "sourceUrl": "https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/resources/lecture-25-symmetric-matrices-and-positive-definiteness/"
+        },
+        {
+          "id": "lecture-26-complex-matrices-fast-fourier-transform",
+          "title": "Lecture 26: Complex matrices; fast Fourier transform",
+          "startSeconds": 0,
+          "endSeconds": 2867,
+          "chapters": [
+            {
+              "title": "Why complex numbers: and the Fourier matrix",
+              "startSeconds": 0
+            },
+            {
+              "title": "Complex vectors: zᵀz is no good",
+              "startSeconds": 180
+            },
+            {
+              "title": "z̄ᵀz = zᴴz, the length squared",
+              "startSeconds": 300
+            },
+            {
+              "title": "The inner product yᴴx",
+              "startSeconds": 480
+            },
+            {
+              "title": "Hermitian matrices: Aᴴ = A",
+              "startSeconds": 600
+            },
+            {
+              "title": "Orthonormal complex vectors: QᴴQ = I",
+              "startSeconds": 720
+            },
+            {
+              "title": "Unitary matrices",
+              "startSeconds": 900
+            },
+            {
+              "title": "The Fourier matrix Fₙ",
+              "startSeconds": 960
+            },
+            {
+              "title": "W = e^(2πi/n), the n-th root of 1",
+              "startSeconds": 1200
+            },
+            {
+              "title": "F₄ written out",
+              "startSeconds": 1440
+            },
+            {
+              "title": "Columns of F₄ are orthogonal",
+              "startSeconds": 1680
+            },
+            {
+              "title": "F⁻¹ = Fᴴ (with the 1/2 scaling)",
+              "startSeconds": 1860
+            },
+            {
+              "title": "Fast Fourier transform: F₆₄ and F₃₂",
+              "startSeconds": 1920
+            },
+            {
+              "title": "Odd-even permutation and the diagonal D",
+              "startSeconds": 2160
+            },
+            {
+              "title": "Recursion: F₃₂ from F₁₆",
+              "startSeconds": 2400
+            },
+            {
+              "title": "The count: ½ n log₂ n",
+              "startSeconds": 2580
+            },
+            {
+              "title": "n = 1024: a factor of 200",
+              "startSeconds": 2700
+            }
+          ],
+          "summary": "Complex vectors z live in Cⁿ. zᵀz is the wrong length-squared (for z = (1, i) it gives 0), so we take the conjugate transpose: zᴴz = |z₁|² + ⋯ + |zₙ|² (H for Hermite). The inner product is yᴴx. A Hermitian matrix has Aᴴ = A (real diagonal; the entry 3 + i is mirrored by 3 − i) and has real eigenvalues and perpendicular eigenvectors. Orthonormal complex vectors satisfy qᵢᴴqⱼ = δᵢⱼ, so QᴴQ = I, and a square Q with orthonormal columns is called unitary. The Fourier matrix Fₙ has entries Wⁱʲ (i, j = 0, …, n − 1), where W = e^(2πi/n) is the primitive n-th root of 1. F₄ = [1 1 1 1; 1 i i² i³; 1 i² i⁴ i⁶; 1 i³ i⁶ i⁹] = [1 1 1 1; 1 i −1 −i; 1 −1 1 −1; 1 −i −1 i]. Its columns are orthogonal (once you conjugate one of them) and each has length 2, so F₄/2 is unitary and the inverse is the conjugate transpose. The fast Fourier transform uses that F₂ₙ is built from two copies of Fₙ: F₆₄ = [I D; I −D][F₃₂ 0; 0 F₃₂] P, where P separates the even-numbered components from the odd, and D = diag(1, W, …, W³¹). Applying this recursively gives a cost of ½ n log₂ n instead of n² multiplications: for n = 1024, 5 × 1024 instead of 1024², about 200 times faster.",
+          "quiz": [
+            {
+              "question": "For z = (1, i), what are zᵀz and zᴴz?",
+              "choices": [
+                "zᵀz = 2 and zᴴz = 0",
+                "Both are 2",
+                "zᵀz = 0 and zᴴz = 2"
+              ],
+              "correctIndex": 2,
+              "explanation": "zᵀz = 1·1 + i·i = 0, which is the wrong length for a nonzero vector. zᴴz = 1·1 + (−i)(i) = 2, so the length is √2."
+            },
+            {
+              "question": "How many multiplications does the FFT need for n = 1024, compared with ordinary matrix multiplication?",
+              "choices": [
+                "About 5 × 1024 instead of 1024²",
+                "About 1024 instead of 1024²",
+                "About 10 × 1024² instead of 1024²"
+              ],
+              "correctIndex": 0,
+              "explanation": "The count is ½ n log₂ n = ½ · 1024 · 10 = 5120 against 1024² ≈ 10⁶, a saving of a factor of about 200."
+            }
+          ],
+          "exercise": {
+            "prompt": "(a) Find the length of z = (1 + i, 2, −i). (b) Is [2 3+i; 3−i 5] Hermitian? Find its determinant. (c) Check that columns 2 and 3 of F₄ are orthogonal (using the conjugate). (d) For F₄ find F₄ᴴF₄ and F₄⁻¹.",
+            "hint": "(a) zᴴz = 2 + 4 + 1 = 7, length √7. (b) Yes (real diagonal, 3 + i mirrored by 3 − i). det = 10 − (3 + i)(3 − i) = 10 − 10 = 0. (c) Column 2 = (1, i, −1, −i), column 3 = (1, −1, 1, −1): conjugate(col 2)·col 3 = 1 − (−i) ... = 1·1 + (−i)(−1) + (−1)(1) + (i)(−1) = 1 + i − 1 − i = 0. (d) F₄ᴴF₄ = 4I, so F₄⁻¹ = F₄ᴴ/4."
+          },
+          "content": "## Complex numbers enter the course\n\nEven a real matrix can have complex eigenvalues and eigenvectors, so at some point we must learn what changes when numbers, vectors and matrices become complex: length, inner product, symmetry, perpendicularity. Then the most important complex matrix, the **Fourier matrix**, and the **fast Fourier transform** (FFT), which has transformed whole industries.\n\nAn n by n multiplication normally costs n² operations, since the Fourier matrix is full (no zero entries). The FFT cuts that to about **n log n**.\n\n## Length and inner product\n\nA vector z = (z₁, …, zₙ) is in **Cⁿ**, complex n-dimensional space. **zᵀz is no good:** for z = (1, i), zᵀz = 1 + i² = 0, but the vector isn't zero. We want each term z̄ⱼzⱼ = |zⱼ|² (for zⱼ = i: (−i)(i) = 1):\n\n```text\nzᴴz = z̄₁z₁ + ⋯ + z̄ₙzₙ = |z₁|² + ⋯ + |zₙ|²\n```\n\nPositive except for the zero vector. For z = (1, i): zᴴz = 1 + 1 = 2, length √2. **Whenever we transpose, we also conjugate.** The symbol H (for Hermite, whose name has a silent H) does both: \"z Hermitian z\".\n\n**Inner product:** yᴴx, usually a complex number. With y = x it gives the length squared.\n\n## Hermitian and unitary\n\n**Symmetric becomes Hermitian: Aᴴ = A** (transpose and conjugate). The diagonal must be real; an entry 3 + i above the diagonal needs 3 − i below:\n\n```text\n[ 2    3 + i ]\n[ 3 − i   5  ]\n```\n\nHermitian matrices have real eigenvalues and perpendicular eigenvectors.\n\n**Perpendicular** now means qᵢᴴqⱼ = 0 (i ≠ j), and 1 for i = j. With the q's in the columns of Q:\n\n```text\nQᴴQ = I\n```\n\nA square matrix with orthonormal columns in this complex sense is called **unitary** (the complex version of orthogonal). So Q⁻¹ = Qᴴ.\n\nDictionary: Rⁿ → Cⁿ; transpose → conjugate transpose; symmetric → Hermitian; orthogonal → unitary.\n\n## The Fourier matrix\n\nThe n by n Fourier matrix Fₙ has entries\n\n```text\n(Fₙ)ᵢⱼ = Wⁱʲ,    i, j = 0, 1, …, n − 1\n```\n\n(Electrical engineers count from zero, to the inconvenience of ending at n − 1.) Column 0 is all ones, column 1 is 1, W, W², …, Wⁿ⁻¹, column 2 is 1, W², W⁴, …, and so on. It is symmetric (not conjugate symmetric).\n\n**W is the special number with Wⁿ = 1:**\n\n```text\nW = e^(2πi/n) = cos(2π/n) + i sin(2π/n)\n```\n\nUse polar form for powers: W¹⁰ = e^(i 20π/n) is easy to see; rectangular coordinates aren't. W is on the unit circle at one n-th of the way round. For n = 6 that is 60°, and W², …, W⁶ = 1 are the six sixth roots of 1 (W is the primitive one). For n = 4: W = e^(iπ/2) = i, with powers i, −1, −i, 1.\n\n```text\nF₄ = [ 1  1   1   1  ]   [ 1   1   1   1 ]\n     [ 1  i   i²  i³ ] = [ 1   i  −1  −i ]\n     [ 1  i²  i⁴  i⁶ ]   [ 1  −1   1  −1 ]\n     [ 1  i³  i⁶  i⁹ ]   [ 1  −i  −1   i ]\n```\n\nThe exponent is (row number) × (column number), starting at zero. This is the matrix of the four-point Fourier transform: we multiply by F₄ for one direction and by F₄⁻¹ for the other, so close that they're easy to confuse.\n\n**The columns are orthogonal.** Take columns 1 and 3 (counting from 0: (1, i, −1, −i) and (1, −1, 1, −1)). Without conjugating: 1 − i − 1 + i... depends on which pair; the key is to conjugate the first: for the two columns (1, 1, 1, 1) and (1, i, −1, −i) the dot product is 1 + i − 1 − i = 0, and in general each pair gives 0 once conjugated. Each column has length² = 4, so length 2. Divide by 2 and F₄/2 has orthonormal columns:\n\n```text\n(F₄/2)ᴴ (F₄/2) = I     ⟹     F₄⁻¹ = F₄ᴴ / 4\n```\n\nThe inverse is the conjugate transpose, so anything good about F₄ is good for its inverse too.\n\n(Gauss noticed the next fact but made no point of it; it turned out to be hugely important.)\n\n## The fast Fourier transform\n\nWhat makes the FFT possible: **F₆₄ is connected to F₃₂.** The W for 64 is e^(2πi/64); squaring it doubles the angle and gives the 32nd root of 1, the W of F₃₂:\n\n```text\nF₆₄ = [ I   D ] [ F₃₂   0  ] P\n      [ I  −D ] [  0   F₃₂ ]\n```\n\n- **P** is the odd-even permutation: it picks out x₀, x₂, x₄, … first and then x₁, x₃, x₅, …. Hard-wired, essentially free.\n- The middle matrix has **two copies of F₃₂** and two zero blocks: 2 × 32² multiplications, instead of 64².\n- The left factor is the **fix-up**: I, D, I, −D with **D = diag(1, W, W², …, W³¹)** (W the 64th root). Only D costs anything: 32 multiplications.\n\nSo: split the vector into even and odd components, Fourier-transform each half, and put the pieces together. (The lecture doesn't verify the algebra; it's a check of sums.)\n\n**Recursion.** Break each F₃₂ into two F₁₆'s with its own permutation and fix-up (I, D₁₆, I, −D₁₆). The permutations together separate the vector into four pieces (even-even, even-odd, odd-even, odd-odd), each handled by F₁₆, and so on down to 2-point and 1-point transforms. The middle factors get simpler and simpler; the fix-ups pile up on the left and permutations on the right. Each level of fix-up costs 32 multiplications (D has 32 entries at the top level, and 16 + 16 at the next).\n\n**The count:** log₂ 64 = 6 levels (log₂ n in general), each costing about n/2, so\n\n```text\ncost ≈ ½ n log₂ n\n```\n\n**n = 2¹⁰ = 1024.** Ordinary: n² = 1024 × 1024 ≈ 10⁶. FFT: ½ · 1024 · 10 = 5 × 1024. That's a factor of about **200**: we can do 200 Fourier transforms in the time that one used to take, in one of the major steps of modern scientific computing.\n\nThe whole idea hinged on the Fourier matrix being special: orthonormal columns and powers of one number.\n\n*Verify:* the column pair in the transcript is called \"two and four\" and then corrected to \"one and three\"; I have shown a pair that checks out numerically. The transcript's time stamps in the second half of the 3 by 3 count of recursion are garbled.\n\nNext time: positive definite matrices, the matrices that appear most in applications.\n\n## Key takeaways\n\n- Complex vectors: zᴴz = Σ|zⱼ|²; inner product yᴴx; Hermitian Aᴴ = A; unitary QᴴQ = I.\n- Fₙ has entries Wⁱʲ with W = e^(2πi/n); F₄ uses the powers of i; Fᴴ F = nI.\n- FFT: F₂ₙ = [I D; I −D][Fₙ 0; 0 Fₙ]P, recursion gives ½ n log₂ n instead of n².\n",
+          "contentStatus": "full",
+          "videoId": "M0Sa8fLOajA",
+          "sourceUrl": "https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/resources/lecture-26-complex-matrices-fast-fourier-transform/"
+        },
+        {
+          "id": "lecture-27-positive-definite-matrices-and-minima",
+          "title": "Lecture 27: Positive definite matrices and minima",
+          "startSeconds": 0,
+          "endSeconds": 3030,
+          "chapters": [
+            {
+              "title": "Positive definite matrices bring the course together",
+              "startSeconds": 0
+            },
+            {
+              "title": "Four tests for a 2 by 2 matrix",
+              "startSeconds": 60
+            },
+            {
+              "title": "Example: [2 6; 6 c]: how large must c be?",
+              "startSeconds": 240
+            },
+            {
+              "title": "c = 18: positive semidefinite",
+              "startSeconds": 300
+            },
+            {
+              "title": "The quadratic form xᵀAx",
+              "startSeconds": 420
+            },
+            {
+              "title": "c = 7: not positive definite, a saddle",
+              "startSeconds": 690
+            },
+            {
+              "title": "c = 20: positive definite",
+              "startSeconds": 1140
+            },
+            {
+              "title": "The graph is a bowl: a minimum at the origin",
+              "startSeconds": 1260
+            },
+            {
+              "title": "Calculus: second derivatives and minima",
+              "startSeconds": 1440
+            },
+            {
+              "title": "Completing the square",
+              "startSeconds": 1620
+            },
+            {
+              "title": "Cross-section at height 1: an ellipse",
+              "startSeconds": 1830
+            },
+            {
+              "title": "Completing the square is elimination: pivots outside",
+              "startSeconds": 1920
+            },
+            {
+              "title": "The matrix of second derivatives",
+              "startSeconds": 2100
+            },
+            {
+              "title": "Three by three: the second-difference matrix",
+              "startSeconds": 2280
+            },
+            {
+              "title": "Pivots 2, 3/2, 4/3; eigenvalues 2 ± √2 and 2",
+              "startSeconds": 2400
+            },
+            {
+              "title": "xᵀAx for the 3 by 3",
+              "startSeconds": 2520
+            },
+            {
+              "title": "Ellipsoids: a sphere, a rugby ball, a football",
+              "startSeconds": 2760
+            },
+            {
+              "title": "Principal axes: A = QΛQᵀ",
+              "startSeconds": 2880
+            }
+          ],
+          "summary": "A symmetric matrix is positive definite if (1) all eigenvalues are positive; (2) all upper-left (leading) determinants are positive; (3) all pivots are positive; or (4) xᵀAx > 0 for every x ≠ 0. For a 2 by 2 matrix the second pivot is det/a. For [2 6; 6 c], c must exceed 18; at c = 18 the matrix is singular (eigenvalues 0 and 20, one pivot) and is only positive semidefinite. The quadratic form xᵀAx = ax² + 2bxy + cy² is purely degree two. For [2 6; 6 7] it is 2x² + 12xy + 7y², which is negative at (1, −1): a saddle, with a hyperbola for a cross-section. For [2 6; 6 20], det = 4 and trace 22 force both eigenvalues positive, and 2x² + 12xy + 20y² = 2(x + 3y)² + 2y² is a sum of squares, a bowl with a minimum at the origin; the cross-section at height 1 is an ellipse. Completing the square is elimination: the pivots (2, 2) are outside the squares and the multiplier (3) is inside. For a function of several variables a minimum needs zero first derivatives and a positive definite matrix of second derivatives (fxx fyy > fxy² for 2 by 2). The 3 by 3 matrix [2 −1 0; −1 2 −1; 0 −1 2] has determinants 2, 3, 4, pivots 2, 3/2, 4/3 and eigenvalues 2 − √2, 2, 2 + √2 (trace 6, det 4); its form is 2x₁² + 2x₂² + 2x₃² − 2x₁x₂ − 2x₂x₃, an ellipsoid at height 1, with axes along the eigenvectors and lengths set by the eigenvalues: A = QΛQᵀ.",
+          "quiz": [
+            {
+              "question": "For which c is A = [2 6; 6 c] positive definite?",
+              "choices": [
+                "c > 18",
+                "c ≥ 18",
+                "c > 6"
+              ],
+              "correctIndex": 0,
+              "explanation": "The second pivot is c − 36/2 = c − 18, which must be positive. At c = 18 the matrix is singular (eigenvalues 0 and 20): positive semidefinite only."
+            },
+            {
+              "question": "Why is 2x² + 12xy + 20y² always positive except at (0, 0)?",
+              "choices": [
+                "Because the matrix is symmetric",
+                "It equals 2(x + 3y)² + 2y², a sum of squares",
+                "Because 20 is larger than 12"
+              ],
+              "correctIndex": 1,
+              "explanation": "Completing the square: 2(x + 3y)² = 2x² + 12xy + 18y², leaving 2y². The pivots 2 and 2 multiply the squares."
+            }
+          ],
+          "exercise": {
+            "prompt": "(a) Test A = [1 2; 2 c] for positive definiteness in terms of c. (b) Write xᵀAx for A = [3 1; 1 2] and complete the square; read off the pivots. (c) Is [2 −1; −1 2] positive definite? Find its eigenvalues. (d) For the 3 by 3 second-difference matrix, check the determinants 2, 3, 4.",
+            "hint": "(a) Second pivot c − 4 > 0, so c > 4 (c = 4 gives semidefinite). (b) 3x² + 2xy + 2y² = 3(x + y/3)² + (5/3)y²; pivots 3 and 5/3 (det 5). (c) Pivots 2 and 3/2; eigenvalues 1 and 3: positive definite. (d) 2; 2·2 − 1 = 3; 2(4 − 1) − (−1)(−2 − 0) = 6 − 2 = 4."
+          },
+          "content": "## Bringing the course together\n\nThis lecture continues positive definite matrices. The topic ties together **pivots, determinants, eigenvalues**, and something new: the expression **xᵀAx**, the one to watch. Goals: tests to recognize a positive definite matrix; why we care (what it means); and the geometry: ellipses, not hyperbolas.\n\nAll matrices here are symmetric. For 2 by 2, A = [a b; b c], here are complete tests:\n\n1. **Eigenvalues:** all positive.\n2. **Determinants:** all the upper-left (\"northwest\") sub-determinants are positive: a > 0 and ac − b² > 0.\n3. **Pivots:** all positive. The first is a; the second is det / a, since the product is the determinant.\n4. **xᵀAx > 0 for every x ≠ 0.** In many books this is the definition, and 1–3 are tests.\n\n## Examples\n\n**How big must c be?** A = [2 6; 6 c]. Use the pivots. The first is 2, the second c − 36/2 = c − 18. So c > 18. At c = 19: det = 38 − 36 = 2 > 0: fine. At **c = 18**: borderline.\n\n```text\nA = [ 2   6 ]    eigenvalues 0 and 20 (singular, trace 20), one pivot (2)\n    [ 6  18 ]\n```\n\nA rank-one matrix: row 2 is 3 × row 1. Eigenvalues ≥ 0 gives the name **positive semidefinite**.\n\n## The quadratic form\n\nMultiply out xᵀAx for A = [2 6; 6 18]:\n\n```text\n[x₁ x₂] [ 2   6 ] [x₁]\n        [ 6  18 ] [x₂] = 2x₁² + 12x₁x₂ + 18x₂²\n```\n\nIn general ax² + 2bxy + cy²: purely degree two, no linear part, no constant. That's a **quadratic form**. **Definition: A is positive definite if this is positive for all x, y (except 0, 0).** For c = 18 it's only ≥ 0 (zero at (3, −1)... check: 2·9 − 36 + 18 = 0 ✓.).\n\n**c = 7: not positive definite.** The pivots would be 2 and −11, det = 14 − 36 = −22 < 0, so one eigenvalue is negative. And at x = 1, y = −1: 2 − 12 + 7 = **−3 < 0**. The graph of f(x, y) = 2x² + 12xy + 7y² goes up along the x axis (2x²) and y axis (7y²) and along x = y, but **down** along x = −y: a **saddle point**, a minimum in some directions and a maximum in others. The best directions to look in are the eigenvector directions. Cutting a saddle at height 1 gives a **hyperbola**.\n\n**c = 20: positive definite.** det = 40 − 36 = 4 and trace 22. The eigenvalues multiply to 4 and add to 22, so they are both positive (both negative couldn't add to +22). Pivots 2 and 2.\n\n## The graph is a bowl\n\nFor c = 20, f = 2x² + 12xy + 20y² is zero at the origin and positive elsewhere: a **minimum** at the origin. Pure quadratic: the first derivatives (partial derivatives) are zero at the origin, but that alone doesn't tell minimum from maximum. **The second derivatives control everything.**\n\n**Calculus connection.** In one variable: f′ = 0 and f″ > 0 mean a minimum, curvature upward. For a function of several variables: first derivatives zero and the **matrix of second derivatives positive definite**. \"Positive number\" becomes \"positive definite matrix\".\n\n## Completing the square\n\nHow to see f > 0? Write it as a sum of squares: the cross term xy is the headache. Start 2(x + 3y)² (the 3 chosen to make 12xy = 2·2·3xy... that is, 2·(2·3)xy):\n\n```text\n2x² + 12xy + 20y² = 2(x + 3y)² + 2y²\n```\n\n2(x + 3y)² supplies 2x² + 12xy + 18y², leaving 2y². Two squares, both with positive coefficients: never negative. For c = 18 nothing is left (zero is possible). For **c = 7** we'd need −11y²: **negative**.\n\n**Cutting the bowl at height 1** gives the curve 2x² + 12xy + 20y² = 1, an **ellipse**.\n\n**Completing the square is Gaussian elimination.** Eliminate A = [2 6; 6 20]: pivot 2; multiplier 3 (take 3 × row 1 from row 2); U = [2 6; 0 2]; second pivot 2. So A = LU with L = [1 0; 3 1].\n\n```text\n2 (x + 3y)² + 2 (y)²\n↑ pivot  ↑ multiplier    ↑ pivot\n```\n\n**The pivots are the numbers outside the squares; the multipliers are inside.** Positive pivots → sum of squares → everything positive → the graph goes up → a minimum. All connected.\n\n## The matrix of second derivatives\n\nFor f(x, y) the matrix is\n\n```text\n[ fxx  fxy ]\n[ fyx  fyy ]\n```\n\nSymmetric because fxy = fyx. For a minimum fxx > 0 and fyy > 0, but those must be big enough to beat the cross term: **fxx fyy > fxy²**. That's the 2 by 2 determinant, and it's the condition you may remember from calculus. Now elimination handles n by n, with a sum of n squares.\n\n## Three by three\n\n```text\nA = [  2  −1   0 ]\n    [ −1   2  −1 ]\n    [  0  −1   2 ]\n```\n\n- **Determinants** (upper-left): 2, 3, 4. (They go up linearly for these matrices.)\n- **Pivots:** 2, 3/2, 4/3, because the products 2, 3, 4 give the determinants.\n- **Eigenvalues:** a cubic, but they're all positive: **2 − √2, 2, 2 + √2**. Check: the sum is 6 = trace; the product is 2(4 − 2) = 4 = det.\n- **xᵀAx** = 2x₁² + 2x₂² + 2x₃² (from the diagonal) − 2x₁x₂ − 2x₂x₃ (from the off-diagonal entries; no x₁x₃ term).\n\n```text\nxᵀAx = 2x₁² + 2x₂² + 2x₃² − 2x₁x₂ − 2x₂x₃\n```\n\nThis graph is a bowl in four dimensions (three in the base plus the height): a paraboloid, going up. Complete the squares: three squares multiplied by the three positive pivots. (The transcript has \"a minus two\" for each cross term, as above.)\n\n**Ellipsoids.** Slice at height 1: 2x₁² + 2x₂² + 2x₃² − 2x₁x₂ − 2x₂x₃ = 1 is an **ellipsoid**, a lopsided football. The identity matrix gives a sphere (all eigenvalues equal); a rugby ball has two equal eigenvalues; here the three are different, so there's a major, a middle and a minor axis. The **axes point along the eigenvectors, and their lengths are set by the eigenvalues** (the half-lengths are 1/√λ).\n\nIn algebra: **A = QΛQᵀ**, the principal axis theorem. The eigenvectors (columns of Q) give the principal axes' directions; the eigenvalues give their lengths. This is the most important factorization in the eigenvalue material so far: diagonalization for a symmetric matrix (the transpose replaces the inverse).\n\n## Key takeaways\n\n- Positive definite (symmetric): all λ > 0 ⟺ all upper-left determinants > 0 ⟺ all pivots > 0 ⟺ xᵀAx > 0.\n- Semidefinite: ≥ 0 (singular borderline). Indefinite: a saddle.\n- Completing the square = elimination: pivots outside the squares, multipliers inside.\n- Minimum of f: first derivatives 0 and second-derivative matrix positive definite; level curves are ellipses/ellipsoids with axes along eigenvectors.\n",
+          "contentStatus": "full",
+          "videoId": "vF7eyJ2g3kU",
+          "sourceUrl": "https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/resources/lecture-27-positive-definite-matrices-and-minima/"
+        }
+      ]
+    },
+    {
+      "id": "part-b-similar-matrices-and-svd",
+      "title": "Part B: Similar matrices, Jordan form and the singular value decomposition",
+      "lessons": [
+        {
+          "id": "lecture-28-similar-matrices-and-jordan-form",
+          "title": "Lecture 28: Similar matrices and Jordan form",
+          "startSeconds": 0,
+          "endSeconds": 2744,
+          "chapters": [
+            {
+              "title": "More on positive definite matrices",
+              "startSeconds": 0
+            },
+            {
+              "title": "The inverse of a positive definite matrix",
+              "startSeconds": 60
+            },
+            {
+              "title": "A + B is positive definite",
+              "startSeconds": 120
+            },
+            {
+              "title": "AᵀA is positive definite (independent columns)",
+              "startSeconds": 240
+            },
+            {
+              "title": "No row exchanges needed",
+              "startSeconds": 570
+            },
+            {
+              "title": "Similar matrices: B = M⁻¹AM",
+              "startSeconds": 720
+            },
+            {
+              "title": "A is similar to Λ",
+              "startSeconds": 780
+            },
+            {
+              "title": "Example: A = [2 1; 1 2] and M = [1 4; 0 1]",
+              "startSeconds": 960
+            },
+            {
+              "title": "Similar matrices have the same eigenvalues",
+              "startSeconds": 1080
+            },
+            {
+              "title": "Proof: B(M⁻¹x) = λ(M⁻¹x)",
+              "startSeconds": 1320
+            },
+            {
+              "title": "Repeated eigenvalues: the bad case",
+              "startSeconds": 1560
+            },
+            {
+              "title": "4I is alone in its family",
+              "startSeconds": 1620
+            },
+            {
+              "title": "[4 1; 0 4]: the best matrix in its family",
+              "startSeconds": 1800
+            },
+            {
+              "title": "Other members: [5 1; −1 3] and trace 8, det 16",
+              "startSeconds": 2040
+            },
+            {
+              "title": "Counting eigenvectors isn't enough",
+              "startSeconds": 2160
+            },
+            {
+              "title": "Two 4 by 4 matrices with a zero eigenvalue, rank 2",
+              "startSeconds": 2220
+            },
+            {
+              "title": "Jordan blocks",
+              "startSeconds": 2460
+            },
+            {
+              "title": "Jordan's theorem: every A is similar to J",
+              "startSeconds": 2520
+            }
+          ],
+          "summary": "Positive definite matrices, continued. If A is symmetric positive definite, so is A⁻¹ (its eigenvalues are 1/λ > 0). If A and B are positive definite, so is A + B, because xᵀ(A + B)x = xᵀAx + xᵀBx > 0. For any rectangular m by n matrix A, AᵀA is symmetric and xᵀAᵀAx = (Ax)ᵀ(Ax) = ‖Ax‖² ≥ 0; it is positive definite exactly when Ax = 0 only for x = 0, that is, when A has independent columns (rank n). Positive definite matrices need no row exchanges. Two square matrices are similar if B = M⁻¹AM for some invertible M. A is similar to Λ (with M = S, the eigenvector matrix). Example: A = [2 1; 1 2] (eigenvalues 3 and 1) is similar to B = [−2 −15; 1 6] by M = [1 4; 0 1]; both have trace 4 and determinant 3. Similar matrices have the same eigenvalues: if Ax = λx then B(M⁻¹x) = λ(M⁻¹x), so the eigenvector of B is M⁻¹x. When eigenvalues repeat, the matrix may not be diagonalizable: 4I is alone in its family (M⁻¹(4I)M = 4I), while [4 1; 0 4] is the best member of the family of all matrices with eigenvalues 4, 4 and only one eigenvector (others: [5 1; −1 3], [4 17; 0 4]: trace 8, det 16). Counting eigenvectors still isn't enough: two 4 by 4 nilpotent matrices of rank 2, with blocks (2, 2) and (3, 1), both have 2 eigenvectors but are not similar. Jordan's theorem: every square matrix is similar to a Jordan matrix J, with a Jordan block for each eigenvector (λ on the diagonal, 1s above); for distinct eigenvalues J = Λ.",
+          "quiz": [
+            {
+              "question": "Why is AᵀA positive definite when A (m by n) has independent columns?",
+              "choices": [
+                "Because all entries of AᵀA are positive",
+                "xᵀAᵀAx = ‖Ax‖², which is zero only if Ax = 0, and independent columns force x = 0",
+                "Because AᵀA = A²"
+              ],
+              "correctIndex": 1,
+              "explanation": "(Ax)ᵀ(Ax) is a length squared. It's zero only for Ax = 0, and with independent columns (no nullspace) that means x = 0."
+            },
+            {
+              "question": "If B = M⁻¹AM and Ax = λx, what is an eigenvector of B with eigenvalue λ?",
+              "choices": [
+                "M⁻¹x",
+                "Mx",
+                "x itself"
+              ],
+              "correctIndex": 0,
+              "explanation": "B(M⁻¹x) = M⁻¹AM M⁻¹x = M⁻¹Ax = λM⁻¹x. The eigenvalues stay; the eigenvectors move to M⁻¹x."
+            }
+          ],
+          "exercise": {
+            "prompt": "(a) Show A⁻¹ is positive definite for A = [2 1; 1 2], and find its eigenvalues. (b) For A = [1 2; 3 4; 5 6] decide whether AᵀA is positive definite and compute it. (c) Show that B = [5 1; −1 3] has trace 8 and determinant 16, and only one eigenvector. (d) Which Jordan form do the eigenvalues 3, 3, 5 with only 2 independent eigenvectors give?",
+            "hint": "(a) Eigenvalues of A are 3 and 1, so A⁻¹ has 1/3 and 1: both positive (A⁻¹ = (1/3)[2 −1; −1 2]). (b) Rank 2 = n, so yes: AᵀA = [35 44; 44 56], det 1960 − 1936 = 24 > 0. (c) Trace 8, det 15 + 1 = 16, so λ = 4, 4. B − 4I = [1 1; −1 −1] has nullspace (1, −1) only. (d) J has blocks [3 1; 0 3] and [5]."
+          },
+          "content": "## More on positive definite matrices\n\nWhere do positive definite matrices come from? From least squares, and from physical problems that start with a rectangular matrix.\n\n**The inverse.** Suppose A is symmetric positive definite (symmetric is always built into the definition). Is A⁻¹ positive definite? We know little about the pivots of A⁻¹, but everything about its eigenvalues: **1/λ**. They're positive, so **yes**.\n\n**A sum.** If A and B are positive definite, so is A + B. We don't know the eigenvalues or pivots of A + B, but the quadratic form works:\n\n```text\nxᵀ(A + B)x = xᵀAx + xᵀBx > 0\n```\n\n**AᵀA.** Now let A be rectangular, m by n. A itself is certainly not positive definite (it isn't even square). But AᵀA is square and symmetric, the matrix of least squares. Is it positive definite? We know neither its eigenvalues nor its pivots, so look at\n\n```text\nxᵀ(AᵀA)x = (Ax)ᵀ(Ax) = ‖Ax‖² ≥ 0\n```\n\nParentheses in the right place. It's never negative. Could it be zero? Only if **Ax = 0**. So AᵀA is positive definite exactly when A has **no nullspace**: independent columns, rank n (for an 11 by 5 matrix, rank 5). That's the same condition that makes AᵀA invertible, so the least squares equations work fine; and the matrix is even positive definite.\n\nNumerically, a positive definite matrix **never needs row exchanges** and never produces small or zero pivots: a great matrix to compute with.\n\n## Similar matrices\n\nNow square matrices, not necessarily symmetric. **A and B are similar if, for some invertible M,**\n\n```text\nB = M⁻¹ A M\n```\n\n**Example 1.** If A has a full set of eigenvectors, S⁻¹AS = Λ: A is similar to Λ, with M = S. The family of all matrices similar to A has the diagonal Λ as its nicest member.\n\n**Example 2.** A = [2 1; 1 2], with Λ = diag(3, 1). Take M = [1 4; 0 1], M⁻¹ = [1 −4; 0 1]:\n\n```text\nAM = [ 2  9 ]      M⁻¹AM = [ −2  −15 ]\n     [ 1  6 ]              [  1    6 ]\n```\n\n(The lecture states the result quickly; I checked it: row 1 of M⁻¹AM is (2 − 4, 9 − 24).) B doesn't look special, but trace = −2 + 6 = 4 and det = −12 + 15 = 3, just like A: so its eigenvalues are 3 and 1.\n\n**Main fact: similar matrices have the same eigenvalues.** Proof: Ax = λx. Insert M M⁻¹:\n\n```text\nA M M⁻¹ x = λ x     ⟹     M⁻¹ A M (M⁻¹ x) = λ (M⁻¹ x)     ⟹     B (M⁻¹x) = λ (M⁻¹x)\n```\n\nSo λ is an eigenvalue of B, with eigenvector **M⁻¹x**. The eigenvalues stay; the eigenvectors move. (Diagonalizing changes the eigenvectors to the nice (1, 0) and (0, 1) without touching the eigenvalues.)\n\nSo the matrices similar to A are **all the matrices with eigenvalues 3 and 1**, one family, and Λ is its simplest member. Others: any triangular matrix with 3 and 1 on the diagonal.\n\n## The bad case: repeated eigenvalues\n\nIf λ₁ = λ₂ = 4, the matrix may not be diagonalizable. Two families have eigenvalues 4, 4:\n\n- **4I is alone in its family**: M⁻¹(4I)M = 4M⁻¹M = 4I for any M.\n- **Everyone else**, e.g. A = [4 1; 0 4], with only **one eigenvector** (not diagonalizable: if it were, it would be similar to 4I, which has only itself).\n\nJordan studied these families and picked out the nicest member of each. When no diagonal one exists, you get a **1 above the diagonal**: [4 1; 0 4] is the best in its family.\n\nMore members of the big family: trace 8 and det 16, e.g. [5 1; −1 3] (5 + 3 = 8; 15 + 1 = 16) or [4 17; 0 4]. All similar to [4 1; 0 4]. They share the eigenvalues **and the number of independent eigenvectors** (one).\n\nJordan's form was the climax of 18.06 when Strang took it; it isn't any more, because it's numerically fragile: it depends on eigenvalues being *exactly* equal and on exact ranks, and the slightest change in the numbers changes everything. But for algebra it's the right way to understand these families.\n\n## Counting eigenvectors isn't enough\n\nTwo 4 by 4 matrices, all four eigenvalues 0 and both of rank 2, so both have 4 − 2 = **2** eigenvectors (the nullspace has dimension 2):\n\n```text\nJ₁ = [ 0 1 0 0 ]       J₂ = [ 0 1 0 0 ]\n     [ 0 0 0 0 ]            [ 0 0 1 0 ]\n     [ 0 0 0 1 ]            [ 0 0 0 0 ]\n     [ 0 0 0 0 ]            [ 0 0 0 0 ]\n```\n\n(The transcript describes the matrices aloud, \"a 2 by 2 block and a 2 by 2 block\" and \"a 3 by 3 block and a 1 by 1\"; these are the matrices that fit that description. *Verify.*) Changing a 0 to 7 in a spare place keeps the rank at 2 and the matrix similar, but it's not as beautiful. **J₁ and J₂ are not similar**, because their blocks have different sizes.\n\n## Jordan's theorem\n\nA **Jordan block** has the eigenvalue λᵢ repeated on the diagonal, zeros below, ones above. It has **only one eigenvector**.\n\n**Every square matrix A is similar to a Jordan matrix J**, built from Jordan blocks J₁, J₂, …, J_d. **The number of blocks is the number of independent eigenvectors.** If the eigenvalues are distinct, there are n blocks of size 1: J = Λ, the good case that today's 18.06 is about. For the other matrices, Jordan covered every case, with repeated eigenvalues and missing eigenvectors. (You won't be asked to compute the Jordan form of a horrible matrix with four repeated eigenvalues.)\n\nNext: the singular value decomposition, which has become a central part of linear algebra.\n\n## Key takeaways\n\n- A⁻¹, A + B, and AᵀA (with independent columns) are positive definite when A and B are.\n- B = M⁻¹AM: similar matrices have the same eigenvalues; eigenvectors become M⁻¹x.\n- Jordan form: every matrix is similar to J, one block per eigenvector; diagonalizable means J = Λ.\n",
+          "contentStatus": "full",
+          "videoId": "TSdXJw83kyA",
+          "sourceUrl": "https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/resources/lecture-28-similar-matrices-and-jordan-form/"
+        },
+        {
+          "id": "lecture-29-singular-value-decomposition",
+          "title": "Lecture 29: Singular value decomposition",
+          "startSeconds": 0,
+          "endSeconds": 2417,
+          "chapters": [
+            {
+              "title": "The final and best factorization",
+              "startSeconds": 0
+            },
+            {
+              "title": "Symmetric positive definite: Q Λ Qᵀ",
+              "startSeconds": 60
+            },
+            {
+              "title": "The goal: orthonormal bases that A carries to orthogonal ones",
+              "startSeconds": 180
+            },
+            {
+              "title": "Avᵢ = σᵢuᵢ",
+              "startSeconds": 360
+            },
+            {
+              "title": "Null spaces become zeros in Σ",
+              "startSeconds": 600
+            },
+            {
+              "title": "The matrix form A = UΣVᵀ",
+              "startSeconds": 660
+            },
+            {
+              "title": "Getting rid of U: AᵀA = VΣᵀΣVᵀ",
+              "startSeconds": 780
+            },
+            {
+              "title": "V from eigenvectors of AᵀA, U from AAᵀ",
+              "startSeconds": 900
+            },
+            {
+              "title": "Example A = [4 4; −3 3]: AᵀA = [25 7; 7 25]",
+              "startSeconds": 1020
+            },
+            {
+              "title": "Eigenvalues 32 and 18, vectors (1, 1), (1, −1)",
+              "startSeconds": 1080
+            },
+            {
+              "title": "AAᵀ = diag(32, 18)",
+              "startSeconds": 1380
+            },
+            {
+              "title": "The sign problem and its fix",
+              "startSeconds": 1500
+            },
+            {
+              "title": "A rank-one example [4 3; 8 6]",
+              "startSeconds": 1680
+            },
+            {
+              "title": "σ₁ = √125, v₁ = (0.8, 0.6), u₁ = (1, 2)/√5",
+              "startSeconds": 1860
+            },
+            {
+              "title": "Completing with the nullspace vectors",
+              "startSeconds": 2040
+            },
+            {
+              "title": "Bases for the four subspaces",
+              "startSeconds": 2220
+            },
+            {
+              "title": "Dimensions r, n − r, m − r",
+              "startSeconds": 2340
+            }
+          ],
+          "summary": "Every matrix, of any shape, has a singular value decomposition A = UΣVᵀ: orthogonal U, diagonal Σ with σ₁ ≥ ⋯ ≥ σᵣ > 0, orthogonal V. The goal is an orthonormal basis v₁, …, vᵣ of the row space that A carries to multiples of an orthonormal basis u₁, …, uᵣ of the column space: Avᵢ = σᵢuᵢ. The nullspace bases (vᵣ₊₁, …, vₙ and uᵣ₊₁, …, uₘ) just add zeros to Σ. For a symmetric positive definite matrix, U = V = Q and Σ = Λ. To find V and Σ: AᵀA = VΣᵀΣVᵀ (the U's cancel), so the vᵢ are eigenvectors of AᵀA and σᵢ² its eigenvalues (positive, since AᵀA is positive semidefinite). The uᵢ are eigenvectors of AAᵀ = UΣΣᵀUᵀ, and AB and BA have the same nonzero eigenvalues. Example A = [4 4; −3 3]: AᵀA = [25 7; 7 25] has eigenvalues 32 and 18 with unit eigenvectors (1, 1)/√2 and (1, −1)/√2, so σ₁ = √32 and σ₂ = √18; AAᵀ = diag(32, 18) gives u₁ = (1, 0), u₂ = (0, 1). The sign must be fixed: Av₂ = (0, −6)/√2 = −√18 (0, 1), so u₂ = (0, −1) is the one that goes with v₂. Rank-one example A = [4 3; 8 6]: AᵀA = [80 60; 60 45] has eigenvalues 125 and 0, σ₁ = √125, v₁ = (0.8, 0.6), v₂ = (0.6, −0.8), u₁ = (1, 2)/√5, u₂ = (2, −1)/√5. The v's and u's are the right orthonormal bases for the four fundamental subspaces: row space, nullspace, column space and left nullspace, of dimensions r, n − r, r and m − r.",
+          "quiz": [
+            {
+              "question": "Where do V and Σ in A = UΣVᵀ come from?",
+              "choices": [
+                "V from the eigenvectors of A, and σᵢ from its eigenvalues",
+                "V from the pivots of A",
+                "V from the eigenvectors of AᵀA, and σᵢ² from its eigenvalues"
+              ],
+              "correctIndex": 2,
+              "explanation": "AᵀA = VΣᵀΣVᵀ (UᵀU = I), a symmetric positive semidefinite matrix. Its eigenvectors are the v's and its eigenvalues are σ². The u's come from AAᵀ."
+            },
+            {
+              "question": "What are the singular values of A = [4 3; 8 6]?",
+              "choices": [
+                "√125 and 0",
+                "125 and 0",
+                "10 and 0"
+              ],
+              "correctIndex": 0,
+              "explanation": "A has rank 1. AᵀA = [80 60; 60 45] has eigenvalues 125 (the trace) and 0, so σ₁ = √125 = 5√5 and σ₂ = 0."
+            }
+          ],
+          "exercise": {
+            "prompt": "(a) Find the SVD of A = [3 0; 0 −2]. (b) For A = [1 1; 0 0], find AᵀA, AAᵀ, σ₁ and a complete U, Σ, V. (c) Check the example A = [4 3; 8 6] = UΣVᵀ by multiplying out u₁σ₁v₁ᵀ.",
+            "hint": "(a) AᵀA = diag(9, 4): σ = 3, 2, V = I, and U = diag(1, −1) (u₂ = (0, −1) so that Av₂ = (0, −2) = 2u₂). (b) AᵀA = [1 1; 1 1], eigenvalues 2 and 0, v₁ = (1, 1)/√2, v₂ = (1, −1)/√2; AAᵀ = diag(2, 0), u₁ = (1, 0), u₂ = (0, 1); σ₁ = √2, σ₂ = 0. (c) σ₁ = 5√5, u₁σ₁v₁ᵀ = (1, 2)ᵀ/√5 · 5√5 · (0.8, 0.6) = 5·(1, 2)ᵀ(0.8, 0.6) = [4 3; 8 6]."
+          },
+          "content": "## The final and best factorization\n\nThe SVD is, in Strang's words, the final and best factorization of a matrix, and the thing that brings the course together. The factors are orthogonal times diagonal times orthogonal:\n\n```text\nA = U Σ Vᵀ\n```\n\n**A can be any matrix whatsoever**, any shape. The new point: we need **two** orthogonal matrices U and V.\n\nFor a **symmetric positive definite** matrix we don't need two: A = QΛQᵀ already is orthogonal × diagonal (positive) × orthogonal, with U = V = Q and Σ = Λ. In general the eigenvector matrix isn't orthogonal, so that won't do.\n\n## What we're looking for\n\nThe picture of any linear map: the row space (in Rⁿ) goes to the column space (in Rᵐ). A typical v₁ in the row space goes to u₁ = Av₁ in the column space. We look for an **orthogonal basis of the row space that A carries to an orthogonal basis of the column space**. Gram–Schmidt gives some orthogonal basis of the row space, but A would generally not carry it to orthogonal vectors. We want the special one.\n\nMake them orthonormal. Av₁ is a multiple of the unit vector u₁, and the multiple is a stretching number, now called **σ** (not λ):\n\n```text\nA v₁ = σ₁ u₁,   A v₂ = σ₂ u₂,   …,   A vᵣ = σᵣ uᵣ\n```\n\nwith r the rank. The nullspaces are easy: the leftover orthonormal vectors vᵣ₊₁, …, vₙ (in the nullspace of A) go to zero, which shows up as **zeros on the diagonal of Σ**. In matrix form:\n\n```text\nA [ v₁ … vᵣ … vₙ ] = [ u₁ … uᵣ … uₘ ] Σ,     i.e. AV = UΣ\n```\n\nV and U are square orthogonal matrices, so V⁻¹ = Vᵀ and\n\n```text\nA = U Σ Vᵀ\n```\n\n## How to find V, Σ and U\n\nTwo orthogonal matrices at once is hard, so remove U. Form AᵀA, the great matrix for any rectangular A (symmetric and positive semidefinite):\n\n```text\nAᵀA = (VΣᵀUᵀ)(UΣVᵀ) = V ΣᵀΣ Vᵀ\n```\n\nUᵀU = I. ΣᵀΣ is diagonal with entries σ². This is the symmetric-matrix factorization QΛQᵀ: **the v's are the eigenvectors of AᵀA, and σ² are its eigenvalues** (positive, because AᵀA is positive (semi)definite). The σ's are the positive square roots.\n\nFor U, multiply in the opposite order: **AAᵀ = UΣΣᵀUᵀ** (now the V's cancel). The u's are the eigenvectors of AAᵀ. (Eigenvalues of AB and BA match, so the same σ² appear.)\n\n## Example 1: A = [4 4; −3 3]\n\nInvertible, rank 2, not symmetric, so its eigenvectors aren't orthogonal.\n\n```text\nAᵀA = [ 4 −3 ] [  4  4 ]   [ 25   7 ]\n      [ 4  3 ] [ −3  3 ] = [  7  25 ]\n```\n\nEigenvectors: (1, 1) with eigenvalue 32 (25 + 7), and (1, −1) with 18 (25 − 7). Normalize (divide by √2). So\n\n```text\nσ₁ = √32,   σ₂ = √18,   v₁ = (1, 1)/√2,   v₂ = (1, −1)/√2\n```\n\n**U** from AAᵀ:\n\n```text\nAAᵀ = [ 32  0 ]\n      [  0 18 ]\n```\n\n(A lucky case: already diagonal; the eigenvalues 32 and 18 again, as they must be.) Eigenvectors (1, 0) and (0, 1): the identity.\n\n**The catch.** Assemble UΣVᵀ with U = I:\n\n```text\n√32 · (1, 1)/√2  →  row (4, 4);    √18 · (1, −1)/√2  →  row (3, −3)\n```\n\nThat gives [4 4; 3 −3], not [4 4; −3 3]: **the second row has the wrong sign**. Strang notes the discrepancy in the lecture and says he'll resolve it next time. **The fix:** the u's are not free; they are tied to the v's by Avᵢ = σᵢuᵢ. Here Av₂ = [4 4; −3 3](1, −1)/√2 = (0, −6)/√2 = (0, −3√2) = −√18 (0, 1) · (that is, √18 · (0, −1)). So **u₂ = (0, −1)**, the eigenvector of AAᵀ with the sign chosen to match v₂. Then UΣVᵀ = [1 0; 0 −1] diag(√32, √18) [1 1; 1 −1]/√2 = [4 4; −3 3] ✓. (Eigenvectors are only defined up to sign, so the signs of the u's must be fixed from Avᵢ = σᵢuᵢ.)\n\n## Example 2: a singular matrix, A = [4 3; 8 6]\n\nRank 1: the row space is the line through (4, 3), the nullspace the perpendicular line; the column space is the line through (1, 2), the left nullspace the perpendicular. Choosing orthonormal bases is easy since the spaces are one-dimensional.\n\n- **v₁** = the unit vector (4, 3)/5 = **(0.8, 0.6)**.\n- **u₁** = the unit vector along (1, 2): (1, 2)/√5.\n- **σ₁** from AᵀA = [80 60; 60 45] (a rank one matrix; every row is a multiple of (4, 3)): eigenvalues **125** and **0**, so σ₁ = √125.\n- **v₂** = the nullspace direction: **(0.6, −0.8)**.\n- **u₂** = (2, −1)/√5, completing the orthonormal basis (left nullspace).\n\n```text\nA = (1/√5) [ 1   2 ] [ √125  0 ] [ 0.8   0.6 ]\n           [ 2  −1 ] [  0    0 ] [ 0.6  −0.8 ]\n```\n\nCheck: the √5 cancels into √125, leaving √25 = 5, and 5 × (1, 2)ᵀ(0.8, 0.6) = [4 3; 8 6] ✓. The vectors multiplied by the zero (v₂, u₂) are easy; the key ones are in the row and column spaces.\n\n## What the SVD is: the right bases for the four subspaces\n\n- v₁, …, vᵣ: orthonormal basis for the **row space**.\n- u₁, …, uᵣ: orthonormal basis for the **column space**.\n- vᵣ₊₁, …, vₙ: orthonormal basis for the **nullspace**.\n- uᵣ₊₁, …, uₘ: orthonormal basis for the **left nullspace** N(Aᵀ).\n\nThey're orthonormal (as Gram–Schmidt could do) and they also **diagonalize** A: A vᵢ = σᵢuᵢ, no coupling between the v's and none between the u's. The dimensions are r, n − r, r and m − r. The SVD returns in the last lectures of the course.\n\n## Key takeaways\n\n- A = UΣVᵀ for every matrix; Avᵢ = σᵢuᵢ.\n- vᵢ: eigenvectors of AᵀA; uᵢ: eigenvectors of AAᵀ; σᵢ² the common eigenvalues. Fix the u's signs with Avᵢ = σᵢuᵢ.\n- The four subspaces get orthonormal bases that make A diagonal.\n",
+          "contentStatus": "full",
+          "videoId": "TX_vooSnhm8",
+          "sourceUrl": "https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/resources/lecture-29-singular-value-decomposition/"
+        }
+      ]
+    },
+    {
+      "id": "part-c-linear-transformations-and-inverses",
+      "title": "Part C: Linear transformations, change of basis and pseudoinverses",
+      "lessons": [
+        {
+          "id": "lecture-30-linear-transformations-and-their-matrices",
+          "title": "Lecture 30: Linear transformations and their matrices",
+          "startSeconds": 0,
+          "endSeconds": 2958,
+          "chapters": [
+            {
+              "title": "Linear algebra before matrices",
+              "startSeconds": 0
+            },
+            {
+              "title": "Example 1: a projection",
+              "startSeconds": 60
+            },
+            {
+              "title": "The rules for linearity",
+              "startSeconds": 240
+            },
+            {
+              "title": "Example 2: shifting the plane is not linear",
+              "startSeconds": 300
+            },
+            {
+              "title": "T(0) must be 0; the length is not linear",
+              "startSeconds": 420
+            },
+            {
+              "title": "Example 3: rotation by 45°",
+              "startSeconds": 600
+            },
+            {
+              "title": "A house in R²: seeing what T does to everything",
+              "startSeconds": 720
+            },
+            {
+              "title": "Every matrix gives a linear transformation",
+              "startSeconds": 780
+            },
+            {
+              "title": "A = [1 0; 0 −1] flips the house",
+              "startSeconds": 900
+            },
+            {
+              "title": "From a transformation to a matrix: choose a basis",
+              "startSeconds": 1020
+            },
+            {
+              "title": "A basis tells you everything about T",
+              "startSeconds": 1260
+            },
+            {
+              "title": "Coordinates come from a basis",
+              "startSeconds": 1560
+            },
+            {
+              "title": "Two bases: input and output",
+              "startSeconds": 1740
+            },
+            {
+              "title": "Projection in its eigenvector basis: [1 0; 0 0]",
+              "startSeconds": 1980
+            },
+            {
+              "title": "Projection in the standard basis: [½ ½; ½ ½]",
+              "startSeconds": 2280
+            },
+            {
+              "title": "The rule: column j is T(vⱼ) in the output basis",
+              "startSeconds": 2460
+            },
+            {
+              "title": "Example: the derivative of c₁ + c₂x + c₃x²",
+              "startSeconds": 2760
+            },
+            {
+              "title": "The matrix [0 1 0; 0 0 2]",
+              "startSeconds": 2820
+            }
+          ],
+          "summary": "A linear transformation T takes vectors to vectors and satisfies T(v + w) = T(v) + T(w) and T(cv) = cT(v) (equivalently, it preserves every linear combination), so T(0) = 0. Projection onto a line and rotation are linear; shifting the plane by a fixed v₀ is not (T(0) = v₀ ≠ 0), and neither is taking the length (T(−v) ≠ −T(v)). Every matrix gives a linear transformation, T(v) = Av, and a transformation from Rⁿ to Rᵐ needs an m by n matrix. A basis v₁, …, vₙ of the inputs is enough information to know T completely: T(c₁v₁ + ⋯ + cₙvₙ) = c₁T(v₁) + ⋯ + cₙT(vₙ). Coordinates are the numbers c₁, …, cₙ that express v in a chosen basis. To get a matrix, choose an input basis v₁, …, vₙ and an output basis w₁, …, wₘ; column j of A holds the coordinates of T(vⱼ) in the output basis. Then A times the input coordinates gives the output coordinates. For the projection onto a line, with the basis (a unit vector on the line, a unit vector perpendicular) the matrix is [1 0; 0 0], which is Λ, because these are the eigenvectors; with the standard basis and the 45° line it is the familiar projection matrix [½ ½; ½ ½]. For differentiation from {c₁ + c₂x + c₃x²} (basis 1, x, x²) to {a + bx} (basis 1, x), the matrix is [0 1 0; 0 0 2]. Products of matrices correspond to composed transformations, and inverses to inverse transformations.",
+          "quiz": [
+            {
+              "question": "Why is T(v) = v + v₀ (shifting the plane, v₀ ≠ 0) not a linear transformation?",
+              "choices": [
+                "Because T(0) = v₀ is not 0, and T(2v) ≠ 2T(v)",
+                "Because it moves every vector",
+                "Because it changes the length of v₀"
+              ],
+              "correctIndex": 0,
+              "explanation": "Linearity forces T(0) = 0 (take c = 3 and v = 0: T(0) = 3T(0)). A shift also adds only one v₀ when v is doubled, so it fails T(cv) = cT(v)."
+            },
+            {
+              "question": "How do you build the matrix of T for a chosen input basis v₁, …, vₙ and output basis w₁, …, wₘ?",
+              "choices": [
+                "Column j is vⱼ itself",
+                "Column j is the coordinates of T(vⱼ) in the output basis",
+                "Row j is the coordinates of T(wⱼ) in the input basis"
+              ],
+              "correctIndex": 1,
+              "explanation": "Apply T to the jth basis vector and write the result as a combination of the w's; those coefficients form column j. Then A (input coordinates) = output coordinates."
+            }
+          ],
+          "exercise": {
+            "prompt": "(a) Is T(x, y) = (x + y, 2x) linear? Is T(x, y) = (x + 1, y)? (b) Find the matrix for differentiation from polynomials c₁ + c₂x + c₃x² (basis 1, x, x²) to polynomials a + bx (basis 1, x), and use it on 5 + 4x + 3x². (c) Find the matrix of the projection onto the x-axis in R² using the basis v₁ = (1, 1), v₂ = (1, −1) for both inputs and outputs.",
+            "hint": "(a) The first is linear, with matrix [1 1; 2 0]; the second is not (T(0, 0) = (1, 0)). (b) A = [0 1 0; 0 0 2]; A(5, 4, 3) = (4, 6), i.e. the derivative 4 + 6x. (c) Project v₁ → (1, 0) = ½v₁ + ½v₂, and v₂ → (1, 0) = ½v₁ + ½v₂. So column 1 = (½, ½), column 2 = (½, ½): A = [½ ½; ½ ½]."
+          },
+          "content": "## Linear algebra before matrices\n\nLinear algebra courses used to begin with linear transformations, before matrices. The idea makes sense without a matrix, and physicists like it that way: they don't want coordinates. But to compute anything we introduce coordinates, and then every linear transformation leads to a matrix, with null space, row space, determinant and eigenvalues all coming from that matrix. **Behind the matrix is the linear transformation.**\n\nA transformation **T** is a rule (a function, a map): you give an input vector, it produces an output vector.\n\n## Example 1: a projection\n\nProject every vector in the plane onto a fixed line. T(v) is the projection of v. No axes, no matrix needed.\n\n**The rules for linearity.** T must respect the two operations we do with vectors:\n\n```text\nT(v + w) = T(v) + T(w)           T(cv) = c T(v)\n```\n\nor in one statement: T(c v + d w) = c T(v) + d T(w). (Doubling v doubles its projection; −v goes to −T(v).)\n\n## Non-examples\n\n**Shifting the plane**: T(v) = v + v₀. It looks simple but is **not linear**. If you double v you add only one v₀, not two. And in any linear transformation **T(0) = 0** (take v = 0, c = 3: T(0) = 3T(0)); the shift sends 0 to v₀.\n\n**The length**: T(v) = ‖v‖, from R³ to R¹. T(0) = 0 and doubling v doubles the length, but multiply by c = −2: the length doubles, not −2 times ‖v‖. So T(−v) ≠ −T(v). (Squaring and similar formulas fail too.)\n\n## More examples\n\n**Rotation by 45°**: linear. Doubling v doubles the rotated vector; rotating v + w gives the same as rotating each and adding. A **house** in R² (the book's cover) shows what T does to all the points on its outline at once: the whole house rotates.\n\n**Multiplication by a matrix**: T(v) = Av is linear since A(v + w) = Av + Aw and A(cv) = cAv. Every matrix gives a transformation. For A = [1 0; 0 −1] the x-component stays and y changes sign: the house goes **upside down**.\n\nOur goal: **find the matrix that lies behind a linear transformation.** That needs coordinates, which need a basis. A transformation from R³ to R² is a multiplication by a **2 by 3** matrix A (3 inputs, 2 outputs). We'll see there are no other examples: every linear transformation comes from a matrix.\n\n## How much information do you need to know T?\n\nIf I tell you T(v₁), you know T on multiples of v₁. Give T(v₂) for an independent v₂ and you know all combinations of the two. If v₂ were dependent (6 times v₁) it would add no information. So:\n\n**Tell me T on a basis v₁, …, vₙ and I know T(v) for every v**, since every v = c₁v₁ + ⋯ + cₙvₙ and linearity says\n\n```text\nT(v) = c₁ T(v₁) + ⋯ + cₙ T(vₙ)\n```\n\nThere's no choice: linearity determines all the other outputs.\n\n## Coordinates come from a basis\n\nThe **coordinates** of v are the numbers c₁, …, cₙ telling how much of each basis vector is in v. Change the basis and the coordinates change. When I say v = (3, 2, 4) you assume the standard basis (3 of the first, 2 of the second, 4 of the third). But I might have chosen another basis, such as the eigenvectors of a matrix.\n\n## Constructing the matrix\n\nT takes Rⁿ to Rᵐ. Choose **two bases**: v₁, …, vₙ for the inputs and w₁, …, wₘ for the outputs. Take an input v, find its coordinates, multiply by the matrix A; the result is the **coordinates of T(v) in the output basis**.\n\n**The rule:** to find column j of A, apply T to the jth input basis vector, T(vⱼ), and write it as a combination of the output basis w₁, …, wₘ. The coefficients are column j:\n\n```text\nT(v₁) = a₁₁ w₁ + a₂₁ w₂ + ⋯ + aₘ₁ wₘ     (first column)\n```\n\nWhy it works: the input coordinates (1, 0, …, 0) are the vector v₁, and A(1, 0, …, 0) is column 1, which are the coordinates of T(v₁). It's right on every basis vector, so by linearity right on every vector.\n\n## Example: projection in two bases\n\nProjection onto a line. **Choose the basis** v₁ = a unit vector on the line, v₂ = a unit vector perpendicular, the same for the output. T(v₁) = v₁ (left alone) and T(v₂) = 0. With input coordinates (c₁, c₂) the output coordinates are (c₁, 0), so\n\n```text\nA = [ 1 0 ]\n    [ 0 0 ]\n```\n\nThese basis vectors are the **eigenvectors** (eigenvalues 1 and 0), so the matrix is the diagonal Λ: the best choice of basis. In this basis it is easy to see P² = P, and it's symmetric and diagonal.\n\nNow the **standard basis** (1, 0), (0, 1) with the projection onto the 45° line. Use P = A(AᵀA)⁻¹Aᵀ from Chapter 4:\n\n```text\nP = [ ½ ½ ]\n    [ ½ ½ ]\n```\n\n(1, 0) goes to (½, ½) and (0, 1) goes to (½, ½) ✓. Not diagonal, because we chose the handiest basis, not the best, but it's symmetric and P² = P. The course has mostly been about the handiest basis, and the matrix we then get.\n\n## Example: the derivative is linear\n\nInput space: c₁ + c₂x + c₃x², basis 1, x, x²; coordinates (c₁, c₂, c₃). The output is the derivative c₂ + 2c₃x; take the basis 1, x of the output space. So we go from a 3-dimensional space to a 2-dimensional one. We want c₂ in the first output and 2c₃ in the second:\n\n```text\nA = [ 0 1 0 ]\n    [ 0 0 2 ]\n```\n\nThe derivative is linear: we can differentiate any function because we know a few (sin x, cos x, eˣ) and take combinations of them. And the usual theme: **the product of matrices corresponds to the composition of transformations**, and the inverse matrix to the inverse transformation (the subject of the next lecture, which Strang picks up after Thanksgiving: matrix multiplication really came from linear transformations).\n\n## Key takeaways\n\n- T is linear if T(cv + dw) = cT(v) + dT(w); in particular T(0) = 0.\n- Know T on a basis and you know T everywhere.\n- The matrix of T for bases (vⱼ), (wᵢ): column j = coordinates of T(vⱼ) in the w basis.\n- Eigenvector bases give the diagonal matrix Λ.\n",
+          "contentStatus": "full",
+          "videoId": "Ts3o2I8_Mxc",
+          "sourceUrl": "https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/resources/lecture-30-linear-transformations-and-their-matrices/"
+        },
+        {
+          "id": "lecture-31-change-of-basis-image-compression",
+          "title": "Lecture 31: Change of basis; image compression",
+          "startSeconds": 0,
+          "endSeconds": 3006,
+          "chapters": [
+            {
+              "title": "Change of basis and compression",
+              "startSeconds": 0
+            },
+            {
+              "title": "What compression means",
+              "startSeconds": 60
+            },
+            {
+              "title": "Pixels as a vector in Rⁿ",
+              "startSeconds": 180
+            },
+            {
+              "title": "JPEG is a change of basis",
+              "startSeconds": 300
+            },
+            {
+              "title": "Why the standard basis is lousy",
+              "startSeconds": 360
+            },
+            {
+              "title": "A better basis: the all-ones vector and friends",
+              "startSeconds": 480
+            },
+            {
+              "title": "Fourier basis and 8 by 8 blocks",
+              "startSeconds": 660
+            },
+            {
+              "title": "Lossless step, then lossy thresholding",
+              "startSeconds": 780
+            },
+            {
+              "title": "64 coefficients down to 3: 21 to 1",
+              "startSeconds": 1000
+            },
+            {
+              "title": "Fingerprints, video and prediction",
+              "startSeconds": 1020
+            },
+            {
+              "title": "Wavelets: the 8 by 8 wavelet basis",
+              "startSeconds": 1260
+            },
+            {
+              "title": "The transform step P = Wc",
+              "startSeconds": 1440
+            },
+            {
+              "title": "A good basis needs a fast inverse",
+              "startSeconds": 1680
+            },
+            {
+              "title": "Orthogonal columns: W⁻¹ = Wᵀ",
+              "startSeconds": 1800
+            },
+            {
+              "title": "Second requirement: a few vectors are enough",
+              "startSeconds": 1920
+            },
+            {
+              "title": "Change of basis: A and B are similar",
+              "startSeconds": 2100
+            },
+            {
+              "title": "Recipe: column j of A is T(vⱼ) in the basis",
+              "startSeconds": 2520
+            },
+            {
+              "title": "The eigenvector basis gives Λ",
+              "startSeconds": 2820
+            }
+          ],
+          "summary": "Compression is a change of basis. An image is a vector of pixel values in Rⁿ (n = 512² for a 512 by 512 image), and in the standard basis neighbouring pixels are highly correlated, so the standard basis is a poor choice. JPEG breaks the image into 8 by 8 blocks (64 pixels), changes to the Fourier basis (which includes the all-ones constant vector) (a lossless step), then thresholds, dropping small coefficients (the lossy step), so that perhaps 3 of 64 terms remain, a compression of about 21 to 1. A competing basis: wavelets, for example in R⁸ the all-ones vector, (1, 1, 1, 1, −1, −1, −1, −1), (1, 1, −1, −1, 0, 0, 0, 0), (0, 0, 0, 0, 1, 1, −1, −1), and four vectors (1, −1) on adjacent pairs. The transform step is to solve P = Wc, c = W⁻¹P, where the columns of W are the basis vectors. A good basis needs two properties: a fast transform with a fast inverse (the Fourier basis has the FFT; the wavelet vectors are orthogonal, so after dividing by their lengths W⁻¹ = Wᵀ), and good compression, a few basis vectors being enough to reproduce the image. In general, if the same transformation T has matrix A in basis v₁, …, vₙ and matrix B in basis w₁, …, wₙ, then A and B are similar: B = M⁻¹AM, where M is the change-of-basis matrix. Column j of A holds the coordinates of T(vⱼ) in the basis. If the basis is made of eigenvectors, T(vⱼ) = λⱼvⱼ and the matrix is diagonal, Λ: the best basis, but too expensive to compute for images.",
+          "quiz": [
+            {
+              "question": "Why is a change to a Fourier or wavelet basis useful for compression?",
+              "choices": [
+                "It makes the image exactly lossless at 20 to 1",
+                "Only a few coefficients are large, so the small ones can be thrown away with little visible loss",
+                "It makes the number of pixels smaller"
+              ],
+              "correctIndex": 1,
+              "explanation": "The change of basis itself is lossless (64 numbers in, 64 out). The compression comes from thresholding the small coefficients; neighbouring pixels are correlated, so a smooth block has very few large coefficients."
+            },
+            {
+              "question": "Why does the (normalized) wavelet matrix W have a nice inverse?",
+              "choices": [
+                "Because it is symmetric",
+                "Because it has no zeros",
+                "Its columns are orthogonal, so after normalizing, W⁻¹ = Wᵀ"
+              ],
+              "correctIndex": 2,
+              "explanation": "The ±1, 0 basis vectors are mutually orthogonal (dot products have equal numbers of +1 and −1 terms). Dividing each by its length gives orthonormal columns, so W⁻¹ = Wᵀ."
+            }
+          ],
+          "exercise": {
+            "prompt": "(a) In R⁴ take the wavelet-type basis w₁ = (1, 1, 1, 1), w₂ = (1, 1, −1, −1), w₃ = (1, −1, 0, 0), w₄ = (0, 0, 1, −1). Check that they are orthogonal and find the coefficients c of the pixel vector P = (6, 4, 5, 1). (b) If you throw away the smallest coefficient, what P do you get back? (c) For the eigenvector basis of a transformation with eigenvalues 2 and 5, what is its matrix?",
+            "hint": "(a) All six dot products are 0 (w₁·w₂ = 1 + 1 − 1 − 1 = 0, w₁·w₃ = 0, w₁·w₄ = 0, w₂·w₃ = 0, w₂·w₄ = 0, w₃·w₄ = 0). Since the basis is orthogonal, cᵢ = (P·wᵢ)/(wᵢ·wᵢ): c₁ = 16/4 = 4, c₂ = (6 + 4 − 5 − 1)/4 = 1, c₃ = (6 − 4)/2 = 1, c₄ = (5 − 1)/2 = 2. Check: 4(1, 1, 1, 1) + (1, 1, −1, −1) + (1, −1, 0, 0) + 2(0, 0, 1, −1) = (6, 4, 5, 1) ✓. (b) The smallest are c₂ = c₃ = 1; dropping c₃ gives (5, 5, 5, 1); (the picture stays close). (c) diag(2, 5)."
+          },
+          "content": "## Why this lecture\n\nNear the end of the course: a mixture of the linear algebra of **change of basis** and an application, **compression**. And the chapter's main theme: the connection between a linear transformation, which needs no coordinates, and the matrix that describes it **with respect to coordinates**.\n\n## Image compression\n\nSignals, images and video (including this lecture, which is why Strang's motion looks jerky) need far too many bits unless they're compressed. Some compression is lossless, using redundancies. Here we want **lossy** compression.\n\nAn image is a lot of **pixels**, say 512 × 512 = 2⁹ × 2⁹, each a grey level from 0 to 255 (2⁸ values, 8 bits). The image is a vector **x in Rⁿ with n = 512²** (three times that for colour). That's an overwhelming amount of data. The standard is **JPEG** (Joint Photographic Experts Group), and **it is a change of basis**.\n\n**The standard basis** (one value per pixel) is lousy: neighbouring pixels are very correlated. A blank blackboard has nearly all grey levels the same, and describing it pixel by pixel makes no sense.\n\nA better basis would include the **all-ones vector** (alone it describes a solid image), and the checkerboard vector (1, −1, 1, −1, …), and a vector of half ones and half minus ones (a darker half and a lighter half). Choosing the basis is a decision worth billions (the TV people and the movie people prefer different ones).\n\n## What JPEG does\n\n1. Break the image into **8 by 8 blocks**: 64 pixels, so work in R⁶⁴.\n2. **Change basis** to the **Fourier basis** (which includes the constant, DC, vector of all ones). 64 pixels in, 64 coefficients c out. **This step is lossless.**\n3. **Compress (lossy)**: **threshold**: set the coefficients below a chosen value to zero (chosen so the eye can't see the difference). You get ĉ with many zeros. The constant coefficient is seldom thrown away; the highest frequency (1, −1, 1, −1, …) has little in a smooth picture and is dropped.\n4. Reconstruct from ĉ: instead of 64 terms, perhaps **3**: **64 → 3, about 21 to 1** compression.\n\nThe FBI fingerprints: digitized and compressed (with a smoother wavelet) so a fingerprint search takes minutes rather than a week. For video, don't just compress each frame: consecutive images are highly correlated, so **predict** the next image from the last and code only the small correction.\n\n## Wavelets\n\nThe competitor to Fourier. The simplest wavelet basis for R⁸ (given in the lecture):\n\n```text\nw₁ = (1, 1, 1, 1, 1, 1, 1, 1)\nw₂ = (1, 1, 1, 1, −1, −1, −1, −1)\nw₃ = (1, 1, −1, −1, 0, 0, 0, 0)\nw₄ = (0, 0, 0, 0, 1, 1, −1, −1)\nw₅ … w₈ = (1, −1, 0, 0, 0, 0, 0, 0), (0, 0, 1, −1, 0, 0, 0, 0), (0, 0, 0, 0, 1, −1, 0, 0), (0, 0, 0, 0, 0, 0, 1, −1)\n```\n\nThe very fast vector (1, −1, 1, −1, 1, −1, 1, −1) is just the sum w₅ + w₆ + w₇ + w₈. (JPEG 2000 will include wavelets.)\n\n## The linear algebra: the transform step\n\nPixel values P (the standard basis); we want coefficients c with\n\n```text\nP = c₁w₁ + ⋯ + c₈w₈ = W c         so       c = W⁻¹ P\n```\n\nW has the basis vectors as columns. **Change of basis = multiply by W⁻¹.** So a good basis has two properties:\n\n1. **A fast inverse (fast transform).** Fourier has the **FFT**; wavelets have a fast wavelet transform. The wavelet vectors are all ones, minus ones and zeros, and mutually **orthogonal** (e.g. w₂·w₃ has two +1 and two −1 terms). Divide each by its length (√8, √4, √2) and the columns are **orthonormal**, so **W⁻¹ = Wᵀ**, as in chapter 4.\n2. **Good compression**: a few basis vectors should be enough to reproduce the image (the fastest transform of all, no change of basis, fails here: drop 90% of pixel values and the picture is gone, while dropping c₅ … c₈ in a good basis loses little blips).\n\n## Change of basis, and similar matrices\n\nIf x has coordinates in the old basis and c in the new basis with W the new basis vectors, then x = Wc. Now take a transformation T of 8-dimensional space, with matrix **A** in basis v₁, …, v₈ and matrix **B** in a second basis w₁, …, w₈. **A and B are similar**: B = M⁻¹AM, where M is the change-of-basis matrix. (The same transformation in different bases: the same eigenvalues, last lecture.) (Strang calls this part of the lecture admittedly compressed.)\n\n**Recipe to build A** (as last time): apply T to each basis vector vⱼ, write T(vⱼ) = a₁ⱼv₁ + a₂ⱼv₂ + ⋯ + a₈ⱼv₈; those numbers go in **column j**. Knowing T on a basis gives T(x) for every x = c₁v₁ + ⋯ + c₈v₈, because T(x) = c₁T(v₁) + ⋯ + c₈T(v₈).\n\n**The best example: the eigenvector basis.** If T(vⱼ) = λⱼvⱼ, then T(v₁) = λ₁v₁ + 0·v₂ + ⋯, so column 1 is (λ₁, 0, …, 0), and so on: **the matrix is diagonal, Λ.** It's the perfect basis for image processing, but computing the eigenvectors of the pixel matrix is too expensive, so we use something cheaper and close: Fourier or wavelets.\n\n## Key takeaways\n\n- Compression = change basis (lossless) + threshold small coefficients (lossy).\n- A good basis: fast to transform (with a fast inverse, e.g. orthogonal, W⁻¹ = Wᵀ) and few coefficients needed.\n- The same T in two bases gives similar matrices B = M⁻¹AM; eigenvector basis gives Λ.\n",
+          "contentStatus": "full",
+          "videoId": "0h43aV4aH7I",
+          "sourceUrl": "https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/resources/lecture-31-change-of-basis-image-compression/"
+        },
+        {
+          "id": "lecture-33-left-and-right-inverses-pseudoinverse",
+          "title": "Lecture 33: Left and right inverses; pseudoinverse",
+          "startSeconds": 0,
+          "endSeconds": 2502,
+          "chapters": [
+            {
+              "title": "A first step in the review",
+              "startSeconds": 0
+            },
+            {
+              "title": "Two-sided inverse: r = m = n",
+              "startSeconds": 120
+            },
+            {
+              "title": "Full column rank: r = n, a left inverse",
+              "startSeconds": 240
+            },
+            {
+              "title": "The left inverse (AᵀA)⁻¹Aᵀ",
+              "startSeconds": 480
+            },
+            {
+              "title": "Full row rank: r = m, a right inverse",
+              "startSeconds": 720
+            },
+            {
+              "title": "The right inverse Aᵀ(AAᵀ)⁻¹",
+              "startSeconds": 900
+            },
+            {
+              "title": "The four cases of the picture",
+              "startSeconds": 960
+            },
+            {
+              "title": "A times its left inverse is the projection P",
+              "startSeconds": 1020
+            },
+            {
+              "title": "Projection onto the row space",
+              "startSeconds": 1140
+            },
+            {
+              "title": "The general case: the pseudoinverse A⁺",
+              "startSeconds": 1320
+            },
+            {
+              "title": "Row space to column space is one-to-one",
+              "startSeconds": 1380
+            },
+            {
+              "title": "Proof: x − y in both row space and nullspace is 0",
+              "startSeconds": 1620
+            },
+            {
+              "title": "Why statisticians need A⁺",
+              "startSeconds": 1800
+            },
+            {
+              "title": "A⁺ from the SVD",
+              "startSeconds": 1920
+            },
+            {
+              "title": "Σ⁺: invert the nonzero σ's",
+              "startSeconds": 2040
+            },
+            {
+              "title": "ΣΣ⁺ and Σ⁺Σ are projections",
+              "startSeconds": 2160
+            },
+            {
+              "title": "A⁺ = VΣ⁺Uᵀ",
+              "startSeconds": 2280
+            },
+            {
+              "title": "Summary of the review",
+              "startSeconds": 2400
+            }
+          ],
+          "summary": "Inverses depend on the rank r of an m by n matrix. Two-sided inverse: r = m = n. Full column rank (r = n, independent columns, nullspace {0}): Ax = b has 0 or 1 solution, AᵀA is invertible, and A has a left inverse (AᵀA)⁻¹Aᵀ with left-inverse·A = I (the least-squares case). In the other order, A(AᵀA)⁻¹Aᵀ = P is the projection onto the column space, not I. Full row rank (r = m, independent rows, N(Aᵀ) = {0}): Ax = b always has a solution, with n − m free variables, and A has a right inverse Aᵀ(AAᵀ)⁻¹ with A·(right inverse) = I; in the other order, Aᵀ(AAᵀ)⁻¹A is the projection onto the row space. In the general case (r < m and r < n) both nullspaces cause trouble. But A is one-to-one from the row space onto the column space: if x and y are different vectors in the row space, then Ax ≠ Ay (otherwise x − y would be in both the row space and the nullspace, hence 0). The inverse of this map, extended by zero on the left nullspace, is the pseudoinverse A⁺. Statisticians need it when repeated experiments make AᵀA singular. Via the SVD A = UΣVᵀ: A⁺ = VΣ⁺Uᵀ, where Σ⁺ has 1/σ₁, …, 1/σᵣ on its diagonal (n by m). Then ΣΣ⁺ is the projection (r ones) of size m by m, and Σ⁺Σ the projection of size n by n; AA⁺ is the projection onto the column space and A⁺A the projection onto the row space. The pseudoinverse is not part of the exam; the review is.",
+          "quiz": [
+            {
+              "question": "A is 5 by 3 with independent columns. Which matrix is a left inverse of A, and what is A times it?",
+              "choices": [
+                "(AᵀA)⁻¹Aᵀ; and A(AᵀA)⁻¹Aᵀ is the projection onto the column space, not I",
+                "Aᵀ(AAᵀ)⁻¹; and the product is I",
+                "A⁻¹, which exists because A has full rank"
+              ],
+              "correctIndex": 0,
+              "explanation": "AᵀA is 3 by 3 and invertible, so (AᵀA)⁻¹AᵀA = I. In the other order A(AᵀA)⁻¹Aᵀ = P is only the projection onto the column space (5 by 5). AAᵀ is singular, so the other formula fails."
+            },
+            {
+              "question": "If A = UΣVᵀ has rank r, what is A⁺?",
+              "choices": [
+                "VΣUᵀ",
+                "VΣ⁺Uᵀ, where Σ⁺ has 1/σ₁, …, 1/σᵣ on the diagonal and zeros elsewhere",
+                "UΣ⁻¹Vᵀ"
+              ],
+              "correctIndex": 1,
+              "explanation": "V and U are orthogonal, so their inverses are their transposes, and we only 'invert' what can be inverted: the r nonzero σ's. The zeros stay zeros, so the null spaces are wiped out."
+            }
+          ],
+          "exercise": {
+            "prompt": "(a) For A = [1; 1] (2 by 1), find a left inverse (AᵀA)⁻¹Aᵀ and compute A times it. (b) For B = [1 1] (1 by 2) find the right inverse Bᵀ(BBᵀ)⁻¹ and compute B times it, and also it times B. (c) A = [4 3; 8 6] has rank 1 with σ₁ = 5√5, v₁ = (0.8, 0.6), u₁ = (1, 2)/√5. Find A⁺ and AA⁺.",
+            "hint": "(a) AᵀA = 2, so left inverse = [½ ½]; A·[½ ½] = [½ ½; ½ ½] = P, the projection onto the line through (1, 1). (b) BBᵀ = 2, right inverse = (½, ½)ᵀ; B·(right inverse) = 1 = I; (right inverse)·B = [½ ½; ½ ½], the projection onto the row space. (c) A⁺ = v₁(1/σ₁)u₁ᵀ = (0.8, 0.6)ᵀ(1, 2)/(5√5·√5) = (1/25)[0.8 1.6; 0.6 1.2] = [0.032 0.064; 0.024 0.048] (this equals Aᵀ/125). AA⁺ = [0.2 0.4; 0.4 0.8], the projection onto the line through (1, 2)."
+          },
+          "content": "## A first step in the review\n\nStrang says this is a lecture he hadn't given before in this way: a first step in reviewing the whole course (quiz three had just happened; a final exam is coming), built on the four subspaces, with a final topic, the **pseudoinverse** (which comes near the end of Chapter 7 and is *not* on the final). We go back to the most fundamental picture: for an m by n matrix of rank r, the row space and the nullspace (orthogonal complements in Rⁿ), and the column space and the nullspace of Aᵀ (orthogonal complements in Rᵐ). The question: what inverses are possible?\n\n## Case 1: two-sided inverse, r = m = n\n\nA square matrix of full rank (what Chapter 2 was about). There is a matrix A⁻¹ with A⁻¹A = AA⁻¹ = I.\n\n## Case 2: full column rank, r = n (a left inverse)\n\nThe columns are independent, probably with more rows than columns. The **nullspace is {0}**. So Ax = b has **0 or 1 solutions** (other solutions would come from adding nullspace vectors, and there are none). The rows are probably dependent, so some right-hand sides get 0 = 1 after elimination.\n\nAᵀA is n by n, symmetric and **invertible** (this is the least-squares matrix). So:\n\n```text\n(AᵀA)⁻¹ Aᵀ · A = I          the LEFT inverse of A\n```\n\nDimensions: left inverse is n by m, A is m by n, I is n by n. A rectangular matrix can't have a two-sided inverse (one of A, Aᵀ has a nullspace). In the other order, AAᵀ is not invertible, and what we get is\n\n```text\nA (AᵀA)⁻¹ Aᵀ = P\n```\n\nthe **projection onto the column space**. It tries to be the identity, \"but you've given it an impossible job\": the identity where it can be, zero elsewhere.\n\n## Case 3: full row rank, r = m (a right inverse)\n\nThe exact flip. The rows are independent, so N(Aᵀ) = {0}. Elimination never produces a zero row, so **Ax = b always has a solution, with n − m free variables**: infinitely many solutions. Now AAᵀ is the invertible matrix:\n\n```text\nA · Aᵀ (AAᵀ)⁻¹ = I          the RIGHT inverse of A\n```\n\n(There are other left and right inverses; these are the favourites.) In the other order, Aᵀ(AAᵀ)⁻¹A is the **projection onto the row space**.\n\n## Case 4: the general case, r < m and r < n\n\nBoth nullspaces are there: dimensions r, n − r, r, m − r. Case 1: no nullspaces; case 2: no N(A); case 3: no N(Aᵀ); case 4: all present. A matrix that sends a vector to zero can't be undone, so what is the best inverse?\n\n## The pseudoinverse A⁺\n\nTake a vector x in the **row space**. Ax lands in the **column space**. **Between these two r-dimensional spaces A is perfect: one-to-one and invertible.**\n\n**Claim:** if x ≠ y are both in the row space, then Ax ≠ Ay. **Proof.** Suppose Ax = Ay. Then A(x − y) = 0, so x − y is in the **nullspace**. But x − y is also in the **row space** (a subspace). The only vector in both is 0, so x = y. ∎\n\nSo A maps row space → column space in a one-to-one, onto way (everything in the column space comes from the row space). The inverse of that map is the **pseudoinverse A⁺**: it takes Ax back to x, and it kills the left nullspace, just as A kills the nullspace. All the action is between the row space and the column space.\n\nStatisticians love least squares and linear regression, which works only with full column rank. But if they repeat an experiment, the columns become dependent, AᵀA becomes singular, and the pseudoinverse is what they need.\n\n## Computing A⁺ from the SVD\n\nWrite A = UΣVᵀ. Σ is m by n with σ₁, …, σᵣ on its diagonal and zeros elsewhere, of rank r: the simplest example of the general case. If it were square and invertible its inverse would be diag(1/σᵢ). Its pseudoinverse:\n\n```text\nΣ⁺ = (n by m) with 1/σ₁, …, 1/σᵣ on the diagonal, zeros elsewhere\n```\n\nThen **ΣΣ⁺** (m by m) has r ones and zeros, and **Σ⁺Σ** (n by n) has r ones and zeros: **projections**, not the identity (onto the column space and the row space respectively). That's the best a pseudoinverse can do: it brings you into the two good spaces and wipes out the null spaces. (You could put extra entries in the zero positions of Σ⁺ without changing the result, but the pseudoinverse is the one with none: the smallest.) V and U are orthogonal, so their inverses are their transposes:\n\n```text\nA⁺ = V Σ⁺ Uᵀ\n```\n\nand A A⁺ = projection onto the column space, A⁺A = projection onto the row space. The SVD puts all the problems into the diagonal matrix, where it's clear what to do. (Strang's page for this is section 7.4; the word \"pseudoinverse\" will not be on the exam, but all the rest in the review, from Chapters 1 to 4, is.)\n\n## Key takeaways\n\n- Full column rank: left inverse (AᵀA)⁻¹Aᵀ (A(…) = P, projection on the column space). 0 or 1 solutions.\n- Full row rank: right inverse Aᵀ(AAᵀ)⁻¹ (…A = projection on the row space). ∞ solutions.\n- General case: A⁺ = VΣ⁺Uᵀ inverts A from the row space to the column space and kills the rest.\n",
+          "contentStatus": "full",
+          "videoId": "Go2aLo7ZOlU",
+          "sourceUrl": "https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/resources/lecture-33-left-and-right-inverses-pseudoinverse/"
+        }
+      ]
+    }
+  ],
+  "summarySource": "transcript"
+}
