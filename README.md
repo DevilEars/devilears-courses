@@ -45,7 +45,7 @@ Apart from the MIT course below, these courses are based on freeCodeCamp.org You
    https://www.youtube.com/watch?v=soTfFFIQQ8U  
    All 28 public description timestamps are included as lessons, grouped into modules.
 
-The MIT course, **Single Variable Calculus, Unit 1: Differentiation** (`mit-18-01-unit-1-differentiation`), covers seven lectures from MIT OpenCourseWare 18.01 (Fall 2006). It is licensed CC BY-NC-SA 4.0; see [Licence](#licence).
+The MIT course, **Single Variable Calculus, Unit 1: Differentiation** (`mit-18-01-unit-1-differentiation`), covers seven lectures from MIT OpenCourseWare 18.01 (Fall 2006). **Unit 2: Applications of Differentiation** (`mit-18-01-unit-2-applications`) covers lectures 9 to 16 of the same series. Both are licensed CC BY-NC-SA 4.0; see [Licence](#licence).
 
 ## How to add a course
 
@@ -93,6 +93,6 @@ This repository is dual-licensed:
 | What | Licence | File |
 |---|---|---|
 | Code (everything except the files below) | MIT License, copyright De Villiers Neethling, 2026 | [LICENSE](LICENSE) |
-| Lesson text adapted from MIT OpenCourseWare (`public/courses/mit-18-01-unit-1-differentiation.json`) | [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/): attribution, non-commercial, share-alike | [LICENSE-CONTENT](LICENSE-CONTENT) |
+| Lesson text adapted from MIT OpenCourseWare (`public/courses/mit-18-01-unit-1-differentiation.json`, `public/courses/mit-18-01-unit-2-applications.json`) | [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/): attribution, non-commercial, share-alike | [LICENSE-CONTENT](LICENSE-CONTENT) |
 
-The MIT course is adapted from [MIT OpenCourseWare 18.01 Single Variable Calculus](https://ocw.mit.edu/courses/18-01-single-variable-calculus-fall-2006/) (Prof. David Jerison; lecture 4 by Prof. Haynes Miller). Changes were made (new written lessons, quizzes and exercises). It is not endorsed by MIT or MIT OpenCourseWare. The CC notice is scoped to the MIT-derived course file(s) only and does not change the status of the other course files. See [LICENSE-CONTENT](LICENSE-CONTENT) for the full attribution.
+The MIT courses are adapted from [MIT OpenCourseWare 18.01 Single Variable Calculus](https://ocw.mit.edu/courses/18-01-single-variable-calculus-fall-2006/) (Prof. David Jerison; Unit 1 lecture 4 by Prof. Haynes Miller). Changes were made (new written lessons, quizzes and exercises). It is not endorsed by MIT or MIT OpenCourseWare. The CC notice is scoped to the MIT-derived course file(s) only and does not change the status of the other course files. See [LICENSE-CONTENT](LICENSE-CONTENT) for the full attribution.

@@ -84,6 +84,7 @@ describe("isPublishedCourse", () => {
       "system-design-senior-engineer",
       "ai-agents-openclaw",
       "mit-18-01-unit-1-differentiation",
+      "mit-18-01-unit-2-applications",
     ]);
     expect(hidden).toEqual([
       "become-great-engineering-manager",
