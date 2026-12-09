@@ -16,6 +16,7 @@ This repository has two licences.
    - public/courses/mit-18-01-unit-2-applications.json
    - public/courses/mit-18-01-unit-3-integration.json
    - public/courses/mit-18-01-unit-4-techniques.json
+   - public/courses/mit-18-01-unit-5-infinite.json
 
    Any future course file whose `source.kind` is "ocw" is covered the same
    way, and must be added to this list.
@@ -29,10 +30,11 @@ Attribution for the MIT OpenCourseWare-derived content
 ------------------------------------------------------
 
 - Original work: "18.01 Single Variable Calculus", Fall 2006 (lectures 1 to 7
-  for Unit 1, lectures 9 to 16 for Unit 2, lectures 18 to 25 for Unit 3 and
-  lectures 27 to 33 for Unit 4; OCW's 18.01SC Scholar edition
+  for Unit 1, lectures 9 to 16 for Unit 2, lectures 18 to 25 for Unit 3,
+  lectures 27 to 33 for Unit 4 and lectures 35 to 39 for Unit 5; OCW's 18.01SC Scholar edition
   draws on the same lecture series), Prof. David Jerison (Unit 1 lecture 4
-  and Unit 4 lectures 27 and 28 given by Prof. Haynes Miller), MIT OpenCourseWare, Massachusetts Institute
+  and Unit 4 lectures 27 and 28 given by Prof. Haynes Miller; Unit 5 lecture 39 given by a
+  substitute lecturer), MIT OpenCourseWare, Massachusetts Institute
   of Technology.
   https://ocw.mit.edu/courses/18-01-single-variable-calculus-fall-2006/
   Related: https://ocw.mit.edu/courses/18-01sc-single-variable-calculus-fall-2010/

@@ -1,0 +1,535 @@
+{
+  "id": "mit-18-01-unit-5-infinite",
+  "title": "Single Variable Calculus, Unit 5: Exploring the Infinite (MIT 18.01)",
+  "description": "Unit 5 of MIT’s single variable calculus, finishing the course: L’Hôpital’s rule and rates of growth, improper integrals and comparison tests, infinite series and the integral test, the harmonic series and block stacking, power series and Taylor series (eˣ, sin x, cos x, ln(1 + x) and the error function). Five written lessons, one per lecture from MIT OpenCourseWare’s 18.01 Single Variable Calculus (Fall 2006) lecture series by Prof. David Jerison (lecture 39 given by a substitute lecturer), which the 18.01SC Scholar edition draws on. Each lesson has notes, a quiz and an exercise, so you can learn without watching the video.",
+  "level": "Intermediate",
+  "category": "Mathematics",
+  "source": {
+    "name": "MIT OpenCourseWare",
+    "channelUrl": "https://www.youtube.com/@mitocw",
+    "creator": "Prof. David Jerison",
+    "videoTitle": "MIT 18.01 Single Variable Calculus (Fall 2006), lectures 35–39",
+    "videoId": "PNTnmH6jsRI",
+    "videoUrl": "https://www.youtube.com/watch?v=PNTnmH6jsRI",
+    "duration": "3:54:51",
+    "durationSeconds": 14091,
+    "kind": "ocw",
+    "courseUrl": "https://ocw.mit.edu/courses/18-01-single-variable-calculus-fall-2006/",
+    "license": {
+      "name": "CC BY-NC-SA 4.0",
+      "url": "https://creativecommons.org/licenses/by-nc-sa/4.0/"
+    }
+  },
+  "thumbnailUrl": "https://ocw.mit.edu/courses/18-01sc-single-variable-calculus-fall-2010/7b739fdc0a8fb0302fdbe037fbaa89a3_CHP_secant.jpg",
+  "modules": [
+    {
+      "id": "part-a-lhopitals-rule-and-improper-integrals",
+      "title": "Part A: L’Hôpital’s rule and improper integrals",
+      "lessons": [
+        {
+          "id": "lecture-35-lhopitals-rule",
+          "title": "Lecture 35: Indeterminate forms and L'Hôpital's rule",
+          "startSeconds": 0,
+          "endSeconds": 2922,
+          "chapters": [
+            {
+              "title": "Dealing with infinity: L'Hôpital's rule",
+              "startSeconds": 8
+            },
+            {
+              "title": "New kinds of limits",
+              "startSeconds": 61
+            },
+            {
+              "title": "Example: (x¹⁰ − 1)/(x² − 1)",
+              "startSeconds": 182
+            },
+            {
+              "title": "Why it works: difference quotients",
+              "startSeconds": 363
+            },
+            {
+              "title": "L'Hôpital's rule, version 1",
+              "startSeconds": 545
+            },
+            {
+              "title": "Example: sin 5x / sin 2x",
+              "startSeconds": 731
+            },
+            {
+              "title": "Example: (cos x − 1)/x², applying the rule twice",
+              "startSeconds": 852
+            },
+            {
+              "title": "Comparison with linear and quadratic approximation",
+              "startSeconds": 1221
+            },
+            {
+              "title": "Version 2: ∞/∞ and limits at infinity",
+              "startSeconds": 1405
+            },
+            {
+              "title": "Example: x ln x as x → 0⁺",
+              "startSeconds": 1587
+            },
+            {
+              "title": "Example: x e^(−px) as x → ∞",
+              "startSeconds": 1770
+            },
+            {
+              "title": "Example: e^(px)/x¹⁰⁰",
+              "startSeconds": 1908
+            },
+            {
+              "title": "Example: ln x / x^(1/3)",
+              "startSeconds": 2092
+            },
+            {
+              "title": "Example: x^x as x → 0⁺",
+              "startSeconds": 2415
+            },
+            {
+              "title": "Look before you L'Hôp: sin x / x²",
+              "startSeconds": 2538
+            },
+            {
+              "title": "Don't use it as a crutch",
+              "startSeconds": 2782
+            }
+          ],
+          "summary": "L'Hôpital's rule: if f(x)/g(x) is an indeterminate form 0/0 or ∞/∞ as x → a (a may be ±∞), then lim f/g = lim f′/g′, provided the right-hand limit exists (finite or ±∞). Differentiate numerator and denominator separately, not with the quotient rule. It reproduces limits like (x¹⁰ − 1)/(x² − 1) → 5 and (cos x − 1)/x² → −1/2, and handles new ones: x ln x → 0, eˣ beats every power of x, ln x loses to every positive power, and x^x → 1. Check that the form is still indeterminate before each application, and use plain algebra when it is simpler.",
+          "quiz": [
+            {
+              "question": "What is lim as x → 0 of (cos x − 1)/x²?",
+              "choices": [
+                "−1/2",
+                "The limit does not exist",
+                "0"
+              ],
+              "correctIndex": 0,
+              "explanation": "It is 0/0. One application gives −sin x/(2x), still 0/0; a second gives −cos x/2 → −1/2. The quadratic approximation cos x ≈ 1 − x²/2 gives the same answer."
+            },
+            {
+              "question": "Applying L'Hôpital twice to sin x / x² as x → 0 gives −sin x/2 → 0. What went wrong?",
+              "choices": [
+                "Nothing; the limit is 0",
+                "After one application, cos x/(2x) is 1/0, not indeterminate, so the second application is invalid; the expression blows up",
+                "The rule never applies to trig functions"
+              ],
+              "correctIndex": 1,
+              "explanation": "The rule needs 0/0 or ∞/∞ each time. cos x/(2x) is of the form 1/0, so it goes to ±∞ depending on the side, matching sin x/x² ≈ x/x² = 1/x. Look before you L'Hôp."
+            }
+          ],
+          "exercise": {
+            "prompt": "Evaluate: (a) lim as x → 1 of (x¹⁰ − 1)/(x² − 1); (b) lim as x → 0⁺ of x ln x; (c) lim as x → ∞ of ln x / x^(1/3); (d) lim as x → 0⁺ of x^x.",
+            "hint": "(a) 10x⁹/(2x) at x = 1 gives 5. (b) Write it as ln x / (1/x), which is −∞/∞; derivatives give (1/x)/(−1/x²) = −x → 0. (c) (1/x)/((1/3)x^(−2/3)) = 3x^(−1/3) → 0. (d) x^x = e^(x ln x) and x ln x → 0, so the limit is e⁰ = 1."
+          },
+          "content": "## Introduction\n\nWith techniques of integration done, the course turns to loose ends that involve **infinity**. The first is **L'Hôpital's rule** (also spelled L'Hospital: the circumflex in French marks an omitted s). It is a convenient way to compute old limits and some new ones, such as\n\n```text\nx ln x as x → 0⁺,     x e^(−x) as x → ∞,     ln x / x as x → ∞\n```\n\nA calculator suggests the answers; L'Hôpital's rule proves them.\n\n### The idea, from an old example\n\nlim as x → 1 of (x¹⁰ − 1)/(x² − 1). Plugging in gives **0/0**, an **indeterminate form**. Divide the numerator and denominator by x − 1: each becomes a **difference quotient**, which tends to a derivative:\n\n```text\n(x¹⁰ − 1)/(x − 1) → 10x⁹ at x = 1 = 10        (x² − 1)/(x − 1) → 2x at x = 1 = 2\n```\n\nso the limit is 10/2 = **5**. In general, if f(a) = g(a) = 0,\n\n```text\nf(x)/g(x) = [(f(x) − f(a))/(x − a)] / [(g(x) − g(a))/(x − a)] → f′(a)/g′(a)\n```\n\nprovided g′(a) ≠ 0. Underneath, this is comparing the linear approximations of f and g at a.\n\n## L'Hôpital's rule, version 1\n\n```text\nlim as x → a of f(x)/g(x) = lim as x → a of f′(x)/g′(x)\n```\n\nprovided **f(a) = g(a) = 0** (a 0/0 form) **and the right-hand limit exists**. Differentiate the numerator and denominator **separately**; this has nothing to do with the quotient rule. f′(a) itself need not exist; what matters is f′ and g′ near a and the limit of their ratio.\n\n**Example:** lim as x → 0 of sin(5x)/sin(2x) = lim 5 cos(5x)/(2 cos(2x)) = 5/2.\n\n**Example:** lim as x → 0 of (cos x − 1)/x². Write ~ for \"has the same limit as\":\n\n```text\n(cos x − 1)/x² ~ −sin x/(2x) ~ −cos x/2 → −1/2\n```\n\nThe middle step is still 0/0, which is fine: apply the rule again. The logic runs backwards: once the last limit exists, so does each earlier one.\n\n### Comparison with approximations\n\n- sin u ≈ u gives sin(5x)/sin(2x) ≈ 5x/2x = 5/2.\n- cos x ≈ 1 − x²/2 gives (cos x − 1)/x² ≈ (−x²/2)/x² = −1/2.\n\nBoth methods are valid and consistent and involve about the same work.\n\n## Version 2: more cases\n\nThe same formula holds in more situations:\n\n- a may be **+∞ or −∞**;\n- the form may be **∞/∞** (f and g both tend to ±∞), not just 0/0;\n- the right-hand limit may be **±∞**; that is still information. Only wild oscillation defeats the rule.\n\nIt applies **only** to 0/0 or ∞/∞ (with either sign). Other indeterminate forms must be rewritten first.\n\n### Example: x ln x as x → 0⁺\n\nThis is 0·(−∞), a product. Rewrite it as a ratio:\n\n```text\nx ln x = ln x / (1/x)      (−∞/∞)   ~   (1/x)/(−1/x²) = −x → 0\n```\n\nThe 0 wins; you could not have predicted that in advance.\n\n### Rates of growth\n\n**Exponentials beat powers.** For p > 0, x e^(−px) = x/e^(px), an ∞/∞ form, which is ~ 1/(p e^(px)) → 0. So x grows more slowly than e^(px).\n\nFor e^(px)/x¹⁰⁰, applying the rule 100 times would work but is tedious. Instead write\n\n```text\ne^(px)/x¹⁰⁰ = ( e^(px/100) / x )¹⁰⁰,     e^(px/100)/x ~ (p/100) e^(px/100) / 1 → ∞\n```\n\nso the whole thing → ∞: **e^(px) grows faster than any power of x**.\n\n**Logarithms lose to powers.** ln x / x^(1/3) is ∞/∞ and\n\n```text\n~ (1/x) / ((1/3) x^(−2/3)) = 3 x^(−1/3) → 0\n```\n\nThe same works for any x^p with p > 0: ln x goes to infinity very slowly.\n\n### Example: 0⁰, lim as x → 0⁺ of x^x\n\nWith a moving exponent, use base e: x^x = e^(x ln x). The exponent x ln x → 0 (as above), so x^x → e⁰ = **1**.\n\n## Look before you L'Hôp\n\nConsider sin x / x² as x → 0. One application gives cos x/(2x). A second gives −sin x/2 → 0. But linear approximation says sin x/x² ≈ x/x² = 1/x → ±∞. The error: **cos x/(2x) is 1/0, not indeterminate**, so the second application is not allowed. The correct answer is +∞ from the right and −∞ from the left. Check the form before every application.\n\n### Don't use it as a crutch\n\nFor a limit like (x⁵ + 2x⁴ + 1)/(x⁴ + 2) as x → ∞ (the example's exact coefficients are partly garbled in the transcript, so this is a close reconstruction), you could apply the rule four or five times. But dividing the top and bottom by the highest power, or just comparing main terms x⁵/x⁴ = x, shows at once that it goes to infinity. Use basic algebra when it is enough.\n\n## Key takeaways\n\n- L'Hôpital: for 0/0 or ∞/∞ forms (a may be ±∞), lim f/g = lim f′/g′ if the right side exists or is ±∞.\n- Differentiate numerator and denominator separately; it is not the quotient rule.\n- Rewrite products (0·∞) and powers (0⁰) as ratios or exponentials first.\n- x ln x → 0 as x → 0⁺; e^(px) beats every power of x; ln x loses to every positive power of x; x^x → 1 as x → 0⁺.\n- Check the form before each application: sin x/x² → ±∞, not 0.\n",
+          "contentStatus": "full",
+          "videoId": "PNTnmH6jsRI",
+          "sourceUrl": "https://ocw.mit.edu/courses/18-01-single-variable-calculus-fall-2006/resources/lecture-35-indeterminate-forms/"
+        },
+        {
+          "id": "lecture-36-improper-integrals",
+          "title": "Lecture 36: Improper integrals",
+          "startSeconds": 0,
+          "endSeconds": 2964,
+          "chapters": [
+            {
+              "title": "Unit 5: dealing with infinity",
+              "startSeconds": 8
+            },
+            {
+              "title": "L'Hôpital's rule for ∞/∞, restated",
+              "startSeconds": 61
+            },
+            {
+              "title": "Rates of growth: f ≪ g",
+              "startSeconds": 182
+            },
+            {
+              "title": "Rates of decay",
+              "startSeconds": 304
+            },
+            {
+              "title": "Improper integrals: definition, convergence and divergence",
+              "startSeconds": 366
+            },
+            {
+              "title": "Picture: finite or infinite area",
+              "startSeconds": 489
+            },
+            {
+              "title": "Example: ∫ from 0 to ∞ of e^(−kx) dx",
+              "startSeconds": 611
+            },
+            {
+              "title": "A shorthand: plugging in infinity",
+              "startSeconds": 735
+            },
+            {
+              "title": "Application: radioactive decay",
+              "startSeconds": 992
+            },
+            {
+              "title": "The Gaussian integral and why tails matter",
+              "startSeconds": 1300
+            },
+            {
+              "title": "∫ dx/x and ∫ dx/x^p from 1 to ∞",
+              "startSeconds": 1551
+            },
+            {
+              "title": "Limit comparison",
+              "startSeconds": 1987
+            },
+            {
+              "title": "Convergence of ∫ e^(−x²) dx by comparison",
+              "startSeconds": 2485
+            },
+            {
+              "title": "Improper integrals of the second type",
+              "startSeconds": 2669
+            },
+            {
+              "title": "A warning: ∫ from −1 to 1 of dx/x²",
+              "startSeconds": 2818
+            }
+          ],
+          "summary": "An improper integral ∫ from a to ∞ of f dx is the limit of ∫ from a to N as N → ∞; it converges if the limit exists and is finite, and diverges otherwise. ∫ from 0 to ∞ of e^(−kx) dx = 1/k for k > 0, and ∫ from 1 to ∞ of dx/x^p converges to 1/(p − 1) exactly when p > 1 (p = 1 is the divergent borderline). Limit comparison (f ~ g as x → ∞) decides convergence without evaluating, for example ∫ dx/√(x³ + 3) converges and ∫ dx/√(x² + 10) diverges; ordinary comparison with e^(−x) shows ∫ e^(−x²) dx converges. Singularities inside the interval make integrals improper too: ∫ from −1 to 1 of dx/x² is infinite, not −2.",
+          "quiz": [
+            {
+              "question": "For which p does ∫ from 1 to ∞ of dx/x^p converge?",
+              "choices": [
+                "p ≥ 1",
+                "p > 1",
+                "p < 1"
+              ],
+              "correctIndex": 1,
+              "explanation": "For p ≠ 1 the antiderivative is x^(1−p)/(1 − p). At ∞ it is 0 when p > 1, giving 1/(p − 1), and infinite when p < 1. At p = 1 the antiderivative is ln x, which also diverges. So it converges exactly for p > 1."
+            },
+            {
+              "question": "Naively, ∫ from −1 to 1 of dx/x² = [−1/x] from −1 to 1 = −2. What is actually true?",
+              "choices": [
+                "The integral diverges, because 1/x² has a non-integrable singularity at x = 0",
+                "The integral equals −2",
+                "The integral equals 2"
+              ],
+              "correctIndex": 0,
+              "explanation": "1/x² is positive, so a negative answer is impossible. The area near x = 0 is infinite (∫ from 0 to 1 of dx/x² diverges), so the fundamental theorem cannot be applied across the singularity."
+            }
+          ],
+          "exercise": {
+            "prompt": "(a) Evaluate ∫ from 0 to ∞ of e^(−kx) dx for k > 0. (b) Evaluate ∫ from 1 to ∞ of dx/x³ and decide whether ∫ from 1 to ∞ of dx/√x converges. (c) Use limit comparison to decide whether ∫ from 10 to ∞ of dx/√(x³ + 3) and ∫ from 1 to ∞ of dx/√(x² + 10) converge.",
+            "hint": "(a) [−e^(−kx)/k] from 0 to ∞ = 0 + 1/k = 1/k. (b) p = 3 > 1, so the integral is 1/(3 − 1) = 1/2; p = 1/2 ≤ 1, so ∫ dx/√x diverges. (c) 1/√(x³ + 3) ~ 1/x^(3/2), p = 3/2 > 1, converges; 1/√(x² + 10) ~ 1/x, p = 1, diverges."
+          },
+          "content": "## Unit 5: dealing with infinity\n\nThe informal title of this last unit is **Dealing with Infinity**: extending limits and integrals to infinite cases.\n\n### L'Hôpital's rule for ∞/∞, restated\n\nIf f(x) → ∞, g(x) → ∞ and f′(x)/g′(x) → L as x → a, then f(x)/g(x) → L. Here a and L may be ±∞.\n\n### Rates of growth and decay\n\nWrite **f ≪ g** (\"f is a lot less than g\") when f(x)/g(x) → 0 as x → ∞, for positive f and g. Then, with p > 0,\n\n```text\nln x  ≪  x^p  ≪  eˣ  ≪  e^(x²)          (slow, moderate, fast, very fast growth)\n1/ln x  ≫  1/x^p  ≫  e^(−x)  ≫  e^(−x²)  (rates of decay to 0)\n```\n\nThe question for today is which of these decay fast enough to have a finite integral out to infinity.\n\n## Improper integrals\n\n```text\n∫ from a to ∞ of f(x) dx = lim as N → ∞ of ∫ from a to N of f(x) dx\n```\n\nThe integral **converges** if the limit exists (and is finite) and **diverges** otherwise. For positive f, convergence means the infinitely long region under the graph has **finite area**. (If f changes sign there can be cancellation, a subtler case the course does not treat.)\n\n### Example: ∫ from 0 to ∞ of e^(−kx) dx, k > 0\n\n```text\n∫ from 0 to N of e^(−kx) dx = [−e^(−kx)/k] from 0 to N = −e^(−kN)/k + 1/k  →  1/k\n```\n\nsince k > 0 makes e^(−kN) → 0. The shorthand, acceptable on tests if you think it through, plugs in ∞ directly: [−e^(−kx)/k] from 0 to ∞ = −e^(−∞)/k + 1/k = 1/k. The sign of k is exactly where care is needed.\n\n**Radioactive decay.** The number of particles decaying between 0 and T is ∫ from 0 to T of A e^(−kt) dt, and letting T → ∞ gives the total number, A/k. Waiting forever is an idealisation, but the limit 1/k is much simpler than the finite-T formulas: infinity is often easier than any finite number. (The total is A/k, not A; let the calculation tell you what the model's constants mean.)\n\n### The Gaussian integral and tails\n\n∫ from −∞ to ∞ of e^(−x²) dx = √π (from Unit 3). This constant underlies probability, standard deviations and polling margins; de Moivre computed it numerically in the 1700s to advise lotteries. In practice you compute the main part numerically and need theory to show that the **tail** beyond some point is negligible; \"fat tails\" (rare but real events) matter in finance too.\n\n## Powers: the borderline\n\n**p = 1:** ∫ from 1 to N of dx/x = ln N → ∞, so ∫ from 1 to ∞ of dx/x **diverges**.\n\n**p ≠ 1:**\n\n```text\n∫ from 1 to ∞ of x^(−p) dx = [x^(1−p)/(1 − p)] from 1 to ∞ = ∞^(1−p)/(1 − p) − 1/(1 − p)\n```\n\nIf p > 1 the exponent 1 − p is negative, ∞^(1−p) = 0, and the integral is 1/(p − 1). If p < 1 it is infinite.\n\n```text\n∫ from 1 to ∞ of dx/x^p  converges (= 1/(p − 1)) if p > 1,   diverges if p ≤ 1\n```\n\nThis kind of question, possibly with a specific p, will be on the exam.\n\n## Limit comparison\n\nIf f(x) ~ g(x) as x → ∞ (meaning f(x)/g(x) → 1), then ∫ from a to ∞ of f and ∫ from a to ∞ of g **both converge or both diverge**. Only the tail matters, so choose the lower limit a away from any other trouble (such as x = 0 for 1/x).\n\n- ∫ dx/√(x² + 10): the integrand ~ 1/x (p = 1), so it **diverges**. (Compare from, say, a = 1 or 100, not 0, since 1/x is also singular at 0.)\n- ∫ from 10 to ∞ of dx/√(x³ + 3): the integrand ~ 1/x^(3/2) (p = 3/2 > 1), so it **converges**, even though you cannot find an antiderivative.\n\nThe advantage: you decide finite or infinite without evaluating.\n\n### Ordinary comparison: ∫ e^(−x²) dx\n\ne^(−x²) decays too fast to match any of the standard functions, so bound it above instead. For x ≥ 1, x² ≥ x, so e^(−x²) ≤ e^(−x):\n\n```text\n∫ from −∞ to ∞ of e^(−x²) dx = 2 ∫ from 0 to ∞ of e^(−x²) dx ≤ 2 ∫ from 0 to 1 of e^(−x²) dx + 2 ∫ from 1 to ∞ of e^(−x) dx < ∞\n```\n\nThis proves convergence (but gives a much larger bound, not the value).\n\n## Improper integrals of the second type\n\nAn integral is also improper where the integrand blows up inside or at the end of the interval, for example at x = 0 for functions like 1/√x, 1/x or 1/x² on [0, 1]. (The transcript does not say which three examples were on the board; these are the standard ones, and they converge, diverge and diverge respectively; the next lecture works such cases out.) Usually you can just evaluate and plug in the endpoint, but you can fool yourself:\n\n```text\n∫ from −1 to 1 of dx/x²  \"=\"  [−1/x] from −1 to 1 = (−1) − (1) = −2\n```\n\nThat is **nonsense**: 1/x² is positive, so its integral cannot be negative. The area near x = 0 is infinite, so the integral **diverges**, and the fundamental theorem cannot be used across the singularity. Always check for convergence first.\n\n## Key takeaways\n\n- ∫ from a to ∞ of f = lim of ∫ from a to N; it converges if that limit is finite.\n- ∫ from 0 to ∞ of e^(−kx) dx = 1/k for k > 0.\n- ∫ from 1 to ∞ of dx/x^p converges (to 1/(p − 1)) iff p > 1; p = 1 diverges.\n- Limit comparison: if f ~ g at ∞, their integrals converge or diverge together.\n- Fast decay (like e^(−x²)) is handled by ordinary comparison, e.g. with e^(−x).\n- Check singularities inside the interval: ∫ from −1 to 1 of dx/x² diverges.\n",
+          "contentStatus": "full",
+          "videoId": "KhwQKE_tld0",
+          "sourceUrl": "https://ocw.mit.edu/courses/18-01-single-variable-calculus-fall-2006/resources/lecture-36-improper-integrals/"
+        }
+      ]
+    },
+    {
+      "id": "part-b-infinite-series-power-series-and-taylor-series",
+      "title": "Part B: Infinite series, power series, Taylor series and final review",
+      "lessons": [
+        {
+          "id": "lecture-37-improper-integrals-and-infinite-series",
+          "title": "Lecture 37: Singular improper integrals and infinite series",
+          "startSeconds": 0,
+          "endSeconds": 3010,
+          "chapters": [
+            {
+              "title": "Improper integrals of the second kind",
+              "startSeconds": 8
+            },
+            {
+              "title": "Examples: ∫ dx/√x and ∫ dx/x from 0 to 1",
+              "startSeconds": 122
+            },
+            {
+              "title": "The rule for powers near 0",
+              "startSeconds": 242
+            },
+            {
+              "title": "Comparing behaviour at 0 and at ∞",
+              "startSeconds": 302
+            },
+            {
+              "title": "Pictures: which half has finite area",
+              "startSeconds": 423
+            },
+            {
+              "title": "Example: ∫ from 0 to ∞ of dx/(x − 3)²",
+              "startSeconds": 667
+            },
+            {
+              "title": "Check every place the integrand blows up",
+              "startSeconds": 968
+            },
+            {
+              "title": "Infinite series",
+              "startSeconds": 1029
+            },
+            {
+              "title": "1 + 1/2 + 1/4 + … = 2 and Zeno's paradox",
+              "startSeconds": 1100
+            },
+            {
+              "title": "The geometric series",
+              "startSeconds": 1221
+            },
+            {
+              "title": "Divergent cases: a = 1, −1 and 2",
+              "startSeconds": 1346
+            },
+            {
+              "title": "Partial sums, convergence and divergence",
+              "startSeconds": 1593
+            },
+            {
+              "title": "Σ 1/n² and Σ 1/n³",
+              "startSeconds": 1716
+            },
+            {
+              "title": "The harmonic series Σ 1/n diverges",
+              "startSeconds": 2027
+            },
+            {
+              "title": "Integral comparison",
+              "startSeconds": 2514
+            },
+            {
+              "title": "Limit comparison for series",
+              "startSeconds": 2700
+            },
+            {
+              "title": "A teaser: stacking blocks",
+              "startSeconds": 2945
+            }
+          ],
+          "summary": "An integral with a singularity at a finite point, such as ∫ from 0 to 1 of f, is the limit as a → 0⁺ of ∫ from a to 1. Near 0, ∫ dx/x^p converges (to 1/(1 − p)) exactly when p < 1, the reverse of the rule at infinity; 1/x diverges at both ends. Every singularity must be checked: ∫ from 0 to ∞ of dx/(x − 3)² diverges because of x = 3. Infinite series are limits of partial sums. The geometric series 1 + a + a² + … = 1/(1 − a) only for |a| < 1. Comparing Σ 1/n with ∫ dx/x by upper and lower Riemann sums traps the partial sum between ln N and ln N + 1, so the harmonic series diverges. Integral comparison and limit comparison decide convergence of other series.",
+          "quiz": [
+            {
+              "question": "For which p does ∫ from 0 to 1 of dx/x^p converge?",
+              "choices": [
+                "p ≤ 1",
+                "p > 1",
+                "p < 1"
+              ],
+              "correctIndex": 2,
+              "explanation": "The antiderivative x^(1−p)/(1 − p) has a finite value at 0 when 1 − p > 0, giving 1/(1 − p). For p = 1 you get ln x → −∞ and for p > 1 a positive power of 1/x, so both diverge. Near 0 it is the smaller singularities (like 1/√x) that are integrable, the reverse of the rule at infinity."
+            },
+            {
+              "question": "What does comparing Σ 1/n with ∫ dx/x show?",
+              "choices": [
+                "ln N < S_N < ln N + 1, so the harmonic series diverges",
+                "The harmonic series converges because 1/n → 0",
+                "The harmonic series converges to ln 2"
+              ],
+              "correctIndex": 0,
+              "explanation": "The upper Riemann sum with Δx = 1 gives ln N ≤ 1 + 1/2 + … + 1/(N − 1) < S_N, and the lower sum gives S_N − 1 < ln N. Since ln N → ∞, so does S_N. Terms going to 0 is not enough for convergence."
+            }
+          ],
+          "exercise": {
+            "prompt": "(a) Evaluate ∫ from 0 to 1 of dx/√x, and decide whether ∫ from 0 to ∞ of dx/(x − 3)² converges. (b) Find the sum of 1 + 1/3 + 1/9 + 1/27 + …, and explain why 1 + 2 + 4 + … = 1/(1 − 2) = −1 is wrong. (c) Decide whether Σ from n = 1 of 1/√(n² + 1) and Σ from n = 2 of 1/√(n⁵ − n²) converge.",
+            "hint": "(a) [2√x] from 0 to 1 = 2. The second integral diverges: near x = 3 the integrand behaves like 1/u² with u = x − 3, which is not integrable, even though the tail from 5 to ∞ is finite. (b) a = 1/3, so the sum is 1/(1 − 1/3) = 3/2; the formula needs |a| < 1, and for a = 2 the series diverges. (c) 1/√(n² + 1) ~ 1/n, which diverges; 1/√(n⁵ − n²) ~ 1/n^(5/2), which converges since 5/2 > 1."
+          },
+          "content": "## Improper integrals of the second kind\n\nThese have a singularity at a finite point. For a function that blows up at x = 0:\n\n```text\n∫ from 0 to 1 of f(x) dx = lim as a → 0⁺ of ∫ from a to 1 of f(x) dx\n```\n\nCut the region off at a, let a shrink to 0 from the right, and see whether the area tends to a finite limit (**converges**) or not (**diverges**).\n\n**Examples:**\n\n```text\n∫ from 0 to 1 of x^(−1/2) dx = [2x^(1/2)] from 0 to 1 = 2           converges\n∫ from 0 to 1 of dx/x = [ln x] from 0⁺ to 1 = 0 − (−∞) = ∞           diverges\n```\n\nIn general:\n\n```text\n∫ from 0 to 1 of dx/x^p = 1/(1 − p) if p < 1,     diverges if p ≥ 1\n```\n\n### Comparing the two kinds\n\nNear 0, 1/x^(1/2) ≪ 1/x ≪ 1/x², so the **milder** singularity 1/√x is integrable while 1/x and 1/x² are not. At infinity the order reverses: 1/x² decays fastest, and only it (of these three) has a finite tail. The crossover is 1/x, which **diverges at both ends**.\n\n| Function | ∫ from 0 to 1 | ∫ from 1 to ∞ |\n|---|---|---|\n| 1/√x | 2 (converges) | diverges |\n| 1/x | diverges | diverges |\n| 1/x² | diverges | 1 (converges) |\n\n### Example: a singularity in the middle\n\n∫ from 0 to ∞ of dx/(x − 3)². Split it at the trouble spots, say ∫ from 0 to 5 plus ∫ from 5 to ∞. The tail behaves like 1/x² and is finite, but near x = 3 the integrand behaves like 1/u² near u = 0, which has infinite area. One infinite piece makes the **whole integral diverge**. Computing carelessly through x = 3 gives a meaningless (negative) number, as with ∫ from −1 to 1 of dx/x² last time.\n\n**Rule of thumb:** check x → ±∞ and every point where the integrand is infinite, one at a time. Factors like 1/(x − c)ⁿ with n = 1, 2, 3, … are never integrable across x = c, so none of the partial-fraction integrals with such a denominator make sense across the singularity. Square-root singularities can be fine (as with the arcsine).\n\n## Infinite series\n\n**Example:** 1 + 1/2 + 1/4 + 1/8 + …. On the number line, each step goes halfway from the current point to 2, so the sum is **2**, even though no finite stage reaches it. This is Zeno's paradox of the runner chasing the tortoise; Zeno concluded that time does not exist, because he did not accept a continuum.\n\n### The geometric series\n\n```text\n1 + a + a² + a³ + … = 1/(1 − a)      only for |a| < 1  (−1 < a < 1)\n```\n\nOutside that range the formula fails:\n\n- **a = 1:** 1 + 1 + 1 + … \"= 1/0\". Sort of infinity = infinity, but we say it **diverges**.\n- **a = −1:** 1 − 1 + 1 − 1 + … oscillates between 1 and 0 and never settles; the formula's 1/2 is wrong (though it is halfway between). **Diverges.**\n- **a = 2:** 1 + 2 + 4 + 8 + … is clearly infinite, but the formula gives −1. (In some number systems used in number theory this can be made true, at the cost of giving up 0 < 1. Not for us.)\n\n### Notation\n\nThe **partial sums** are S_N = Σ from n = 0 to N of aₙ, and\n\n```text\nΣ from n = 0 to ∞ of aₙ = lim as N → ∞ of S_N\n```\n\nThe series **converges** if the limit exists (finite) and **diverges** otherwise.\n\n### Σ 1/n² and Σ 1/n³\n\nΣ from n = 1 of 1/n² behaves like ∫ from 1 to ∞ of dx/x² (which equals 1), and both **converge**. The integral is easy; the sum is hard: Euler showed it is **π²/6**. Similarly Σ 1/n³ converges, like ∫ from 1 to ∞ of dx/x³ = 1/2, but its sum has no known closed form; it was proved irrational relatively recently (the lecture first says \"rational\", then corrects itself). Start a series wherever is convenient (1/0 is not allowed); only the tail matters for convergence.\n\n## The harmonic series diverges\n\nCompare Σ 1/n with y = 1/x using Riemann sums with Δx = 1.\n\n**Upper sum:** boxes of height 1, 1/2, …, 1/(N − 1) over [1, N] lie above the curve:\n\n```text\nln N = ∫ from 1 to N of dx/x ≤ 1 + 1/2 + … + 1/(N − 1) < S_N\n```\n\nwhere S_N = 1 + 1/2 + … + 1/N. Since ln N → ∞, **S_N → ∞**: the harmonic series diverges.\n\n**Lower sum:** boxes of height 1/2, 1/3, …, 1/N fit under the curve, so S_N − 1 < ln N. Together:\n\n```text\nln N < S_N < ln N + 1\n```\n\nThe partial sums grow like ln N.\n\n### Integral comparison\n\nIf f(x) is **positive and decreasing**, then\n\n```text\n| Σ from n = 1 to ∞ of f(n) − ∫ from 1 to ∞ of f(x) dx | < f(1)\n```\n\nand the sum and the integral **both converge or both diverge**. Integrals are much easier than sums, so this reduces the question to the integral. In particular Σ 1/n^p converges exactly when p > 1.\n\n### Limit comparison\n\nIf f(n) ~ g(n) (f(n)/g(n) → 1) with g(n) > 0, then Σ f(n) and Σ g(n) both converge or both diverge.\n\n- Σ 1/√(n² + 1) ~ Σ 1/n: **diverges**.\n- Σ from n = 2 of 1/√(n⁵ − n²) ~ Σ 1/n^(5/2): **converges** (start at n = 2 to avoid dividing by 0).\n\n### Teaser\n\nCan you stack identical blocks so that the top block lies completely to the right of the bottom one? The answer comes next time.\n\n## Key takeaways\n\n- ∫ from 0 to 1 of f = lim as a → 0⁺ of ∫ from a to 1 of f; ∫ from 0 to 1 of dx/x^p converges iff p < 1.\n- 1/x diverges at both 0 and ∞; check every singularity separately.\n- Geometric series: Σ aⁿ = 1/(1 − a) only for |a| < 1.\n- Σ 1/n² = π²/6 converges; the harmonic series diverges, with ln N < S_N < ln N + 1.\n- Integral comparison: for positive decreasing f, Σ f(n) and ∫ f converge or diverge together; Σ 1/n^p converges iff p > 1.\n- Limit comparison: series with asymptotically equal positive terms behave the same.\n",
+          "contentStatus": "full",
+          "videoId": "MK_0QHbUnIA",
+          "sourceUrl": "https://ocw.mit.edu/courses/18-01-single-variable-calculus-fall-2006/resources/lecture-37-infinite-series/"
+        },
+        {
+          "id": "lecture-38-stacking-blocks-power-series-and-taylor-series",
+          "title": "Lecture 38: Stacking blocks, power series and Taylor series",
+          "startSeconds": 0,
+          "endSeconds": 2849,
+          "chapters": [
+            {
+              "title": "Can a block stack overhang its base?",
+              "startSeconds": 8
+            },
+            {
+              "title": "Build from the top down",
+              "startSeconds": 180
+            },
+            {
+              "title": "Setting up the arithmetic",
+              "startSeconds": 304
+            },
+            {
+              "title": "Centre of mass: C_(N+1) = C_N + 1/(N + 1)",
+              "startSeconds": 484
+            },
+            {
+              "title": "The overhang is the harmonic sum",
+              "startSeconds": 797
+            },
+            {
+              "title": "Divergence: any overhang is possible",
+              "startSeconds": 861
+            },
+            {
+              "title": "But how many blocks? Twice the distance to the Moon",
+              "startSeconds": 985
+            },
+            {
+              "title": "The shape of a logarithm",
+              "startSeconds": 1182
+            },
+            {
+              "title": "Power series and a proof of the geometric series",
+              "startSeconds": 1304
+            },
+            {
+              "title": "Radius of convergence",
+              "startSeconds": 1618
+            },
+            {
+              "title": "Why power series: representing functions",
+              "startSeconds": 1924
+            },
+            {
+              "title": "Operations: add, multiply, differentiate, integrate",
+              "startSeconds": 2048
+            },
+            {
+              "title": "Taylor's formula",
+              "startSeconds": 2350
+            },
+            {
+              "title": "Examples: eˣ, sin x and cos x",
+              "startSeconds": 2609
+            }
+          ],
+          "summary": "Stacking identical blocks greedily from the top down, the centre of mass obeys C_(N+1) = C_N + 1/(N + 1), so the overhang grows like the harmonic sum 1 + 1/2 + … + 1/N. Because the harmonic series diverges, any overhang is possible, but since it grows like ln N, crossing two lab tables would take about e²⁴ blocks, a stack about twice as high as the Moon is far away. Power series Σ aₙxⁿ converge for |x| < R and diverge for |x| > R, and inside that range they can be added, multiplied, differentiated and integrated term by term like polynomials. Taylor's formula aₙ = f⁽ⁿ⁾(0)/n! gives eˣ = Σ xⁿ/n!, and the series for sin x and cos x.",
+          "quiz": [
+            {
+              "question": "Why can a block stack built greedily from the top overhang by any distance?",
+              "choices": [
+                "Because the overhang grows like the harmonic sum 1 + 1/2 + … + 1/N, which diverges",
+                "Because each block can overhang the one below by half its length",
+                "Because the overhang is a geometric series that converges to 2"
+              ],
+              "correctIndex": 0,
+              "explanation": "With block length 2, the centres of mass satisfy C_(N+1) = C_N + 1/(N + 1), so C_N = 1 + 1/2 + … + 1/N > ln N → ∞. Only the top block can overhang by half a block; the gains below it shrink like 1/N, but their sum still diverges, very slowly."
+            },
+            {
+              "question": "By Taylor's formula, what is the coefficient of xⁿ in the series for eˣ?",
+              "choices": [
+                "1",
+                "1/n!",
+                "n!"
+              ],
+              "correctIndex": 1,
+              "explanation": "Every derivative of eˣ is eˣ, which equals 1 at x = 0, so aₙ = f⁽ⁿ⁾(0)/n! = 1/n!. Hence eˣ = 1 + x + x²/2! + x³/3! + … and e = 1 + 1 + 1/2! + 1/3! + …."
+            }
+          ],
+          "exercise": {
+            "prompt": "(a) With block length 2, compute the centre of mass C_4 of a greedy stack of 4 blocks. (b) Prove 1 + x + x² + … = 1/(1 − x) for |x| < 1 by multiplying by x and subtracting, and explain why the same steps give nonsense at x = 1. (c) Use Taylor's formula to find the first three nonzero terms of the series for cos x, then differentiate the series for sin x term by term and compare.",
+            "hint": "(a) C_4 = 1 + 1/2 + 1/3 + 1/4 = 25/12. (b) S − xS = 1, so S = 1/(1 − x); this assumes S exists (is finite). At x = 1 the subtraction is ∞ − ∞. (c) cos 0 = 1, cos′(0) = 0, cos″(0) = −1, cos‴(0) = 0, cos⁗(0) = 1, so cos x = 1 − x²/2! + x⁴/4! − …. Differentiating sin x = x − x³/3! + x⁵/5! − … gives 1 − x²/2! + x⁴/4! − …, the same series."
+          },
+          "content": "## The block-stacking problem\n\nCan you stack identical blocks so that the top block is completely beyond the edge of the bottom one, with no visible means of support? And if so, how far can the stack reach? Either answer would be interesting: a limit would be a remarkable number, and no limit would be curious too. This is exactly the difference between convergence and divergence. (The class vote was nearly a tie, and the live demonstration showed that overhang beyond a full block is possible.)\n\n### The strategy: build from the top down\n\nBuilding from the bottom, the greedy choice wrecks later steps. Building from the **top down**, push each new block underneath as far as it can go without the stack falling: the edge of the new block sits exactly under the **centre of mass** of everything above it. (This \"greedy algorithm from the top\" turns out to be optimal, though the lecture does not prove that.)\n\n### The arithmetic\n\nTake the block length to be **2** units, and put the left end of the top block at 0. Let C_N be the horizontal centre of mass of the top N blocks. The next block goes with its end at C_N, so its own centre is at C_N + 1. The new centre of mass is the weighted average of N blocks at C_N and one block at C_N + 1:\n\n```text\nC_(N+1) = (N·C_N + (C_N + 1)) / (N + 1) = C_N + 1/(N + 1)\n```\n\nWith C₁ = 1:\n\n```text\nC₂ = 1 + 1/2 = 3/2,   C₃ = 1 + 1/2 + 1/3,   …,   C_N = 1 + 1/2 + 1/3 + … + 1/N\n```\n\nThis is the harmonic sum S_N from last lecture, with ln N < S_N < ln N + 1. (The transcript says \"S_N < S_N + 1\" here; the bound from last lecture is ln N + 1.)\n\n### Divergence: any overhang is possible\n\nSince S_N > ln N → ∞, with enough blocks the stack can reach as far as you like. That is what divergence means here.\n\n### But how many blocks?\n\nThe other inequality, S_N < ln N + 1, says the growth is **slow**. Crossing two lab tables is 13 block lengths, 26 units; subtracting the first block's 2 units leaves about 24, so ln N ≈ 24 and N ≈ e²⁴ ≈ 2.6 × 10¹⁰ blocks. At 3 cm per block, the stack would be about 3 cm × e²⁴ ≈ 8 × 10⁸ m tall: about **twice the distance to the Moon**. Reaching the far wall, over 30 feet away, would take a stack about the size of the observable universe.\n\nTurned on its side, the stack's profile is a **logarithmic curve**; standing on your head, you see an exponential. Infinity is not one thing: there are different rates of growth, and they matter.\n\n## Power series\n\nThe first power series is the **geometric series**:\n\n```text\n1 + x + x² + x³ + … = 1/(1 − x)     for |x| < 1\n```\n\n**A proof.** Let S = 1 + x + x² + …. Multiply by x: xS = x + x² + x³ + …. Subtract: the whole tail cancels, leaving S − xS = 1, so S = 1/(1 − x). The argument is incomplete: it assumes S exists. At x = 1 it amounts to ∞ − ∞ = ∞ − ∞, which is meaningless. Manipulations like this are valid only for **convergent** series, which is why convergence matters.\n\n### Radius of convergence\n\nA general power series is\n\n```text\nΣ from n = 0 to ∞ of aₙ xⁿ = a₀ + a₁x + a₂x² + …\n```\n\nThere is a number R, the **radius of convergence**, such that\n\n- for |x| < R the series converges, and in fact the terms aₙxⁿ go to 0 exponentially fast;\n- for |x| > R it diverges, because the terms do not even go to 0;\n- |x| = R is a delicate borderline that the course does not use.\n\nFor the geometric series R = 1. Textbooks spend a long time on finding R; the lecturer says that for the series in this course it will be obvious (typically 1 or ∞).\n\n### Why power series\n\nEquations can be read both ways: 1/(1 − x) evaluates the series, and the series is a formula for the function. Power series can represent all the functions in the course (eˣ, arctan x, sin x, cos x and more), the way decimal expansions represent numbers like √2, and they make those functions computable.\n\n**Rules:** inside the radius of convergence, power series behave like polynomials. You can add, multiply, substitute and divide them, and, most important for calculus, **differentiate and integrate term by term**:\n\n```text\nd/dx (a₀ + a₁x + a₂x² + a₃x³ + …) = a₁ + 2a₂x + 3a₃x² + …\n∫ (a₀ + a₁x + a₂x² + …) dx = c + a₀x + a₁x²/2 + a₂x³/3 + …\n```\n\nA polynomial stops; a series goes on forever. For each x it is a sum of numbers (at x = 1/2 the geometric series gives 1 + 1/2 + 1/4 + … = 2), so overall it is a function of x.\n\n## Taylor's formula\n\nTo write a known function as a power series:\n\n```text\nf(x) = Σ from n = 0 to ∞ of  f⁽ⁿ⁾(0)/n! · xⁿ\n```\n\n**Why:** if f(x) = a₀ + a₁x + a₂x² + a₃x³ + …, then f′(x) = a₁ + 2a₂x + 3a₃x² + …, f″(x) = 2a₂ + 3·2·a₃x + …, f‴(x) = 3·2·a₃ + 4·3·2·a₄x + …. At x = 0 everything but the first term vanishes, so f‴(0) = 3·2·1·a₃, and in general aₙ = f⁽ⁿ⁾(0)/n!, with n! = n(n − 1)⋯1 and the convention **0! = 1**.\n\n### Examples\n\n**eˣ:** every derivative is eˣ, which is 1 at x = 0, so\n\n```text\neˣ = Σ xⁿ/n! = 1 + x + x²/2! + x³/3! + …\ne  = 1 + 1 + 1/2! + 1/3! + 1/4! + …\n```\n\nThis is the first honest formula for e, and how the exponential is actually computed.\n\n**sin x and cos x** complete the linear and quadratic approximations from early in the course:\n\n```text\nsin x = x − x³/3! + x⁵/5! − x⁷/7! + …\ncos x = 1 − x²/2! + x⁴/4! − x⁶/6! + …\n```\n\nYou are expected to know these. They are one family: eˣ has every power over its factorial; sine has the odd powers with alternating signs; cosine has the even powers with alternating signs.\n\n## Key takeaways\n\n- Greedy top-down block stacking gives overhang C_N = 1 + 1/2 + … + 1/N, which diverges, so any overhang is possible, but it grows like ln N, so it takes astronomically many blocks.\n- Different infinities grow at different rates.\n- Geometric series: Σ xⁿ = 1/(1 − x) for |x| < 1; the multiply-and-subtract proof needs convergence.\n- A power series converges for |x| < R and diverges for |x| > R; inside, treat it like a polynomial, including term-by-term differentiation and integration.\n- Taylor: aₙ = f⁽ⁿ⁾(0)/n!, 0! = 1.\n- eˣ = Σ xⁿ/n!; sin x = x − x³/3! + …; cos x = 1 − x²/2! + ….\n",
+          "contentStatus": "full",
+          "videoId": "wOHrNt9ScYs",
+          "sourceUrl": "https://ocw.mit.edu/courses/18-01-single-variable-calculus-fall-2006/resources/lecture-38-taylors-series/"
+        },
+        {
+          "id": "lecture-39-power-series-and-final-review",
+          "title": "Lecture 39: Working with power series (final review)",
+          "startSeconds": 0,
+          "endSeconds": 2346,
+          "chapters": [
+            {
+              "title": "A substitute lecturer and the end of term",
+              "startSeconds": 8
+            },
+            {
+              "title": "Power series as generalised polynomials",
+              "startSeconds": 141
+            },
+            {
+              "title": "Radius of convergence and Taylor's formula",
+              "startSeconds": 334
+            },
+            {
+              "title": "Example: eˣ",
+              "startSeconds": 399
+            },
+            {
+              "title": "Example: 1/(1 + x) and its radius of convergence",
+              "startSeconds": 582
+            },
+            {
+              "title": "Example: sin x by Taylor's formula",
+              "startSeconds": 823
+            },
+            {
+              "title": "Why sin x has infinite radius of convergence",
+              "startSeconds": 1066
+            },
+            {
+              "title": "New series from old: multiplying, x sin x",
+              "startSeconds": 1311
+            },
+            {
+              "title": "Differentiating: cos x from sin x",
+              "startSeconds": 1431
+            },
+            {
+              "title": "Integrating: ln(1 + x)",
+              "startSeconds": 1616
+            },
+            {
+              "title": "Substituting: e^(−t²)",
+              "startSeconds": 1872
+            },
+            {
+              "title": "The error function as a power series",
+              "startSeconds": 2120
+            },
+            {
+              "title": "Looking ahead to 18.02",
+              "startSeconds": 2244
+            }
+          ],
+          "summary": "A substitute lecturer reviews power series: they behave like polynomials inside the radius of convergence R, and Taylor's formula aₙ = f⁽ⁿ⁾(0)/n! gives their coefficients. eˣ = Σ xⁿ/n! and sin x = x − x³/3! + x⁵/5! − … converge for all x (R = ∞), while 1/(1 + x) = 1 − x + x² − … has R = 1. New series come from old ones by multiplying (x sin x), differentiating (cos x from sin x), integrating (ln(1 + x) = x − x²/2 + x³/3 − …) and substituting (e^(−t²)), which gives a practical series for the error function.",
+          "quiz": [
+            {
+              "question": "What is the power series of ln(1 + x), and its radius of convergence?",
+              "choices": [
+                "x − x²/2 + x³/3 − x⁴/4 + …, R = 1",
+                "1 − x + x² − x³ + …, R = ∞",
+                "x + x²/2! + x³/3! + …, R = ∞"
+              ],
+              "correctIndex": 0,
+              "explanation": "Integrate 1/(1 + t) = 1 − t + t² − … term by term from 0 to x. The result inherits R = 1 from the geometric series; for |x| > 1 the terms xⁿ/n grow, so the series diverges even though ln(1 + x) is fine there."
+            },
+            {
+              "question": "Why does the sine series converge for every x?",
+              "choices": [
+                "Because its terms alternate in sign",
+                "Because sin x is bounded",
+                "Because x^(2n+1)/(2n+1)! is a product of factors x/1 · x/2 ⋯ x/(2n+1), and eventually each factor is tiny, so the terms go to 0 for any fixed x"
+              ],
+              "correctIndex": 2,
+              "explanation": "For fixed x, once the denominators exceed |x| the factors x/k are less than 1 and keep shrinking, so the general term goes to 0 (faster than any geometric rate). That happens for every x, so R = ∞."
+            }
+          ],
+          "exercise": {
+            "prompt": "(a) Use Taylor's formula to derive sin x = x − x³/3! + x⁵/5! − …. (b) Find the power series of x sin x and of cos x (by differentiating). (c) Find the power series of e^(−t²) and use it to write the first three terms of erf(x) = (2/√π) ∫ from 0 to x of e^(−t²) dt.",
+            "hint": "(a) The derivatives cycle sin, cos, −sin, −cos with values 0, 1, 0, −1 at x = 0, so only odd powers survive, with alternating signs and factorials. (b) x sin x = x² − x⁴/3! + x⁶/5! − …; cos x = 1 − x²/2! + x⁴/4! − …. (c) e^(−t²) = 1 − t² + t⁴/2! − t⁶/3! + …, so erf(x) = (2/√π)(x − x³/3 + x⁵/(5·2!) − …)."
+          },
+          "content": "## Introduction\n\nProf. Jerison is away, so a **substitute lecturer** gives this last lecture. (The transcript does not name him; he says he is substituting \"again\", so it is likely Prof. Haynes Miller, who gave lectures 27 and 28, but this is not confirmed.) The plan: review power series and Taylor's formula, then show how to get new series from old ones.\n\n## Power series as generalised polynomials\n\n```text\nf(x) = a₀ + a₁x + a₂x² + … = Σ aₙ xⁿ\n```\n\nA polynomial is the special case where the coefficients are eventually all 0. Power series behave **almost exactly like polynomials**, with one caution: there is a **radius of convergence** R, with 0 ≤ R ≤ ∞, such that the series converges for |x| < R and diverges for |x| > R.\n\nInside the radius of convergence, f has derivatives of all orders, and the coefficients are given by **Taylor's formula**:\n\n```text\nf(x) = f(0) + f′(0)x + f″(0)x²/2! + … ,      aₙ = f⁽ⁿ⁾(0)/n!\n```\n\nWhen writing a series on an exam, write enough terms to make the pattern clear, and state the radius of convergence.\n\n## Basic examples\n\n**eˣ (Euler).** Every derivative is eˣ = 1 at x = 0:\n\n```text\neˣ = 1 + x + x²/2! + x³/3! + …       R = ∞\n```\n\nMost functions with a reasonable formula (sines, cosines, tangents and so on) have power series, though the precise conditions are complicated.\n\n**1/(1 + x) (Newton).** From the geometric series, with x replaced by −x:\n\n```text\n1/(1 + x) = 1 − x + x² − x³ + …       R = 1\n```\n\nAt x = −1 the function has a pole and the series is 1 + 1 + 1 + …. At x = +1 the function is perfectly fine, but the partial sums go 1, 0, 1, 0, … and do not converge. A problem at distance 1 in **any** direction limits the radius in every direction. (Taylor's formula gives the same coefficients ±1.)\n\n**sin x by Taylor's formula.** The derivatives cycle: sin, cos, −sin, −cos, sin, …. At x = 0 their values cycle 0, 1, 0, −1. So\n\n```text\nsin x = x − x³/3! + x⁵/5! − x⁷/7! + …\n```\n\n**Why R = ∞:** the general term is x^(2n+1)/(2n+1)!, which can be written as\n\n```text\n(x/1)·(x/2)·(x/3)⋯(x/(2n + 1))\n```\n\nFor a fixed x, even a million, the factors x/k eventually become tiny (x/(2 × 10⁹) is about 1/2000 when x is a million), and more and more of them get multiplied in. So the terms go to 0 for every x, the sign of being inside the radius of convergence. The series is a good way to compute sin x, but it hides properties such as periodicity: π is in there somewhere, but you cannot see it.\n\n## New series from old\n\n**Multiplying.** x is itself a (very short) power series, so\n\n```text\nx sin x = x² − x⁴/3! + x⁶/5! − …        R = ∞\n```\n\nThe radius is the smaller of the two radii. An odd function times an odd function is even, and indeed only even powers appear (just as sin x has only odd powers).\n\n**Differentiating.** Differentiate the sine series term by term:\n\n```text\ncos x = 1 − 3x²/3! + 5x⁴/5! − … = 1 − x²/2! + x⁴/4! − …\n```\n\nDifferentiating keeps the same radius of convergence. This is cleaner than applying Taylor's formula to cos x directly.\n\n**Integrating.** For x > −1, ∫ from 0 to x of dt/(1 + t) = ln(1 + x). (The board wrote the integrand as 1/(1 + x); it should be 1/(1 + t).) Integrate the series 1 − t + t² − … term by term:\n\n```text\nln(1 + x) = x − x²/2 + x³/3 − x⁴/4 + …        R = 1\n```\n\nFor |x| > 1 the powers xⁿ grow exponentially while the denominators n grow only linearly, so the series diverges even though ln(1 + x) is defined: a series says nothing outside its radius of convergence. Euler used series like this to compute logarithms far more efficiently than before.\n\n**Substituting.** Put x = −t² into the series for eˣ:\n\n```text\ne^(−t²) = 1 − t² + t⁴/2! − t⁶/3! + …\n```\n\nSigns alternate, powers are even, and the denominators are factorials.\n\n### The error function\n\nThe **error function**, important in probability, is normalised so that it tends to 1 as x → ∞:\n\n```text\nerf(x) = (2/√π) ∫ from 0 to x of e^(−t²) dt\n```\n\nIntegrating the series term by term:\n\n```text\nerf(x) = (2/√π) ( x − x³/3 + x⁵/(5·2!) − x⁷/(7·3!) + … )\n```\n\nThis is a very practical way to compute it, and probably how your calculator does.\n\n## Looking ahead\n\nThe lecture ends with Prof. Jerison's advertisement for 18.02 (multivariable calculus): it puts this course in context, and shows that formulas like the product and quotient rules are special cases of the chain rule.\n\n## Key takeaways\n\n- Power series behave like polynomials inside the radius of convergence R; Taylor's formula gives aₙ = f⁽ⁿ⁾(0)/n!.\n- eˣ, sin x and cos x have R = ∞; 1/(1 + x) and ln(1 + x) have R = 1.\n- A singularity at distance R in any direction limits convergence in all directions (1/(1 + x) fails at x = +1 too).\n- Get new series by multiplying, differentiating, integrating and substituting.\n- ln(1 + x) = x − x²/2 + x³/3 − …; e^(−t²) = 1 − t² + t⁴/2! − …; erf(x) = (2/√π)(x − x³/3 + x⁵/10 − …).\n",
+          "contentStatus": "full",
+          "videoId": "--lPz7VFnKI",
+          "sourceUrl": "https://ocw.mit.edu/courses/18-01-single-variable-calculus-fall-2006/resources/lecture-39-final-review/",
+          "speaker": "A substitute lecturer for Prof. David Jerison (not named in the transcript; likely Prof. Haynes Miller, verify)"
+        }
+      ]
+    }
+  ],
+  "summarySource": "transcript"
+}
