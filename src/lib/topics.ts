@@ -10,7 +10,7 @@ export type Topic = {
 
 /** Landing page topics, in display order. */
 export const TOPICS: Topic[] = [
-  { id: "programming", title: "Programming", categories: ["JavaScript"] },
+  { id: "programming", title: "Programming", categories: ["JavaScript", "Data Structures"] },
   { id: "system-design", title: "System Design", categories: ["System Design"] },
   { id: "ai", title: "AI", categories: ["AI Agents"] },
   { id: "leadership", title: "Leadership", categories: ["Leadership"] },

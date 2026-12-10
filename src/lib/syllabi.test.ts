@@ -95,6 +95,11 @@ describe("groupLanding", () => {
     expect(groups.every((g) => g.courses.length + g.syllabi.length > 0)).toBe(true);
   });
 
+  it("puts the Data Structures category under Programming", () => {
+    const out = groupLanding([fakeCourse("ds", "Data Structures")], []);
+    expect(out.map((g) => g.topic.id)).toEqual(["programming"]);
+  });
+
   it("keeps topic order and sends unknown categories to More courses", () => {
     const out = groupLanding(
       [fakeCourse("a", "Mathematics"), fakeCourse("b", "Cooking"), fakeCourse("c", "JavaScript")],
