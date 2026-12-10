@@ -95,6 +95,7 @@ describe("isPublishedCourse", () => {
       "mit-18-06-unit-1-ax-b-four-subspaces",
       "mit-18-06-unit-2-least-squares-determinants-eigenvalues",
       "mit-18-06-unit-3-positive-definite-matrices-and-applications",
+      "data-structures-big-o",
     ]);
     expect(hidden).toEqual([
       "become-great-engineering-manager",

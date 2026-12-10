@@ -1,0 +1,1142 @@
+{
+  "id": "data-structures-big-o",
+  "title": "Data Structures and Big O: Computer Science Course for Beginners",
+  "description": "A structured path through freeCodeCamp’s data structures video by Steven of NullPointer Exception. It starts with Big O notation and time complexity, then covers arrays, ArrayLists, stacks, queues, linked lists, doubly linked lists, dictionaries and hash tables, trees, tries, heaps and graphs. Each lesson is a standalone written lesson with a quiz and exercise; the original video stays on YouTube as an optional reference.",
+  "level": "Beginner",
+  "category": "Data Structures",
+  "source": {
+    "name": "freeCodeCamp.org",
+    "channelUrl": "https://www.youtube.com/@freecodecamp",
+    "creator": "Steven (NullPointer Exception)",
+    "videoTitle": "Data Structures - Computer Science Course for Beginners",
+    "videoId": "zg9ih6SVACc",
+    "videoUrl": "https://www.youtube.com/watch?v=zg9ih6SVACc",
+    "duration": "2:59:26",
+    "durationSeconds": 10766
+  },
+  "thumbnailUrl": "https://i.ytimg.com/vi/zg9ih6SVACc/hqdefault.jpg",
+  "modules": [
+    {
+      "id": "foundations",
+      "title": "Foundations: data structures and Big O",
+      "lessons": [
+        {
+          "id": "what-are-data-structures",
+          "title": "What data structures are and where this course is going",
+          "startSeconds": 0,
+          "endSeconds": 416,
+          "chapters": [
+            {
+              "title": "Introduction",
+              "startSeconds": 0
+            },
+            {
+              "title": "Data structures overview",
+              "startSeconds": 154
+            }
+          ],
+          "summary": "Steven defines a data structure as a way to store, organise and manage data so it is easy to access and change, and previews the twelve structures the course covers.",
+          "quiz": [
+            {
+              "question": "Which description of a data structure matches the course?",
+              "choices": [
+                "A programming language feature that makes code run faster",
+                "A way to store, organise and manage data so it can be accessed or modified easily",
+                "A database server that lives outside your program",
+                "A kind of algorithm that only sorts numbers"
+              ],
+              "correctIndex": 1,
+              "explanation": "The course defines a data structure as a way to store, organise and manage information so the programmer can easily access or modify the values."
+            },
+            {
+              "question": "Why does the course start with a segment on efficiency before any data structure?",
+              "choices": [
+                "Because efficiency is the only thing that matters when picking a structure",
+                "Because the metrics used to judge speed explain why one structure is chosen over another",
+                "Because arrays are too slow to teach first",
+                "Because Big O is a feature of Python only"
+              ],
+              "correctIndex": 1,
+              "explanation": "The efficiency segment gives you the vocabulary to compare structures; the course also says Big O is not the only factor."
+            },
+            {
+              "question": "Which group does the course call the 'intermediate' data structures?",
+              "choices": [
+                "Array and ArrayList only",
+                "Stacks, queues, linked lists, doubly linked lists and dictionaries",
+                "Trees, tries, heaps and graphs",
+                "Only hash tables"
+              ],
+              "correctIndex": 1,
+              "explanation": "Basic = array and ArrayList. Intermediate = stack, queue, linked list, doubly linked list, dictionary. The last section is tree-based structures: trees, tries, heaps and graphs."
+            }
+          ],
+          "exercise": {
+            "prompt": "List three programs or features you use every day (for example undo in a text editor, a maps app, or phone autocomplete). For each, guess what kind of data it has to keep and which operation (access, search, insert, delete) it probably needs to do most.",
+            "hint": "Undo needs to add and remove the most recent action quickly. Autocomplete needs to search words by prefix."
+          },
+          "content": "## What the course is\n\nThis course is a general introduction to data structures in computer science, taught by Steven of the NullPointer Exception channel and published by freeCodeCamp. It is not tied to one programming language. Examples switch between Java, C# and Python, and the ideas carry across all of them. It does assume you already know basic programming: variables, loops, functions and a little recursion. If you are brand new to code, learn those first and then come back.\n\nThe original video also offers extras in its description: timestamps for every topic and sub-topic, the script and visuals used, and a reference list for each segment. Those are optional. This written course follows the same order, so you can read it straight through or jump to a single structure.\n\n## What a data structure is\n\nA **data structure** is a way to store, organise and manage information so that the programmer can easily access or modify the values inside it. Put simply, it is a container for a set of related pieces of data that your program needs. Each structure in this course exists to store data and let the user get at it, but each does so in a different way, and that difference is what makes one a better fit than another for a given job.\n\nSteven's claim is that almost every program you write will use data structures, and that the algorithms used to search, modify and walk through them are the backbone of many programs. You probably know two already: the **array** and the **array list** (the *list* in Python). Those basic structures are used constantly in company code, but a career in computer science needs more than those two. More advanced structures sit behind everyday features: the undo and redo buttons in a document editor, route finding in a maps app, and autocomplete in your text messages.\n\n## The roadmap\n\nThe course has four sections, covering twelve of the most common structures:\n\n| Section | What it covers |\n| --- | --- |\n| 1. Efficiency | How we score structures with Big O notation and time complexity equations |\n| 2. Basic structures | Array and ArrayList, including how each is stored in memory |\n| 3. Intermediate structures | Stack (the basis of recursion), queue (the stack's opposite), linked list, doubly linked list, and dictionary with a mini-lesson on hash tables |\n| 4. Tree-based structures | Tree, trie (used in word processing), heap and graph |\n\nBefore any structure is taught there is a short talk on efficiency, because later segments grade each structure on the same four tasks. That grade is the main way you will compare them.\n\n## Common pitfalls\n\n- Assuming you only need arrays and lists. They are the starting point, not the whole toolbox.\n- Treating the roadmap as language-specific. The idea of each structure is the same in every language, even though names and methods differ.\n\n## Key takeaways\n\n- A data structure stores, organises and manages data so it is easy to access or modify.\n- Nearly every real program relies on them, from undo buttons to maps and autocomplete.\n- The course covers twelve structures in four sections: efficiency, basic, intermediate and tree-based.\n- Learn how to judge efficiency first, because every later lesson uses it.",
+          "contentStatus": "full"
+        },
+        {
+          "id": "big-o-notation",
+          "title": "Efficiency and Big O notation",
+          "startSeconds": 416,
+          "endSeconds": 866,
+          "chapters": [
+            {
+              "title": "Efficiency and big-o",
+              "startSeconds": 416
+            }
+          ],
+          "summary": "Big O notation scores a data structure on four tasks (access, search, insert, delete) by counting operations for a data set of size n in the worst case.",
+          "quiz": [
+            {
+              "question": "Which four tasks does the course use to grade a data structure?",
+              "choices": [
+                "Create, read, update, delete",
+                "Access, search, insert, delete",
+                "Sort, merge, split, copy",
+                "Push, pop, peek, clear"
+              ],
+              "correctIndex": 1,
+              "explanation": "The 'report card' is built from accessing, searching, inserting and deleting."
+            },
+            {
+              "question": "Why do we count operations instead of measuring seconds?",
+              "choices": [
+                "Seconds cannot be measured by a computer",
+                "Run time depends on the hardware, so a supercomputer would unfairly beat a laptop",
+                "Operations are always smaller numbers",
+                "Big O only works in Java"
+              ],
+              "correctIndex": 1,
+              "explanation": "Counting operations removes the bias from processing power and levels the playing field."
+            },
+            {
+              "question": "Which case do we use when giving a Big O score?",
+              "choices": [
+                "Best case",
+                "Average case",
+                "Worst case",
+                "A random case"
+              ],
+              "correctIndex": 2,
+              "explanation": "We prepare for the worst: the score is the most operations the task could need."
+            },
+            {
+              "question": "In a time complexity equation, what does n stand for?",
+              "choices": [
+                "The number of operations",
+                "The number of elements in the data set",
+                "The memory address of the first element",
+                "The number of programmers"
+              ],
+              "correctIndex": 1,
+              "explanation": "n is the size of the data set; the equation tells you the operations needed for that size."
+            }
+          ],
+          "exercise": {
+            "prompt": "Take a list of 100 names. Describe the worst case for finding one particular name by checking each in turn. How many comparisons might that take, and what would the answer be for 1,000 names? Write it as a function of n.",
+            "hint": "Worst case is that the name is last (or missing), so you check all n names."
+          },
+          "content": "## Why we need a score\n\nBefore meeting any individual structure, we need a measurable way to say how efficient one is. If you will store very large amounts of data, searching, changing or reading it has to be fast. The industry standard for describing this is **Big O notation**. The rest of the course uses it, so it is worth understanding properly.\n\n## The four criteria and the report card\n\nBecause there are many ways to store data, programmers score a structure on a few criteria. The course uses four, which represent the most common things you want from a structure:\n\n1. **Access**: get a specific element.\n2. **Search**: find out whether a particular element is present, and where.\n3. **Insert**: add an element.\n4. **Delete**: remove an element.\n\nThink of the results as a report card. At a glance it shows what a structure is good at and what it is bad at. If you need data to be easy to read, choose the structure with the best access score. If reading matters less but you add and remove constantly, choose one that is best at insertion and deletion.\n\n## Time complexity equations\n\nEach criterion is graded with a **time complexity equation**. You feed in **n**, the number of elements in the data set. The equation returns the number of operations the computer must perform before the task finishes. For example, if an array holds 10 elements, you put 10 into its equations for access, search, insert and delete and read off the operation counts. The full theory is more detailed, but this is all the course needs.\n\nThe notation is called *Big O* because it is written as a capital O followed by parentheses that contain an expression. If the expression is a plain number, for example `O(2)` (read \"O of two\") or `O(5)`, the task takes that fixed number of operations whatever the data size. That is called **constant time**. Most real tasks are not constant: a larger n usually means more work, because a bigger data set takes more operations to search.\n\n### Why operations and not seconds\n\nWe count operations rather than measure run time because seconds depend on hardware. A supercomputer at a big company will search a structure much faster than a laptop. Operation counts remove that bias.\n\n### Always the worst case\n\nWhen scoring, we always use the **worst case**. We want to know which structures still cope under the worst conditions. Later examples show what this means in practice, such as an item sitting at the very end of an array.\n\n## Common pitfalls\n\n- Treating a Big O grade as the only factor. Many structures have unusual features that make them valuable even if one score looks poor. Use Big O as one input.\n- Using the best case (\"the item was first\") to claim a structure is fast. The score always assumes the worst case.\n- Confusing n with an operation count. n is the size of the input; the equation turns it into an operation count.\n\n## Key takeaways\n\n- Score a structure on access, search, insert and delete.\n- Each score is a time complexity equation that turns the size n into a number of operations.\n- Count operations, not seconds, to avoid hardware bias.\n- Always grade by the worst case, and remember Big O is not the only thing to consider.",
+          "contentStatus": "full"
+        },
+        {
+          "id": "time-complexity-equations",
+          "title": "The common time complexity equations",
+          "startSeconds": 866,
+          "endSeconds": 1220,
+          "chapters": [
+            {
+              "title": "Time complexity equations",
+              "startSeconds": 866
+            }
+          ],
+          "summary": "Ranks the common equations from best to worst: O(1), O(log n), O(n), O(n log n), O(n squared) and O(2 to the n).",
+          "quiz": [
+            {
+              "question": "What does O(1) mean for a data structure task?",
+              "choices": [
+                "It always takes exactly one element",
+                "It takes the same number of steps no matter how large the data set is",
+                "It takes one second",
+                "It can only be run once"
+              ],
+              "correctIndex": 1,
+              "explanation": "O(1) is constant time: the task finishes in a fixed number of steps, whatever n is."
+            },
+            {
+              "question": "Which is the example the course gives of an O(log n) algorithm?",
+              "choices": [
+                "Linear search",
+                "Binary search",
+                "Bubble sort",
+                "Inserting into an array"
+              ],
+              "correctIndex": 1,
+              "explanation": "Binary search halves the remaining items each step, so doubling the data adds only a step or so."
+            },
+            {
+              "question": "If an O(n) task takes 50 instructions for 50 elements, about how many for 1,000 elements?",
+              "choices": [
+                "About 50",
+                "About 500",
+                "About 1,000",
+                "About 1,000,000"
+              ],
+              "correctIndex": 2,
+              "explanation": "O(n) grows in a straight line with n: 1,000 elements need about 1,000 instructions."
+            },
+            {
+              "question": "Which is the last equation the course calls good?",
+              "choices": [
+                "O(n log n)",
+                "O(n)",
+                "O(n squared)",
+                "O(2 to the n)"
+              ],
+              "correctIndex": 1,
+              "explanation": "The video says O(n) is the last good equation; anything above it is considered inefficient for data structures."
+            }
+          ],
+          "exercise": {
+            "prompt": "Sort these from best to worst for a large n: O(n), O(1), O(n squared), O(log n), O(n log n), O(2 to the n). Then, for n = 1,000, estimate the count for O(1), O(log n) (use log base 2, about 10), O(n) and O(n squared).",
+            "hint": "Order: O(1), O(log n), O(n), O(n log n), O(n squared), O(2 to the n). For n = 1,000: 1, about 10, 1,000, 1,000,000."
+          },
+          "content": "## Reading the grades\n\nNow that you know the four criteria, you need to know what the grades mean. The course ranks the most common equations from most to least efficient. The lecturer says there are six, but the segment actually walks through the five below in order. He also mentions that others exist, such as O(n factorial), but none of the structures in this course will score outside these five.\n\n| Equation | Name | Verdict in the course |\n| --- | --- | --- |\n| O(1) | Constant | The gold standard |\n| O(log n) | Logarithmic | Very fast |\n| O(n) | Linear | Still good, the last good one |\n| O(n log n) | Linearithmic | First relatively bad equation |\n| O(n squared) and O(2 to the n) | Quadratic and exponential | Very inefficient, avoid if possible |\n\n## O(1): constant time\n\nNo matter how big the data is, the task finishes in one step. One element, 100 elements, a million or 800 quadrillion: still one step. On a graph of data size against instructions the line stays flat. Steven calls it the \"Michael Jordan\" of Big O: the best a structure can score on any task.\n\n## O(log n): logarithmic time\n\nNot instant, but still very fast. The key idea is that the curve flattens: when the data set is small, adding more data makes the operation count jump, but at larger sizes each extra chunk of data adds only a few more operations. The larger the data, the more bang for your buck. A non-data-structure example is **binary search**. It repeatedly halves a sorted list, so doubling the list adds only about one extra step.\n\n```text\nn = 1,000      -> about 10 steps\nn = 1,000,000  -> about 20 steps\n```\n\n## O(n): linear time\n\nThe graph is a straight line. Every extra element adds the same number of extra instructions: 10 elements take 10 instructions, 50 take 50, 1,000 take 1,000. The course treats O(n) as the last equation that is good. Beyond it, structures are considered inefficient and not very practical.\n\n## O(n log n), O(n squared) and O(2 to the n)\n\nO(n log n) is the first relatively bad grade. It looks roughly linear but its slope keeps rising as data grows, so unlike O(log n) it does not get relatively better with size. O(n squared) and O(2 to the n) are very bad: the more data you add, the worse they become, so avoid them if possible.\n\n> Note: the video describes both of the last two as \"exponential in structure\". Strictly, n squared is *quadratic* (polynomial) and only 2 to the n is exponential. Both are bad, but the distinction matters later. `verify`\n\n## Common pitfalls\n\n- Reading O(1) as \"one operation total\". It means the count does not depend on n.\n- Judging a structure only by these grades. The video repeats that some structures look weak on paper but give a special feature that makes them very useful.\n- Forgetting that all grades are for the worst case.\n\n## Key takeaways\n\n- Best to worst: O(1), O(log n), O(n), O(n log n), O(n squared), O(2 to the n).\n- O(log n) improves relative to size as data grows; binary search is the example.\n- O(n) is the last \"good\" grade for data structure tasks.\n- Big O is one metric, not the whole decision.",
+          "contentStatus": "full"
+        }
+      ]
+    },
+    {
+      "id": "arrays-and-arraylists",
+      "title": "Arrays and ArrayLists",
+      "lessons": [
+        {
+          "id": "arrays",
+          "title": "Arrays: basics, operations and efficiency",
+          "startSeconds": 1220,
+          "endSeconds": 2608,
+          "chapters": [
+            {
+              "title": "Array basics",
+              "startSeconds": 1220
+            },
+            {
+              "title": "Array operations",
+              "startSeconds": 1534
+            },
+            {
+              "title": "Array efficiency",
+              "startSeconds": 2101
+            }
+          ],
+          "summary": "An array is a fixed-size list of same-typed values in contiguous memory. Access is O(1) via the index; search, insert and delete are O(n).",
+          "quiz": [
+            {
+              "question": "An array has three attributes. Which set is correct?",
+              "choices": [
+                "Name, type, size",
+                "Name, index, pointer",
+                "Type, head, tail",
+                "Size, hash, key"
+              ],
+              "correctIndex": 0,
+              "explanation": "Every array has a name to reference it, a type for its elements, and a fixed size."
+            },
+            {
+              "question": "The array `numbers` holds the integers 1 to 10. Which index holds the 10?",
+              "choices": [
+                "10",
+                "9",
+                "11",
+                "0"
+              ],
+              "correctIndex": 1,
+              "explanation": "Indexes start at 0, so ten elements occupy indexes 0 to 9 and the tenth element is at index 9."
+            },
+            {
+              "question": "Why can an array be accessed in O(1)?",
+              "choices": [
+                "Its elements are sorted",
+                "Elements are stored contiguously, so the address is start + index",
+                "It stores pointers to every item",
+                "Because it never changes"
+              ],
+              "correctIndex": 1,
+              "explanation": "Start address plus index gives the location of any element immediately."
+            },
+            {
+              "question": "Why is inserting into an array O(n)?",
+              "choices": [
+                "The new item must be sorted",
+                "Elements after the insertion point may all need to shift one place",
+                "The array must be copied to disk",
+                "The index must be recalculated for every element before it"
+              ],
+              "correctIndex": 1,
+              "explanation": "In the worst case, such as inserting at index 0, every existing element shifts right."
+            },
+            {
+              "question": "What is the worst case for searching an unsorted array?",
+              "choices": [
+                "The item is the first element",
+                "The item is in the middle",
+                "The item is last or absent, so all n elements are checked",
+                "The array is empty"
+              ],
+              "correctIndex": 2,
+              "explanation": "A linear search may have to look at every element."
+            }
+          ],
+          "exercise": {
+            "prompt": "Create an array of five numbers. By hand, show the array after inserting 9 at index 0 (assume room for a sixth element), and after deleting the element at index 1. State the Big O of each and why.",
+            "hint": "Insert shifts every element right; delete shifts later elements left. Both are O(n) in the worst case."
+          },
+          "content": "## What an array is\n\nAn **array** is a list of similar values grouped together in one central location. You can use it for anything that is a list of same-kind values: usernames, high scores, prices, objects. Each item is an **element**, and the whole collection is the array. That vocabulary is the same for nearly every structure in the course.\n\nEvery array has three attributes:\n\n- **Name**: how you refer to it. With arrays `names` and `salaries` you search a particular one by naming it.\n- **Type**: what kind of value it stores. All elements must share one type, so you can have an array of integers or an array of strings but not a mix.\n- **Size**: a fixed integer set when the array is created. The size cannot be changed by conventional means afterwards. This looks like a weakness, but the efficiency section below shows why it exists.\n\n### Parallel arrays\n\nBecause one array cannot mix types, **parallel arrays** are a common workaround. Two or more arrays have the same length and the element at each position describes the same entity. For example, `names[0]` is \"John Smith\" and `salaries[0]` is `10000`, so John Smith earns 10,000.\n\n## Creating and using arrays\n\nThere are two ways to create one, and the syntax varies by language:\n\n1. Fill it immediately with known values. The size follows from the count. This is used when you already know the data, for example ten salaries read from a file.\n2. Create it with a size only and fill it later, for example when the user will type the values in. (Base Python does not do this with plain lists; the video shows Java and C#.)\n\n```python\nnumbers = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]\nprint(numbers[5])   # -> 6   (index 5 is the sixth element)\nnumbers[9] = 11     # replace the last element (10 becomes 11)\nprint(numbers[9])   # -> 11\n```\n\nAn **index** is an integer that selects an element, and **indexes start at 0**. An array of ten elements has indexes 0 to 9. Asking for index 10 causes an *array out of bounds* error because there is no tenth index.\n\n### Two-dimensional arrays\n\nAn array whose elements are themselves arrays is two-dimensional, like a matrix. It suits a chessboard, a bingo card or an image where each cell holds a colour value. You need two indexes. The video's example is a 4 by 4 grid of names where \"Carl\" sits at `2, 2` and \"Adam\" at `0, 1`. Higher dimensions exist, but the course stops at two.\n\n## Efficiency\n\n| Task | Time | Why |\n| --- | --- | --- |\n| Access | O(1) | Start address plus index gives the location immediately |\n| Search | O(n) | Unsorted data needs a linear search; worst case is the last element |\n| Insert | O(n) | Elements after the insertion index shift right |\n| Delete | O(n) | Elements after the deleted one shift left |\n\n**Why access is instant.** An array reserves one block of memory because its size is known. All elements sit next to each other, so element i is at `start + i`. This is also *why the size is fixed*: growing the array in place would break the contiguous block and ruin instant access.\n\n**Search.** Faster searches exist, but they need a sorted array. On a basic array the worst case is that the target is last, which takes n steps. Even if the item happens to be first, the grade is still O(n) because we use the worst case.\n\n**Insert and delete.** To insert 1 at index 0 of a partly filled array, shift everything right one place first. Even if the last slot is free and no shifting is needed, the grade stays O(n) because the worst case needs n moves. Deleting the first element shifts everything left and leaves the last slot empty.\n\n### Pros and cons\n\nArrays are simple, easy to learn, and give instant access. Downsides: fixed size, slow insert and delete on big arrays, and wasted memory if the array is only partly full.\n\n## Common pitfalls\n\n- Using index 10 for the tenth element. It is index 9.\n- Putting different types in one array.\n- Assuming insertion is O(1) because a gap was free. Grades use the worst case.\n\n## Key takeaways\n\n- An array has a name, a type and a fixed size, and is stored contiguously.\n- Access is O(1); search, insert and delete are O(n).\n- Fixed size is a consequence of contiguous storage.",
+          "contentStatus": "full"
+        },
+        {
+          "id": "arraylists",
+          "title": "ArrayLists: the growing array",
+          "startSeconds": 2608,
+          "endSeconds": 3901,
+          "chapters": [
+            {
+              "title": "Arraylist overview",
+              "startSeconds": 2608
+            },
+            {
+              "title": "Arraylist efficiency",
+              "startSeconds": 3543
+            }
+          ],
+          "summary": "An ArrayList is a resizable array wrapped in a class with ready-made methods (add, remove, get, set, clear, to array). It matches the array's Big O scores but costs more memory.",
+          "quiz": [
+            {
+              "question": "What backs an ArrayList in memory?",
+              "choices": [
+                "A linked list",
+                "An array",
+                "A hash table",
+                "A tree"
+              ],
+              "correctIndex": 1,
+              "explanation": "An ArrayList uses an array behind the scenes, which is why its scores match an array."
+            },
+            {
+              "question": "Which ArrayList method replaces the element at an index?",
+              "choices": [
+                "add",
+                "get",
+                "set",
+                "clear"
+              ],
+              "correctIndex": 2,
+              "explanation": "set(index, object) overwrites the element at that index. add inserts, get reads, clear removes everything."
+            },
+            {
+              "question": "Why is get(i) O(1) even though the objects are not stored contiguously?",
+              "choices": [
+                "The objects are sorted",
+                "The ArrayList stores contiguous references (pointers) to the objects",
+                "The objects are cached",
+                "get only reads the first element"
+              ],
+              "correctIndex": 1,
+              "explanation": "The references are stored side by side, so the index jumps straight to the right reference."
+            },
+            {
+              "question": "In Java, what happens if you call remove(5) on a list of Integers and you meant to remove the value 5?",
+              "choices": [
+                "It removes the first 5 in the list",
+                "It tries to remove the element at index 5, which may not exist",
+                "It clears the list",
+                "Nothing at all"
+              ],
+              "correctIndex": 1,
+              "explanation": "A plain int means index. To remove a value, pass an Integer object so the computer knows you mean the object."
+            },
+            {
+              "question": "When is a plain array a better fit than an ArrayList?",
+              "choices": [
+                "Always",
+                "For smaller tasks where the data rarely changes",
+                "When you need many built-in methods",
+                "When the size must grow"
+              ],
+              "correctIndex": 1,
+              "explanation": "Arrays are lighter on memory and time; ArrayLists suit interactive programs where data is modified often."
+            }
+          ],
+          "exercise": {
+            "prompt": "Start with an empty ArrayList. Write the sequence of calls that leaves it as [1, 2, 3, 4]: first add 2 and 4 with the simple add, then add 1 and 3 using add-at-index. Say which elements shift, and give the Big O of the insert-at-index operations.",
+            "hint": "add(2), add(4), add(0, 1), add(2, 3). Inserting at an index shifts later elements right, so worst case O(n)."
+          },
+          "content": "## The idea\n\nAn **ArrayList** is a growing array. A plain array cannot change size once created. An ArrayList does: add a fifth element to a list of four and it expands to hold five. That makes it look strictly better, which raises the question the lesson answers at the end: why still use arrays?\n\nIt is **backed by an array** in memory, so it behaves much like one. The difference is that it is its own class, supplied by the language, so it comes with ready-made methods. In an array you would write that logic by hand.\n\nPython does not separate the two. Its built-in `list` combines features of arrays and ArrayLists, so the examples below use Java-style names but the ideas map directly onto Python lists.\n\n## Creating one\n\nIn Java and C#, you create it with `new ArrayList(...)`. In the parentheses you can pass an integer as the starting size, or leave it empty, which gives a default size of 10. The size is only a starting point and can grow. ArrayLists do not support filling with values at the moment of creation, unlike arrays.\n\n## The six common methods\n\n| Method | What it does |\n| --- | --- |\n| `add(object)` | Appends to the end (first free index) |\n| `add(index, object)` | Inserts at that index; later elements shift right |\n| `remove(index)` | Removes and returns the element at that index |\n| `remove(object)` | Removes the first matching object; returns true or false |\n| `get(index)` | Returns the element at an index |\n| `set(index, object)` | Replaces the element at an index |\n| `clear()` | Deletes every element |\n| `toArray()` | Copies the contents to a new array |\n\nWalk through an example list:\n\n```text\nadd(2)       -> [2]\nadd(5)       -> [2, 5]\nadd(0, 1)    -> [1, 2, 5]         (2 and 5 shift right)\nadd(2, 3)    -> [1, 2, 3, 5]\nset(3, 4)    -> [1, 2, 3, 4]      (5 replaced by 4)\nget(2)       -> 3\n```\n\n**Autoboxing.** ArrayLists hold objects, not primitives. When you add the plain integer 2, the computer wraps it as an Integer object automatically. That is *autoboxing*.\n\n**Careful with remove.** `remove(3)` with a plain integer removes the element *at index 3*. To remove the value 5, pass an Integer object (for example `Integer.valueOf(5)`), which removes the first 5 and returns true, or false if none exists. Likewise, when `add` takes two integers, know which is the object and which is the index.\n\n**toArray.** It turns the list into an array, useful for combining the strengths of both. The result holds Integer objects, not primitive ints, but you can use it like a normal array.\n\n## Efficiency\n\n| Task | Time | Reason |\n| --- | --- | --- |\n| Access (`get`) | O(1) | Contiguous references point to the objects |\n| Search | O(n) | Worst case the target is last |\n| Insert | O(n) | Inserting at the front shifts everything |\n| Delete | O(n) | Shift down, or search first |\n\nThese are the same as the array. The surprise is access: the objects themselves are **not** contiguous in memory. An ArrayList stores *references* (pointers) to the objects, and those references are contiguous. `get` jumps to the reference and returns what it points to.\n\n## Array versus ArrayList\n\n| Array | ArrayList |\n| --- | --- |\n| Fixed size | Dynamic size |\n| Holds primitives and objects | Holds only objects (autoboxing hides this) |\n| Built in, no helper methods | A class with built-in methods |\n| Light on memory and time | Uses more space and time |\n\nUse arrays for smaller tasks where data seldom changes. Use ArrayLists in more interactive programs where you modify data a lot.\n\n## Common pitfalls\n\n- Mixing up index and object in `add` and `remove` calls.\n- Expecting to fill an ArrayList at creation as you can an array.\n- Assuming an ArrayList has better Big O scores than an array. They are identical here.\n\n## Key takeaways\n\n- An ArrayList is a resizable, array-backed class with built-in methods.\n- Access is O(1) through contiguous references; search, insert and delete are O(n).\n- Pick arrays for small, stable data and ArrayLists for frequently changing data.",
+          "contentStatus": "full"
+        }
+      ]
+    },
+    {
+      "id": "stacks-and-queues",
+      "title": "Stacks and queues",
+      "lessons": [
+        {
+          "id": "stacks",
+          "title": "Stacks: last in, first out",
+          "startSeconds": 3901,
+          "endSeconds": 4683,
+          "chapters": [
+            {
+              "title": "Stacks",
+              "startSeconds": 3901
+            },
+            {
+              "title": "Stack applications",
+              "startSeconds": 4401
+            }
+          ],
+          "summary": "A stack adds and removes from one end (LIFO) using push and pop. Access and search are O(n), insert and delete are O(1), and stacks power recursion, undo and browser back.",
+          "quiz": [
+            {
+              "question": "What does LIFO stand for and what does it mean for a stack?",
+              "choices": [
+                "Last In, First Out: the most recently added element is removed first",
+                "Linked In, First Out: elements are linked",
+                "Last In, Fixed Order: the order never changes",
+                "Leftmost In, First Out: items leave from the left"
+              ],
+              "correctIndex": 0,
+              "explanation": "The last element pushed is the first one popped."
+            },
+            {
+              "question": "Which method returns the top element without removing it?",
+              "choices": [
+                "pop",
+                "push",
+                "peek",
+                "contains"
+              ],
+              "correctIndex": 2,
+              "explanation": "peek looks at the top without changing the stack."
+            },
+            {
+              "question": "Why is accessing an element in a stack O(n)?",
+              "choices": [
+                "It must be sorted first",
+                "Elements above it must be popped off first",
+                "It is stored on disk",
+                "Access needs a hash"
+              ],
+              "correctIndex": 1,
+              "explanation": "In the worst case the element is at the bottom, so you remove everything above it."
+            },
+            {
+              "question": "Why are push and pop O(1)?",
+              "choices": [
+                "They only touch the single entry point at the top, so no data is rearranged",
+                "They sort the stack",
+                "They use binary search",
+                "They copy the stack"
+              ],
+              "correctIndex": 0,
+              "explanation": "Data enters and leaves at one point, so nothing needs to shift."
+            },
+            {
+              "question": "Which of these is an everyday use of a stack?",
+              "choices": [
+                "Printer job order",
+                "Undo in a word processor",
+                "Looking up a word in a dictionary",
+                "Searching a sorted array"
+              ],
+              "correctIndex": 1,
+              "explanation": "Undo pops the last action; browser back does the same with pages. Printer queues use a queue."
+            }
+          ],
+          "exercise": {
+            "prompt": "Push the strings 'a', 'b', 'c' onto an empty stack, then pop twice, then peek. What does each pop return, what does peek return, and what is left? Then explain in one sentence how a browser back button could use a stack.",
+            "hint": "pop returns 'c' then 'b'. peek returns 'a'. Push each visited page; back pops the latest."
+          },
+          "content": "## Random access versus sequential access\n\nWith arrays and ArrayLists you can read any element straight away by its index, and one element does not depend on another. That is **random access**, like opening a book to any page. From now on the course covers **sequential access** structures, also called *limited access*. Here elements can be reached only in a particular order and depend on the others. Think of a tape measure: to reach 72 inches you pass inches 1 to 71 first. Accessing an element is therefore usually not instant.\n\n## What a stack is\n\nA **stack** is a sequential access structure that adds and removes by the **LIFO** rule: *last in, first out*. The last element added is the first retrieved. Picture a stack of books. You add to the top, and to reach a book in the middle you must take off everything above it. A stack has only one way in and one way out: the top. You cannot jump to a middle element as you could with an array.\n\nThat sounds limiting, but the course keeps stressing that many structures trade away freedom for a built-in strength.\n\n## The four common methods\n\n| Method | Effect |\n| --- | --- |\n| `push(object)` | Puts the object on top; size grows by one; returns nothing |\n| `pop()` | Removes and returns the top object; the next one becomes the top |\n| `peek()` | Returns the top object without removing it |\n| `contains(object)` | Returns true or false, searching without popping |\n\n`push` and `pop` are the backbone. `peek` and `contains` only inspect.\n\n```python\nstack = []\nstack.append(\"this\")       # push\nstack.append(\"channel\")    # push\nstack.append(\"subscribe\")  # push\nprint(stack[-1])           # peek -> subscribe\nprint(stack.pop())         # pop  -> subscribe\nprint(stack.pop())         # pop  -> channel\nprint(\"this\" in stack)     # contains -> True\n```\n\nThere is no insert-into-the-middle method. Data is only ever added at the top.\n\n## Efficiency\n\n| Task | Time | Reason |\n| --- | --- | --- |\n| Access | O(n) | Pop everything above the target; worst case it is at the bottom |\n| Search | O(n) | Same worst case as access |\n| Insert (push) | O(1) | Add at the single entry point |\n| Delete (pop) | O(1) | Remove at the single entry point |\n\nCompared with arrays, stacks lose instant access but gain instant insertion and deletion, because nothing needs shifting.\n\n## Where stacks are used\n\n- **Recursion.** Each time a function calls itself, that call is added to a stack of active calls. When the base case is reached, calls pop off one at a time. Stacks are therefore the backbone of recursion, which in turn drives traversal of data structures, tracking active subroutines and more.\n- **Undo and redo** in word processors: each action goes on a stack, and undo pops the latest one.\n- **Back button** in web browsers: each visited page is pushed; back pops the latest.\n\nThe video's text slips once and calls the stack \"first in first out\" at the start of its applications segment. It is last in, first out, as defined earlier.\n\n## Common pitfalls\n\n- Mixing up LIFO and FIFO. Stacks are LIFO; queues are FIFO.\n- Expecting to get at middle elements. You can only peek at the top.\n- Forgetting that push and pop are fast but search is not.\n\n## Key takeaways\n\n- A stack is LIFO with one entry and exit point, the top.\n- Methods: push, pop, peek, contains.\n- Access and search are O(n); insert and delete are O(1).\n- Stacks drive recursion, undo and browser back.",
+          "contentStatus": "full"
+        },
+        {
+          "id": "queues",
+          "title": "Queues: first in, first out",
+          "startSeconds": 4683,
+          "endSeconds": 5296,
+          "chapters": [
+            {
+              "title": "Queues",
+              "startSeconds": 4683
+            },
+            {
+              "title": "Queue efficiency and uses",
+              "startSeconds": 5100
+            }
+          ],
+          "summary": "A queue adds at the tail and removes from the head (FIFO) with enqueue and dequeue. It has the same Big O scores as a stack and is used for job scheduling, printers and camera pipelines.",
+          "quiz": [
+            {
+              "question": "Where do you add and remove elements in a queue?",
+              "choices": [
+                "Add and remove both at the top",
+                "Add at the tail (back), remove from the head (front)",
+                "Add at the head, remove from the tail",
+                "Add anywhere, remove anywhere"
+              ],
+              "correctIndex": 1,
+              "explanation": "Enqueue adds to the tail; dequeue removes from the head, so the first element in is the first out."
+            },
+            {
+              "question": "After enqueueing 'now', 'video', 'this', 'like' in that order, what does the first dequeue return?",
+              "choices": [
+                "like",
+                "this",
+                "video",
+                "now"
+              ],
+              "correctIndex": 3,
+              "explanation": "FIFO: 'now' was added first so it leaves first."
+            },
+            {
+              "question": "What is the Big O of enqueue and dequeue?",
+              "choices": [
+                "O(n)",
+                "O(log n)",
+                "O(1)",
+                "O(n squared)"
+              ],
+              "correctIndex": 2,
+              "explanation": "Each works at a single point, so no matter how long the queue is, it takes the same number of steps."
+            },
+            {
+              "question": "Which is a use of a queue mentioned in the course?",
+              "choices": [
+                "Undo in a text editor",
+                "Job scheduling by the operating system",
+                "Recursion call tracking",
+                "Browser back button"
+              ],
+              "correctIndex": 1,
+              "explanation": "Queues handle job scheduling and printer jobs; Pixel phones use them for zero shutter lag."
+            },
+            {
+              "question": "How do the stack and queue compare on Big O?",
+              "choices": [
+                "Stack is better on every task",
+                "Queue is better on every task",
+                "They have identical scores",
+                "Stack is O(1) at everything"
+              ],
+              "correctIndex": 2,
+              "explanation": "Both are O(n) for access and search and O(1) for insert and delete."
+            }
+          ],
+          "exercise": {
+            "prompt": "Simulate a queue: enqueue 'A', 'B', 'C', dequeue once, enqueue 'D', then peek. Write the queue after each step, naming the head and tail. Then write one sentence on why a print queue should be FIFO.",
+            "hint": "After the steps the queue is B, C, D with head B and tail D; peek returns B. FIFO means documents print in the order they were sent."
+          },
+          "content": "## The opposite of a stack\n\nA **queue** is a sequential access structure that follows **FIFO**: *first in, first out*. The first element added is the first removed. If a stack is a pile of books, a queue is the line for an amusement park ride: the person who arrived first rides first, and the later you arrive the longer you wait (assuming nobody cuts in).\n\nThe two structures are a \"dynamic duo\". They look alike and are usually taught together. One key difference is *where* things happen:\n\n- A stack adds and removes at one spot, the **top**.\n- A queue adds at the **back (tail)** and removes from the **front (head)**.\n\nThat placement is what guarantees FIFO.\n\n## The four common methods\n\n| Method | Effect |\n| --- | --- |\n| `enqueue(object)` | Adds the object to the tail; size grows by one |\n| `dequeue()` | Removes and returns the element at the head; size shrinks by one |\n| `peek()` | Returns the head without removing it |\n| `contains(object)` | Returns true or false without changing the queue |\n\nA walk-through with strings:\n\n```text\nenqueue(\"now\")    -> [now]                  head = tail = \"now\"\nenqueue(\"video\")  -> [now, video]\nenqueue(\"this\")   -> [now, video, this]\nenqueue(\"like\")   -> [now, video, this, like]   head = \"now\", tail = \"like\"\ndequeue()         -> returns \"now\"; queue is [video, this, like]\npeek()            -> \"video\"\ncontains(\"queue\") -> false\ncontains(\"video\") -> true\n```\n\nWith one element, that element is both head and tail. `peek` is handy to check you are about to dequeue the correct item, or that an element you need is still waiting.\n\n```python\nfrom collections import deque\nq = deque()\nq.append(\"A\"); q.append(\"B\"); q.append(\"C\")   # enqueue\nprint(q.popleft())    # dequeue -> A\nprint(q[0])           # peek    -> B\n```\n\n## Efficiency\n\n| Task | Time | Reason |\n| --- | --- | --- |\n| Access | O(n) | To reach the tail you must dequeue everything in front |\n| Search | O(n) | Worst case the target is at the tail |\n| Insert (enqueue) | O(1) | One entry point |\n| Delete (dequeue) | O(1) | One exit point |\n\nThese match the stack exactly, which is true of most things about the two.\n\n## Where queues are used\n\n- **Job scheduling:** the operating system decides which tasks to run and when, such as opening a web page or a program.\n- **Printers:** with several documents sent, a queue decides whose prints first.\n- **Cameras:** the video says Google Pixel phones use queues to enable *zero shutter lag*, reducing the gap between pressing the shutter and what is captured.\n\n## Common pitfalls\n\n- Using the wrong end: enqueue at the tail, dequeue from the head.\n- Expecting random access. You cannot grab a middle element.\n- Confusing stack and queue. Remember: stack LIFO, queue FIFO.\n\n## Key takeaways\n\n- Queue = FIFO, add at tail, remove from head.\n- Methods: enqueue, dequeue, peek, contains.\n- Access and search O(n); enqueue and dequeue O(1).\n- Common in schedulers, printers and camera pipelines.",
+          "contentStatus": "full"
+        }
+      ]
+    },
+    {
+      "id": "linked-lists",
+      "title": "Linked lists",
+      "lessons": [
+        {
+          "id": "linked-lists",
+          "title": "Linked lists: nodes and pointers",
+          "startSeconds": 5296,
+          "endSeconds": 6434,
+          "chapters": [
+            {
+              "title": "Linked lists",
+              "startSeconds": 5296
+            },
+            {
+              "title": "Linked list operations",
+              "startSeconds": 5636
+            },
+            {
+              "title": "Linked list efficiency",
+              "startSeconds": 6187
+            }
+          ],
+          "summary": "A linked list is a chain of nodes, each holding data and a pointer to the next node. Inserting or removing at the head or tail is O(1); access, search and middle changes cost O(n).",
+          "quiz": [
+            {
+              "question": "What two parts make up a node in a singly linked list?",
+              "choices": [
+                "A key and a value",
+                "Data and a pointer to the next node",
+                "A left and a right child",
+                "An index and a size"
+              ],
+              "correctIndex": 1,
+              "explanation": "Each node holds its data and a reference (pointer) to the next node."
+            },
+            {
+              "question": "What does the tail node's pointer hold?",
+              "choices": [
+                "The head node",
+                "The previous node",
+                "A null value",
+                "Its own address"
+              ],
+              "correctIndex": 2,
+              "explanation": "The last node points to null, signalling the end of the list."
+            },
+            {
+              "question": "To add a new node at the head, what is the only pointer change you must make?",
+              "choices": [
+                "Point the old tail to the new node",
+                "Point the new node at the current head, and treat it as the new head",
+                "Copy every node to a new list",
+                "Set every pointer to null"
+              ],
+              "correctIndex": 1,
+              "explanation": "The new node's pointer is set to the existing head; no other node changes."
+            },
+            {
+              "question": "When inserting in the middle, why does order matter?",
+              "choices": [
+                "Pointers can be set in any order",
+                "Setting pointers in the wrong order can lose part of the list",
+                "The list must be sorted first",
+                "Memory must be cleared first"
+              ],
+              "correctIndex": 1,
+              "explanation": "Set the new node's pointer to the next node first, then point the earlier node at the new node; otherwise data can be lost."
+            },
+            {
+              "question": "Which operation is O(n) on a linked list?",
+              "choices": [
+                "Add at the head",
+                "Remove at the head",
+                "Access the 50th element",
+                "Add at a known tail"
+              ],
+              "correctIndex": 2,
+              "explanation": "You must follow pointers from the head, node by node, to reach an element."
+            },
+            {
+              "question": "What is the big drawback of a singly linked list?",
+              "choices": [
+                "It cannot hold strings",
+                "You can only move forward, never back",
+                "It is always sorted",
+                "It needs a fixed size"
+              ],
+              "correctIndex": 1,
+              "explanation": "Pointers only go forward; the doubly linked list fixes this."
+            }
+          ],
+          "exercise": {
+            "prompt": "Draw the list 1 -> 2 -> 3 -> null. Write the exact pointer changes, in order, to (a) add a node 0 at the head, (b) insert 1.5 between 1 and 2, and (c) remove 1.5 again. Then say which of those need you to walk the list first.",
+            "hint": "(a) 0.next = head. (b) new.next = node2, then node1.next = new. (c) node1.next = node2, then new.next = null. (b) and (c) need a walk to node 1 unless you already hold it."
+          },
+          "content": "## What a linked list is\n\nA **linked list** is a sequential access, linear structure in which every element is a separate object called a **node**. Each node has two parts:\n\n- the **data** (a string, integer, Boolean or an entire object), and\n- a **reference**, also called a **pointer**, to where the next node is stored in memory.\n\nPointers tie nodes together into a chain, a \"computer science conga line\". *Sequential access* means you can only reach information by following the chain. *Linear* means the elements are linked one after another. Unlike array elements, which are plain values, each node is an object that can carry several attributes.\n\n## How a list is built\n\nEvery list starts at a **head** node. A lone head points to **null**, meaning \"points nowhere\", a placeholder until something follows. Add a node and the head's pointer now points to it, while the new node points to null. The last node, the **tail**, always points to null, which tells the computer the list has ended.\n\n```text\nhead                       tail\n[1 | •]--->[2 | •]--->[3 | null]\n```\n\nAdding at the end means two actions: the new node becomes the tail pointing to null, and the old tail's pointer is changed to point at it.\n\n## Adding and removing\n\nUnlike stacks and queues, a linked list lets you insert and remove anywhere. All of it is pointer editing. The course covers head, middle and tail.\n\n| Where | Add | Remove |\n| --- | --- | --- |\n| Head | Set the new node's pointer to the current head; it becomes the head | Set the head's pointer to null so it is cut off; the next node becomes the head |\n| Middle | 1) New node points to the node after the spot. 2) The node before the spot points to the new node | The node before points to the node after the one being removed; then the removed node's pointer is set to null |\n| Tail | The old tail points to the new node; the new node points to null | The node before the tail points to null, cutting the old tail off |\n\nThe danger is order. If you set pointers in the wrong sequence, the rest of the list can become unreachable and be lost. Always connect the new node to what follows **before** changing what points to it.\n\n```python\nclass Node:\n    def __init__(self, data, nxt=None):\n        self.data, self.next = data, nxt\n\nhead = Node(1, Node(2, Node(3)))\n# insert 1.5 after the node containing 1\nnew = Node(1.5)\nnew.next = head.next       # step 1: point at the node after\nhead.next = new            # step 2: the node before points at new\n# walk the list\nn = head\nwhile n:\n    print(n.data, end=\" \")  # -> 1 1.5 2 3\n    n = n.next\n```\n\n## Efficiency\n\n| Task | Time | Why |\n| --- | --- | --- |\n| Access | O(n) | Start at the head and follow pointers like a treasure map |\n| Search | O(n) | Check each node until found, or until a node points to null |\n| Insert / delete at head or tail | O(1) | A few pointer changes, if the list keeps head (and tail) addresses |\n| Insert / delete in the middle | O(n) | You must first traverse to the location, then change pointers |\n\nA list usually keeps only the head, and sometimes the tail, location. That is why the ends are instant while the middle is not. The video summarises this as: access and search are O(n), and insert/delete are sometimes O(n) and sometimes O(1) depending on where.\n\n## Where linked lists are used\n\n- To **back other structures.** Stacks, queues and others can be built on top of a linked list, just as an ArrayList is built on an array. The video calls this one of the most important uses, though it goes beyond an introduction.\n- A **music queue** where each node is a whole song (audio data, title, length) that points to the next song.\n- A **photo viewer** where each node is an image.\n\n## The big drawback\n\nPointers go only forward. Once you follow a pointer there is no way back. The **doubly linked list** solves this in the next lesson.\n\n## Common pitfalls\n\n- Reordering pointer steps and losing part of the list.\n- Assuming linked lists have O(1) insertion everywhere. Only the ends do.\n- Forgetting that the tail points to null.\n\n## Key takeaways\n\n- Node = data + pointer to the next node; the tail points to null.\n- Add and remove by editing pointers rather than moving data.\n- Ends are O(1); access, search and middle changes are O(n).\n- Forward-only traversal is the limit.",
+          "contentStatus": "full"
+        },
+        {
+          "id": "doubly-linked-lists",
+          "title": "Doubly linked lists",
+          "startSeconds": 6434,
+          "endSeconds": 7233,
+          "chapters": [
+            {
+              "title": "Doubly linked lists",
+              "startSeconds": 6434
+            },
+            {
+              "title": "Doubly linked operations",
+              "startSeconds": 6736
+            },
+            {
+              "title": "Doubly linked list efficiency and uses (the video lists this at the start of its Dictionaries chapter)",
+              "startSeconds": 7108
+            }
+          ],
+          "summary": "A doubly linked list gives every node both a next and a previous pointer, so you can walk forward and back. Adding and removing nodes means updating two sets of pointers.",
+          "quiz": [
+            {
+              "question": "What does a doubly linked list add compared with a linked list?",
+              "choices": [
+                "A second data field",
+                "A pointer to the previous node",
+                "A hash key",
+                "A fixed size"
+              ],
+              "correctIndex": 1,
+              "explanation": "Each node also holds a previous pointer, so you can traverse in either direction."
+            },
+            {
+              "question": "In a doubly linked list, what do the head's previous pointer and the tail's next pointer hold?",
+              "choices": [
+                "The tail and head",
+                "Null",
+                "The middle node",
+                "Their own nodes"
+              ],
+              "correctIndex": 1,
+              "explanation": "Nothing exists before the head or after the tail, so both point to null."
+            },
+            {
+              "question": "How many steps does the video give for removing a node from the middle?",
+              "choices": [
+                "One",
+                "Two",
+                "Three",
+                "Four"
+              ],
+              "correctIndex": 2,
+              "explanation": "Before.next to after; after.previous to before; then set the removed node's pointers to null."
+            },
+            {
+              "question": "Adding a new node at the head: which is the correct set of changes?",
+              "choices": [
+                "new.previous = null; new.next = old head; old head.previous = new",
+                "new.next = null; new.previous = tail",
+                "old head.next = new",
+                "only new.next = old head"
+              ],
+              "correctIndex": 0,
+              "explanation": "The new node gets previous = null and next = the old head, and the old head's previous is pointed at the new node."
+            },
+            {
+              "question": "Removing the tail takes how many pointer changes in the video?",
+              "choices": [
+                "Two: the tail's previous to null and the second-to-last's next to null",
+                "One",
+                "Three",
+                "Four"
+              ],
+              "correctIndex": 0,
+              "explanation": "Cut both links that connect the tail to the rest of the list."
+            }
+          ],
+          "exercise": {
+            "prompt": "Starting from Adam <-> Ben <-> Carl, write the pointer updates, in order, to insert Chris between Adam and Ben, and then to remove Chris again. Show the final list.",
+            "hint": "Insert: chris.previous = adam; chris.next = ben; adam.next = chris; ben.previous = chris. Remove: adam.next = ben; ben.previous = adam; chris.next = null; chris.previous = null."
+          },
+          "content": "## The problem it solves\n\nA singly linked list can only move forward: from a node you can reach the next one, but never the one you came from. A **doubly linked list** is almost identical. It is a sequential access structure made of nodes, but each node also has a pointer to the **previous** node. Think of it as an undo button for traversal: you can move through the list in either direction, which gives more flexibility when modifying data.\n\nThe video uses short names for the two pointers:\n\n- **next**: the pointer to the next object in the list (a node or null).\n- **previous** (written *prev*): the pointer to the previous object (a node or null).\n\n## How the list looks\n\nThe head node's *previous* and *next* both start as null, because nothing else exists yet. Add a second node and:\n\n1. The head's next now points to the new node.\n2. The new node's previous points to the head.\n3. The new node's next is null.\n\nEach pair of neighbouring nodes forms a two-way connection: the first node's next and the second node's previous point at each other. The ends of the list connect to null. It is a little more work than a normal linked list because every change touches two sets of pointers.\n\n```text\nnull <- [Adam] <-> [Ben] <-> [Carl] -> null\n```\n\n## Adding and removing\n\nAll operations are pointer editing, and, as with a singly linked list, careless ordering can lose data.\n\n| Where | Add | Remove |\n| --- | --- | --- |\n| Head | 1) new.previous = null. 2) new.next = current head. 3) current head.previous = new | 1) head.next = null. 2) second node.previous = null |\n| Middle | 1) new.previous = node before the spot. 2) new.next = node after the spot. 3) before.next and after.previous both = new | 1) before.next = after. 2) after.previous = before. 3) set the removed node's two pointers to null |\n| Tail | 1) tail.next = new. 2) new.previous = tail. 3) new.next = null | 1) tail.previous = null. 2) second-to-last.next = null |\n\nWalk through the video's middle insert: add **Chris** between **Adam** and **Ben**. Set Chris.previous to Adam, Chris.next to Ben, then Adam.next and Ben.previous both to Chris. To delete Chris, set Adam.next to Ben, Ben.previous to Adam, then set Chris's two pointers to null. Once nothing points to the node and it points to nothing, it is out of the list and the list is back to normal. Adding Ethan at the tail means Carl.next = Ethan, Ethan.previous = Carl, Ethan.next = null.\n\n```python\nclass DNode:\n    def __init__(self, data):\n        self.data, self.prev, self.next = data, None, None\n\nadam, ben = DNode(\"Adam\"), DNode(\"Ben\")\nadam.next, ben.prev = ben, adam\n\nchris = DNode(\"Chris\")           # insert between Adam and Ben\nchris.prev, chris.next = adam, ben\nadam.next, ben.prev = chris, chris\n\nn = adam\nwhile n:\n    print(n.data, end=\" \")       # -> Adam Chris Ben\n    n = n.next\n```\n\nDo not be put off by the number of steps. You write these routines once in whatever language you use and then reuse them as often as you like.\n\n## Efficiency\n\nBecause the doubly linked list is an extension of the linked list, its time complexity equations are exactly the same, for the same reasons: **O(n)** for access, search, insert and delete, with insert and delete sometimes **O(1)** (at the ends, where you already hold the node).\n\n## Where doubly linked lists are used\n\nGoing back and forth suits stack-like features where the user moves between stored items:\n\n- browser caches that let you move back and forward between pages,\n- undo and redo in many programs,\n- \"open recent\" lists,\n- any case where you store a list of objects with several attributes.\n\nThe video's closing point on linked lists in general: because data lives inside node \"shells\" joined by pointers, the information is easy to move around, and you get non-contiguous storage with still-fast operation. That is why both kinds of linked list are staples of computer science.\n\n## Common pitfalls\n\n- Updating only one direction of a connection, leaving the list inconsistent: always update both next and previous.\n- Forgetting to set the end nodes' outer pointers to null.\n- Performing the middle-insert steps in an order that loses a node.\n\n## Key takeaways\n\n- Each node has data, a next pointer and a previous pointer.\n- You can walk forward and backward.\n- Head insert takes three steps, middle insert and delete take three, tail insert three, tail removal two.\n- Big O is the same as a singly linked list.\n- The price is more pointers to maintain.",
+          "contentStatus": "full"
+        }
+      ]
+    },
+    {
+      "id": "dictionaries-and-hash-tables",
+      "title": "Dictionaries and hash tables",
+      "lessons": [
+        {
+          "id": "dictionaries-hash-tables",
+          "title": "Dictionaries and a mini-lesson on hash tables",
+          "startSeconds": 7233,
+          "endSeconds": 8213,
+          "chapters": [
+            {
+              "title": "Hash table mechanics",
+              "startSeconds": 7233
+            },
+            {
+              "title": "Dictionary efficiency",
+              "startSeconds": 7876
+            }
+          ],
+          "summary": "A dictionary stores unique keys paired with values. It is usually built on a hash table, so access, search, insert and delete are O(1) on average and O(n) in the worst case.",
+          "quiz": [
+            {
+              "question": "Which are two names the video gives for a dictionary, besides 'dictionary'?",
+              "choices": [
+                "Stack and queue",
+                "Map and associative array",
+                "Heap and trie",
+                "Graph and tree"
+              ],
+              "correctIndex": 1,
+              "explanation": "Dictionaries are also called maps and associative arrays; the differences are mostly language conventions."
+            },
+            {
+              "question": "Which dictionary rule is true?",
+              "choices": [
+                "A key may repeat, but a value may not",
+                "A key must be unique and has exactly one value, but values may repeat",
+                "Keys and values must both be unique",
+                "Keys must be integers"
+              ],
+              "correctIndex": 1,
+              "explanation": "Each key appears once and maps to one value. Two different keys can point to equal values."
+            },
+            {
+              "question": "What does a hash function do?",
+              "choices": [
+                "Sorts the keys alphabetically",
+                "Turns a key into an index in the table",
+                "Deletes duplicate values",
+                "Encrypts the value"
+              ],
+              "correctIndex": 1,
+              "explanation": "It takes a key and returns the index where that key's entry is stored."
+            },
+            {
+              "question": "What is a hash collision?",
+              "choices": [
+                "Two keys hash to the same index",
+                "A key is missing",
+                "The table is empty",
+                "A value is too large"
+              ],
+              "correctIndex": 0,
+              "explanation": "Collisions are solved by open addressing (next free slot) or closed addressing (chain keys in a linked list)."
+            },
+            {
+              "question": "Why is the worst-case dictionary O(n) but the usual grade O(1)?",
+              "choices": [
+                "The worst case assumes every key lands in one chain; a decent hash function spreads them out",
+                "Dictionaries are slow for small data",
+                "The average case ignores deletes",
+                "Hash tables are sorted"
+              ],
+              "correctIndex": 0,
+              "explanation": "If everything collides into one linked list you search all n entries. A reasonable hash function makes that practically never happen."
+            },
+            {
+              "question": "Why not just use an array indexed directly by the key?",
+              "choices": [
+                "Arrays cannot hold values",
+                "Sparse keys such as 1 to a billion would waste huge amounts of memory on empty cells",
+                "Arrays are too fast",
+                "Keys would be sorted"
+              ],
+              "correctIndex": 1,
+              "explanation": "Ten keys spread across a billion indexes would leave nearly a billion empty (nil) cells."
+            }
+          ],
+          "exercise": {
+            "prompt": "Use the video's hash function (number of digits in the key, minus one) for keys 7, 42, 1000 and 250000. What index does each go to? Do any collide? Then describe how closed addressing would store a collision.",
+            "hint": "Indexes: 0, 1, 3, 5. No collision. With closed addressing, two keys with the same index share a linked list at that index."
+          },
+          "content": "## What a dictionary is\n\nA **dictionary** is an abstract data structure that stores data as **key-value pairs**. Do not think of the thick book on a shelf. Other names for the same idea are **map** and **associative array**. The differences are mostly language preference, not behaviour.\n\nEach element has two parts: a **key** and the **value** paired with it. The video's analogy is a social security number (the key) paired with a person (the value); all the pairs together form a dictionary of everyone. Unlike an array, which you index with 0, 1, 2 and so on, you index a dictionary with its **key** and use that to retrieve the value.\n\nKeys can be any primitive type: integers, strings, doubles. Values are even more flexible: strings, numbers, or even another dictionary with its own pairs.\n\n### The two rules\n\n1. **Every key appears only once.** Think of each key as a handcrafted, one-of-a-kind key to a locked box in memory. Trying to create duplicate keys raises an error.\n2. **Each key has exactly one value.** One key cannot open several boxes.\n\nValues *can* repeat: two different keys may point to the same value.\n\n```python\nages = {\"alice\": 30, \"bob\": 25, \"carol\": 30}   # two keys, same value: allowed\nprint(ages[\"bob\"])        # -> 25\nages[\"bob\"] = 26          # same key: replaces the value, no duplicate key\nprint(len(ages))          # -> 3\n```\n\n## Hash tables: how dictionaries are stored\n\nThe usual way to build a dictionary is on a **hash table**. The thought experiment: why not store pairs in an array where the cell at index k holds key k? That works for ten tidy keys. But suppose you have ten keys scattered between 1 and a billion. You would need about a billion cells and nearly all (999,999,990) would be empty (*nil*). That wastes memory.\n\nA **hash function** fixes it. It takes a key and returns an index in a small table, so the keys are placed consistently and found again later. Any function that takes a key and reliably returns an index will do.\n\nThe video's example uses keys 1, 10, 100, ... up to a billion. Its hash function: take the number of digits in the key and subtract one. So the key 1,000,000 has 7 digits and goes to index 6.\n\n```python\ndef h(key):\n    return len(str(key)) - 1\n\nfor k in [1, 10, 100, 1_000_000, 1_000_000_000]:\n    print(k, \"->\", h(k))     # -> 0, 1, 2, 6, 9\n```\n\nTen keys that span one to a billion now fit in ten slots, and to look one up you run it back through the same function to learn where it is stored. Retrieval is effectively instant, because the programmer computes the index instead of searching.\n\n### Collisions\n\nWhat if two keys hash to the same index, such as the strings \"Steven\" and \"Shawn\" both landing on index 9? That is a **hash collision**. Two fixes:\n\n| Method | How it works | Drawback |\n| --- | --- | --- |\n| Open addressing | Put the key in another free slot, usually the nearest empty one (so \"Shawn\" goes to index 10) | Harder to work with later; trouble if another key later hashes to slot 10 |\n| Closed addressing | Chain colliding keys together in a linked list at that index | Lookups must scan the list; 200 keys at one index means up to 200 checks |\n\n## Efficiency\n\n| Task | Average | Worst case |\n| --- | --- | --- |\n| Access | O(1) | O(n) |\n| Search | O(1) | O(n) |\n| Insert | O(1) | O(n) |\n| Delete | O(1) | O(n) |\n\nNormally we grade by the worst case. For a dictionary, the worst case is silly: every key hashes to the same index and forms one linked list, so all four tasks cost O(n). A halfway decent hash function would never do that, so the video also gives the **average** case, O(1), because you just run the key through the hash function and go straight to the right index.\n\n## Why dictionaries matter\n\nThey are keyed by a preset key rather than a number, keys and values can be many types, and the hash table makes them very quick. The video notes this is where it stops grading Big O in detail, because the tree structures that follow have many variants that make four-way grades too complicated for an introduction.\n\n## Common pitfalls\n\n- Expecting duplicate keys to be allowed.\n- Assuming O(1) is guaranteed. It is the average, thanks to a good hash function.\n- Ignoring collisions when designing a hash function.\n\n## Key takeaways\n\n- A dictionary maps unique keys to values; also called a map or associative array.\n- Hash functions turn keys into table indexes; collisions use open or closed addressing.\n- Average O(1) for all four tasks, worst case O(n).",
+          "contentStatus": "full"
+        }
+      ]
+    },
+    {
+      "id": "trees-tries-heaps",
+      "title": "Trees, tries and heaps",
+      "lessons": [
+        {
+          "id": "trees-and-binary-search-trees",
+          "title": "Trees and binary search trees",
+          "startSeconds": 8213,
+          "endSeconds": 9034,
+          "chapters": [
+            {
+              "title": "Introduction to trees",
+              "startSeconds": 8213
+            },
+            {
+              "title": "Binary search trees",
+              "startSeconds": 8740
+            }
+          ],
+          "summary": "Trees store data hierarchically as nodes joined by edges. The lesson defines root, parent, child, leaf, height and depth, then introduces the binary search tree, which searches in logarithmic time.",
+          "quiz": [
+            {
+              "question": "What is a leaf node?",
+              "choices": [
+                "The topmost node",
+                "A node with no children",
+                "A node with two children",
+                "The node with the largest value"
+              ],
+              "correctIndex": 1,
+              "explanation": "A leaf has no child nodes."
+            },
+            {
+              "question": "In the video's tree (root 50; children 30 and 20; 30 has children 10 and 15; 10 has child 5), what is the tree's height?",
+              "choices": [
+                "2",
+                "3",
+                "4",
+                "5"
+              ],
+              "correctIndex": 1,
+              "explanation": "Height is the number of edges on the longest path from the root to a leaf: 50 -> 30 -> 10 -> 5 is three edges."
+            },
+            {
+              "question": "What is the depth of the node 15 in that tree?",
+              "choices": [
+                "1",
+                "2",
+                "3",
+                "0"
+              ],
+              "correctIndex": 1,
+              "explanation": "Depth is the number of edges from the node up to the root: 15 -> 30 -> 50 is two edges."
+            },
+            {
+              "question": "Which is a rule of a binary search tree?",
+              "choices": [
+                "A node can have any number of children",
+                "A node has at most two children, smaller values to the left, larger to the right",
+                "All nodes hold the same value",
+                "It must be stored in an array"
+              ],
+              "correctIndex": 1,
+              "explanation": "At most two children, left child is smaller, right child is larger."
+            },
+            {
+              "question": "Why can a binary search tree be searched in logarithmic time?",
+              "choices": [
+                "Each comparison tells you to go left or right, discarding a large part of the tree",
+                "It is always empty",
+                "It stores only integers",
+                "It is stored contiguously"
+              ],
+              "correctIndex": 0,
+              "explanation": "At each node you go left if the target is smaller and right if it is larger, repeating until found."
+            }
+          ],
+          "exercise": {
+            "prompt": "Insert 40, 20, 60, 10, 30, 50 into an empty binary search tree, one at a time. Draw the tree, then list the path taken to find 30, and say how many comparisons that took.",
+            "hint": "40 is the root; 20 left; 60 right; 10 and 30 under 20; 50 under 60. Path to 30: 40, 20, 30."
+          },
+          "content": "## From linear to hierarchical\n\nEverything so far (arrays, stacks, linked lists) was **linear**: a clear start and end. Even a dictionary can be shown linearly. **Trees** store data **hierarchically** instead. Think of a family tree: connections are not a single line but branch into several paths, ordered in generations, with no one definitive end. A computer's file system is another example: a base folder contains folders, which contain more folders, which contain documents.\n\nA **tree** is an abstract data structure made of linked **nodes** joined together to represent hierarchical data. It is like a linked list, but a node can point to several nodes, or none. Nodes are also called **vertices**, and the connections between them are **edges**.\n\n## Terminology\n\nUsing the video's example tree:\n\n```text\n            50\n          /    \\\n        30      20\n       /  \\\n     10    15\n    /\n   5\n```\n\n| Term | Meaning | In the example |\n| --- | --- | --- |\n| Root | The topmost node; every tree starts here | 50 |\n| Child | A node with an edge to a node one level above | 30 and 20 are children of 50 |\n| Parent | A node with one or more children | 50 is parent of 30 and 20; 30 is parent of 10 and 15 |\n| Leaf | A node with no children | 5, 15 and 20 |\n| Height (of the tree) | Number of edges on the longest path from the root down to a leaf | 3 (50 -> 30 -> 10 -> 5) |\n| Depth (of a node) | Number of edges from that node up to the root | 30 has depth 1; 15 has depth 2 |\n\nA node can have several titles at once. 30 is a parent of 10 and 15 and also a child of 50. 15 is a child and also a leaf. This vocabulary becomes essential when a tree has thousands of vertices.\n\nThe video jokes about why trees are drawn upside down and attributes the invention to the 1960s; treat the history as a joke, not a source. `verify`\n\n## Binary search trees\n\nPutting rules on a tree makes it more useful. A **binary search tree (BST)** has three:\n\n1. A node has **at most two children**.\n2. For any parent, the **left** child's value is less than (or equal to) the parent, and the **right** child's value is greater than (or equal to) it.\n3. **No two nodes hold the same value.**\n\n> The video states rule 2 with \"or equal to\" and rule 3 as no duplicates at the same time. The two cannot both matter; with no duplicates the comparison is strictly less and strictly greater. `verify`\n\nThe big payoff: **searching in logarithmic time**. Because the data has natural order, searching means: if the target is less than the current node go left, if greater go right, and repeat until you find it. Each step discards a large part of the tree, so the more nodes there are the more bang for your buck. This makes BSTs popular for large, searchable data. The video says the same logic helps insert, delete and access, but searching is what makes the BST stand out.\n\n```python\nclass T:\n    def __init__(self, v): self.v, self.l, self.r = v, None, None\n\ndef insert(root, v):\n    if root is None: return T(v)\n    if v < root.v: root.l = insert(root.l, v)\n    elif v > root.v: root.r = insert(root.r, v)\n    return root\n\ndef find(root, v):\n    while root and root.v != v:\n        root = root.l if v < root.v else root.r\n    return root is not None\n\nroot = None\nfor x in [40, 20, 60, 10, 30, 50]:\n    root = insert(root, x)\nprint(find(root, 30), find(root, 99))   # -> True False\n```\n\n## Uses of trees\n\nTrees naturally store hierarchical data: file systems, family trees and a company's org chart. With extra restrictions, as in the BST, they get further uses, and the next lesson covers a tree built to store words.\n\n## Common pitfalls\n\n- Mixing up height (a property of the tree) and depth (a property of each node).\n- Counting nodes instead of edges when working out height and depth.\n- Assuming a BST is always fast. The logarithmic claim relies on the tree being reasonably balanced, which the video does not cover. `verify`\n\n## Key takeaways\n\n- Trees are hierarchical: root, parents, children, leaves, joined by edges.\n- Height = edges on the longest root-to-leaf path; depth = edges from a node to the root.\n- A BST has at most two children with smaller values left, larger right, which gives logarithmic search.",
+          "contentStatus": "full"
+        },
+        {
+          "id": "tries",
+          "title": "Tries: trees for words",
+          "startSeconds": 9034,
+          "endSeconds": 9503,
+          "chapters": [
+            {
+              "title": "Tries",
+              "startSeconds": 9034
+            }
+          ],
+          "summary": "A trie (prefix tree) stores letters in nodes so words can be retrieved by walking a path from the root. It powers autocomplete and spellcheck.",
+          "quiz": [
+            {
+              "question": "What does a trie store in its nodes?",
+              "choices": [
+                "Whole sentences",
+                "Characters of an alphabet",
+                "Integers only",
+                "File names"
+              ],
+              "correctIndex": 1,
+              "explanation": "Nodes hold characters; following a path from the root spells out a word."
+            },
+            {
+              "question": "Where does the name 'trie' come from?",
+              "choices": [
+                "Trying to guess",
+                "The middle of the word 'retrieval'",
+                "Tree and array",
+                "Triple"
+              ],
+              "correctIndex": 1,
+              "explanation": "Tries are used for the retrieval of words, hence the name. They are also called digital trees or prefix trees."
+            },
+            {
+              "question": "How does a trie know that 'den' is a word and not just the start of 'Denver'?",
+              "choices": [
+                "It counts letters",
+                "The end of a word is marked with a flag node",
+                "It checks the dictionary file",
+                "It cannot tell"
+              ],
+              "correctIndex": 1,
+              "explanation": "Flagging marks where a word ends, while the path may continue for longer words with the same prefix."
+            },
+            {
+              "question": "Why does typing each letter help autocomplete?",
+              "choices": [
+                "Each character eliminates most of the remaining possible words",
+                "The trie is sorted by length",
+                "It deletes the typed word",
+                "It clears memory"
+              ],
+              "correctIndex": 0,
+              "explanation": "Following a path in the trie leaves only the words that share that prefix."
+            }
+          ],
+          "exercise": {
+            "prompt": "Draw a trie holding the words 'do', 'dog', 'dot' and 'day'. Mark word endings. List every word you can reach after typing 'do'.",
+            "hint": "Root -> d -> o (end) -> g (end) / t (end); d -> a -> y (end). After 'do': do, dog, dot."
+          },
+          "content": "## What a trie is\n\nA **trie** is a tree-like data structure whose nodes store letters of an alphabet as characters. Built carefully, it lets you quickly retrieve words (strings) by walking down a path. Tries are also called **digital trees** or **prefix trees**. The name comes from the middle of the word re*trie*val, because tries are used to retrieve data in the form of words. The video notes tries are often overlooked because they suit specific situations, but those situations matter.\n\n## How one is built\n\nLike any tree it starts at a **root node**, but here the root is empty (null or a blank string). Each node also contains an **array of references** to other nodes. These start as null and are filled as the trie grows.\n\nThe video builds a small example of words starting with D:\n\n1. The root's array points to a node holding **D**.\n2. The D node's array points to nodes for the letters that can follow D in a word: **A**, **E** and so on. There is no node for B if no word starts with \"DB\", because we will never need to retrieve it.\n3. The A node points to the next possible letters (B, D, Y...) giving *dab*, *dad*, *day*. The E node points to letters like N and W giving *den* and *dew*.\n\nWalking down different paths spells different words. A single path can represent several words depending on where you stop: the path D-E-N can continue to *dense*, *Denver* or *dent*. That is what makes storing words as characters so useful.\n\n### Marking where a word ends\n\nIf \"den\" and \"Denver\" are both words, how do you know to stop at the N? The fix is **flagging**: the end node also holds a reference to a special flag node (the video uses a period) that tells the computer a word ends here. Words can then share a prefix and still be distinguished.\n\n```python\nclass Trie:\n    def __init__(self):\n        self.kids, self.end = {}, False\n\ndef add(root, word):\n    node = root\n    for ch in word:\n        node = node.kids.setdefault(ch, Trie())\n    node.end = True            # the flag\n\ndef words_from(node, prefix=\"\"):\n    if node.end: yield prefix\n    for ch, kid in sorted(node.kids.items()):\n        yield from words_from(kid, prefix + ch)\n\nroot = Trie()\nfor w in [\"den\", \"dent\", \"denver\", \"dad\", \"day\"]:\n    add(root, w)\nn = root\nfor ch in \"den\":\n    n = n.kids[ch]\nprint(list(words_from(n, \"den\")))   # -> ['den', 'dent', 'denver']\n```\n\n(The video uses an array of references per node; a dictionary per node in the code above is just a convenient way to show the same idea.)\n\n## Uses\n\n- **Autocomplete** on a phone. A real system stores the whole English dictionary in a trie, where each node can have 26 children. As you type \"subscribe\", the first letter eliminates about 95 per cent of the possible words, the second another 95 per cent, and so on, millions of words with each character. The computer combines this with popularity data stored in nodes and context from earlier words to suggest the word you want. The video says the full feature is much more complicated than this.\n- **Spellcheck.** If you mistype \"chocolate\", the checker uses the correct start of your word, compares it against paths in the dictionary trie and guesses what you meant. Misspelled words usually share much of the path with the right one.\n\n## Common pitfalls\n\n- Forgetting the end-of-word flag, so prefixes are mistaken for words.\n- Adding nodes for letter combinations that never occur in words.\n- Thinking a trie is a general-purpose structure. It shines for prefix-based word lookup.\n\n## Key takeaways\n\n- A trie stores characters in a tree; paths from the root spell words.\n- Words that share a prefix share a path; a flag marks word ends.\n- It underpins autocomplete and spellcheck.",
+          "contentStatus": "full"
+        },
+        {
+          "id": "heaps",
+          "title": "Heaps: min heaps, max heaps and priority",
+          "startSeconds": 9503,
+          "endSeconds": 10103,
+          "chapters": [
+            {
+              "title": "Heaps",
+              "startSeconds": 9503
+            }
+          ],
+          "summary": "A heap is a tree where every parent is more extreme than its children (smaller in a min heap, larger in a max heap). You insert by swapping up, delete the root by swapping down, and use heaps for heapsort and priority queues.",
+          "quiz": [
+            {
+              "question": "In a max heap, which node holds the greatest value?",
+              "choices": [
+                "A leaf",
+                "The root",
+                "The last inserted node",
+                "Any parent"
+              ],
+              "correctIndex": 1,
+              "explanation": "Each parent is greater than its children, so the root holds the maximum."
+            },
+            {
+              "question": "After inserting a new node at the first free spot (bottom, leftmost), what must you do?",
+              "choices": [
+                "Nothing",
+                "Swap upward while it is more extreme than its parent",
+                "Re-sort the whole list",
+                "Delete the root"
+              ],
+              "correctIndex": 1,
+              "explanation": "Compare with the parent and swap while the new node is greater (max heap) or smaller (min heap)."
+            },
+            {
+              "question": "How do you delete the root of a heap?",
+              "choices": [
+                "Remove it, move the last node to the root, then heapify downward",
+                "Remove it and leave the gap",
+                "Remove the leftmost leaf",
+                "Set it to null and stop"
+              ],
+              "correctIndex": 0,
+              "explanation": "Remove the root, put the furthest-right node in its place, and fix the order by comparing with children and swapping."
+            },
+            {
+              "question": "Which two uses does the video give for heaps?",
+              "choices": [
+                "Heapsort and priority queues",
+                "Undo and browser back",
+                "File systems and family trees",
+                "Hash tables and tries"
+              ],
+              "correctIndex": 0,
+              "explanation": "Repeatedly removing the root gives a sorted list (heapsort), and heaps back priority queues."
+            },
+            {
+              "question": "Why is a hospital queue a good picture of a priority queue?",
+              "choices": [
+                "Patients are always served in arrival order",
+                "Urgent cases go first regardless of arrival order",
+                "Everyone waits the same time",
+                "The line is sorted alphabetically"
+              ],
+              "correctIndex": 1,
+              "explanation": "A plain FIFO queue would leave a heart attack waiting behind a routine check-up."
+            }
+          ],
+          "exercise": {
+            "prompt": "Build a max heap by inserting 5, 3, 8, 1, 9 in that order. After each insertion show the heap as a level-by-level list. Then remove the root and show the heap again.",
+            "hint": "After all inserts: [9, 8, 5, 1, 3]. Removing 9 moves 3 to the root, then it swaps down with 8: [8, 3, 5, 1] then 3 compares with 1 and stays."
+          },
+          "content": "## What a heap is\n\nA **heap** is a special tree in which every parent compares to its children in a specific way, by being more extreme (greater or less). It is a little like a binary search tree but differs: there is no left-smaller, right-larger rule. The order is up and down the tree. There are two kinds:\n\n- **Min heap**: each parent is *smaller* than all its children, so the root is the minimum of the entire heap. The rule holds recursively for every subtree. In the video's min-heap, 10 is the root and 14 is smaller than everything below it.\n- **Max heap**: each parent is *larger* than all its children, so the root holds the maximum. In the video's example 44 is the root and 35 is greater than both 19 and 27 beneath it.\n\nKeeping data like this makes inserting and removing easy, which leads to several useful applications.\n\n## Inserting\n\nBuilding a max heap from the list 70, 4, 90, 45, 23, 76, 100:\n\n1. Insert the first value as the root.\n2. Put each new value in the **bottom-most, leftmost free position**, filling level by level.\n3. **Swap up**: while the new node is more extreme than its parent (greater, for a max heap), swap them, and keep going until you reach the root or no swap is needed.\n\n```text\ninsert 70   [70]\ninsert 4    [70, 4]\ninsert 90   [90, 4, 70]           (90 swaps with 70)\ninsert 45   [90, 45, 70, 4]       (45 swaps with 4)\ninsert 23   [90, 45, 70, 4, 23]\ninsert 76   [90, 45, 76, 4, 23, 70]   (76 swaps with 70)\ninsert 100  [100, 45, 90, 4, 23, 70, 76]  (100 swaps with 76, then with 90)\n```\n\nThe lists show the heap level by level, left to right. The video adds the 100 as a child of the 76 node and swaps it twice to become the root.\n\n## Deleting the root\n\nRemoving the root is the deletion that matters most:\n\n1. Remove the root (return it, store it, or print it).\n2. Replace it with the **furthest-right** (last) node.\n3. **Heapify**: compare the new root with its children and swap with the larger child (for a max heap) while it is smaller, repeating down every affected subtree.\n\nFrom the heap above: remove 100, move 76 to the root, swap it with 90, and the heap is `[90, 45, 76, 4, 23, 70]`, still a valid max heap.\n\n```python\nimport heapq                # Python's heapq is a MIN heap\nh = []\nfor x in [70, 4, 90, 45, 23, 76, 100]:\n    heapq.heappush(h, -x)   # negate to behave like a max heap\nprint(-heapq.heappop(h))    # -> 100  (the largest)\nprint(-heapq.heappop(h))    # -> 90\n```\n\n## Uses\n\n- **Heapsort.** Build a min or max heap from an unsorted list, then remove the root again and again, fixing the heap each time. The removed values come out in order, giving a sorted list.\n- **Priority queues.** Your computer assigns tasks and computing power by urgency. Picture a hospital line: a heart attack should not wait behind routine check-ups as it would in a first-in-first-out queue. Similarly, your computer should not update an app before it finishes rendering a video. The heap is the backing structure for priority queues.\n\nThe video does not give Big O grades for trees, tries or heaps, explaining it dropped the four-way grading because of the many tree variants.\n\n## Common pitfalls\n\n- Thinking a heap is fully sorted. Only the parent-child rule holds, not left-to-right order.\n- Forgetting to swap up after an insert or to heapify after removing the root.\n- Confusing a heap with a binary search tree.\n\n## Key takeaways\n\n- Heaps are trees with a parent-more-extreme-than-child rule: min or max.\n- Insert at the next free spot and swap up; delete the root, move the last node there and heapify.\n- Used for heapsort and priority queues.",
+          "contentStatus": "full"
+        }
+      ]
+    },
+    {
+      "id": "graphs",
+      "title": "Graphs",
+      "lessons": [
+        {
+          "id": "graphs",
+          "title": "Graphs: vertices, edges and their properties",
+          "startSeconds": 10103,
+          "endSeconds": 10766,
+          "chapters": [
+            {
+              "title": "Graphs",
+              "startSeconds": 10103
+            }
+          ],
+          "summary": "A graph is a set of vertices joined by edges with no fixed starting point. Graphs can be directed or undirected, cyclic or acyclic, and weighted or unweighted, and they power maps, routing and social networks.",
+          "quiz": [
+            {
+              "question": "What is the main difference between a graph and a tree?",
+              "choices": [
+                "Graphs have no nodes",
+                "A graph has no specified starting point: you can begin at any node",
+                "Trees have edges but graphs do not",
+                "Graphs must be sorted"
+              ],
+              "correctIndex": 1,
+              "explanation": "A tree starts at the root; a graph can be entered at any vertex."
+            },
+            {
+              "question": "A graph is written as a vertex set and an edge set. What does each edge element describe?",
+              "choices": [
+                "The cost of a vertex",
+                "An ordered pair describing a relationship between two nodes",
+                "The depth of the graph",
+                "A hash"
+              ],
+              "correctIndex": 1,
+              "explanation": "Each edge is a pair of vertices, for example (6, 4)."
+            },
+            {
+              "question": "Which social network picture does the video use for a directed graph?",
+              "choices": [
+                "Facebook friends",
+                "Instagram followers",
+                "A family tree",
+                "A chess board"
+              ],
+              "correctIndex": 1,
+              "explanation": "Following a celebrity does not mean they follow you back, so edges can point one way."
+            },
+            {
+              "question": "What does weighting an edge mean?",
+              "choices": [
+                "Deleting it",
+                "Giving it a numerical value such as distance or cost",
+                "Making it directed",
+                "Colouring it"
+              ],
+              "correctIndex": 1,
+              "explanation": "A weight (cost) per edge lets you find the least-cost path, such as the shortest route."
+            },
+            {
+              "question": "Which algorithm does the video link to weighted graphs and Google Maps?",
+              "choices": [
+                "Heapsort",
+                "Dijkstra's shortest path",
+                "Binary search",
+                "Linear search"
+              ],
+              "correctIndex": 1,
+              "explanation": "Dijkstra's algorithm finds shortest paths from a source vertex to all others."
+            }
+          ],
+          "exercise": {
+            "prompt": "Draw a graph with vertices A, B, C, D and edges (A,B), (B,C), (C,D), (D,B). Write its vertex set and edge set. Say whether it is cyclic and which vertices are adjacent to B. Then add weights as distances and name the cheapest route from A to D.",
+            "hint": "V = {A,B,C,D}. B-C-D-B is a cycle. B is adjacent to A, C and D. Cheapest route depends on the weights you choose."
+          },
+          "content": "## The idea\n\nImagine your favourite places to eat marked on a map, with roads running between them. You could start at any restaurant and need to visit all five. That is a **graph**: pieces of information (the restaurants) plus the paths between them.\n\nBy definition, a graph is a **non-linear data structure** made of a finite set of **nodes (vertices)** connected by **edges**. The big difference from a tree: a tree has a specific starting point (the root), but in a graph there is no specified start, and you can begin at any node and travel to any other.\n\n## How graphs are written\n\nPictures help, but notation uses two sets:\n\n- the **vertex set**, a comma-separated list of every vertex, for example `{1, 2, 3, 4, 5, 6}`;\n- the **edge set**, where each element is an ordered pair describing a relationship, for example `(6, 4)` links vertices 6 and 4.\n\nIf an edge connects two vertices, they are **adjacent**. In the video's example, vertex 5 is adjacent to 4, 2 and 1.\n\n```python\nV = {1, 2, 3, 4, 5, 6}\nE = [(6, 4), (5, 4), (5, 2), (5, 1)]\nadjacent_to_5 = {b for a, b in E if a == 5} | {a for a, b in E if b == 5}\nprint(sorted(adjacent_to_5))   # -> [1, 2, 4]\n```\n\n## Properties of a graph\n\n| Property | Meaning | Example from the video |\n| --- | --- | --- |\n| Undirected | Direction does not matter; no arrows | Facebook friendships: both are friends |\n| Directed | Direction matters; arrows show where you can go; edges can be one-way or both | Instagram follows: you can follow a celebrity who does not follow you |\n| Cyclic | At least one path leads from a node back to itself | 4 -> 3 -> 2 -> 1 -> 4 |\n| Acyclic | No path from any node leads back to itself | |\n| Weighted | Each edge has a number (its cost) | Distance between restaurants |\n| Unweighted | No numbers on edges | A follower network |\n\nThe video says all undirected graphs end up cyclic because you can go back and forth along an edge, and that acyclic really applies to directed graphs. Treat that carefully: in standard graph theory a cycle needs at least three distinct vertices in an undirected graph, so a simple tree is an acyclic undirected graph. `verify`\n\nCombining directed or undirected, cyclic or acyclic, and weighted or unweighted gives many types, each with strengths and weaknesses. The video highlights two popular ones.\n\n## Uses\n\n- **Weighted graphs and shortest paths.** The best-known use is **Dijkstra's shortest path algorithm**: given a graph and a source vertex, it works out the shortest path from that source to all other nodes. Google Maps uses it, as do IP routing and telephone networks. Weights are what let you minimise cost, for example the shortest route that visits the restaurants.\n- **Unweighted graphs for social networks.** Followers and friends on Facebook, Instagram, Snapchat, Twitter and TikTok can all be represented as graphs, and Facebook even offers a graph API.\n\nThe video does not give Big O grades for graphs, in line with its decision to stop time complexity for the tree-based section.\n\n## Wrapping up the course\n\nAfter about three hours and twelve structures, you have the basics to carry forward: arrays and ArrayLists, stacks, queues, linked lists, doubly linked lists, dictionaries with hash tables, trees, tries, heaps and graphs. Use the Big O report card from the first lesson to compare them.\n\n## Common pitfalls\n\n- Treating a graph like a tree. There is no root.\n- Forgetting that direction matters in a directed graph.\n- Assuming edges always have weights.\n\n## Key takeaways\n\n- A graph is a set of vertices and an edge set; adjacent vertices share an edge.\n- It can be directed or undirected, cyclic or acyclic, weighted or unweighted.\n- Weighted graphs support shortest-path algorithms; unweighted graphs model social networks.",
+          "contentStatus": "full"
+        }
+      ]
+    }
+  ],
+  "summarySource": "transcript"
+}
