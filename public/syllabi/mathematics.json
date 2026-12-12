@@ -44,11 +44,12 @@
       "code": "18.03",
       "title": "Differential Equations",
       "instructor": "Prof. Arthur Mattuck",
-      "status": "in-progress",
+      "status": "built",
       "units": [
         { "courseId": "mit-18-03-unit-1-first-order-differential-equations", "label": "Unit 1: First-Order Differential Equations" },
         { "courseId": "mit-18-03-unit-2-second-order-linear-equations", "label": "Unit 2: Second-Order Constant Coefficient Linear Equations" },
-        { "courseId": "mit-18-03-unit-3-fourier-series-and-laplace-transform", "label": "Unit 3: Fourier Series and Laplace Transform" }
+        { "courseId": "mit-18-03-unit-3-fourier-series-and-laplace-transform", "label": "Unit 3: Fourier Series and Laplace Transform" },
+        { "courseId": "mit-18-03-unit-4-first-order-systems", "label": "Unit 4: First-Order Systems" }
       ]
     },
     {

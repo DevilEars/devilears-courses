@@ -1,0 +1,923 @@
+{
+  "id": "mit-18-03-unit-4-first-order-systems",
+  "title": "Differential Equations, Unit 4: First-Order Systems (MIT 18.03)",
+  "description": "Unit 4 of MIT’s differential equations course: systems of first-order equations, solved by elimination and then by matrices (eigenvalues and eigenvectors, repeated and complex eigenvalues), sketching trajectories (nodes, saddles, spirals), inhomogeneous systems and variation of parameters, matrix exponentials and decoupling, and then non-linear autonomous systems (critical points, linearization, the pendulum), limit cycles and predator–prey models. Ten written lessons, one per lecture from MIT OpenCourseWare’s 18.03 Differential Equations video lectures by Prof. Arthur Mattuck. Each lesson has notes, a quiz and an exercise, so you can learn without watching the video.",
+  "level": "Intermediate",
+  "category": "Mathematics",
+  "source": {
+    "name": "MIT OpenCourseWare",
+    "channelUrl": "https://www.youtube.com/@mitocw",
+    "creator": "Prof. Arthur Mattuck",
+    "videoTitle": "MIT 18.03 Differential Equations (video lectures by Prof. Arthur Mattuck, recorded Spring 2003 and published with the Spring 2010 course), lectures 24–33",
+    "videoId": "MCrDzhpu3-s",
+    "videoUrl": "https://www.youtube.com/watch?v=MCrDzhpu3-s",
+    "duration": "8:01:58",
+    "durationSeconds": 28918,
+    "kind": "ocw",
+    "courseUrl": "https://ocw.mit.edu/courses/18-03-differential-equations-spring-2010/",
+    "license": {
+      "name": "CC BY-NC-SA 4.0",
+      "url": "https://creativecommons.org/licenses/by-nc-sa/4.0/"
+    }
+  },
+  "thumbnailUrl": "https://ocw.mit.edu/courses/18-03-differential-equations-spring-2010/e51bbed857b0ae65e7536f120c1473d9_18-03s10.jpg",
+  "modules": [
+    {
+      "id": "part-a-linear-systems-and-eigenvalues",
+      "title": "Part A: Linear systems and eigenvalues",
+      "lessons": [
+        {
+          "id": "lecture-24-introduction-to-first-order-systems-of-odes",
+          "title": "Lecture 24: Introduction to first-order systems of ODEs",
+          "startSeconds": 0,
+          "endSeconds": 3038,
+          "chapters": [
+            {
+              "title": "What a system of ODEs is",
+              "startSeconds": 0
+            },
+            {
+              "title": "Terminology: linear, constant coefficient, homogeneous",
+              "startSeconds": 120
+            },
+            {
+              "title": "Initial conditions and the number of constants",
+              "startSeconds": 300
+            },
+            {
+              "title": "Where systems come from: tanks, circuits, heat",
+              "startSeconds": 480
+            },
+            {
+              "title": "Modelling a coddled egg: yolk and white",
+              "startSeconds": 660
+            },
+            {
+              "title": "Writing the system and its variable order",
+              "startSeconds": 960
+            },
+            {
+              "title": "Solving by elimination",
+              "startSeconds": 1380
+            },
+            {
+              "title": "Getting the second constant: use the first equation",
+              "startSeconds": 1980
+            },
+            {
+              "title": "Applying the initial conditions",
+              "startSeconds": 2100
+            },
+            {
+              "title": "Autonomous systems and solution curves",
+              "startSeconds": 2340
+            }
+          ],
+          "summary": "A first-order system gives the derivatives of several unknown functions, e.g. x′ = f(x, y; t), y′ = g(x, y; t), to be solved simultaneously. It is linear if the right sides are linear in x and y with possibly time-dependent coefficients (a, b, c, d) and extra terms r₁(t), r₂(t); it has constant coefficients if a, b, c, d are constants, and is homogeneous if r₁ = r₂ = 0. You need as many initial conditions as the solution has arbitrary constants (two for a 2×2 system). Systems arise from coupled tanks, electric circuits and heat flow. Example: an egg in an ice bath, with yolk temperature T₁ and white temperature T₂, heat flowing between yolk and white (constant a) and white and water (constant b). With a = 2, b = 3 and water at T = 0 the system is T₁′ = −2T₁ + 2T₂, T₂′ = 2T₁ − 5T₂ (variables written in the same order in each row). Elimination: from the first equation T₂ = (T₁′ + 2T₁)/2; substituting into the second gives T₁″ + 7T₁′ + 6T₁ = 0 (second order: eliminating trades two first-order equations for one second-order equation), with roots −1 and −6 and T₁ = c₁e^(−t) + c₂e^(−6t). T₂ must then be computed from T₂ = (T₁′ + 2T₁)/2, not by solving its own second-order equation, which would introduce two extra constants: T₂ = (c₁/2)e^(−t) − 2c₂e^(−6t). With T₁(0) = 40 and T₂(0) = 45 (reconstructed): c₁ = 50, c₂ = −10, so T₁ = 50e^(−t) − 10e^(−6t) and T₂ = 25e^(−t) + 20e^(−6t). A system with no explicit t on the right is autonomous, and its solution (x(t), y(t)) is a parametrized curve in the xy-plane, called a trajectory.",
+          "quiz": [
+            {
+              "question": "How many initial conditions does a 2×2 first-order system need?",
+              "choices": [
+                "Two, one for each unknown",
+                "One",
+                "Four"
+              ],
+              "correctIndex": 0,
+              "explanation": "The general solution has as many arbitrary constants as the total order, here 1 + 1 = 2, so two initial conditions fix it."
+            },
+            {
+              "question": "You eliminate T₂ from T₁′ = −2T₁ + 2T₂, T₂′ = 2T₁ − 5T₂. What kind of equation do you get for T₁?",
+              "choices": [
+                "A nonlinear equation",
+                "A second-order linear equation, T₁″ + 7T₁′ + 6T₁ = 0",
+                "A first-order equation"
+              ],
+              "correctIndex": 1,
+              "explanation": "Eliminating a variable from two first-order equations gives one equation of second order."
+            },
+            {
+              "question": "After solving for T₁, why shouldn't you find T₂ by solving its own second-order equation?",
+              "choices": [
+                "T₂ has no solution",
+                "The second equation is not linear",
+                "It would introduce four constants where the system has only two; T₂ should be computed from T₁ using the first equation"
+              ],
+              "correctIndex": 2,
+              "explanation": "Use T₂ = (T₁′ + 2T₁)/2, so that the constants of T₂ are the same c₁ and c₂."
+            }
+          ],
+          "exercise": {
+            "prompt": "(a) Classify x′ = tx + sin t·y + e^(−t²), y′ = x − y: linear? constant coefficients? homogeneous? (b) Solve x′ = y, y′ = −x by elimination, with x(0) = 1, y(0) = 0. (c) Check the egg answer: does T₁ = 50e^(−t) − 10e^(−6t), T₂ = 25e^(−t) + 20e^(−6t) satisfy T₁′ = −2T₁ + 2T₂?",
+            "hint": "(a) Linear (right-hand sides are linear in x and y), not constant coefficients (t and sin t appear as coefficients), not homogeneous (the term e^(−t²)). (b) x″ = y′ = −x, so x = cos t, y = x′ = −sin t. (c) T₁′ = −50e^(−t) + 60e^(−6t). And −2T₁ + 2T₂ = −100e^(−t) + 20e^(−6t) + 50e^(−t) + 40e^(−6t) = −50e^(−t) + 60e^(−6t) ✓."
+          },
+          "content": "## What is a system?\n\nFor the rest of the term we study not one differential equation at a time, but **systems** of them, solved simultaneously like systems of linear equations. A first-order system has the form\n\n```text\nx′ = f(x, y; t)\ny′ = g(x, y; t)\n```\n\nThe left sides are first derivatives (x′ = dx/dt). The right sides depend on the dependent variables x, y and the independent variable t; the lecture separates t with a semicolon.\n\n## Terminology\n\nThe system is **linear** if\n\n```text\nx′ = a·x + b·y + r₁(t)\ny′ = c·x + d·y + r₂(t)\n```\n\nwhere a, b, c, d may be functions of t (e.g. x′ = t·x + sin t·y + e^(−t²) is fine, though you would rarely see it).\n\n- **Constant coefficients**: a, b, c, d are constants.\n- **Homogeneous**: r₁ = r₂ = 0 for all time.\n- **Autonomous**: t does not appear explicitly on the right side (see the end).\n\n## Initial conditions\n\nYou need **as many initial conditions as there are arbitrary constants** in the solution. For two first-order equations, that is 2 + 0 = 2 constants, so we give x(0) and y(0). This also explains why a second-order equation needs two initial conditions: it has two constants.\n\n## Where systems come from\n\nThe models are like those used for single equations, but with several things coupled: a big tank and a small tank connected by pipes (you add something to the small tank and it mixes into the big one), two loops in an electric circuit (with a coil, a third equation), and heat conduction.\n\n## Example: coddling an egg\n\nThe egg has a yolk (temperature T₁) inside its white (T₂), and the white touches a water bath at temperature T. Heat flows according to Newton's law of cooling:\n\n- Yolk: T₁′ = a·(T₂ − T₁). The yolk only knows about the white.\n- White: T₂′ = a·(T₁ − T₂) + b·(T − T₂). It exchanges heat with the yolk through the membrane (constant a) and with the water through the shell (a different constant b).\n\nThe conductivity through the shell differs from that through the membrane, which is why we use two constants. Take the nice (physically meaningless) values a = 2, b = 3 and drop the egg in an **ice bath** at T = 0. Then, **writing the variables on the right in the same order in every row** (a frequent source of error if you don't):\n\n```text\nT₁′ = −2·T₁ + 2·T₂\nT₂′ =  2·T₁ − 5·T₂\n```\n\n(The input temperature T would be a given function of t, not a variable, and would go on the right as a separate term.)\n\n## Solving by elimination\n\n1. Eliminate T₂: from the first equation, T₂ = (T₁′ + 2T₁)/2.\n2. Substitute into the second equation: (T₁′ + 2T₁)′/2 = 2T₁ − 5(T₁′ + 2T₁)/2. Multiply by 2 and collect terms:\n   ```text\n   T₁″ + 7·T₁′ + 6·T₁ = 0\n   ```\n3. Note the order is **two**. This is the basic law of elimination: you trade two simultaneous equations for one equation of higher order, which is harder to solve. A check: all coefficients must be **positive**, since physically all temperatures must decay to zero.\n4. Characteristic equation r² + 7r + 6 = 0 has roots **−1 and −6**, so\n   ```text\n   T₁ = c₁·e^(−t) + c₂·e^(−6t)\n   ```\n5. **Do not solve a second-order equation for T₂** too: you would get four constants where only two are allowed. Compute T₂ from T₁ using the equation that expresses it:\n   ```text\n   T₂ = (T₁′ + 2·T₁)/2 = (c₁/2)·e^(−t) − 2·c₂·e^(−6t)\n   ```\n\n## Initial conditions\n\nSay the yolk starts at 40 °C and the white at 45 °C (the lecture's values, partly reconstructed from the arithmetic: marked verify). At t = 0:\n\n```text\nc₁ + c₂ = 40\nc₁/2 − 2·c₂ = 45   (i.e. c₁ − 4c₂ = 90)\n```\n\nSubtracting gives 5c₂ = −50, so c₂ = −10 and c₁ = 50. Therefore\n\n```text\nT₁ = 50·e^(−t) − 10·e^(−6t)\nT₂ = 25·e^(−t) + 20·e^(−6t)\n```\n\nYou can check by plugging into the equations. This does for first-order systems what the opening lecture did for single equations: first an elementary method; a better, matrix-based method comes later.\n\n## Autonomous systems\n\nTo interpret a system geometrically you need to remove t from the right-hand side. A system with no t, x′ = f(x, y), y′ = g(x, y), is **autonomous**. It need not be linear (f and g can be messy). A solution is a pair x(t), y(t), which is a **parametrized curve** in the xy-plane. Different initial points give different curves, and the picture shows the paths (not how fast the point moves along them). *(The transcript is cut off in the last minutes, so details of the end of this lecture are marked verify.)*\n",
+          "contentStatus": "full",
+          "videoId": "MCrDzhpu3-s",
+          "sourceUrl": "https://ocw.mit.edu/courses/18-03-differential-equations-spring-2010/resources/lecture-24-introduction-to-first-order-systems-of-odes/"
+        },
+        {
+          "id": "lecture-25-homogeneous-linear-systems-with-constant-coefficients",
+          "title": "Lecture 25: Homogeneous linear systems with constant coefficients",
+          "startSeconds": 0,
+          "endSeconds": 2939,
+          "chapters": [
+            {
+              "title": "The egg system in matrix form",
+              "startSeconds": 60
+            },
+            {
+              "title": "Matrices and column vectors",
+              "startSeconds": 180
+            },
+            {
+              "title": "The exponential trial solution",
+              "startSeconds": 480
+            },
+            {
+              "title": "Reducing the calculus to algebra",
+              "startSeconds": 720
+            },
+            {
+              "title": "The characteristic equation from a determinant",
+              "startSeconds": 960
+            },
+            {
+              "title": "Finding the eigenvectors, λ = −1",
+              "startSeconds": 1260
+            },
+            {
+              "title": "The case λ = −6 and the general solution",
+              "startSeconds": 1560
+            },
+            {
+              "title": "The general 2×2 case: trace and determinant",
+              "startSeconds": 1860
+            },
+            {
+              "title": "Eigenvalues and eigenvectors",
+              "startSeconds": 2160
+            },
+            {
+              "title": "The compact form x′ = Ax",
+              "startSeconds": 2580
+            }
+          ],
+          "summary": "Write the system as a matrix equation x′ = Ax, with x = (x, y) a column vector (differentiated component by component) and A a matrix of constants. For the egg system, A = [[−2, 2], [2, −5]]. Try a solution x = α·e^(λt), with the same λ in both components and a constant vector α = (a₁, a₂). Substituting gives λα = Aα, i.e. (A − λI)α = 0. This homogeneous square system has a non-zero solution α only if det(A − λI) = 0, which is the characteristic equation: λ² − (tr A)λ + det A = 0 for a 2×2 matrix, where tr A = a + d (the sum of the diagonal entries) and det A = ad − bc. Mind the minus sign on the trace term. Its roots are the eigenvalues; the corresponding non-zero vectors α are the eigenvectors (older books say characteristic or proper values and vectors). For A = [[−2, 2], [2, −5]], the equation is λ² + 7λ + 6 = 0, with λ = −1 and −6. For λ = −1, (A + I)α = 0 gives −a₁ + 2a₂ = 0, so α = (2, 1); for λ = −6, 4a₁ + 2a₂ = 0, so α = (1, −2). The general solution is x = c₁(2, 1)e^(−t) + c₂(1, −2)e^(−6t), the same as the elimination answer with the constants renamed. The two equations for each α are multiples of each other. If they were not, then the only solution would be α = 0, which signals a mistake in λ or in the substitution. This works unchanged for n × n systems.",
+          "quiz": [
+            {
+              "question": "What is the characteristic equation of the matrix A = [[a, b], [c, d]]?",
+              "choices": [
+                "λ² − (a + d)λ + (bc − ad) = 0",
+                "λ² − (a + d)λ + (ad − bc) = 0",
+                "λ² + (a + d)λ + (ad − bc) = 0"
+              ],
+              "correctIndex": 1,
+              "explanation": "It is λ² − (tr A)λ + det A = 0. The minus sign on the trace term is a common thing to forget."
+            },
+            {
+              "question": "A nonzero vector α satisfying (A − λI)α = 0 is called what?",
+              "choices": [
+                "A characteristic root",
+                "The trace",
+                "An eigenvector for the eigenvalue λ"
+              ],
+              "correctIndex": 2,
+              "explanation": "λ is the eigenvalue and α is its eigenvector. The solution x = αe^(λt) of x′ = Ax comes from each such pair."
+            },
+            {
+              "question": "For A = [[−2, 2], [2, −5]] and λ = −1, which vector is an eigenvector?",
+              "choices": [
+                "(2, 1)",
+                "(1, −2)",
+                "(1, 1)"
+              ],
+              "correctIndex": 0,
+              "explanation": "(A + I)α = [[−1, 2], [2, −4]]α = 0 gives a₁ = 2a₂. The other eigenvalue −6 has eigenvector (1, −2)."
+            }
+          ],
+          "exercise": {
+            "prompt": "Solve x′ = Ax with A = [[1, 2], [2, 1]]. (a) Find the trace and determinant and the eigenvalues. (b) Find an eigenvector for each. (c) Write the general solution. (d) If x(0) = (3, 1), find c₁ and c₂.",
+            "hint": "(a) tr A = 2, det A = 1 − 4 = −3, so λ² − 2λ − 3 = (λ − 3)(λ + 1) = 0: λ = 3, −1. (b) λ = 3: −2a₁ + 2a₂ = 0, α = (1, 1). λ = −1: 2a₁ + 2a₂ = 0, α = (1, −1). (c) x = c₁(1, 1)e^(3t) + c₂(1, −1)e^(−t). (d) c₁ + c₂ = 3, c₁ − c₂ = 1, so c₁ = 2, c₂ = 1."
+          },
+          "content": "## The egg system in matrix form\n\nLast time the egg system (with x for the yolk's T₁ and y for the white's T₂) was solved by elimination and gave a solution with constants c₁ and c₂. Now we solve the **same** system with a different method that needs only algebra.\n\nMake a **column vector** x = (x, y) (differentiated component by component) and write the system\n\n```text\n[ x′ ]   [ −2   2 ] [ x ]\n[ y′ ] = [  2  −5 ] [ y ]       i.e.  x′ = A·x\n```\n\nMultiplying the matrix by the vector gives the column (−2x + 2y, 2x − 5y), which are the original equations. (The book has a review section on 2×2 and 3×3 matrices; that is all we need.)\n\nThe solution from elimination can be written as a sum of two column vectors with scalar functions pulled out: constants out front, function next, vector last, which is the standard layout:\n\n```text\nx = c₁·(1, 1/2)·e^(−t) + c₂·(1, −2)·e^(−6t)\n```\n\n## The trial solution\n\nAs for second-order equations, try an exponential, but use the **same λ** in both components, with unknown constants:\n\n```text\nx = α·e^(λt),   α = (a₁, a₂)\n```\n\nSubstituting, the left side is λα·e^(λt) (differentiate each component) and the right side is A·α·e^(λt). The exponentials cancel:\n\n```text\nA·α = λ·α        i.e.        (A − λI)·α = 0\n```\n\nAs in earlier lectures, **the calculus is reduced to algebra**. The unknowns are a₁, a₂ and λ. Treated as three unknowns it looks like a nonlinear problem, but treating λ as a parameter makes it a **homogeneous linear system** for a₁, a₂:\n\n```text\n(−2 − λ)·a₁ + 2·a₂ = 0\n2·a₁ + (−5 − λ)·a₂ = 0\n```\n\n## The characteristic equation\n\nA square homogeneous linear system always has the trivial solution α = 0, and it has a **non-zero** solution if and only if the **determinant of the coefficients is zero**:\n\n```text\ndet(A − λI) = (−2 − λ)(−5 − λ) − 4 = λ² + 7λ + 6 = 0\n```\n\nThis is the same equation we found by elimination, with λ in place of r. It is the **characteristic equation**. Its roots are λ = −1 and λ = −6.\n\n## The eigenvectors, one λ at a time\n\n- **λ = −1:** the equations are −a₁ + 2a₂ = 0 and 2a₁ − 4a₂ = 0. **The second equation is a constant multiple of the first** (as it must be: otherwise only α = 0 would work, which means a wrong λ or a wrong substitution; check the substitution first, then λ). Take a₂ = 1, a₁ = 2: α = (2, 1). Any non-zero multiple is also a solution.\n- **λ = −6:** the equations reduce to 4a₁ + 2a₂ = 0. Take a₁ = 1, a₂ = −2: α = (1, −2).\n\nEach pair gives a solution; sums and multiples of solutions are solutions, so\n\n```text\nx = c₁·(2, 1)·e^(−t) + c₂·(1, −2)·e^(−6t)\n```\n\n(The constant c₁ here is twice the earlier one, which does not matter; an arbitrary constant divided by two is still arbitrary.)\n\n## The general 2×2 case\n\nFor A = [[a, b], [c, d]]:\n\n```text\ndet(A − λI) = (a − λ)(d − λ) − bc = λ² − (a + d)λ + (ad − bc) = 0\n```\n\n- **trace** of A: tr A = a + d (the sum of the diagonal entries);\n- **determinant**: det A = ad − bc.\n\nSo the characteristic equation is **λ² − (tr A)·λ + det A = 0**. Memorise it: do not re-derive it by writing down a trial solution each time. Watch the **minus sign** on the trace term, which is the commonest mistake. For the egg, tr A = −7 and det A = 10 − 4 = 6, giving λ² + 7λ + 6 = 0 ✓.\n\nThe roots λ₁, λ₂ are the **eigenvalues** of A (older books: characteristic values or proper values). You cannot read them off the matrix: you must calculate. But they are the most important numbers of the matrix, because they control how the system behaves. The vectors α found by solving (A − λI)α = 0 are the **eigenvectors** (or characteristic vectors).\n\n## The compact form\n\nThe system x′ = Ax looks the same for 2 or n equations, and the method is identical: trial solution x = α·e^(λt) gives λα = Aα, i.e. (A − λI)α = 0, which needs det(A − λI) = 0. *(The transcript ends here, near the end of the lecture, so any closing remarks are marked verify.)*\n",
+          "contentStatus": "full",
+          "videoId": "heBvViSi9xQ",
+          "sourceUrl": "https://ocw.mit.edu/courses/18-03-differential-equations-spring-2010/resources/lecture-25-homogeneous-linear-systems-with-constant-coefficients/"
+        },
+        {
+          "id": "lecture-26-continuation-repeated-real-eigenvalues",
+          "title": "Lecture 26: Repeated eigenvalues and complex eigenvalues",
+          "startSeconds": 0,
+          "endSeconds": 2791,
+          "chapters": [
+            {
+              "title": "Review of the method",
+              "startSeconds": 0
+            },
+            {
+              "title": "A three-tank system with a repeated eigenvalue",
+              "startSeconds": 180
+            },
+            {
+              "title": "The system matrix",
+              "startSeconds": 360
+            },
+            {
+              "title": "The characteristic polynomial",
+              "startSeconds": 540
+            },
+            {
+              "title": "Eigenvectors for λ = 0 by inspection",
+              "startSeconds": 960
+            },
+            {
+              "title": "Two independent eigenvectors for λ = −3",
+              "startSeconds": 1440
+            },
+            {
+              "title": "Complete and defective eigenvalues",
+              "startSeconds": 1620
+            },
+            {
+              "title": "Symmetric matrices are always complete",
+              "startSeconds": 1920
+            },
+            {
+              "title": "Complex eigenvalues",
+              "startSeconds": 2100
+            },
+            {
+              "title": "Example: Susan and George",
+              "startSeconds": 2220
+            }
+          ],
+          "summary": "Method: find the eigenvalues from det(A − λI) = 0, then for each find the eigenvectors α from (A − λI)α = 0, and add up c·α·e^(λt). A new issue is a repeated eigenvalue. Example: three fish tanks, each exchanging heat with the other two (heat flow proportional to the temperature difference), x′ = Ax with A = [[−2, 1, 1], [1, −2, 1], [1, 1, −2]] (reconstructed from the description; verify). det(A − λI) = 0 gives λ³ + 6λ² + 9λ = 0 = λ(λ + 3)², so λ = 0 and a double root λ = −3. For λ = 0, (A − 0·I)α = 0 has no inverse (the determinant is zero by design), so solve by inspection: the constant solution (1, 1, 1), all tanks at the same temperature. For λ = −3 all three equations become a₁ + a₂ + a₃ = 0, which has two independent solutions, e.g. (1, −1, 0) and (0, 1, −1), so the double root supplies two independent solutions: general solution c₁(1, 1, 1) + e^(−3t)(c₂(1, −1, 0) + c₃(0, 1, −1)). An eigenvalue with as many independent eigenvectors as its multiplicity is complete; one with fewer is defective (the next case, treated separately). Every real symmetric matrix (A = Aᵀ) has only complete eigenvalues, and real eigenvalues. For complex eigenvalues, follow the same program with complex eigenvectors, then take the real and imaginary parts of the complex solution to get two real solutions. Example: A = [[1, 2], [−1, −1]] (reconstructed; verify), tr A = 0, det A = 1, λ² + 1 = 0, λ = ±i. For λ = i, α = (1, (−1 + i)/2), and e^(it)α has real part (cos t, −(cos t + sin t)/2) and imaginary part (sin t, (cos t − sin t)/2), which are two real solutions whose combinations are ellipses in the plane, a model of Susan and George's love going round and round.",
+          "quiz": [
+            {
+              "question": "For λ³ + 6λ² + 9λ = 0, what are the eigenvalues?",
+              "choices": [
+                "0, −3 and −6",
+                "−3 only",
+                "0 and −3 (double)"
+              ],
+              "correctIndex": 2,
+              "explanation": "λ(λ² + 6λ + 9) = λ(λ + 3)², so −3 is a double root."
+            },
+            {
+              "question": "An eigenvalue is 'complete' when:",
+              "choices": [
+                "It has as many independent eigenvectors as its multiplicity as a root",
+                "It is real",
+                "It is zero"
+              ],
+              "correctIndex": 0,
+              "explanation": "A double root with two independent eigenvectors gives two independent solutions. A defective eigenvalue has fewer."
+            },
+            {
+              "question": "A has complex eigenvalue λ = i with eigenvector α. How do you get real solutions?",
+              "choices": [
+                "Take the modulus",
+                "Take the real and imaginary parts of αe^(it)",
+                "Use only the real part of α"
+              ],
+              "correctIndex": 1,
+              "explanation": "The real and imaginary parts of the complex solution are separately solutions (the matrix is real) and are independent."
+            }
+          ],
+          "exercise": {
+            "prompt": "(a) For A = [[0, 1], [−1, 0]] find the eigenvalues and eigenvectors. (b) Write the complex solution and then two real solutions. (c) Describe the paths in the xy-plane. (d) Is A = [[2, 1], [1, 2]] symmetric? What does the theorem say about its eigenvalues?",
+            "hint": "(a) λ² + 1 = 0, λ = ±i. For λ = i: −i·a₁ + a₂ = 0, α = (1, i). (b) (1, i)(cos t + i sin t) = (cos t + i sin t, −sin t + i cos t): real part (cos t, −sin t), imaginary part (sin t, cos t). (c) x = c₁cos t + c₂sin t, y = −c₁sin t + c₂cos t: circles of radius √(c₁² + c₂²), traversed clockwise. (d) Yes. Eigenvalues 3 and 1, both real and both complete."
+          },
+          "content": "## Review of the method\n\nFor x′ = Ax: find the **characteristic equation** det(A − λI) = 0, find each eigenvalue λ, then for each find an **eigenvector** α by solving (A − λI)α = 0, and form α·e^(λt). The general solution is a sum of constants times these. What happens if an eigenvalue is **repeated**? For second-order equations a repeated root needed a factor t. Here there are different possibilities, shown in the example.\n\n## A three-tank example\n\nThree fish tanks (tropical, arctic and ordinary), set at different temperatures, with the heater forgotten, so they start at the proper temperatures but nothing maintains them. Each tank is stirred, so its temperature is uniform. Heat flows through the glass between neighbouring tanks in proportion to the temperature difference, and here each tank touches the other two. For tank 1:\n\n```text\nx₁′ = (x₂ − x₁) + (x₃ − x₁) = −2x₁ + x₂ + x₃\n```\n\nBy symmetry the others come from switching subscripts, so the matrix is\n\n```text\n    [ −2   1   1 ]\nA = [  1  −2   1 ]\n    [  1   1  −2 ]\n```\n\n*(The lecture describes this system in words; the matrix is reconstructed from the description. Marked verify.)*\n\n## The characteristic polynomial\n\nThe 2×2 trace–determinant shortcut doesn't apply, so expand det(A − λI) with the diagonal entries −2 − λ:\n\n```text\n−(λ + 2)³ + 3(λ + 2) − 2 ... = −( λ³ + 6λ² + 9λ ) = 0     (the constant term is 0)\n```\n\nso λ³ + 6λ² + 9λ = λ(λ + 3)² = 0: **λ = 0** (single) and **λ = −3** (double). The constant term being zero is a good sign: A has no inverse, the determinant being 0.\n\n## Eigenvectors\n\n- **λ = 0.** (A − 0·I)α = 0 has determinant zero, so there is no inverse to use; solve by inspection or elimination, or by physical insight. A constant solution has all tanks at the same temperature, so α = **(1, 1, 1)**, and the solution is the constant vector times e^(0·t) = 1.\n- **λ = −3.** Substituting, all three equations become the single equation **a₁ + a₂ + a₃ = 0**. This has two independent solutions, for example α₁ = (1, −1, 0) and α₂ = (0, 1, −1). Any other solution is a combination of these. So the double root gives **two independent solutions**.\n\nGeneral solution:\n\n```text\nx = c₁·(1, 1, 1) + e^(−3t)·( c₂·(1, −1, 0) + c₃·(0, 1, −1) )\n```\n\nEvery solution tends to the equal-temperature constant solution.\n\n## Vocabulary: complete and defective\n\n- An eigenvalue is **complete** if it has as many independent eigenvectors as its multiplicity as a root of the characteristic equation. This is the good case: it supplies all the independent solutions you need.\n- It is **defective** if it has fewer independent eigenvectors than its multiplicity. This case needs extra work and is the harder one (treated next; the lecture gives an example matrix for homework).\n- **Theorem (spectral theorem):** if A is a real **symmetric** n × n matrix (A = Aᵀ, equal to its transpose, i.e. entries mirror across the diagonal), then all its eigenvalues are real and **all are complete**. This can be proved without computing anything.\n\n## Complex eigenvalues\n\nFollow the same program: solve the characteristic equation, get complex roots, find **complex eigenvectors** from (A − λI)α = 0, and form α·e^(λt). Then, as for second-order equations, take the **real and imaginary parts** of this one complex solution, and they are two independent real solutions. (The conjugate eigenvalue gives nothing new.)\n\n## Example: Susan and George\n\nA model of two people in a relationship: x is Susan's love and y is George's, measured as departures from normal (0, 0). The interaction terms say, for instance, that she warms to him as he warms to her, but that his feelings fall when hers rise (a commitment-phobe). Take\n\n```text\nA = [  1   2 ]\n    [ −1  −1 ]\n```\n\n*(The signs are reconstructed from the trace and determinant given in the lecture: trace 0, determinant 1. Marked verify.)*\n\nThe characteristic equation is λ² − 0·λ + 1 = 0, so **λ = ±i**. Use λ = i: (1 − i)a₁ + 2a₂ = 0, so with a₁ = 1, a₂ = (−1 + i)/2. The complex solution is\n\n```text\n(1, (−1 + i)/2)·(cos t + i sin t) = ( cos t + i sin t,  [−cos t − sin t]/2 + i·[cos t − sin t]/2 )\n```\n\n- **Real part:** x = cos t, y = −(cos t + sin t)/2.\n- **Imaginary part:** x = sin t, y = (cos t − sin t)/2.\n\nThe general real solution is c₁ times the first plus c₂ times the second. The paths in the xy-plane are **ellipses** traversed in one direction: the love of Susan and George goes round and round, never settling.\n",
+          "contentStatus": "full",
+          "videoId": "hEtWqTPPXuc",
+          "sourceUrl": "https://ocw.mit.edu/courses/18-03-differential-equations-spring-2010/resources/lecture-26-continuation-repeated-real-eigenvalues/"
+        },
+        {
+          "id": "lecture-27-sketching-solutions-of-2x2-homogeneous-linear-systems",
+          "title": "Lecture 27: Sketching solutions of 2×2 homogeneous linear systems",
+          "startSeconds": 0,
+          "endSeconds": 3016,
+          "chapters": [
+            {
+              "title": "The advertising-budget model",
+              "startSeconds": 60
+            },
+            {
+              "title": "Case 1: A = [[−1, 2], [0, −3]]",
+              "startSeconds": 360
+            },
+            {
+              "title": "Four easy solutions: the straight-line trajectories",
+              "startSeconds": 780
+            },
+            {
+              "title": "Filling in the rest of the picture",
+              "startSeconds": 1080
+            },
+            {
+              "title": "Nodal sink and nodal source",
+              "startSeconds": 1500
+            },
+            {
+              "title": "Case 2: a saddle",
+              "startSeconds": 1920
+            },
+            {
+              "title": "Case 3: complex eigenvalues, the spiral",
+              "startSeconds": 2460
+            },
+            {
+              "title": "Is the spiral clockwise or counterclockwise?",
+              "startSeconds": 2880
+            }
+          ],
+          "summary": "To sketch the trajectories of x′ = Ax (2×2, real), use the eigenvalues and eigenvectors. Model: x and y are Massachusetts' and New Hampshire's departures from their normal tourist advertising budgets, with a = −1 and d = −3 (each state cuts back its own spending) and coefficients b and c for the reaction to the other state. Case 1: A = [[−1, 2], [0, −3]]: λ = −1, −3, with eigenvectors (1, 0) and (1, −1). Take c₁ and c₂ as ±1 and 0 to plot four straight-line solutions along the eigenvector lines, all moving into the origin, then fill in the rest: since both exponentials decay, every trajectory goes to the origin; far away (t → −∞), the term with e^(−3t) dominates so trajectories are parallel to the (1, −1) line; near the origin (t → ∞), e^(−t) dominates, so they are tangent to the (1, 0) line. This is a nodal sink (both eigenvalues real, negative). Reversing the arrows (both eigenvalues positive) gives a nodal source. Case 2: A with eigenvalues −6 and 2 and eigenvectors (3, −5) and (1, 1) (reconstructed; verify) is a saddle: trajectories come in along the λ = −6 line and leave along the λ = 2 line; only starting exactly on the stable line reaches the origin, so a saddle is unstable. Case 3: complex eigenvalues λ = −2 ± i give solutions e^(−2t)(cos t, sin t terms): a bounded periodic part (an ellipse) times a decaying factor, so a spiral sink (ellipses shrinking toward the origin). The direction is found by computing the velocity vector at a point, such as Ax at (1, 0).",
+          "quiz": [
+            {
+              "question": "A has real eigenvalues λ₁ < λ₂ < 0. What is the origin called and how do trajectories behave?",
+              "choices": [
+                "A nodal sink: all trajectories go into the origin",
+                "A saddle",
+                "A spiral source"
+              ],
+              "correctIndex": 0,
+              "explanation": "Both exponentials decay, so every solution tends to 0 as t → ∞. Near the origin they are tangent to the slow (λ₂) eigenvector."
+            },
+            {
+              "question": "Real eigenvalues of opposite signs give:",
+              "choices": [
+                "A center",
+                "A saddle, which is unstable",
+                "A nodal sink"
+              ],
+              "correctIndex": 1,
+              "explanation": "One exponential grows and one decays. Only solutions starting exactly on the decaying eigenvector line reach the origin."
+            },
+            {
+              "question": "Complex eigenvalues −2 ± i give solutions that:",
+              "choices": [
+                "Move on ellipses forever",
+                "Go straight in along lines",
+                "Spiral into the origin"
+              ],
+              "correctIndex": 2,
+              "explanation": "The periodic cos t, sin t part turns around and the factor e^(−2t) shrinks it."
+            }
+          ],
+          "exercise": {
+            "prompt": "Classify and sketch x′ = Ax for (a) A = [[−1, 0], [0, −2]], (b) A = [[1, 0], [0, −1]], (c) A = [[0, 1], [−1, −1]]. For each give the eigenvalues, name the type (node, saddle, spiral), and say whether the origin is stable.",
+            "hint": "(a) λ = −1, −2, eigenvectors the axes: nodal sink, stable. (b) λ = 1, −1: saddle, unstable (stable direction the y-axis). (c) tr = −1, det = 1: λ² + λ + 1 = 0, λ = (−1 ± i√3)/2: spiral sink (real part negative), stable; velocity at (1, 0) is (0, −1), so clockwise."
+          },
+          "content": "## The task\n\nComputers plot solutions very accurately, but we need to be able to sketch them by hand: it is a skill, and we will need it for nonlinear equations. We use the eigenvalues and eigenvectors of A in x′ = Ax.\n\n## The model\n\nTwo neighbouring states, Massachusetts (x) and New Hampshire (y), advertise to tourists. x and y are **departures from the normal advertising budget** (0, 0 means both spend as usual; positive means spending more). Each governor cuts spending when it is above normal, so a = −1 and d = −3 on the diagonal, and each also responds to the other's budget (b and c): the system is x′ = −x + b·y, y′ = c·x − 3y. We try several values and interpret each case.\n\n## Case 1: A = [[−1, 2], [0, −3]]\n\nMassachusetts reacts to New Hampshire but New Hampshire ignores Massachusetts (c = 0).\n\n- Characteristic equation: λ² + 4λ + 3 = 0 (the trace is −4, so the linear coefficient is +4; det = 3), so **λ = −1 and −3**.\n- Eigenvectors: for λ = −3, (A + 3I)α = 0 has first row 2a₁ + 2a₂ = 0, so α = (1, −1) (the second equation is 0·a₁ + 0·a₂ = 0, which gives no information and is no cause for alarm). For λ = −1, α = (1, 0).\n\n```text\nx = c₁·(1, −1)·e^(−3t) + c₂·(1, 0)·e^(−t)\n```\n\n**Sketching:**\n\n1. **Four easy solutions:** take (c₁, c₂) = (±1, 0) and (0, ±1). Each is a straight-line trajectory along an eigenvector line, e.g. c₁ = 1, c₂ = 0 is x = e^(−3t), y = −e^(−3t), a point starting at (1, −1) moving along the diagonal toward the origin and slowing as it gets there, but never arriving. All four move into the origin.\n2. **Fill in the rest.** All other trajectories have both exponentials going to zero, so they all go into the origin. The shape: for large negative t the e^(−3t) term is vastly larger, so far from the origin the trajectories are **parallel to the (1, −1) line**. For large positive t the e^(−t) term dominates, so near the origin they turn and become **tangent to the (1, 0) line**.\n\nInterpretation: peace ultimately returns, and both states revert to normal budgets.\n\n**Names.** Both eigenvalues real and negative: a **nodal sink** (or sink node). With both positive, the arrows reverse, and the picture is a **nodal source** (still a node, only the direction changes; trajectories leave the origin tangent to the slower eigenline and run parallel to the faster one at large distances).\n\n## Case 2: a saddle\n\nMake Massachusetts react more strongly (a \"quintuple\" increase). With A = [[−1, 3], [5, −3]] the trace is −4 and det = −12, so λ² + 4λ − 12 = 0, **λ = −6 and 2**; eigenvectors (3, −5) for −6 and (1, 1) for 2. *(The transcript is garbled here; the matrix is reconstructed so that it matches λ = −6, 2 and the eigenvector (1, 1). Marked verify.)*\n\n- On the λ = −6 line, solutions go **in** to the origin.\n- On the λ = 2 line, they go **out**.\n- All others come in near the stable line, then turn and run off to infinity near the unstable line, like contour lines of a saddle in 18.02.\n\nThis is a **saddle**: neither sink nor source. It is **unstable**: only starting exactly on the stable line reaches the origin, and any small measurement error sends the solution off to infinity.\n\n## Case 3: complex eigenvalues\n\nNow Massachusetts has a \"Buddhist governor\" who reacts to New Hampshire by cutting spending, e.g. x′ = −x − y, y′ = 2x − 3y (reconstructed; marked verify). The trace is −4 and the determinant is 5, so λ = −2 ± i (the discriminant is 16 − 20 = −4).\n\nThe solution is a combination of e^(−2t)·(cos t terms and sin t terms). The part with cos t and sin t is **bounded and periodic** (period 2π): it traces an **ellipse** (a closed curve of the form Ax² + Bxy + Cy² = 1). Multiply by the decaying factor e^(−2t) and the ellipse shrinks continually: a **spiral sink**. With a positive real part the spiral would grow (spiral source); with zero real part you would get the ellipses themselves (a center).\n\n**Direction.** To decide clockwise or counterclockwise, compute the velocity vector Ax at one convenient point, e.g. (1, 0): here it is (−1, 2), pointing up, so the motion is counterclockwise.\n\n| Eigenvalues | Picture | Stability |\n|---|---|---|\n| Real, both negative | Nodal sink | Stable |\n| Real, both positive | Nodal source | Unstable |\n| Real, opposite signs | Saddle | Unstable |\n| Complex, real part negative | Spiral sink | Stable |\n| Complex, real part positive | Spiral source | Unstable |\n| Purely imaginary | Ellipses (center) | Neutral |\n",
+          "contentStatus": "full",
+          "videoId": "e3FfmXtkppM",
+          "sourceUrl": "https://ocw.mit.edu/courses/18-03-differential-equations-spring-2010/resources/lecture-27-sketching-solutions-of-2x2-homogeneous-linear-system-with-constant-coefficients/"
+        }
+      ]
+    },
+    {
+      "id": "part-b-inhomogeneous-systems-and-matrix-methods",
+      "title": "Part B: Inhomogeneous systems and matrix methods",
+      "lessons": [
+        {
+          "id": "lecture-28-matrix-methods-for-inhomogeneous-systems",
+          "title": "Lecture 28: Matrix methods for inhomogeneous systems",
+          "startSeconds": 0,
+          "endSeconds": 2811,
+          "chapters": [
+            {
+              "title": "Theory of x′ = Ax: superposition",
+              "startSeconds": 60
+            },
+            {
+              "title": "The Wronskian of two solutions",
+              "startSeconds": 360
+            },
+            {
+              "title": "Fundamental matrix",
+              "startSeconds": 660
+            },
+            {
+              "title": "Differentiating a matrix: X′ = AX",
+              "startSeconds": 840
+            },
+            {
+              "title": "Inhomogeneous systems: x = x_c + x_p",
+              "startSeconds": 1200
+            },
+            {
+              "title": "Why finding x_p is easy here",
+              "startSeconds": 1440
+            },
+            {
+              "title": "A mixing problem",
+              "startSeconds": 1620
+            },
+            {
+              "title": "Variation of parameters",
+              "startSeconds": 2040
+            },
+            {
+              "title": "Deriving the formula for v",
+              "startSeconds": 2400
+            },
+            {
+              "title": "The particular solution x_p = X ∫ X⁻¹ r dt",
+              "startSeconds": 2640
+            }
+          ],
+          "summary": "For x′ = Ax (n = 2): if x₁ and x₂ are two solutions, neither a constant multiple of the other, then every solution is x = c₁x₁ + c₂x₂. Showing these are solutions is easy (superposition); showing there are no others is hard. The Wronskian W(x₁, x₂) = det[x₁ x₂] (the determinant of the matrix whose columns are the two solutions) is a function of t which is either identically zero (the solutions are linearly dependent) or never zero (independent). The fundamental matrix X(t) has two independent solutions as its columns; X′ = AX is a compact way of saying both columns solve the system (to differentiate a matrix, differentiate each entry). For the inhomogeneous system x′ = Ax + r(t), the general solution is x = x_c + x_p, with x_c = c₁x₁ + c₂x₂ and x_p any particular solution. For single second-order equations, finding x_p took most of the work and needed r to be a special type; for systems the method of variation of parameters always works, for any r(t), even tan t. Try x_p = X(t)v(t) = v₁x₁ + v₂x₂, with the constants replaced by unknown functions v(t) (note the order Xv, not vX). Substituting into x′ = Ax + r: X′v + Xv′ = AXv + r. Since X′ = AX, the terms X′v and AXv cancel, leaving Xv′ = r, so v′ = X⁻¹r (the inverse exists because det X, the Wronskian, is never 0), and v = ∫ X⁻¹r dt, integrating each entry. Therefore x_p = X ∫ X⁻¹ r dt. The hard part is doing the integrals; if you can't, leave the integral sign.",
+          "quiz": [
+            {
+              "question": "What does the Wronskian of two solutions of x′ = Ax tell you?",
+              "choices": [
+                "It is always zero",
+                "It is either zero for all t (dependent solutions) or never zero (independent solutions)",
+                "It is the particular solution"
+              ],
+              "correctIndex": 1,
+              "explanation": "This all-or-nothing behaviour is the theorem about the Wronskian for linear systems."
+            },
+            {
+              "question": "In variation of parameters, after substituting x_p = Xv into x′ = Ax + r, what remains?",
+              "choices": [
+                "X′v = r",
+                "Xv = r",
+                "Xv′ = r"
+              ],
+              "correctIndex": 2,
+              "explanation": "X′v + Xv′ = AXv + r and X′ = AX, so X′v = AXv cancels, leaving Xv′ = r."
+            },
+            {
+              "question": "How do you solve Xv′ = r for v′?",
+              "choices": [
+                "Multiply by the inverse X⁻¹ on the left: v′ = X⁻¹r",
+                "Divide each entry",
+                "Take the determinant"
+              ],
+              "correctIndex": 0,
+              "explanation": "X is a square matrix, so you multiply by X⁻¹ on the left side. X⁻¹ exists because det X is the Wronskian, which is never zero."
+            }
+          ],
+          "exercise": {
+            "prompt": "Let A = [[1, 0], [0, 2]] and consider x′ = Ax + r(t) with r = (1, 0). (a) Write a fundamental matrix X using solutions (eᵗ, 0) and (0, e²ᵗ). (b) Compute X⁻¹r. (c) Find v and x_p. Compare with solving x′ = x + 1 directly.",
+            "hint": "(a) X = [[eᵗ, 0], [0, e²ᵗ]]. (b) X⁻¹ = [[e^(−t), 0], [0, e^(−2t)]], so X⁻¹r = (e^(−t), 0). (c) v = (−e^(−t), 0) (taking the constant 0), so x_p = Xv = (−1, 0). Directly: x′ = x + 1 has the constant solution x = −1, and the second equation y′ = 2y has no forcing."
+          },
+          "content": "## The subtext\n\nThe real topic is inhomogeneous systems, but the subtext is how much easier matrices make things. First some theory of x′ = Ax. It is stated for n = 2 but true for any n.\n\n## Theorem A: superposition\n\nIf x₁ and x₂ are two solutions of x′ = Ax, **neither a constant multiple of the other**, then\n\n```text\nx = c₁·x₁ + c₂·x₂\n```\n\nis the general solution (all solutions). The easy part is to show these are solutions: the sum of two solutions is a solution and a multiple of a solution is a solution (because the equation is linear). The hard part is showing that there are **no other** solutions, which is the same fact as for second-order equations.\n\n## The Wronskian\n\nThe **Wronskian** of two solutions is the determinant of the matrix whose columns are x₁ and x₂:\n\n```text\nW(x₁, x₂) = det [ x₁  x₂ ]\n```\n\nIt is a function of t. Theorem: either W is **zero for all t**, in which case the solutions are linearly dependent, or W is **never zero**, in which case they are independent. (There is no intermediate case in which it is zero at some t only.) The lecture refers to the book and a homework problem for the proof.\n\n## The fundamental matrix\n\n**Definition.** A fundamental matrix X(t) of the system is a matrix whose columns are two independent solutions x₁ and x₂.\n\nDifferentiating a matrix means differentiating every entry (column by column). Then the statement that the columns solve the system becomes the single matrix equation\n\n```text\nX′ = A·X\n```\n\nwhich is not the same equation as x′ = Ax: X is a square matrix, not a column vector. Column one of AX is A times x₁, and so on, so this is just a compact way of saying both columns are solutions. Note that det X is the Wronskian, which is never zero, so X⁻¹ exists.\n\n## Inhomogeneous systems\n\n```text\nx′ = A·x + r(t)\n```\n\nwhere r(t) is a column vector of functions (the terms that do not involve x). The word \"homogeneous\" here matches single equations: it means there is no extra term. As for second-order equations,\n\n```text\nx = x_c + x_p          x_c = c₁x₁ + c₂x₂,   x_p = any particular solution\n```\n\nFor second-order equations the hard part was finding x_p, and it only worked for special inputs (exponentials, polynomials, sinusoids). Here the method works for **any r(t)**, for example tan t, for which you cannot use undetermined coefficients, Laplace transforms or Fourier series.\n\n## A mixing problem\n\nTwo one-liter tanks (so concentration and amount of salt are the same number) are joined by pipes with balanced flow rates, so neither tank empties or overflows. Pure water enters one tank and a salt solution enters the other from the outside; those external pipes bring salt in and are what makes the system inhomogeneous. The system takes the form x′ = Ax + r(t), where A collects the rates between and out of the tanks and r(t) the incoming salt. *(The lecture sets up the equations with rates 2, 3, 2 and works through the balance; the exact equations are not clear in the transcript, so they are not reproduced here. Marked verify.)*\n\n## Variation of parameters\n\nThe name is **variation of parameters**: take the homogeneous solution c₁x₁ + c₂x₂ and **let the constants vary**, i.e. become functions v₁(t), v₂(t):\n\n```text\nx_p = v₁(t)·x₁ + v₂(t)·x₂ = X(t)·v(t)        (write Xv, with X on the left, v the column (v₁, v₂))\n```\n\nSubstitute into x′ = Ax + r with the product rule:\n\n```text\nX′v + X·v′ = A·X·v + r\n```\n\nSince X′ = AX, the terms X′v and AXv are equal and **cancel**, leaving\n\n```text\nX·v′ = r      ⟹      v′ = X⁻¹·r\n```\n\nwhere you multiply on the left by the inverse (a square matrix is not divided). X⁻¹ exists because det X is the Wronskian, which is never zero. Integrate each entry:\n\n```text\nv = ∫ X⁻¹·r dt        x_p = X(t) · ∫ X⁻¹(t)·r(t) dt\n```\n\nThe hard part is doing the integrals, but if you cannot, leave the integral sign in the answer. The constant of integration can be ignored, since any particular solution will do (a different constant just adds a piece of x_c).\n",
+          "contentStatus": "full",
+          "videoId": "2SuTN8rpe4I",
+          "sourceUrl": "https://ocw.mit.edu/courses/18-03-differential-equations-spring-2010/resources/lecture-28-matrix-methods-for-inhomogeneous-systems/"
+        },
+        {
+          "id": "lecture-29-matrix-exponentials",
+          "title": "Lecture 29: Matrix exponentials",
+          "startSeconds": 0,
+          "endSeconds": 2922,
+          "chapters": [
+            {
+              "title": "Review: fundamental matrices",
+              "startSeconds": 0
+            },
+            {
+              "title": "All fundamental matrices: X(t)·C",
+              "startSeconds": 300
+            },
+            {
+              "title": "A formula for the solution: starting with 1×1",
+              "startSeconds": 780
+            },
+            {
+              "title": "Defining e^(At) as a series",
+              "startSeconds": 960
+            },
+            {
+              "title": "Why e^(At) is a fundamental matrix",
+              "startSeconds": 1320
+            },
+            {
+              "title": "Computing e^(At): the example A = [[0, 1], [1, 0]]",
+              "startSeconds": 1620
+            },
+            {
+              "title": "Initial value problems: x = e^(At)x₀",
+              "startSeconds": 2100
+            },
+            {
+              "title": "The exponential law needs commuting matrices",
+              "startSeconds": 2400
+            },
+            {
+              "title": "Calculating e^(At) from any fundamental matrix",
+              "startSeconds": 2760
+            }
+          ],
+          "summary": "Facts about fundamental matrices X(t) (columns are two independent solutions): det X ≠ 0 for all t, and X′ = AX. A fundamental matrix is not unique: the most general is X(t)·C, with C any constant square matrix with non-zero determinant, because the general solution is X(t)·c for a constant column c. To get a formula for x′ = Ax from the one-variable case x′ = ax, with solution eᵃᵗ, define the matrix exponential by the series e^(At) = I + At + A²t²/2! + A³t³/3! + ⋯. It satisfies (e^(At))′ = A·e^(At) (differentiate term by term), and at t = 0 it equals I, whose determinant is 1, so e^(At) is a fundamental matrix; it is the one equal to the identity at t = 0. Example: A = [[0, 1], [1, 0]] has A² = I, A³ = A, and so on, giving e^(At) = [[cosh t, sinh t], [sinh t, cosh t]]. For the initial value problem x(0) = x₀, the solution is x = e^(At)·x₀ (x₀ is a column vector, so it multiplies on the right). The law e^(A+B) = e^A·e^B is false in general, true if AB = BA; useful cases are B = A, B = −A (so e^(−A) = (e^A)⁻¹ and e⁰ = I) and B = A⁻¹. This is used to compute e^(At) in practice: split A as a sum of commuting pieces, or take any fundamental matrix X(t) and compute X(t)·X(0)⁻¹, which is a fundamental matrix equal to I at t = 0, so it is e^(At).",
+          "quiz": [
+            {
+              "question": "How is e^(At) defined for a square matrix A?",
+              "choices": [
+                "The matrix with each entry e^(aᵢⱼt)",
+                "The matrix with entries aᵢⱼ raised to the power t",
+                "I + At + A²t²/2! + A³t³/3! + ⋯"
+              ],
+              "correctIndex": 2,
+              "explanation": "It is the exponential series with the number a replaced by the matrix A and 1 by the identity I. It is not computed entry by entry."
+            },
+            {
+              "question": "The solution of x′ = Ax with x(0) = x₀ is:",
+              "choices": [
+                "x = e^(At)·x₀",
+                "x = x₀·e^(At)",
+                "x = e^(At) + x₀"
+              ],
+              "correctIndex": 0,
+              "explanation": "x₀ is a column vector, so the matrix goes on the left. At t = 0, e^(At) = I, so x(0) = x₀."
+            },
+            {
+              "question": "When is e^(A+B) = e^A·e^B?",
+              "choices": [
+                "Never",
+                "When AB = BA",
+                "Always"
+              ],
+              "correctIndex": 1,
+              "explanation": "The series argument needs the matrices to commute. It is false for general matrices, but holds for B = A, B = −A and B = A⁻¹, for example."
+            }
+          ],
+          "exercise": {
+            "prompt": "(a) Compute e^(At) for A = [[0, 0], [0, 0]] and for A = [[2, 0], [0, 3]] directly from the series. (b) For A = [[0, 1], [0, 0]] find A² and e^(At). (c) Use e^(At) to solve x′ = Ax, x(0) = (1, 2), for the A in (b).",
+            "hint": "(a) e^(0·t) = I. For the diagonal matrix, e^(At) = [[e^(2t), 0], [0, e^(3t)]]. (b) A² = 0, so the series stops: e^(At) = I + At = [[1, t], [0, 1]]. (c) x = [[1, t], [0, 1]](1, 2) = (1 + 2t, 2)."
+          },
+          "content": "## Review of fundamental matrices\n\nA **fundamental matrix** X(t) for x′ = Ax is a 2×2 matrix of functions whose columns are two independent solutions x₁, x₂. Two facts:\n\n1. det X ≠ 0 for every t (the columns are independent).\n2. **X′ = AX**: each column separately solves the system.\n\nA fundamental matrix is **not unique**: \"a\" fundamental matrix, not \"the\". The general solution is c₁x₁ + c₂x₂, which is the matrix product **X·c** with c = (c₁, c₂) a column of constants (top row times c gives the top row, and so on). A second fundamental matrix has as its columns two particular solutions, say X·c and X·c′, i.e. X·C where C is the 2×2 matrix of constants with columns c and c′. So **the most general fundamental matrix is X·C**, with C a constant matrix whose determinant is not zero.\n\n## An idea for a formula\n\nEverything so far is an algorithm (eigenvalues, eigenvectors, combine). It would be nice to have a **formula** for the solution of x′ = Ax, as for one equation x′ = ax, which has solution x = c·eᵃᵗ. The same idea should hold in the matrix case, with a replaced by A.\n\nWhat would e^(At) mean? Not \"e raised to a half power\". Use the infinite series definition instead:\n\n```text\neᵃᵗ = 1 + at + a²t²/2! + a³t³/3! + ⋯\n```\n\nDifferentiating term by term gives a·(1 + at + a²t²/2! + ⋯) = a·eᵃᵗ. For a matrix, replace 1 by the identity I and a by A:\n\n```text\ne^(At) = I + A·t + A²·t²/2! + A³·t³/3! + ⋯\n```\n\nEach term is a 2×2 matrix and you can add 2×2 matrices (the idea comes from about a hundred years ago).\n\n## Why e^(At) is a fundamental matrix\n\n- Differentiate term by term: (e^(At))′ = A + A²t + A³t²/2! + ⋯ = A·e^(At). So **X = e^(At) satisfies X′ = AX**.\n- At t = 0 it equals I, with det I = 1 ≠ 0. A fundamental matrix either has a determinant that is never zero or one that is always zero, and so **e^(At) is a fundamental matrix**. In fact it is **the** fundamental matrix that equals the identity at t = 0.\n\nThe catch: it is almost impossible to calculate the series for general A. Software (or a calculator's EXP of a matrix) will give as many decimals as you want, but for hand calculation we need tricks.\n\n## Example: A = [[0, 1], [1, 0]]\n\nThen A² = I (compute A·A: [[1, 0], [0, 1]]), A³ = A²·A = A, A⁴ = I, and so on, alternating. So\n\n```text\ne^(At) = I + A·t + I·t²/2! + A·t³/3! + ⋯\n```\n\nThe upper-left entry is 1 + t²/2! + t⁴/4! + ⋯ = **cosh t** and the off-diagonal entries are t + t³/3! + ⋯ = **sinh t**:\n\n```text\ne^(At) = [ cosh t   sinh t ]        cosh t = (eᵗ + e^(−t))/2,   sinh t = (eᵗ − e^(−t))/2\n         [ sinh t   cosh t ]\n```\n\nHyperbolic functions, since the series have no alternating signs.\n\n## Initial value problems\n\nFor x′ = Ax with x(0) = x₀: the general solution is X·c with X = e^(At). At t = 0, e^(A·0) = I, so c = x₀, and\n\n```text\nx(t) = e^(At)·x₀\n```\n\nas in one variable (with e^(At) on the left of the column vector x₀, as multiplying a column by a square matrix on its right would be an illegal operation).\n\n## The exponential law\n\nFor numbers eˣ⁺ʸ = eˣeʸ, but for matrices\n\n```text\ne^(A+B) = e^A·e^B     only when  AB = BA  (the matrices commute)\n```\n\n(You see it by writing out the series.) The most useful cases:\n\n1. B = A (A commutes with itself): e^(2A) = (e^A)².\n2. B = −A: e^(A − A) = e⁰ = I (the exponential of the zero matrix is the identity), so **e^(−A) = (e^A)⁻¹**.\n3. B = A⁻¹, since AA⁻¹ = A⁻¹A = I.\n\nSplitting a matrix into commuting pieces can be used to calculate: for example [[a, b], [b, a]] = aI + [[0, b], [b, 0]], and aI commutes with everything, so e^(At) = e^(at)·e^(Bt) with B = [[0, b], [b, 0]], which is the cosh/sinh example above with b scaling.\n\n## The garden variety way to calculate e^(At)\n\nTake **any** fundamental matrix X(t) (from eigenvalues and eigenvectors). Then X(t)·X(0)⁻¹ is also a fundamental matrix (the most general one is X·C), and at t = 0 it equals X(0)X(0)⁻¹ = I. A fundamental matrix with value I at t = 0 is e^(At). Therefore\n\n```text\ne^(At) = X(t)·X(0)⁻¹\n```\n",
+          "contentStatus": "full",
+          "videoId": "zreI4HllD80",
+          "sourceUrl": "https://ocw.mit.edu/courses/18-03-differential-equations-spring-2010/resources/lecture-29-matrix-exponentials/"
+        },
+        {
+          "id": "lecture-30-decoupling-linear-systems-with-constant-coefficients",
+          "title": "Lecture 30: Decoupling linear systems with constant coefficients",
+          "startSeconds": 0,
+          "endSeconds": 2820,
+          "chapters": [
+            {
+              "title": "The third method: a change of variables",
+              "startSeconds": 0
+            },
+            {
+              "title": "Coupled and decoupled systems",
+              "startSeconds": 240
+            },
+            {
+              "title": "Example: two connected tanks",
+              "startSeconds": 480
+            },
+            {
+              "title": "The system x′ = −2x + 2y, y′ = x − y",
+              "startSeconds": 660
+            },
+            {
+              "title": "Decoupling by physical insight",
+              "startSeconds": 780
+            },
+            {
+              "title": "Going back to x and y",
+              "startSeconds": 1140
+            },
+            {
+              "title": "When can you decouple?",
+              "startSeconds": 1380
+            },
+            {
+              "title": "Decoupling in general: new basis of eigenvectors",
+              "startSeconds": 1500
+            },
+            {
+              "title": "Another definition of eigenvalue and eigenvector",
+              "startSeconds": 1860
+            },
+            {
+              "title": "The calculation: E⁻¹AE is diagonal",
+              "startSeconds": 2160
+            },
+            {
+              "title": "Redoing the example mechanically",
+              "startSeconds": 2460
+            }
+          ],
+          "summary": "Decoupling is a third method for x′ = Ax (after eigenvalues/eigenvectors and e^(At)) that saves no work but gives a different language that scientists use. A change of linear variables x = Eu turns the system into u′ = Λu with Λ a diagonal matrix, i.e. u′ = λ₁u, v′ = λ₂v: a decoupled system of two independent first-order equations, whereas a coupled system has x and y on both right sides. Example: two connected tanks give x′ = −2x + 2y, y′ = x − y. Physical insight gives natural new variables: u = x + 2y (total amount of water, constant, u′ = 0) and v = x − y (proportional to the height difference, v′ = −3v). So u = c₁, v = c₂e^(−3t), and x = (u + 2v)/3, y = (u − v)/3 give the answer back in x and y. In general, you can decouple only if the eigenvalues are real and not defective (complete, if repeated). Choose as columns of E the eigenvectors α₁, α₂ of A (so the new coordinates u, v along the eigenvector directions, with the eigenvectors becoming i and j). Using the definition that λ is an eigenvalue if Aα = λα for some α ≠ 0 (the one used by most linear algebra books), AE = EΛ with Λ = diag(λ₁, λ₂). Substituting x = Eu gives Eu′ = AEu, so u′ = E⁻¹AEu = Λu. For A = [[−2, 2], [1, −1]] the eigenvalues are 0 and −3 with eigenvectors (1, 1) and (−2, 1), so E = [[1, −2], [1, 1]] and u = E⁻¹x = (1/3)[[1, 2], [−1, 1]]x, which is the lecture's first u (scaled by 1/3) and v up to sign and the same 1/3.",
+          "quiz": [
+            {
+              "question": "What is a decoupled system u′ = λ₁u, v′ = λ₂v?",
+              "choices": [
+                "Two independent first-order equations, one for each variable",
+                "A system whose matrix has no eigenvalues",
+                "A system with only one solution"
+              ],
+              "correctIndex": 0,
+              "explanation": "u occurs only in the first equation and v only in the second, so each can be solved separately."
+            },
+            {
+              "question": "You can decouple x′ = Ax only if the eigenvalues are:",
+              "choices": [
+                "Complex",
+                "Real and complete (not defective)",
+                "All positive"
+              ],
+              "correctIndex": 1,
+              "explanation": "You need enough independent real eigenvectors to make the columns of E. Complex or defective eigenvalues do not provide them."
+            },
+            {
+              "question": "If E has the eigenvectors of A as columns and x = Eu, what system does u satisfy?",
+              "choices": [
+                "u′ = Au",
+                "u′ = Eu",
+                "u′ = Λu, where Λ = E⁻¹AE is diagonal with the eigenvalues"
+              ],
+              "correctIndex": 2,
+              "explanation": "Eu′ = AEu, so u′ = E⁻¹AEu, and AE = EΛ gives E⁻¹AE = Λ."
+            }
+          ],
+          "exercise": {
+            "prompt": "Decouple x′ = Ax for A = [[1, 2], [2, 1]]. (a) Find the eigenvalues and eigenvectors. (b) Write E and E⁻¹. (c) Write the decoupled system for u and solve it. (d) Return to x, y.",
+            "hint": "(a) λ = 3 with (1, 1) and λ = −1 with (1, −1). (b) E = [[1, 1], [1, −1]], E⁻¹ = (1/2)[[1, 1], [1, −1]]. (c) u′ = 3u, v′ = −v, so u = c₁e^(3t), v = c₂e^(−t). (d) x = u + v, y = u − v, i.e. x = c₁e^(3t) + c₂e^(−t), y = c₁e^(3t) − c₂e^(−t)."
+          },
+          "content": "## The third method\n\nFor the homogeneous system x′ = Ax (the lecture is for n × n, but 2 × 2 is enough for exams) we have two methods: the **eigenvalue/eigenvector** algorithm, and the \"royal road\" via the matrix exponential, x = e^(At)x₀. The matrix exponential is elegant, but computing e^(At) is hard, so it changes the language, not the work. Today's method is again only a change of language, but it is the language of many engineers and scientists: **decoupling**.\n\nThe idea: introduce new variables by a linear change of variables so that the system becomes\n\n```text\nu′ = λ₁·u\nv′ = λ₂·v\n```\n\nThis is **decoupled**: it is really two separate first-order equations. A **coupled** system has x and y on the right side of both equations, so you have to solve for both together.\n\n## Example: two tanks joined by a hole\n\nTwo tanks are joined by a small hole, and the flow rate through it is proportional to the difference in water height (pressure), with the sign such that fluid flows from the higher tank to the lower. Tank 2 has twice the area of tank 1 (the lecture's side and top views). Choosing c = 2 to use integers, with x and y the water heights, the system is\n\n```text\nx′ = −2x + 2y\ny′ =   x −  y\n```\n\n(The areas are my reading of the lecture's description; the system itself is as stated. Marked verify.)\n\n### Decoupling by physical insight\n\nLook for natural variables.\n\n- The **total amount of water** is x + 2y (area times height), and no water enters or leaves, so it is constant. Let **u = x + 2y**: then u′ = x′ + 2y′ = (−2x + 2y) + 2(x − y) = 0.\n- The **height difference** is directly related to the pressure and hence the flow. Let **v = x − y**: then v′ = x′ − y′ = −3x + 3y = −3v.\n\nSo the new system is decoupled: u′ = 0, v′ = −3v, giving **u = c₁, v = c₂e^(−3t)**.\n\n### Back to x and y\n\nSolve backwards: x + 2y = u and x − y = v give y = (u − v)/3 and x = (u + 2v)/3, so\n\n```text\nx = (c₁ + 2c₂e^(−3t))/3        y = (c₁ − c₂e^(−3t))/3\n```\n\nThe answer is a combination of the eigenvectors (1, 1) for λ = 0 and (2, −1) for λ = −3. You can leave the answer in u and v (they may be more meaningful for the problem), but if somebody wants x and y, you need the backward equations.\n\n## When can you decouple?\n\nOnly if the matrix has enough independent **real** eigenvectors: the eigenvalues must be **real and not defective** (if repeated, they must be complete). With complex or defective eigenvalues you cannot decouple.\n\n## The general method\n\nSeek a linear change of variables x = Eu, where the matrix E tells how the old coordinates depend on the new ones (and its inverse D = E⁻¹ gives the new variables in terms of the old). What should the columns of E be? The only two vectors that are important to A are its **eigenvectors**, so put α₁ and α₂ as the columns of E. Then in the new coordinates the vector (u, v) = (1, 0) corresponds to x = α₁ and (0, 1) to α₂: the eigenvectors become the new unit vectors i and j.\n\n### A second definition of eigenvalue\n\nMost linear algebra books define eigenvalues differently from 18.03: **λ is an eigenvalue of A if there is a nonzero vector α with Aα = λα**, and α is the eigenvector. Geometrically A is a linear transformation of the plane; an eigenvector is a vector that is not turned but only stretched or shrunk by the factor λ. (It is the same thing: det(A − λI) = 0 is exactly the condition for a non-zero α to exist.)\n\nNow, with α₁, α₂ the columns of E,\n\n```text\nA·E = [ Aα₁  Aα₂ ] = [ λ₁α₁  λ₂α₂ ] = E·Λ,       Λ = [ λ₁  0 ]\n                                                      [ 0  λ₂ ]\n```\n\n### The calculation\n\nSubstitute x = Eu into x′ = Ax (E is constant, so x′ = Eu′): E·u′ = A·E·u = E·Λ·u. Multiply by E⁻¹:\n\n```text\nu′ = E⁻¹·A·E·u = Λ·u        i.e.   u′ = λ₁u,   v′ = λ₂v\n```\n\nwhich is decoupled. In words: the system is decoupled by choosing the eigenvectors as the new basis.\n\n## The example redone mechanically\n\nA = [[−2, 2], [1, −1]]: characteristic equation λ² + 3λ = 0, so λ = 0 and −3. Eigenvectors: for λ = 0, (1, 1); for −3, a₁ + 2b₁ = 0 gives (−2, 1). Then\n\n```text\nE = [ 1  −2 ]      E⁻¹ = (1/3) [  1  2 ]\n    [ 1   1 ]                  [ −1  1 ]\n```\n\n(To invert a 2×2 matrix: swap the diagonal entries, change the sign of the other two, divide by the determinant, here 3.) So the new variables are u = (x + 2y)/3 and v = (−x + y)/3: the first is the lecture's old u divided by 3, and the second is the old v up to the constant factor −1/3. Constant factors make no difference to the decoupled equations. The method gave the same variables by following the algorithm, without needing physical insight. *(The end of the transcript was cut off, so any remarks after 46 min are marked verify.)*\n",
+          "contentStatus": "full",
+          "videoId": "uNOyxQwIV8o",
+          "sourceUrl": "https://ocw.mit.edu/courses/18-03-differential-equations-spring-2010/resources/lecture-30-decoupling-linear-systems-with-constant-coefficients/"
+        }
+      ]
+    },
+    {
+      "id": "part-c-non-linear-systems",
+      "title": "Part C: Non-linear systems",
+      "lessons": [
+        {
+          "id": "lecture-31-non-linear-autonomous-systems",
+          "title": "Lecture 31: Non-linear autonomous systems",
+          "startSeconds": 0,
+          "endSeconds": 2825,
+          "chapters": [
+            {
+              "title": "Non-linear autonomous systems",
+              "startSeconds": 0
+            },
+            {
+              "title": "The damped pendulum equation",
+              "startSeconds": 180
+            },
+            {
+              "title": "Turning it into a first-order system",
+              "startSeconds": 540
+            },
+            {
+              "title": "Critical points",
+              "startSeconds": 780
+            },
+            {
+              "title": "Critical points of the pendulum",
+              "startSeconds": 1020
+            },
+            {
+              "title": "Linearizing near a critical point",
+              "startSeconds": 1320
+            },
+            {
+              "title": "Linearization at (0, 0): a spiral sink",
+              "startSeconds": 1440
+            },
+            {
+              "title": "The Jacobian matrix",
+              "startSeconds": 1860
+            },
+            {
+              "title": "Linearization at (π, 0): a saddle",
+              "startSeconds": 2040
+            },
+            {
+              "title": "Putting the global picture together",
+              "startSeconds": 2460
+            }
+          ],
+          "summary": "An autonomous system x′ = f(x, y), y′ = g(x, y) is non-linear when f and g contain terms like quadratics or sines. There are usually no formulas for solutions, only computer plots, but you can get a qualitative picture by hand. Example: the damped pendulum θ″ + cθ′ + k sin θ = 0 (θ the angle, c the damping, k = g/l), here with c = 1 and k = 2. Setting ω = θ′ (angular velocity) gives the system θ′ = ω, ω′ = −2 sin θ − ω. A critical point (x₀, y₀) is where f = g = 0, a constant solution. For the pendulum: ω = 0 and sin θ = 0, so (nπ, 0): hanging at the bottom (θ = 0, 2π, …, stable) or balanced upright (θ = ±π, …, unstable). Method: (1) find the critical points, (2) linearize at each, replacing the system by the linear system with matrix the Jacobian J = [[∂f/∂x, ∂f/∂y], [∂g/∂x, ∂g/∂y]] evaluated at the point, (3) sketch trajectories near each using eigenvalues and eigenvectors, (4) join them up. At (0, 0), sin θ ≈ θ and J = [[0, 1], [−2, −1]], with trace −1, det 2: λ = (−1 ± i√7)/2, a spiral sink, moving clockwise (at θ = 1, ω = 0 the velocity is (0, −2)). At (π, 0), J = [[0, 1], [2, −1]], λ² + λ − 2 = 0, λ = 1, −2 with eigenvectors (1, 1) and (1, −2): a saddle. Globally: clockwise spirals into each (2nπ, 0) and saddles at ((2n + 1)π, 0), with trajectories fitted in between; for example, a start at θ = 0 with large ω swings over the top, slows, and settles into the next spiral.",
+          "quiz": [
+            {
+              "question": "What is a critical point of x′ = f(x, y), y′ = g(x, y)?",
+              "choices": [
+                "A point where the solution blows up",
+                "A point where f = 0 and g = 0, giving a constant solution",
+                "A point where x = y"
+              ],
+              "correctIndex": 1,
+              "explanation": "If (x₀, y₀) satisfies f = g = 0, then x = x₀, y = y₀ for all t is a solution, because both derivatives are zero."
+            },
+            {
+              "question": "What matrix gives the linearized system at a critical point?",
+              "choices": [
+                "The matrix of the second derivatives",
+                "The matrix [[f, g], [g, f]]",
+                "The Jacobian matrix of partial derivatives of f and g, evaluated at the point"
+              ],
+              "correctIndex": 2,
+              "explanation": "Replacing f and g by their linear approximations at the critical point gives u′ = J u in the displacement u from the point."
+            },
+            {
+              "question": "For θ′ = ω, ω′ = −2 sin θ − ω at (0, 0), the eigenvalues are (−1 ± i√7)/2. What does the origin look like?",
+              "choices": [
+                "A spiral sink (the pendulum damps to rest)",
+                "A saddle",
+                "A nodal source"
+              ],
+              "correctIndex": 0,
+              "explanation": "Complex eigenvalues with negative real part give a spiral into the point, as a damped pendulum settles at the bottom."
+            }
+          ],
+          "exercise": {
+            "prompt": "For the undamped pendulum θ′ = ω, ω′ = −sin θ: (a) find the critical points. (b) Compute the Jacobian at (0, 0) and (π, 0). (c) Find the eigenvalues and say what the linearized picture is at each.",
+            "hint": "(a) ω = 0, sin θ = 0: (nπ, 0). (b) J = [[0, 1], [−cos θ, 0]]: at (0, 0), [[0, 1], [−1, 0]]; at (π, 0), [[0, 1], [1, 0]]. (c) At (0, 0), λ² + 1 = 0, λ = ±i: a center in the linearization (the true picture is closed orbits, since there is no damping). At (π, 0), λ = ±1: a saddle."
+          },
+          "content": "## The problem\n\nNow an **autonomous** system (no t on the right) in which f and g are not linear: quadratic terms, sines and cosines, and so on.\n\n```text\nx′ = f(x, y)\ny′ = g(x, y)\n```\n\nIn general there are no formulas for the solutions of such systems, only computer pictures. But often you need quick qualitative information about the trajectories. The example is the nonlinear pendulum, because it illustrates virtually everything and we know how a pendulum behaves.\n\n## The pendulum\n\nA mass on a rigid rod of length l swings along a circular arc. Let θ be the angle from the vertical. Along the path Newton's law gives ma = F. Only the component of gravity along the path matters: mg sin θ, directed to reduce |θ|, plus friction proportional to the velocity. After dividing by the constants:\n\n```text\nθ″ + c·θ′ + k·sin θ = 0\n```\n\nwith c the damping and k = g/l. We take **c = 1 and k = 2** (lightly damped).\n\n**Turn it into a system**, as a computer would for numerical methods: let ω = θ′ (angular velocity):\n\n```text\nθ′ = ω\nω′ = −2·sin θ − ω\n```\n\n## Critical points\n\nA **critical point** (x₀, y₀) is a point where f(x₀, y₀) = 0 and g(x₀, y₀) = 0. Then x = x₀, y = y₀ for all t is a **constant solution** (the derivatives are zero and so is the right side). Finding the critical points is the first step in analysing a system. For the pendulum: ω = 0 and sin θ = 0, so\n\n```text\n(θ, ω) = (nπ, 0),  n = 0, ±1, ±2, …\n```\n\nPhysically there are two kinds. **θ = 0** (and 2π, …): the pendulum hangs at rest, and this is **stable**: start nearby and you approach it. **θ = π** (and −π, …): balanced upright, **unstable**: start nearby and you move away.\n\n## The method\n\nFor each critical point:\n\n1. **Linearize** the system near that point: replace it by a linear system that approximates it.\n2. **Plot** trajectories of the linear system as for any linear system, by eigenvalues and eigenvectors.\n3. **Assemble** the pictures near all critical points and add more trajectories compatible with them.\n\n### Linearizing: the Jacobian\n\nThe linearization at (x₀, y₀) is u′ = J·u, where u is the displacement from the point and J is the **Jacobian matrix** evaluated there:\n\n```text\nJ = [ ∂f/∂x   ∂f/∂y ]\n    [ ∂g/∂x   ∂g/∂y ]\n```\n\n(The notes give the reasons, since it is not in the textbook.)\n\n## At (0, 0)\n\nBy hand, sin θ ≈ θ, giving θ′ = ω, ω′ = −2θ − ω, with matrix [[0, 1], [−2, −1]]. The Jacobian gives the same answer: ∂(−2 sin θ − ω)/∂θ = −2 cos θ = −2 at θ = 0, and ∂/∂ω = −1.\n\n- Trace −1, determinant 2: λ² + λ + 2 = 0, **λ = (−1 ± i√7)/2**.\n- Complex with negative real part: a **spiral sink**.\n- **Direction:** at θ = 1 (small), ω = 0, the velocity is (θ′, ω′) = (0, −2): ω decreases, so the motion is **clockwise**. This agrees with the physics: released at a positive angle, the pendulum acquires a more negative angular velocity, is fastest at θ = 0, swings out to the other side a little less far, and so spirals in.\n\n## At (π, 0)\n\nJ = [[0, 1], [−2 cos π, −1]] = [[0, 1], [2, −1]]. Then λ² + λ − 2 = 0 (trace −1, det −2), so **λ = 1 and λ = −2**.\n\n- λ = 1: −a₁ + a₂ = 0, so the eigenvector is (1, 1), with solution (1, 1)eᵗ going out.\n- λ = −2: the eigenvector is (1, −2), with solution coming in, at a somewhat steeper angle (it decays like e^(−2t)).\n\nOpposite signs: a **saddle**. Trajectories come in along the (1, −2) direction and leave along (1, 1); the points just to either side of the upright position go different ways: slightly less than π, the pendulum falls back toward 0, and slightly more than π, it goes on over the top to the next stable point at 2π.\n\n## The global picture\n\nDraw the θ-axis and ω-axis, mark the critical points at multiples of π, draw **clockwise spirals** around each (2nπ, 0) and **saddles** at each ((2n + 1)π, 0), then add trajectories compatible with these. The rule: a trajectory generally gets trapped around a critical point, and trajectories cannot cross, so the picture must fit together. If you draw spirals and saddles whose arrows contradict each other, you have made an error. Example: start at θ = 0 with ω large and positive: the pendulum goes around over the top, slows, passes beyond π and, after crossing it, is captured by the spiral at 2π. *(The end of the transcript was cut off, so details of the closing remarks are marked verify.)*\n",
+          "contentStatus": "full",
+          "videoId": "UJG0f0BSX14",
+          "sourceUrl": "https://ocw.mit.edu/courses/18-03-differential-equations-spring-2010/resources/lecture-31-non-linear-autonomous-systems/"
+        },
+        {
+          "id": "lecture-32-limit-cycles",
+          "title": "Lecture 32: Limit cycles",
+          "startSeconds": 0,
+          "endSeconds": 2749,
+          "chapters": [
+            {
+              "title": "Review: trajectories and critical points",
+              "startSeconds": 0
+            },
+            {
+              "title": "Closed trajectories",
+              "startSeconds": 180
+            },
+            {
+              "title": "Limit cycles: stable and unstable",
+              "startSeconds": 480
+            },
+            {
+              "title": "Where limit cycles occur: breathing and other periodic behaviour",
+              "startSeconds": 780
+            },
+            {
+              "title": "The existence problem",
+              "startSeconds": 960
+            },
+            {
+              "title": "Bendixson's criterion",
+              "startSeconds": 1140
+            },
+            {
+              "title": "Proof by Green's theorem",
+              "startSeconds": 1440
+            },
+            {
+              "title": "The second criterion: a closed trajectory encloses a critical point",
+              "startSeconds": 1980
+            },
+            {
+              "title": "Quadratic systems and the number of limit cycles",
+              "startSeconds": 2460
+            }
+          ],
+          "summary": "A closed trajectory is a periodic solution whose path is a closed curve. For x′ = y, y′ = −x, the solutions (cos t, −sin t) trace circles clockwise: closed trajectories, but not limit cycles, since neighbouring circles are also closed. A limit cycle is a closed trajectory that is isolated (no other closed trajectories nearby); trajectories near it spiral toward it if it is stable (the important case) or away from it if unstable. Limit cycles model systems that return to a periodic state when disturbed, such as breathing. Two questions: existence (given f and g, is there a limit cycle?), for which the Poincaré–Bendixson theorem was for decades almost the only result, and finding them, usually by a computer search guided by the physical model. Two criteria rule out closed trajectories. Bendixson's criterion: if the divergence ∂f/∂x + ∂g/∂y is continuous and never zero in a (simply connected) region D, there is no closed trajectory in D. Proof (by contradiction): suppose C is a closed trajectory enclosing R. The flux of the field F = (f, g) across C is zero, since F is tangent to C, but by Green's theorem the flux equals the double integral over R of the divergence, which cannot be zero if the divergence has one sign throughout R. The criterion fails if the divergence is zero somewhere, for example for x′ = x² + …, y′ = … with divergence 2x − 2y, which vanishes on the line y = x (a hypothetical example; verify). Second criterion: a closed trajectory must enclose a critical point; so if a region has no critical point, no closed trajectory lies there (by the contrapositive of the statement). Finally, for quadratic systems the maximum number of limit cycles is an unsolved problem (Hilbert's 16th problem): early claims of a bound of three were found to have gaps, and a system with four was found.",
+          "quiz": [
+            {
+              "question": "What makes a closed trajectory a limit cycle?",
+              "choices": [
+                "It is a circle",
+                "It encloses no critical point",
+                "It is isolated: no other closed trajectories nearby, and neighbours spiral toward or away from it"
+              ],
+              "correctIndex": 2,
+              "explanation": "For x′ = y, y′ = −x the circles are closed trajectories but each has other circles next to it, so none is a limit cycle."
+            },
+            {
+              "question": "What does Bendixson's criterion say?",
+              "choices": [
+                "If the divergence f_x + g_y is never zero in D, there are no closed trajectories in D",
+                "If the divergence is zero, there is a limit cycle",
+                "Every closed trajectory has divergence zero"
+              ],
+              "correctIndex": 0,
+              "explanation": "The proof uses Green's theorem: the flux across a closed trajectory is zero, but the integral of a one-signed divergence over the inside is not."
+            },
+            {
+              "question": "A region contains no critical points. What can you conclude about closed trajectories there?",
+              "choices": [
+                "Nothing",
+                "There are none, because a closed trajectory must have a critical point inside it",
+                "There must be one"
+              ],
+              "correctIndex": 1,
+              "explanation": "It is the contrapositive of: if there is a closed trajectory, there is a critical point inside it."
+            }
+          ],
+          "exercise": {
+            "prompt": "(a) For x′ = x + y³ ... use instead x′ = −x + y², y′ = −y + x²: compute the divergence of F = (f, g). (b) What does Bendixson's criterion say about closed trajectories in the plane? (c) For x′ = 1 + y², y′ = x: are there critical points, and what does the second criterion say?",
+            "hint": "(a) f_x = −1, g_y = −1, so the divergence is −2, which is never zero. (b) There are no closed trajectories anywhere in the plane. (c) x′ = 1 + y² is never zero, so there are no critical points; by the second criterion there are no closed trajectories either."
+          },
+          "content": "## Review\n\nA nonlinear autonomous system x′ = f(x, y), y′ = g(x, y) has solutions (x(t), y(t)) whose geometric picture is **trajectories**, and **critical points** where f = g = 0 (where the field vector is zero). Today: a new behaviour.\n\n## Closed trajectories and limit cycles\n\nA **closed trajectory** is a solution that goes around a closed curve: the motion is periodic. We have seen one example: x′ = y, y′ = −x has solutions x = cos t, y = −sin t. Without the minus sign it would be the counterclockwise circle; with it, the circle is traced clockwise. (You could use eigenvalues and eigenvectors, but writing down sines and cosines is quicker.) All these circles are closed trajectories.\n\nA **limit cycle** is a closed trajectory with two extra properties: it is **isolated** (there are no other closed trajectories nearby), and nearby trajectories are drawn to it:\n\n- **Stable limit cycle:** trajectories starting nearby, inside or outside, spiral toward the cycle, getting arbitrarily close. (On a computer screen it looks as if they join the cycle, but they cannot reach it; this is just a limit of the resolution.)\n- **Unstable:** nearby trajectories are repelled and go off elsewhere.\n\nThe ones that matter in applications are the **stable** limit cycles. The circles of x′ = y, y′ = −x are closed trajectories but not limit cycles, since each has other circles next to it.\n\n## Why they matter\n\nA stable limit cycle describes a system which, when disturbed, **gradually returns to its original periodic state**. Example: breathing. If you are here, you are breathing at some rate; if you exercise, your rate changes, but the levels of hormones and carbon dioxide in the blood bring it back to the natural rate. Any periodic behaviour in nature is a candidate for a model with a limit cycle.\n\n## The problems\n\n1. **Existence:** given a system, does it have a limit cycle (e.g. when the right sides are messy polynomials)? Very little is known. The **Poincaré–Bendixson theorem** was for 60 or 70 years nearly the only tool; in practice people search by computer, guided by the physical problem (breathing suggests where to look).\n2. **Ruling them out:** two theorems below.\n\n## Bendixson's criterion\n\nLet D be a region of the plane (simply connected), F = (f, g) the vector field, and assume the **divergence** `div F = ∂f/∂x + ∂g/∂y` is continuous. **If the divergence is never zero in D, there are no closed trajectories in D.**\n\n**Proof by contradiction.** Suppose there is a closed trajectory C in D, enclosing a region R.\n\n1. **Flux across C.** The outward flux ∮ F·n ds across C is **zero**: at each point, F is tangent to C (it is a trajectory), hence perpendicular to the normal n, so F·n = 0.\n2. **By Green's theorem**, that flux equals the double integral over R of div F.\n3. The divergence is never zero in R and is continuous. If it were positive somewhere and negative elsewhere, it would have to be zero in between, so it has one sign throughout R. Then the double integral is strictly positive or strictly negative, not zero.\n\nContradiction. So no closed trajectory exists. A quick use: calculate the divergence of a messy system; if it is, say, always negative, there are no closed trajectories in the plane, which no computer search could ever prove.\n\n**Limits.** If the divergence is zero somewhere (e.g. along a line), the criterion tells you nothing for domains meeting that line. A system with f_x = 2x and g_y = −2y has divergence 2x − 2y, which is zero on the line y = x, so Bendixson cannot dispose of it. *(The transcript does not give the full system here; marked verify.)*\n\n## The second criterion: a critical point inside\n\n**If C is a closed trajectory, then there is a critical point inside C.** (The proof is long, and the lecture runs out of time; it is promised for a later lecture.) By itself it cannot find limit cycles, but its **contrapositive** is useful: *not B implies not A*. So **if a region has no critical point, there is no closed trajectory in it**, and this settles systems Bendixson could not.\n\n## Quadratic systems and a famous open problem\n\nA **quadratic system** (f, g are polynomials of degree at most two) is the simplest kind after linear. The predator-prey model seen earlier is a typical example. How many limit cycles can it have? After 120 years this is unsolved (it is part of Hilbert's 16th problem). Petrovski and Landis claimed a maximum of three, but their proof was found to have gaps; later a system with four limit cycles was found, with absurd coefficients that cannot be plotted on a screen. *(Names and numbers beyond the lecture's account are not given here. Marked verify.)*\n",
+          "contentStatus": "full",
+          "videoId": "z-meBrqcy_I",
+          "sourceUrl": "https://ocw.mit.edu/courses/18-03-differential-equations-spring-2010/resources/lecture-32-limit-cycles/"
+        },
+        {
+          "id": "lecture-33-relation-between-non-linear-systems-and-first-order-odes",
+          "title": "Lecture 33: Non-linear systems and first-order ODEs (predator–prey)",
+          "startSeconds": 0,
+          "endSeconds": 3007,
+          "chapters": [
+            {
+              "title": "The plan for the lecture",
+              "startSeconds": 0
+            },
+            {
+              "title": "Eliminating t: from a system to dy/dx",
+              "startSeconds": 240
+            },
+            {
+              "title": "Example: x′ = y, y′ = −x again",
+              "startSeconds": 660
+            },
+            {
+              "title": "The predator–prey model (sharks and food fish)",
+              "startSeconds": 900
+            },
+            {
+              "title": "Critical points and linearization",
+              "startSeconds": 1140
+            },
+            {
+              "title": "The borderline case: a centre",
+              "startSeconds": 1560
+            },
+            {
+              "title": "Eliminating t to settle the type",
+              "startSeconds": 1920
+            },
+            {
+              "title": "The integral curves and contours of h(x, y)",
+              "startSeconds": 2040
+            },
+            {
+              "title": "Closed curves: the populations cycle",
+              "startSeconds": 2400
+            },
+            {
+              "title": "Volterra's principle: the effect of fishing and DDT",
+              "startSeconds": 2580
+            }
+          ],
+          "summary": "A nonlinear autonomous system can be turned into a single first-order ODE by eliminating t: dy/dx = (dy/dt)/(dx/dt) = g(x, y)/f(x, y). This loses the speed and direction of motion along each trajectory, keeping only the slopes, but it may be solvable. Check: for x′ = y, y′ = −x, dy/dx = −x/y, so y dy = −x dx and x² + y² = c. Model (Volterra): x′ = −ax + bxy (predators, e.g. sharks, who die out without prey), y′ = cy − dxy (prey, food fish, who grow without predators), with a, b, c, d > 0. Critical points: (0, 0) and (c/d, a/b). At (0, 0) the Jacobian is diag(−a, c), a saddle (unstable). At (c/d, a/b) the Jacobian is [[0, bc/d], [−ad/b, 0]], with trace 0 and det ac > 0, so λ = ±i√(ac): a centre, which is a borderline case that linearization cannot decide (a small change to the true system could make it a spiral sink or source). With a = b = c = d = 1: x′ = −x + xy, y′ = y − xy, critical point (1, 1) with linearization x′ = y, y′ = −x. Eliminate t: dy/dx = y(1 − x)/(x(y − 1)), separate variables: ∫(y − 1)/y dy = ∫(1 − x)/x dx, giving y − ln y = ln x − x + C, and exponentiating, (x/eˣ)(y/eʸ) = c. The integral curves are contour curves of h(x, y) = (x/eˣ)(y/eʸ), which has a single maximum at (1, 1) and vanishes on the axes, so the contours are closed curves around (1, 1): the nonlinear system truly has a centre, with solutions going clockwise (predators and prey cycle). With fishing at rate k applied to both species, x′ = −(a + k)x + bxy, y′ = (c − k)y − dxy, the critical point moves to ((c − k)/d, (a + k)/b): fewer predators and more prey on average (Volterra's principle), which explains why insecticide that hit predators and prey alike made the pest worse.",
+          "quiz": [
+            {
+              "question": "How do you get a first-order ODE from x′ = f(x, y), y′ = g(x, y)?",
+              "choices": [
+                "Divide: dy/dx = g(x, y)/f(x, y), eliminating t",
+                "Differentiate both equations",
+                "Set x = y"
+              ],
+              "correctIndex": 0,
+              "explanation": "By the chain rule dy/dx = (dy/dt)/(dx/dt). The solutions are the trajectories as curves in the plane, with the speed information lost."
+            },
+            {
+              "question": "Linearizing at a critical point gives eigenvalues ±i (a centre). What can you conclude about the nonlinear system?",
+              "choices": [
+                "It is definitely a spiral sink",
+                "Nothing for sure: it is a borderline case; the true system could be a centre, a spiral sink or a spiral source",
+                "It is definitely a centre"
+              ],
+              "correctIndex": 1,
+              "explanation": "Centres are borderline cases because small changes to the system change the type, and the linearization is only an approximation. Here, eliminating t shows it really is a centre."
+            },
+            {
+              "question": "Volterra's principle says that fishing both species (at the same rate k) changes the average populations how?",
+              "choices": [
+                "More predators and fewer prey",
+                "Both decrease",
+                "Fewer predators and more prey"
+              ],
+              "correctIndex": 2,
+              "explanation": "The centre moves from (c/d, a/b) to ((c − k)/d, (a + k)/b), lowering the predator count x and raising the prey count y."
+            }
+          ],
+          "exercise": {
+            "prompt": "Consider x′ = −x + xy, y′ = y − xy. (a) Find the critical points. (b) Linearize at (1, 1) and find the eigenvalues. (c) Eliminate t to get a first-order equation for dy/dx and solve by separation of variables. (d) Explain why the answer shows closed trajectories.",
+            "hint": "(a) x(−1 + y) = 0 and y(1 − x) = 0 give (0, 0) and (1, 1). (b) J = [[−1 + y, x], [−y, 1 − x]] = [[0, 1], [−1, 0]] at (1, 1): λ = ±i. (c) dy/dx = y(1 − x)/(x(y − 1)); ∫(y − 1)/y dy = ∫(1 − x)/x dx gives y − ln y = ln x − x + C, so (x e^(−x))(y e^(−y)) = c. (d) The left side h(x, y) has a single maximum at (1, 1) and is zero on the axes, so its level curves are closed curves around (1, 1)."
+          },
+          "content": "## Aims\n\nThis lecture works out **one example** of a nonlinear system that illustrates three things you need to know about nonlinear systems: eliminating t to get a first-order ODE, the problem of a borderline linearization, and a sample application (Volterra's predator–prey model). It follows the notes and the homework.\n\n## Eliminating t\n\nFor an autonomous system x′ = f(x, y), y′ = g(x, y), divide the equations: by the chain rule\n\n```text\ndy/dx = (dy/dt)/(dx/dt) = g(x, y)/f(x, y)\n```\n\nThe system has become a single first-order ODE in x and y. **What is lost:** the field no longer tells you the speed or even the direction of motion along a trajectory, only the **slope** at each point; the solution is an equation relating x and y (an integral curve), not a pair of parametric equations. **What is gained:** this equation might be solvable, whereas the system almost certainly is not.\n\n**Check with x′ = y, y′ = −x:** dy/dx = −x/y, so y dy = −x dx and ½y² = −½x² + C, i.e. x² + y² = c. This agrees with the solution (cos t, −sin t) with t eliminated by squaring and adding. The same relation arises at the start and end of the course, but by totally different methods.\n\n## The predator–prey model\n\nLet x be the predator population (sharks) and y the prey (food fish), with positive constants:\n\n```text\nx′ = −a·x + b·x·y        (sharks die off without food; they grow in proportion to encounters xy)\ny′ =  c·y − d·x·y        (food fish grow on their own; they are eaten at a rate proportional to xy)\n```\n\nThis is simpler than the homework version: no logistic growth, and the predators have no alternative food. (The same model was introduced by Volterra, who studied it in connection with the fish catches in the Adriatic.)\n\n**Critical points:** x(−a + by) = 0 and y(c − dx) = 0 give two points: **(0, 0)** and **(c/d, a/b)**.\n\n- **At (0, 0):** the Jacobian is [[−a, 0], [0, c]], with eigenvalues −a < 0 and c > 0: a **saddle**, unstable. (Both are always positive constants, so no calculation is needed.)\n- **At (c/d, a/b):** the Jacobian is [[0, bc/d], [−ad/b, 0]], with trace 0 and determinant ac > 0, so **λ = ±i√(ac)**: a **centre**.\n\nWith nice numbers a = b = c = d = 1: x′ = −x + xy, y′ = y − xy, the critical point is (1, 1), the Jacobian [[−1 + y, x], [−y, 1 − x]] equals [[0, 1], [−1, 0]] there, and the linearized system is x′ = y, y′ = −x, the one whose solutions are circles.\n\n## The borderline problem\n\nA centre is a **borderline case**: in the trace–determinant plane it lies on the line tr = 0 between the spiral sinks and spiral sources. The linearization is only an approximation, and a small change in the system could change the closed ellipses into spirals going slightly in or slightly out (the paths no longer meet after one revolution). So the linear analysis **cannot decide** what the nonlinear system does near (1, 1). (Nodes and saddles are not borderline: a small change does not change their type.)\n\n## Eliminating t settles it\n\nEliminate t (a = b = c = d = 1): dy/dx = y(1 − x)/(x(y − 1)). Separate:\n\n```text\n∫ (y − 1)/y dy = ∫ (1 − x)/x dx      (no partial fractions needed: each is a polynomial over a monomial)\ny − ln y = ln x − x + C\n```\n\nMove the logs to one side: ln x + ln y − x − y = const, then exponentiate:\n\n```text\n( x / eˣ ) · ( y / eʸ ) = c\n```\n\nSo the integral curves are the **contour curves of h(x, y) = (x/eˣ)(y/eʸ)**. The function u/eᵘ starts at 0 at u = 0, rises like u, has its maximum at u = 1, and tends to 0 as u → ∞. So h is zero on the axes and has a single **maximum at (1, 1)**, like a mountain top, and its contours are **closed curves around (1, 1)**. Each horizontal line cuts a contour at most twice. Therefore the nonlinear system **really has a centre**: closed trajectories around (1, 1).\n\n**Direction:** sharks die out without food fish and the food fish grow without sharks, which makes the motion clockwise. In words: many sharks make the fish population fall; sharks then starve and decline; the fish recover; and the cycle starts again. Both populations cycle forever.\n\n## Volterra's principle\n\nNow let people **fish** both species, taking a fraction k of each:\n\n```text\nx′ = −(a + k)·x + b·x·y\ny′ = (c − k)·y − d·x·y\n```\n\nThe critical point moves to **((c − k)/d, (a + k)/b)** (cf. the old (c/d, a/b)). The populations still cycle around it, and the critical point gives the **average** populations, so fishing **lowers the average number of sharks and raises the average number of food fish**. This is **Volterra's principle**: harvesting both predator and prey raises the average prey population.\n\nIt applies to pests as well. In the 1950s, to control a plague of mosquitoes, people sprayed the ponds in which they bred with DDT. It also killed the fish that ate the mosquito larvae (the predators), so by Volterra's principle the mosquitoes (the prey) increased on average. *(The transcript ends in this story, so the last details are marked verify.)*\n",
+          "contentStatus": "full",
+          "videoId": "kRR9EVzr4lc",
+          "sourceUrl": "https://ocw.mit.edu/courses/18-03-differential-equations-spring-2010/resources/lecture-33-relation-between-non-linear-systems-and-first-order-odes/"
+        }
+      ]
+    }
+  ],
+  "summarySource": "transcript"
+}
