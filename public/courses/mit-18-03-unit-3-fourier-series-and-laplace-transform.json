@@ -1,0 +1,715 @@
+{
+  "id": "mit-18-03-unit-3-fourier-series-and-laplace-transform",
+  "title": "Differential Equations, Unit 3: Fourier Series and Laplace Transform (MIT 18.03)",
+  "description": "Unit 3 of MIT’s differential equations course: Fourier series of periodic functions (coefficients, even and odd functions, convergence at jumps, general periods) and their use for particular solutions with periodic input, then the Laplace transform (definition, shift formulas, derivative formulas for solving initial value problems, convolution, step and box functions with discontinuous inputs, and the delta function with impulse inputs, transfer and weight functions). Eight written lessons, one per lecture from MIT OpenCourseWare’s 18.03 Differential Equations video lectures by Prof. Arthur Mattuck (the lecture 18 quiz review is not included). Each lesson has notes, a quiz and an exercise, so you can learn without watching the video.",
+  "level": "Intermediate",
+  "category": "Mathematics",
+  "source": {
+    "name": "MIT OpenCourseWare",
+    "channelUrl": "https://www.youtube.com/@mitocw",
+    "creator": "Prof. Arthur Mattuck",
+    "videoTitle": "MIT 18.03 Differential Equations (video lectures by Prof. Arthur Mattuck, recorded Spring 2003 and published with the Spring 2010 course), lectures 15–17, 19–23",
+    "videoId": "EWWw0jryj1A",
+    "videoUrl": "https://www.youtube.com/watch?v=EWWw0jryj1A",
+    "duration": "6:16:44",
+    "durationSeconds": 22604,
+    "kind": "ocw",
+    "courseUrl": "https://ocw.mit.edu/courses/18-03-differential-equations-spring-2010/",
+    "license": {
+      "name": "CC BY-NC-SA 4.0",
+      "url": "https://creativecommons.org/licenses/by-nc-sa/4.0/"
+    }
+  },
+  "thumbnailUrl": "https://ocw.mit.edu/courses/18-03-differential-equations-spring-2010/e51bbed857b0ae65e7536f120c1473d9_18-03s10.jpg",
+  "modules": [
+    {
+      "id": "part-a-fourier-series",
+      "title": "Part A: Fourier series",
+      "lessons": [
+        {
+          "id": "lecture-15-introduction-to-fourier-series",
+          "title": "Lecture 15: Introduction to Fourier series",
+          "startSeconds": 0,
+          "endSeconds": 2962,
+          "chapters": [
+            {
+              "title": "Why Fourier series: periodic inputs",
+              "startSeconds": 60
+            },
+            {
+              "title": "Responses to sin nt and cos nt",
+              "startSeconds": 300
+            },
+            {
+              "title": "Summing the responses by superposition",
+              "startSeconds": 420
+            },
+            {
+              "title": "Orthogonality of functions",
+              "startSeconds": 720
+            },
+            {
+              "title": "The orthogonality relations on [−π, π]",
+              "startSeconds": 900
+            },
+            {
+              "title": "Proof of orthogonality using the ODE",
+              "startSeconds": 1200
+            },
+            {
+              "title": "Finding the coefficients aₙ and bₙ",
+              "startSeconds": 2100
+            },
+            {
+              "title": "The constant term",
+              "startSeconds": 2460
+            },
+            {
+              "title": "Example: a square wave",
+              "startSeconds": 2640
+            }
+          ],
+          "summary": "So far the inputs to y″ + Ay′ + By = f(t) have been exponentials and sinusoids. Fourier's idea is that any reasonable periodic function of period 2π is a sum of sines and cosines: f(t) = a₀/2 + Σ(aₙ cos nt + bₙ sin nt). Since the equation is linear, the response to f is the sum of the responses to each term (superposition), which we can find with the methods of the last lectures, and resonant terms are easy to spot. The coefficients come from the orthogonality relations: on [−π, π] the integral of the product of any two different functions from {1, cos nt, sin nt} is 0, while ∫cos²nt dt = ∫sin²nt dt = π. They can be proved with trigonometry, with complex exponentials, or with the ODE: each of these functions satisfies u″ + n²u = 0, and integrating u_n″v_m by parts twice in two ways shows (n² − m²)∫u_n v_m dt = 0, so the integral vanishes when n ≠ m. To find aₙ multiply the series by cos nt and integrate from −π to π: every term vanishes except aₙ·π, so aₙ = (1/π)∫f(t)cos nt dt, and likewise bₙ = (1/π)∫f(t)sin nt dt. The constant term is a₀/2 where a₀ = (1/π)∫f(t)dt, so that the formula for aₙ also holds at n = 0 and the constant term is the average value of f. For the square wave that is −1 on (−π, 0) and 1 on (0, π), aₙ = 0 and bₙ = 4/(nπ) for odd n and 0 for even n.",
+          "quiz": [
+            {
+              "question": "Why is the response to a Fourier series input the sum of the responses to its terms?",
+              "choices": [
+                "The ODE is linear, so superposition applies",
+                "Because sin and cos are periodic",
+                "Because the series converges"
+              ],
+              "correctIndex": 0,
+              "explanation": "If one input produces a response, a constant multiple of it produces the same multiple of the response, and a sum of inputs produces the sum of the responses."
+            },
+            {
+              "question": "What is ∫ from −π to π of sin 3t · cos 5t dt, and of sin²3t dt?",
+              "choices": [
+                "0 and 0",
+                "0 and π",
+                "π and 0"
+              ],
+              "correctIndex": 1,
+              "explanation": "Two different members of the collection are orthogonal, so the first integral is 0. The integral of a function times itself is π for sin nt and cos nt (n ≥ 1)."
+            },
+            {
+              "question": "How do you get the coefficient aₙ of a periodic function with period 2π?",
+              "choices": [
+                "aₙ = ∫ f(t) dt",
+                "aₙ = f(nπ)",
+                "aₙ = (1/π)∫ f(t)cos nt dt over [−π, π]"
+              ],
+              "correctIndex": 2,
+              "explanation": "Multiply the series by cos nt and integrate. Orthogonality kills every term except aₙ·cos²nt, whose integral is aₙπ."
+            }
+          ],
+          "exercise": {
+            "prompt": "(a) Use the formulas to find the Fourier series of f(t) = t on (−π, π), extended with period 2π. (b) Check the orthogonality ∫₋π^π cos 2t · cos 5t dt = 0 using cos A cos B = ½[cos(A − B) + cos(A + B)]. (c) Find a₀/2 for f(t) = 1 on (0, π) and 0 on (−π, 0).",
+            "hint": "(a) f is odd, so all aₙ = 0 and bₙ = (1/π)∫t sin nt dt = (−1)^{n+1}·2/n; f = 2(sin t − sin 2t/2 + sin 3t/3 − ⋯). (b) cos 2t cos 5t = ½[cos 3t + cos 7t], whose integral over a full period is 0. (c) a₀ = (1/π)·π = 1, so the constant term a₀/2 is 1/2, the average value."
+          },
+          "content": "## Where we are going\n\nWe have solved y″ + Ay′ + By = f(t) for special inputs: exponentials and sinusoids. The response y(t) to a given input f(t) (with initial conditions if needed) is found by a particular solution plus a complementary one. Fourier's observation lets us handle a much larger class of inputs: **any reasonable periodic function** (it may be somewhat discontinuous) with period 2π can be written as a sum of sines and cosines.\n\n## The Fourier series\n\n```text\nf(t) = a₀/2 + Σ_{n=1}^{∞} ( aₙ·cos nt + bₙ·sin nt )\n```\n\n(The constant term is written a₀/2 so that one formula covers all aₙ; see below. A different period, say 2L, is handled later by rescaling.)\n\n## Why it helps with differential equations\n\nMake a table of inputs and responses:\n\n| Input | Response |\n|---|---|\n| sin nt | yₙˢ(t) |\n| cos nt | yₙᶜ(t) |\n| aₙ·cos nt | aₙ·yₙᶜ |\n| bₙ·sin nt | bₙ·yₙˢ |\n\nEach can be computed with the exponential input method. Because the equation is **linear**, **superposition** says the response to the whole series is the sum of the responses to its terms:\n\n```text\ny = (response to a₀/2) + Σ ( aₙ·yₙᶜ + bₙ·yₙˢ )\n```\n\nThis gives the solution for inputs we could not otherwise handle. It also shows which terms may be resonant (near the natural frequency) and so produce a much larger response.\n\n## Orthogonality\n\nTwo functions u(t), v(t) of period 2π are **orthogonal on [−π, π]** if\n\n```text\n∫₋π^π u(t)·v(t) dt = 0\n```\n\n**Theorem.** Any two *different* members of the collection {1, cos t, sin t, cos 2t, sin 2t, …} are orthogonal on [−π, π]. For example ∫ sin 3t · sin 60t dt = 0, and the same for two cosines or a sine and a cosine. When you use the same function twice you do **not** get zero:\n\n```text\n∫₋π^π sin²nt dt = π,      ∫₋π^π cos²nt dt = π     (n ≥ 1)\n```\n\nThere are three proofs: trigonometric identities (the usual one), complex exponentials, and one using the **differential equation**, which is the most illuminating.\n\n**Proof with the ODE.** Each of uₙ (sin nt or cos nt) satisfies uₙ″ = −n²uₙ, and each vₘ satisfies vₘ″ = −m²vₘ, with n ≠ m. Compute I = ∫₋π^π uₙ″·vₘ dt in two ways.\n\n1. Integrate by parts twice to move both primes onto v. The boundary terms vanish because the functions have period 2π and so take equal values at −π and π. This gives I = ∫ uₙ·vₘ″ dt.\n2. Substitute the ODEs: I = −n²∫uₙvₘ dt, and also I = −m²∫uₙvₘ dt.\n\nSo (n² − m²)∫uₙvₘ dt = 0, and since n ≠ m the integral is zero. (If n = m the cos·sin product, such as cos nt sin nt = ½ sin 2nt, still integrates to zero over a period.)\n\n## Finding the coefficients\n\nTo find aₙ, multiply the series by cos nt and integrate from −π to π:\n\n```text\n∫ f(t)cos nt dt = a₀/2·∫cos nt dt + Σ_k ( a_k∫cos kt cos nt dt + b_k∫sin kt cos nt dt )\n```\n\nBy orthogonality every term is 0 except a_n∫cos²nt dt = aₙπ. Hence\n\n```text\naₙ = (1/π)·∫₋π^π f(t)·cos nt dt,      bₙ = (1/π)·∫₋π^π f(t)·sin nt dt\n```\n\n(the same argument with sin nt). **The constant term:** integrate the series itself from −π to π; all sine and cosine terms give 0, and a₀/2 gives (a₀/2)(2π) = πa₀. So a₀ = (1/π)∫f dt, the n = 0 case of the aₙ formula, and the constant term a₀/2 is the **average value** of f over a period. That is why the series is written with a₀/2, not a₀.\n\n## An example: a square wave\n\nTake f(t) = −1 on (−π, 0) and +1 on (0, π), extended with period 2π (the lecture begins sketching this graph at the end of the period but does not finish the calculation; the series below is the standard result and is marked verify against the next lecture). f is odd, so aₙ = 0, and\n\n```text\nbₙ = (2/π)·∫₀^π sin nt dt = (2/(nπ))·(1 − cos nπ) = 4/(nπ) for odd n, 0 for even n\n```\n\nso f(t) = (4/π)(sin t + sin 3t/3 + sin 5t/5 + ⋯).\n",
+          "contentStatus": "full",
+          "videoId": "EWWw0jryj1A",
+          "sourceUrl": "https://ocw.mit.edu/courses/18-03-differential-equations-spring-2010/resources/lecture-15-introduction-to-fourier-series/"
+        },
+        {
+          "id": "lecture-16-continuation-more-general-periods",
+          "title": "Lecture 16: Even and odd functions, convergence and general periods",
+          "startSeconds": 0,
+          "endSeconds": 2962,
+          "chapters": [
+            {
+              "title": "A Fourier series determines the function",
+              "startSeconds": 60
+            },
+            {
+              "title": "Even and odd functions",
+              "startSeconds": 300
+            },
+            {
+              "title": "Proof: even f has only cosine terms",
+              "startSeconds": 420
+            },
+            {
+              "title": "Faster formulas: integrate over [0, π] and double",
+              "startSeconds": 720
+            },
+            {
+              "title": "Example: f(t) = t on (−π, π)",
+              "startSeconds": 1080
+            },
+            {
+              "title": "What the partial sums look like",
+              "startSeconds": 1500
+            },
+            {
+              "title": "Convergence theorem and jumps",
+              "startSeconds": 1800
+            },
+            {
+              "title": "Extension 1: period 2L",
+              "startSeconds": 2220
+            },
+            {
+              "title": "Formulas for period 2L",
+              "startSeconds": 2520
+            },
+            {
+              "title": "Extension 2: functions on a finite interval",
+              "startSeconds": 2700
+            }
+          ],
+          "summary": "A function has only one Fourier series, since the coefficients are given by integrals, so if two functions are equal, their series are equal term by term. If f is even (f(−t) = f(t)) its series contains only cosines (all bₙ = 0), and if f is odd it contains only sines (all aₙ = 0, including a₀). The proof replaces t by −t in the series: cosine terms stay the same and sine terms change sign, so uniqueness forces bₙ = −bₙ. Also, an even function times a cosine is even, so aₙ = (2/π)∫₀^π f(t)cos nt dt, and for odd f, bₙ = (2/π)∫₀^π f(t)sin nt dt (halve the interval, double the answer, but only for the right parity: the product of two odd functions is even). For f(t) = t on (−π, π), bₙ = (2/π)∫₀^π t sin nt dt = 2(−1)ⁿ⁺¹/n, so f = 2(sin t − sin 2t/2 + sin 3t/3 − ⋯). The partial sums do not match the slope at 0 the way a Taylor series would; a Fourier series approximates the function well over the whole interval. Convergence theorem: if f is continuous at t₀ the series converges to f(t₀); at a jump discontinuity it converges to the midpoint of the jump. For a function of period 2L, use cos(nπt/L) and sin(nπt/L): aₙ = (1/L)∫₋ᴸᴸ f(t)cos(nπt/L)dt and bₙ = (1/L)∫₋ᴸᴸ f(t)sin(nπt/L)dt, with the same even/odd shortcuts. A second extension, to functions that are given only on a finite interval and are not periodic, is begun at the end of the lecture.",
+          "quiz": [
+            {
+              "question": "If f(t) is an odd function with period 2π, which coefficients are zero?",
+              "choices": [
+                "None of them",
+                "All aₙ, including a₀",
+                "All bₙ"
+              ],
+              "correctIndex": 1,
+              "explanation": "An odd function has only sine terms. For even functions it is the bₙ that are all zero."
+            },
+            {
+              "question": "For an even function f of period 2π, what is a faster formula for aₙ?",
+              "choices": [
+                "aₙ = (1/π)∫₀^π f(t)cos nt dt",
+                "aₙ = 0",
+                "aₙ = (2/π)∫₀^π f(t)cos nt dt"
+              ],
+              "correctIndex": 2,
+              "explanation": "f(t)cos nt is even, so the integral over [−π, π] is twice the integral over [0, π]."
+            },
+            {
+              "question": "A function has a jump at t₀. To what does its Fourier series converge at t₀?",
+              "choices": [
+                "The midpoint of the jump",
+                "The value on the left",
+                "The value on the right"
+              ],
+              "correctIndex": 0,
+              "explanation": "At a point of continuity the series converges to f(t₀). At a jump discontinuity it converges to the average of the left and right limits."
+            }
+          ],
+          "exercise": {
+            "prompt": "(a) Find the Fourier series of the even function f(t) = |t| on (−π, π) (period 2π). (b) To what value does the series of f(t) = t (period 2π) converge at t = π? (c) For a function with period 2L = 2, write the natural sine and cosine functions and the formula for bₙ.",
+            "hint": "(a) bₙ = 0, a₀ = (2/π)∫₀^π t dt = π, aₙ = (2/π)∫₀^π t cos nt dt = (2/(πn²))(cos nπ − 1) = −4/(πn²) for odd n and 0 for even n. So |t| = π/2 − (4/π)(cos t + cos 3t/9 + cos 5t/25 + ⋯). (b) At t = π the function jumps from π to −π, so the series converges to the midpoint 0 (indeed every sin nπ = 0). (c) With L = 1: cos nπt and sin nπt, bₙ = ∫₋₁¹ f(t) sin nπt dt."
+          },
+          "content": "## A function has only one Fourier series\n\nThe coefficients aₙ and bₙ are given by definite formulas, so once f(t) is given the Fourier series is determined. Therefore **a function cannot have two different Fourier series**: if f and g are equal then their coefficients are equal, term by term. We use this as a tool below.\n\n## Even and odd functions\n\nA function is **even** if f(−t) = f(t) and **odd** if f(−t) = −f(t). Half the work disappears when f is one of them:\n\n- **even** ⟹ the series contains only **cosine** terms (all bₙ = 0);\n- **odd** ⟹ the series contains only **sine** terms (all aₙ = 0, including a₀).\n\n**Proof for even f.** Write f(t) = a₀/2 + Σ(aₙcos nt + bₙsin nt) and replace t by −t. The cosine terms do not change, because cosine is even; the sine terms change sign, because sine is odd. So the series of f(−t) has coefficients aₙ and −bₙ. But f(−t) = f(t), so the two series must be the same, so bₙ = −bₙ and therefore bₙ = 0. (The odd case is similar.) The point is not the oddness of the functions but the logic of uniqueness.\n\n## Faster integrals\n\nIf f is even, then f(t)cos nt is even (an even function times an even function), so its integral over [−π, π] is twice the integral over [0, π]:\n\n```text\neven f:   aₙ = (2/π)·∫₀^π f(t)·cos nt dt          odd f:   bₙ = (2/π)·∫₀^π f(t)·sin nt dt\n```\n\nCare: for an odd f, f(t)sin nt is the product of two odd functions, which is **even**, so it is not zero. (The product of two odd functions is even.) For an even f the sine integrals bₙ are zero, and for an odd f the cosine integrals are zero because f(t)cos nt is odd.\n\n## Example: f(t) = t on (−π, π)\n\nf is odd, so aₙ = 0 and\n\n```text\nbₙ = (2/π)·∫₀^π t·sin nt dt = (2/π)·[ −t·cos nt/n + sin nt/n² ]₀^π = (2/π)·(−π·cos nπ/n) = 2(−1)ⁿ⁺¹/n\n```\n\n(integration by parts; sin nπ = 0 and cos nπ = (−1)ⁿ). So\n\n```text\nt = 2·( sin t − sin 2t/2 + sin 3t/3 − sin 4t/4 + ⋯ )\n```\n\n## What the partial sums look like\n\nThe first term 2 sin t leaves 0 with the wrong slope (2 instead of 1). The later terms correct it. A Fourier series is not trying to be accurate near one point, as a Taylor series is; it tries to approximate the function over the **whole interval**. The lecture asks you to watch this on the computer visual.\n\n## Convergence\n\n> If f is continuous at t₀, the Fourier series converges to f(t₀). If f has a jump discontinuity at t₀, the series converges to the **midpoint of the jump**.\n\nSo for f(t) = t on (−π, π), repeated with period 2π, the sum equals f everywhere except at the jumps at ±π, ±3π, …, where it gives 0, halfway between −π and π. The values of f at the jumps do not matter, since integrals ignore single points. (The proof needs a real analysis course.)\n\n## Extension 1: period 2L\n\nIf the period is 2L rather than 2π, replace the functions by cos(nπt/L) and sin(nπt/L). The change of variable u = πt/L sends t = L to u = π. These are periodic with period 2L and sin(nπt/L) vanishes at 0, ±L, ±2L. The series is\n\n```text\nf(t) = a₀/2 + Σ ( aₙ·cos(nπt/L) + bₙ·sin(nπt/L) )\naₙ = (1/L)∫₋ᴸᴸ f(t)cos(nπt/L) dt,     bₙ = (1/L)∫₋ᴸᴸ f(t)sin(nπt/L) dt\n```\n\nChange π to L everywhere (and make f periodic of period 2L). The even and odd shortcuts still work. A common case is L = 1 (period 2).\n\n## Extension 2: functions on a finite interval\n\nMost functions are not periodic. If a function is only given on a finite interval, you can extend it to a periodic one (for instance as an even or odd function) and use a Fourier series for it. The lecture introduces the idea in the last minutes and uses it next time.\n",
+          "contentStatus": "full",
+          "videoId": "xWa5_OXI6VM",
+          "sourceUrl": "https://ocw.mit.edu/courses/18-03-differential-equations-spring-2010/resources/lecture-16-continuation-more-general-periods/"
+        },
+        {
+          "id": "lecture-17-finding-particular-solutions-via-fourier-series",
+          "title": "Lecture 17: Finding particular solutions via Fourier series",
+          "startSeconds": 0,
+          "endSeconds": 2748,
+          "chapters": [
+            {
+              "title": "Hearing as Fourier analysis",
+              "startSeconds": 0
+            },
+            {
+              "title": "A square wave of period 2 from a known series",
+              "startSeconds": 240
+            },
+            {
+              "title": "Shifting and rescaling a series",
+              "startSeconds": 600
+            },
+            {
+              "title": "Particular solution for a general periodic input",
+              "startSeconds": 840
+            },
+            {
+              "title": "Response formulas for cos and sin terms",
+              "startSeconds": 960
+            },
+            {
+              "title": "Example: x″ + ω₀²x = square wave, ω₀ = 10",
+              "startSeconds": 1380
+            },
+            {
+              "title": "Which terms dominate: hidden frequencies",
+              "startSeconds": 1800
+            },
+            {
+              "title": "How the ear does Fourier analysis by resonance",
+              "startSeconds": 2040
+            },
+            {
+              "title": "The book's method: series with undetermined coefficients",
+              "startSeconds": 2280
+            }
+          ],
+          "summary": "Starting from a known series you can get new ones by shifting and rescaling instead of integrating. The odd square wave g(u) = ±1 has g(u) = (4/π)Σ_{n odd} sin(nu)/n. The function f with period 2 that is 1 on (0, 1) and 0 on (−1, 0) equals 1/2 plus half of g(πt), so f(t) = 1/2 + (2/π)Σ_{n odd} sin(nπt)/n. To solve x″ + ω₀²x = f(t) for a periodic input f(t) = a₀/2 + Σ(aₙcos ωₙt + bₙsin ωₙt), ωₙ = nπ/L, use superposition with the known responses: cos ωt gives cos ωt/(ω₀² − ω²), sin ωt gives sin ωt/(ω₀² − ω²) (ω ≠ ω₀), and the constant a₀/2 gives (a₀/2)/ω₀². So xₚ = (a₀/2)/ω₀² + Σ[aₙcos ωₙt + bₙsin ωₙt]/(ω₀² − ωₙ²). For the square wave with ω₀ = 10, the term n = 3 has frequency 3π ≈ 9.42, near ω₀, and is much larger than its neighbours, so the response is dominated by a frequency hidden in the input: the system picks out the harmonic closest to its natural frequency. The ear does the same: the cochlea has many membrane elements with graded natural frequencies, and each resonates with the matching harmonic in the incoming sound, so Fourier analysis is done by resonance. The textbook instead assumes a series with unknown coefficients cₙ and substitutes into the ODE.",
+          "quiz": [
+            {
+              "question": "What is a particular solution of x″ + ω₀²x = cos ωt for ω ≠ ω₀?",
+              "choices": [
+                "cos ωt/(ω₀² + ω²)",
+                "t sin ωt/(2ω)",
+                "cos ωt/(ω₀² − ω²)"
+              ],
+              "correctIndex": 2,
+              "explanation": "p(iω) = ω₀² − ω², so the complex solution is e^{iωt}/(ω₀² − ω²) and the real part answers the cosine input."
+            },
+            {
+              "question": "Why is the response of x″ + 100x = square wave dominated by the n = 3 term?",
+              "choices": [
+                "Its frequency 3π ≈ 9.4 is closest to the natural frequency 10, so the factor 1/(100 − 9π²) is large",
+                "Because n = 3 has the largest coefficient in the square wave",
+                "Because 3 is odd"
+              ],
+              "correctIndex": 0,
+              "explanation": "The square wave coefficients fall off as 1/n, but dividing by ω₀² − ωₙ² multiplies the term nearest to resonance by a large factor."
+            },
+            {
+              "question": "How does the ear separate the notes of a chord?",
+              "choices": [
+                "It filters out all but the loudest tone",
+                "Parts of the inner ear with different natural frequencies resonate with the matching harmonic",
+                "It calculates the Fourier integrals"
+              ],
+              "correctIndex": 1,
+              "explanation": "The lecture's point is that Fourier analysis is done by resonance, like a set of organ pipes tuned to different frequencies."
+            }
+          ],
+          "exercise": {
+            "prompt": "(a) Using f(t) = 1/2 + (2/π)Σ_{n odd} sin(nπt)/n as the input, write the particular solution of x″ + 4x = f(t). (b) Which term is largest in absolute size, and why? (c) Compute the n = 1 and n = 3 terms' amplitudes. (d) If the natural frequency is 3π instead of 2, what goes wrong?",
+            "hint": "(a) ω₀² = 4: xₚ = 1/8 + (2/π)Σ_{n odd} sin(nπt)/(n(4 − n²π²)). (b) n = 1: |4 − π²| ≈ 5.87 so amplitude (2/π)/5.87 ≈ 0.108; n = 3: 4 − 9π² ≈ −84.8, amplitude (2/π)/(3·84.8) ≈ 0.0025. The n = 1 term is largest because ω₁ = π ≈ 3.14 is nearest ω₀ = 2. (c) as in (b). (d) ω₀ = 3π equals ω₃, so 4 − n²π² becomes 9π² − 9π² = 0 for n = 3: the n = 3 term resonates and you need the resonant formula t cos(3πt)-type term, with amplitude growing without bound."
+          },
+          "content": "## Hearing and Fourier analysis\n\nA musical chord is the sum of pure tones, each a pure oscillation of the air, e.g. C + E + G. The waveform that reaches the ear is a messy periodic function f(t), and yet you can mentally split it into three tones: Fourier analysis. The brain has no little integrator for the coefficients, so how is it done? The answer (at the end of the lecture) is **resonance**.\n\n## Getting a new series without integrating\n\nWe know from before the square wave g(u) = +1 on (0, π) and −1 on (−π, 0), with period 2π:\n\n```text\ng(u) = (4/π)·Σ_{n odd} sin(nu)/n\n```\n\n**Problem.** Find the series of f(t) with period 2 (so L = 1): f = 1 on (0, 1), f = 0 on (−1, 0). The natural functions are sin nπt, cos nπt. Do it by changing the function rather than integrating:\n\n1. **Subtract 1/2**: f(t) − 1/2 is ±1/2, an **odd** function S(t); this cuts the work (only sines).\n2. **Rescale the axis**: u = πt turns the period 2 into 2π, so S(t) = ½·g(πt).\n\nTherefore\n\n```text\nf(t) = 1/2 + (2/π)·Σ_{n odd} sin(nπt)/n\n```\n\n## Particular solutions for periodic inputs\n\nConsider the undamped spring x″ + ω₀²x = f(t), with f having period 2L and Fourier series\n\n```text\nf(t) = a₀/2 + Σ ( aₙ·cos ωₙt + bₙ·sin ωₙt ),   ωₙ = nπ/L\n```\n\nWe know the response to each simple term (from the exponential-input theorem, with p(D) = D² + ω₀²), and superposition and linearity assemble them (each input is multiplied by a constant, so is its response):\n\n| Input | Response (ω ≠ ω₀) |\n|---|---|\n| cos ωt | cos ωt/(ω₀² − ω²) |\n| sin ωt | sin ωt/(ω₀² − ω²) |\n| constant a₀/2 | (a₀/2)/ω₀² |\n\nSo\n\n```text\nxₚ = (a₀/2)/ω₀² + Σ [ aₙ·cos ωₙt + bₙ·sin ωₙt ]/(ω₀² − ωₙ²)\n```\n\n(If some ωₙ equals ω₀ that term resonates and needs the resonant formula.)\n\n## Example: the square wave with ω₀ = 10\n\nFor f = 1/2 + (2/π)Σ_{n odd} sin(nπt)/n and ω₀ = 10:\n\n```text\nxₚ = 1/200 + (2/π)·Σ_{n odd} sin(nπt)/( n·(100 − n²π²) )\n```\n\nEvaluate the first terms roughly: n = 1 has 100 − π² ≈ 90, giving coefficient about 0.007; n = 3 has 100 − 9π² ≈ 11, giving about 0.019; n = 5 has 100 − 25π² ≈ −147, giving about −0.0009; later terms are tiny. *(The lecture's own rounding of these numbers is rough and its arithmetic is garbled in the transcript; the values here are recomputed. Marked verify.)*\n\n**The n = 3 term dominates**, since its frequency 3π ≈ 9.42 is close to the natural frequency 10 even though the input square wave has a weaker n = 3 harmonic than n = 1. The system picks out and favours the **hidden frequency** in the input nearest its own natural frequency. If the natural frequency were 5, none of the harmonics would be near it and there would be no such resonance.\n\n## The ear is a bank of resonators\n\nSound passes through the ear drum and three little bones to the inner ear, which is filled with fluid and a membrane. The membrane has many sensitive elements with graded natural frequencies, like organ pipes. When a complicated wave arrives, each element resonates with the harmonic closest to its own natural frequency, and most do not respond at all. The nerve signals from the few that resonate go to the brain, which hears a chord. **Fourier analysis is done by resonance.**\n\n## The textbook method\n\nThe book finds the same particular solution term by term: assume xₚ = Σ cₙ·sin(nπt) (the form matching the input), differentiate twice, substitute into the ODE and compare coefficients on both sides, which gives the same answer. It needs no formula for the response to a general input but is more work per problem.\n",
+          "contentStatus": "full",
+          "videoId": "yD0_EQLxHcw",
+          "sourceUrl": "https://ocw.mit.edu/courses/18-03-differential-equations-spring-2010/resources/lecture-17-finding-particular-solutions-via-fourier-series/"
+        }
+      ]
+    },
+    {
+      "id": "part-b-the-laplace-transform",
+      "title": "Part B: The Laplace transform",
+      "lessons": [
+        {
+          "id": "lecture-19-introduction-to-the-laplace-transform",
+          "title": "Lecture 19: Introduction to the Laplace transform",
+          "startSeconds": 0,
+          "endSeconds": 2869,
+          "chapters": [
+            {
+              "title": "Why the Laplace transform",
+              "startSeconds": 0
+            },
+            {
+              "title": "From power series to a transform",
+              "startSeconds": 60
+            },
+            {
+              "title": "From sums to integrals",
+              "startSeconds": 360
+            },
+            {
+              "title": "The definition: F(s) = ∫₀^∞ f(t)e^(−st) dt",
+              "startSeconds": 540
+            },
+            {
+              "title": "Transform versus operator; linearity",
+              "startSeconds": 780
+            },
+            {
+              "title": "L(1) = 1/s and the condition s > 0",
+              "startSeconds": 1020
+            },
+            {
+              "title": "The exponential shift formula",
+              "startSeconds": 1500
+            },
+            {
+              "title": "Sines and cosines from complex exponentials",
+              "startSeconds": 1860
+            },
+            {
+              "title": "Inverse transforms by partial fractions",
+              "startSeconds": 2220
+            },
+            {
+              "title": "L(tⁿ) by integration by parts",
+              "startSeconds": 2460
+            }
+          ],
+          "summary": "The Laplace transform takes a function f(t), t ≥ 0, to a function F(s) = L(f) = ∫₀^∞ f(t)e^(−st) dt. It is the continuous analogue of summing a power series Σ a(n)xⁿ: replace the discrete index n by a continuous t, the sum by an integral, and write x = e^(−s). It is a transform and not an operator because it changes the variable (t becomes s, often time becomes frequency). It is linear: L(f + g) = L(f) + L(g) and L(cf) = cL(f). Basic results: L(1) = 1/s (only for s > 0, since the improper integral diverges otherwise), and the exponential shift formula L(e^(at)f(t)) = F(s − a), valid for s > a if F(s) works for s > 0. So L(e^(at)) = 1/(s − a), and allowing complex a, L(e^((a+bi)t)) = 1/(s − a − bi); taking real and imaginary parts, L(cos at) = s/(s² + a²) and L(sin at) = a/(s² + a²). The hardest step in solving equations is the inverse transform, usually done by partial fractions with the cover-up method, e.g. 1/(s(s+3)) = (1/3)/s − (1/3)/(s+3), giving (1/3)(1 − e^(−3t)). Integration by parts gives L(tⁿ) = n!/s^(n+1).",
+          "quiz": [
+            {
+              "question": "What is L(1), and for which s is it valid?",
+              "choices": [
+                "s, for s > 0",
+                "1/s, for s > 0",
+                "1/s, for all s"
+              ],
+              "correctIndex": 1,
+              "explanation": "∫₀^∞ e^(−st) dt = 1/s only if e^(−sR) → 0 as R → ∞, which needs s > 0."
+            },
+            {
+              "question": "What is L(e^(at)f(t)) if L(f) = F(s)?",
+              "choices": [
+                "F(s + a)",
+                "e^(a)F(s)",
+                "F(s − a)"
+              ],
+              "correctIndex": 2,
+              "explanation": "Combining the exponentials in the integral gives ∫ f(t)e^(−(s−a)t) dt, which is F with s replaced by s − a."
+            },
+            {
+              "question": "Why is the Laplace transform called a transform and not an operator?",
+              "choices": [
+                "It changes the variable: a function of t becomes a function of s",
+                "It is not linear",
+                "It only applies to polynomials"
+              ],
+              "correctIndex": 0,
+              "explanation": "An operator like D keeps the same variable. The Laplace transform takes functions of t to functions of s."
+            }
+          ],
+          "exercise": {
+            "prompt": "(a) Find L(e^(−2t)). (b) Find L(e^(3t)cos 2t) using the shift formula. (c) Find the inverse transform of 1/(s(s + 3)) by the cover-up method. (d) Find L(t²) using L(tⁿ) = n!/s^(n+1) and give the condition on s.",
+            "hint": "(a) 1/(s + 2), s > −2. (b) L(cos 2t) = s/(s² + 4), so replace s by s − 3: (s − 3)/((s − 3)² + 4), s > 3. (c) A/s + B/(s + 3): cover s, put s = 0 gives A = 1/3; cover s + 3, put s = −3 gives B = −1/3, so (1/3)(1 − e^(−3t)). (d) 2/s³, s > 0."
+          },
+          "content": "## Why the Laplace transform\n\nFor many engineers and some scientists, the Laplace transform is the most popular way to solve linear differential equations. Over the next couple of weeks we will become proficient in it. First, where does it come from?\n\n## From power series to a transform\n\nThink of a power series Σ aₙxⁿ. The coefficients are really a **function a(n)** of a discrete variable n = 0, 1, 2, …, and summing the series is a process that takes this discrete function and returns a continuous function A(x) of x:\n\n```text\na(n) = 1  ⟹  A(x) = Σ xⁿ = 1/(1 − x)      (for |x| < 1)\n```\n\nNow make the variable continuous: let t run over all real numbers from 0 to ∞ instead of the integers, and replace the sum by an integral:\n\n```text\nA(x) = ∫₀^∞ a(t)·x^t dt\n```\n\nFor x between 0 and 1, write x = e^(−s), so x^t = e^(−st), and call the function f(t).\n\n## The definition\n\n```text\nF(s) = L(f) = ∫₀^∞ f(t)·e^(−st) dt\n```\n\nThis is an **improper integral**, so it is the limit as R → ∞ of the integral from 0 to R, and the answer is a function of the new variable s. The Laplace transform is the continuous analogue of summing a power series.\n\nIt is called a **transform** because the variable changes: a function of t (often time) becomes a function of s (often a frequency). An **operator** such as D keeps the variable. Notations: L(f), F(s), or a script L; the lecture uses all of them.\n\nIt is **linear**:\n\n```text\nL(f + g) = L(f) + L(g)        L(c·f) = c·L(f)\n```\n\n(an integral is linear).\n\n## L(1)\n\n```text\nL(1) = ∫₀^∞ e^(−st) dt = lim [ −e^(−st)/s ]₀^R = lim (1 − e^(−sR))/s = 1/s\n```\n\nbut only **if s > 0**, since only then e^(−sR) → 0. For s < 0 the integral does not converge and L(1) is meaningless there. Always state the range of s.\n\n## The exponential shift formula\n\nIf L(f) = F(s), then\n\n```text\nL( e^(at)·f(t) ) = ∫₀^∞ f(t)·e^(−(s−a)t) dt = F(s − a)        (valid for s > a if F works for s > 0)\n```\n\nTake f = 1: **L(e^(at)) = 1/(s − a), for s > a**. This is the Laplace-transform form of the exponential shift rule used earlier for operators.\n\n## Sines and cosines\n\nThe formula also holds for complex a. So\n\n```text\nL( e^((a+bi)t) ) = 1/(s − a − bi)\n```\n\nUse cos at = (e^(iat) + e^(−iat))/2 and sin at = (e^(iat) − e^(−iat))/(2i):\n\n```text\nL(cos at) = ½( 1/(s − ia) + 1/(s + ia) ) = s/(s² + a²)\nL(sin at) = (1/2i)( 1/(s − ia) − 1/(s + ia) ) = a/(s² + a²)\n```\n\nThe result is real, as it has to be, since every integral involved is real. (Equivalently, take the real and imaginary parts of 1/(s − ia) = (s + ia)/(s² + a²).)\n\n## Inverse transforms\n\nThe hardest part of solving an ODE this way is the **inverse Laplace transform**, because tables cannot be long enough to avoid some work. The method is partial fractions with the **cover-up method**. For instance, with F(s) = 1/(s(s + 3)) write A/s + B/(s + 3). To get A, cover up s and put s = 0: A = 1/3. To get B, cover up s + 3 and put s = −3: B = −1/3. Then 1/(s + 3) is L(e^(−3t)), so f(t) = (1/3)(1 − e^(−3t)). *(The lecture's exact example is not visible in the transcript; this is the form its cover-up steps follow. Marked verify.)*\n\n## L(tⁿ)\n\nUse integration by parts on ∫₀^∞ tⁿe^(−st) dt: integrate e^(−st) (s is a constant here, not a variable) and differentiate tⁿ. The boundary term vanishes at 0 (n ≥ 1) and at ∞ because the exponential beats any power of t, leaving (n/s)·L(tⁿ⁻¹). So **L(tⁿ) = n!/s^(n+1)**, for s > 0. *(The transcript stops during this computation; the final formula is the standard result. Marked verify.)*\n",
+          "contentStatus": "full",
+          "videoId": "sZ2qulI6GEk",
+          "sourceUrl": "https://ocw.mit.edu/courses/18-03-differential-equations-spring-2010/resources/lecture-19-introduction-to-the-laplace-transform/"
+        },
+        {
+          "id": "lecture-20-derivative-formulas",
+          "title": "Lecture 20: Derivative formulas and solving ODEs",
+          "startSeconds": 0,
+          "endSeconds": 3060,
+          "chapters": [
+            {
+              "title": "The existence question: exponential type",
+              "startSeconds": 60
+            },
+            {
+              "title": "Examples of exponential type",
+              "startSeconds": 300
+            },
+            {
+              "title": "Functions with no Laplace transform",
+              "startSeconds": 660
+            },
+            {
+              "title": "The method: transform, solve, invert",
+              "startSeconds": 900
+            },
+            {
+              "title": "Laplace transform of f′",
+              "startSeconds": 1380
+            },
+            {
+              "title": "Laplace transform of f″",
+              "startSeconds": 1860
+            },
+            {
+              "title": "Worked example: y″ − y = e^(−t)",
+              "startSeconds": 2160
+            },
+            {
+              "title": "Comparing with the operator method",
+              "startSeconds": 2160
+            }
+          ],
+          "summary": "The Laplace transform exists only if f is of exponential type: |f(t)| ≤ c·e^(kt) for some constants c, k > 0 and all t ≥ 0. Examples: sin t (c = 1, k = 0), any tⁿ (since tⁿ/eᵗ is bounded), e^(at). Not of exponential type: e^(t²), which grows too fast, and 1/t, which is not integrable near 0. For a linear ODE with constant coefficients and initial conditions, the method is: (1) take the Laplace transform of the equation, (2) solve the resulting algebraic equation for Y(s), (3) take the inverse transform. Integration by parts gives the derivative formulas: L(f′) = sF(s) − f(0), and applying it twice, L(f″) = s²F(s) − s·f(0) − f′(0). The initial conditions are built in. Example (reconstructed from the transcript): y″ − y = e^(−t), y(0) = 1, y′(0) = 0 gives (s² − 1)Y = s + 1/(s + 1), so Y = (s² + s + 1)/((s − 1)(s + 1)²), which by partial fractions is (3/4)/(s − 1) + (1/4)/(s + 1) − (1/2)/(s + 1)², so y = (3/4)eᵗ + (1/4)e^(−t) − (1/2)t·e^(−t).",
+          "quiz": [
+            {
+              "question": "What is L(f′) in terms of F(s) = L(f)?",
+              "choices": [
+                "sF(s) + f(0)",
+                "F(s)/s − f(0)",
+                "sF(s) − f(0)"
+              ],
+              "correctIndex": 2,
+              "explanation": "Integration by parts on ∫ f′(t)e^(−st) dt gives [f e^(−st)]₀^∞ + s∫ f e^(−st) dt, and the boundary term at 0 is −f(0)."
+            },
+            {
+              "question": "Which of these functions has no Laplace transform because it is not of exponential type?",
+              "choices": [
+                "e^(t²)",
+                "t¹⁰⁰",
+                "sin t"
+              ],
+              "correctIndex": 0,
+              "explanation": "e^(t²) eventually exceeds c·e^(kt) for any k. Polynomials and sinusoids are of exponential type."
+            },
+            {
+              "question": "What is L(y″) when y(0) = 1 and y′(0) = 0?",
+              "choices": [
+                "s²Y + s",
+                "s²Y − s",
+                "s²Y − 1"
+              ],
+              "correctIndex": 1,
+              "explanation": "L(y″) = s²Y − s·y(0) − y′(0) = s²Y − s·1 − 0."
+            }
+          ],
+          "exercise": {
+            "prompt": "Use the Laplace transform to solve y′ + 2y = 0, y(0) = 3. Then use the second-derivative formula to transform y″ + y = 0, y(0) = 0, y′(0) = 1 and solve for Y(s).",
+            "hint": "First: sY − 3 + 2Y = 0, so Y = 3/(s + 2) and y = 3e^(−2t). Second: s²Y − 1 + Y = 0, so Y = 1/(s² + 1) and y = sin t."
+          },
+          "content": "## When does the Laplace transform exist?\n\nBefore using derivative formulas we need a guarantee that the transform exists. The standard condition is that f be of **exponential type**: there are constants c > 0 and k > 0 with\n\n```text\n|f(t)| ≤ c·e^(kt)       for all t ≥ 0\n```\n\nIn words, f does not grow faster than some exponential. Even if k = 100, e^(100t) is allowed; it just goes straight up on a plot.\n\n| Function | Of exponential type? |\n|---|---|\n| sin t, cos t | Yes (c = 1, k = 0) |\n| e^(at) | Yes |\n| tⁿ | Yes: tⁿ/eᵗ → 0 as t → ∞ (by L'Hôpital applied n times) and is continuous, so it is bounded by some M, so tⁿ ≤ M·eᵗ |\n| 1/t | No: it is not integrable near 0 (log 0 = −∞), so no transform |\n| e^(t²) | No: eventually bigger than e^(kt) for any k, however large |\n\nThe lecturer's view is that e^(t²) does not appear in real applications, so the condition seldom bites.\n\n## The method\n\nFor a linear constant-coefficient ODE (usually second order) with **initial conditions** y(0), y′(0):\n\n1. **Transform** the whole equation (both sides), giving an **algebraic** equation in Y(s) with no derivatives.\n2. **Solve** for Y(s): the easiest step.\n3. **Invert**: y(t) = L⁻¹(Y(s)), usually by partial fractions.\n\nIf no initial conditions are given you can still use it, with y(0) and y′(0) kept as unknown constants.\n\n## The derivative formula\n\nStart from the definition, L(f′) = ∫₀^∞ f′(t)e^(−st) dt, and use **integration by parts**, taking u = e^(−st) and dv = f′ dt:\n\n```text\nL(f′) = [ f(t)·e^(−st) ]₀^∞ + s·∫₀^∞ f(t)e^(−st) dt\n```\n\nFor s > k the term at ∞ is zero (exponential type), and at t = 0 it gives −f(0). So\n\n```text\nL(f′) = s·F(s) − f(0)\n```\n\nYou must know f(0), and so the initial condition is part of the formula. Apply it to f″ = (f′)′, with g = f′:\n\n```text\nL(f″) = s·L(f′) − f′(0) = s( sF − f(0) ) − f′(0) = s²F − s·f(0) − f′(0)\n```\n\n## Worked example\n\n*(The lecture's equation is not stated in the transcript; it is reconstructed from the steps: y″ − y = e^(−t), y(0) = 1, y′(0) = 0. Marked verify.)*\n\nTransform: s²Y − s − Y = 1/(s + 1). Group: (s² − 1)Y = s + 1/(s + 1) = (s² + s + 1)/(s + 1). So\n\n```text\nY = (s² + s + 1) / ( (s − 1)(s + 1)² ) = (3/4)/(s − 1) + (1/4)/(s + 1) − (1/2)/(s + 1)²\n```\n\n(Cover-up gives A = 3/4 at s = 1 and C = −1/2 at s = −1; B comes from comparing the s² coefficients, A + B = 1.) Invert, using L(t·e^(−t)) = 1/(s + 1)²:\n\n```text\ny(t) = (3/4)·eᵗ + (1/4)·e^(−t) − (1/2)·t·e^(−t)\n```\n\nCheck: y(0) = 3/4 + 1/4 = 1 and y′(0) = 3/4 − 1/4 − 1/2 = 0.\n\n## Compared with the operator method\n\nBy operators you solve the homogeneous equation first, find a particular solution, form the general solution c₁eᵗ + c₂e^(−t) + yₚ, and only then use the initial conditions for c₁ and c₂. With the Laplace transform the initial conditions are put in at the very start, and everything is algebra followed by partial fractions. The lecture says the Laplace transform will be a small part of the exam.\n",
+          "contentStatus": "full",
+          "videoId": "qZHseRxAWZ8",
+          "sourceUrl": "https://ocw.mit.edu/courses/18-03-differential-equations-spring-2010/resources/lecture-20-derivative-formulas/"
+        },
+        {
+          "id": "lecture-21-convolution-formula",
+          "title": "Lecture 21: The convolution formula",
+          "startSeconds": 0,
+          "endSeconds": 2659,
+          "chapters": [
+            {
+              "title": "Motivation: products of transforms",
+              "startSeconds": 60
+            },
+            {
+              "title": "The definition of convolution",
+              "startSeconds": 360
+            },
+            {
+              "title": "Example: t² ∗ t",
+              "startSeconds": 540
+            },
+            {
+              "title": "Commutativity and a check with L",
+              "startSeconds": 660
+            },
+            {
+              "title": "Proof of the convolution theorem",
+              "startSeconds": 840
+            },
+            {
+              "title": "Change of variables and the Jacobian",
+              "startSeconds": 1200
+            },
+            {
+              "title": "Integrating over the first quadrant",
+              "startSeconds": 1380
+            },
+            {
+              "title": "Application: dumping radioactive waste",
+              "startSeconds": 1680
+            },
+            {
+              "title": "Waste that does not decay: f ∗ 1",
+              "startSeconds": 2400
+            }
+          ],
+          "summary": "The convolution of f and g is (f ∗ g)(t) = ∫₀^t f(u)g(t − u) du. It answers a natural question: the Laplace transform of a product fg is not F·G, but the product F(s)G(s) is the transform of a function we can build: L(f ∗ g) = F(s)·G(s). Example: t² ∗ t = ∫₀^t u²(t − u) du = t⁴/3 − t⁴/4 = t⁴/12, and L(t²)L(t) = (2/s³)(1/s²) = 2/s⁵ = L(t⁴/12) since L(t⁴) = 24/s⁵. The operation is not an ordinary product (for example 1 ∗ 1 = t, not 1), but it is commutative, f ∗ g = g ∗ f, as FG = GF shows. Proof: write F(s)G(s) as a double integral over the first quadrant of f(u)g(v)e^(−s(u+v)), change variables to (u, t) with t = u + v (Jacobian determinant 1), integrate u from 0 to t first with t fixed, and you get ∫₀^∞ e^(−st)[∫₀^t f(u)g(t − u) du]dt, which is the transform of f ∗ g. Application: if waste is dumped at rate f(u) and decays at rate k (decay factor e^(−k·time)), the amount left at time t is a Riemann sum that becomes ∫₀^t f(u)e^(−k(t−u)) du = f ∗ e^(−kt). If it does not decay, the amount is ∫₀^t f(u) du = f ∗ 1. Convolution describes the accumulated effect of a continuous input, each piece weighted by what has happened to it since it arrived.",
+          "quiz": [
+            {
+              "question": "What is the Laplace transform of f ∗ g in terms of F = L(f) and G = L(g)?",
+              "choices": [
+                "F(s)·G(s)",
+                "F(s) + G(s)",
+                "The transform of the product f(t)g(t)"
+              ],
+              "correctIndex": 0,
+              "explanation": "That is the convolution theorem: multiplication of transforms corresponds to convolution of functions."
+            },
+            {
+              "question": "What is t ∗ t² as a function of t?",
+              "choices": [
+                "t⁴/4",
+                "t⁴/12",
+                "t³/3"
+              ],
+              "correctIndex": 1,
+              "explanation": "∫₀^t u²(t − u) du = t·t³/3 − t⁴/4 = t⁴/12, and L(t)L(t²) = 2/s⁵ = L(t⁴/12)."
+            },
+            {
+              "question": "Waste is dumped at rate f(u) and decays like e^(−kt). What gives the amount left at time t?",
+              "choices": [
+                "f(t)e^(−kt)",
+                "∫₀^t f(u)e^(−ku) du",
+                "∫₀^t f(u)e^(−k(t−u)) du"
+              ],
+              "correctIndex": 2,
+              "explanation": "Waste dumped at time u has had time t − u to decay, so it leaves a fraction e^(−k(t−u)). Adding all the pieces gives the convolution f ∗ e^(−kt)."
+            }
+          ],
+          "exercise": {
+            "prompt": "(a) Compute 1 ∗ 1 and 1 ∗ t directly from the definition. (b) Check each answer with the convolution theorem. (c) Which function has Laplace transform 1/(s²(s + 1))? Write it as the convolution of two familiar functions and compute it.",
+            "hint": "(a) 1 ∗ 1 = ∫₀^t 1 du = t; 1 ∗ t = ∫₀^t (t − u) du = t²/2. (b) (1/s)(1/s) = 1/s² = L(t); (1/s)(1/s²) = 1/s³ = L(t²/2). (c) t ∗ e^(−t) = ∫₀^t u e^(−(t−u)) du = e^(−t)∫₀^t u eᵘ du = e^(−t)[(t − 1)eᵗ + 1] = t − 1 + e^(−t)."
+          },
+          "content": "## What is a convolution?\n\nThis is one of the harder lectures of the term. A **convolution** is a peculiar operation on two functions that produces a third:\n\n```text\n(f ∗ g)(t) = ∫₀^t f(u)·g(t − u) du\n```\n\n## Motivation\n\nWe know how to transform sums (linearity), but the transform of a product f(t)g(t) is **not** F(s)G(s). Laplace transforms are a pain to compute, so we hope to get a new transform from old ones. If we cannot multiply the functions, we ask the other way round: **is the product F(s)G(s) the transform of something we can build from f and g?** The answer is yes: the convolution.\n\nThe analogy is with power series. If A(x) = Σaₙxⁿ and B(x) = Σbₙxⁿ, the product A·B = Σcₙxⁿ where cₙ = a₀bₙ + a₁bₙ₋₁ + ⋯ + aₙb₀, a \"discrete convolution\". Replacing sums by integrals gives the formula above.\n\n## The convolution theorem\n\n```text\nL( f ∗ g ) = F(s)·G(s)\n```\n\n## Example: t² ∗ t\n\n```text\nt² ∗ t = ∫₀^t u²·(t − u) du = t·t³/3 − t⁴/4 = t⁴/12\n```\n\nCheck with transforms: L(t²)·L(t) = (2/s³)(1/s²) = 2/s⁵. And L(t⁴/12) = 24/(12·s⁵) = 2/s⁵. ✓.\n\nThings to notice:\n\n- It is **not an ordinary product**: for example 1 ∗ 1 = t, not 1.\n- The formula is not symmetric in f and g, yet f ∗ g = g ∗ f, which is obvious from the transforms since F·G = G·F, and not at all obvious from the formula.\n\n## Proof of the theorem\n\n1. Write F(s)·G(s) as a product of two 18.01 integrals, and then as one **double integral** over the first quadrant:\n   ```text\n   F(s)G(s) = ∫₀^∞∫₀^∞ f(u)·g(v)·e^(−su)·e^(−sv) du dv\n   ```\n   The product e^(−su)e^(−sv) = e^(−s(u+v)) invites the substitution **t = u + v**.\n2. Change variables from (u, v) to (u, t), with v = t − u. The **Jacobian determinant** is [[1, 0], [−1, 1]], with value 1, so dv du = dt du.\n3. Describe the region in the new variables: hold t fixed; the line u + v = t crosses the first quadrant with u from 0 to t. So integrate u from 0 to t first, then t from 0 to ∞.\n4. Since e^(−st) does not depend on u, pull it out of the inner integral:\n   ```text\n   F(s)G(s) = ∫₀^∞ e^(−st)·[ ∫₀^t f(u)·g(t − u) du ] dt = L( f ∗ g )\n   ```\n\n## Application: dumping radioactive waste\n\nA factory dumps radioactive waste at rate f(u) (e.g. kg per year) starting at t = 0. It decays: an amount A left alone for time T becomes A·e^(−kT), with k depending on the material. How much active waste is there at time t?\n\nCut the time into small intervals u₀ = 0 < u₁ < ⋯ < uₙ = t.\n\n- Waste dumped in [uᵢ, uᵢ₊₁] is about f(uᵢ)·Δu.\n- By time t it has decayed for a time t − uᵢ, so what is left is about f(uᵢ)·e^(−k(t−uᵢ))·Δu.\n- Add up: a **Riemann sum**, which in the limit is\n  ```text\n  amount at t = ∫₀^t f(u)·e^(−k(t−u)) du = f(t) ∗ e^(−kt)\n  ```\n\nSo the convolution is exactly the operation for adding up pieces that arrive at different times and have each been changing since. If nothing decays (k = 0), the same reasoning gives ∫₀^t f(u) du = f ∗ 1, the ordinary accumulation of a pile. (The lecture mentions a bank account problem on the problem set in the same spirit.)\n",
+          "contentStatus": "full",
+          "videoId": "3ejfkMHr_DE",
+          "sourceUrl": "https://ocw.mit.edu/courses/18-03-differential-equations-spring-2010/resources/lecture-21-convolution-formula/"
+        },
+        {
+          "id": "lecture-22-laplace-transform-with-discontinuous-inputs",
+          "title": "Lecture 22: Discontinuous inputs and the translation formulas",
+          "startSeconds": 0,
+          "endSeconds": 2649,
+          "chapters": [
+            {
+              "title": "Unit step and unit box functions",
+              "startSeconds": 60
+            },
+            {
+              "title": "Why we declare f(t) = 0 for t < 0",
+              "startSeconds": 420
+            },
+            {
+              "title": "Translating to the right: why there is a problem",
+              "startSeconds": 780
+            },
+            {
+              "title": "The t-axis translation formula",
+              "startSeconds": 1020
+            },
+            {
+              "title": "Proof by changing variables",
+              "startSeconds": 1380
+            },
+            {
+              "title": "The second form of the formula",
+              "startSeconds": 1680
+            },
+            {
+              "title": "Examples: unit box and u(t − 1)t²",
+              "startSeconds": 1860
+            },
+            {
+              "title": "Inverse transform of (1 + e^(−πs))/(s² + 1)",
+              "startSeconds": 2220
+            }
+          ],
+          "summary": "Discontinuous inputs are handled well by the Laplace transform. The unit step u_a(t) = u(t − a) is 0 for t < a and 1 for t > a (its value at the jump is left undefined), and the unit box u_ab(t) = u(t − a) − u(t − b) is 1 between a and b and 0 elsewhere; multiplying by u_ab(t) keeps only the part of a graph between a and b. The Laplace transform ignores t < 0, so to make inverse transforms unique we declare f(t) = 0 for t < 0, i.e. work with u(t)f(t). The key formulas (translation to the right by a > 0): L(u(t − a)f(t − a)) = e^(−as)F(s), and its equivalent form L(u(t − a)f(t)) = e^(−as)L(f(t + a)), useful when the function is given in terms of t. The step u(t) has L = 1/s, so L(u_ab) = (e^(−as) − e^(−bs))/s. Example: the function u(t − 1)t² has transform e^(−s)(2/s³ + 2/s² + 1/s) because (t + 1)² = t² + 2t + 1. Inverse: (1 + e^(−πs))/(s² + 1) gives sin t + u(t − π)sin(t − π), which means sin t for 0 < t < π and 0 for t > π. An answer must be written out in cases like this and not left in the u-function form.",
+          "quiz": [
+            {
+              "question": "What is L(u(t − a)f(t − a)) for a > 0, with F = L(f)?",
+              "choices": [
+                "F(s − a)",
+                "e^(−as)F(s)",
+                "e^(as)F(s)"
+              ],
+              "correctIndex": 1,
+              "explanation": "Translating a function to the right by a multiplies its transform by e^(−as). F(s − a) is the formula for multiplying f by e^(at)."
+            },
+            {
+              "question": "Why do we declare f(t) = 0 for t < 0 when using inverse Laplace transforms?",
+              "choices": [
+                "The functions really are zero for t < 0 in all applications",
+                "Because the integral diverges for t < 0",
+                "The transform ignores t < 0, so many different functions share one transform and this picks a unique one"
+              ],
+              "correctIndex": 2,
+              "explanation": "The integral only uses t ≥ 0, so f could be anything for t < 0. Setting it to zero makes f the unique function with that transform."
+            },
+            {
+              "question": "What is L(u_ab), the unit box between a and b?",
+              "choices": [
+                "(e^(−as) − e^(−bs))/s",
+                "(e^(−as) + e^(−bs))/s",
+                "e^(−(b−a)s)/s"
+              ],
+              "correctIndex": 0,
+              "explanation": "u_ab = u(t − a) − u(t − b) and L(u(t − a)) = e^(−as)/s."
+            }
+          ],
+          "exercise": {
+            "prompt": "(a) Find L(u(t − 2)). (b) Find L(u(t − 1)·t) using the second form. (c) Find the inverse transform of e^(−3s)/(s + 1) and describe it in cases. (d) Write the function that is 1 for 1 < t < 3 and 0 elsewhere using u, and find its transform.",
+            "hint": "(a) e^(−2s)/s. (b) e^(−s)L(t + 1) = e^(−s)(1/s² + 1/s). (c) u(t − 3)e^(−(t−3)): 0 for t < 3 and e^(−(t−3)) for t > 3. (d) u(t − 1) − u(t − 3), transform (e^(−s) − e^(−3s))/s."
+          },
+          "content": "## Step and box functions\n\nThe Laplace transform handles **discontinuous inputs** very well, which is one reason engineers like it. The basic building blocks:\n\n- The **unit step** u_a(t) = u(t − a): 0 for t < a and 1 for t > a. People disagree about its value at the jump (0, 1, or ½); the lecture leaves it undefined and draws the vertical line only to make the graph readable.\n- The **unit box** u_ab(t) = u(t − a) − u(t − b): 1 between a and b, 0 elsewhere. You step up at a and step down at b.\n- Multiplying by a box is a **window**: u_ab(t)·f(t) wipes out all of the graph of f except the part between a and b.\n\n## Why we say f(t) = 0 for t < 0\n\nL(f) = ∫₀^∞ f(t)e^(−st) dt never looks at t < 0. So the inverse transform of, say, 1/s could be 1 for t > 0 together with **any** values you like for t < 0, and every choice has the same transform. Since the Laplace transform is meant for problems that start now and go into the future, we make the function unique by declaring it to be zero for t < 0, i.e. working with u(t)·f(t). Most of the time this does not matter, but today it does.\n\n## The translation problem\n\nWe want the transform of a function **translated to the right by a > 0**: u(t − a)f(t − a). Why can't it just be a formula in F(s)? Because the shifted graph uses a piece of f (to the left of 0, shifted into view) that the definition of F never used, and conversely. The fix is to set f = 0 for t < 0.\n\n## The t-axis translation formula\n\n```text\nL( u(t − a)·f(t − a) ) = e^(−as)·F(s)          (a > 0)\n```\n\nThis is **dual** to the earlier s-axis shift L(e^(at)f(t)) = F(s − a): one translates in t and multiplies by an exponential in s, the other translates in s and multiplies by an exponential in t. The lecture stresses writing it exactly in this form, with u(t − a) multiplying f(t − a); other forms lead to trouble.\n\n**Proof.** Substitute t₁ = t − a in ∫₀^∞ u(t − a)f(t − a)e^(−st) dt. The limits become −a to ∞, the integrand e^(−s(t₁+a))u(t₁)f(t₁), and since u(t₁) = 0 for t₁ < 0 the lower limit can be replaced by 0. That leaves e^(−as)∫₀^∞ f(t₁)e^(−st₁) dt₁ = e^(−as)F(s).\n\n## The second form\n\nWhen the function is written in terms of t and not t − a, replace t by t + a in the function inside:\n\n```text\nL( u(t − a)·f(t) ) = e^(−as)·L( f(t + a) )\n```\n\n(Apply the first formula to the function g(t) = f(t + a), so that g(t − a) = f(t).) In this form you cannot write the answer with capital F alone; you need the L notation.\n\n## Examples\n\n- **Unit step:** L(u(t − a)) = e^(−as)·L(1) = e^(−as)/s.\n- **Unit box:** L(u_ab) = (e^(−as) − e^(−bs))/s.\n- **u(t − 1)·t²:** the second form with f = t² and a = 1 gives e^(−s)·L((t + 1)²) = e^(−s)·L(t² + 2t + 1) = e^(−s)(2/s³ + 2/s² + 1/s). It is 0 until t = 1 and then follows t², so a transform with three terms is not surprising.\n\n## An inverse example\n\nFind the inverse of F(s) = (1 + e^(−πs))/(s² + 1).\n\n1. Split it: 1/(s² + 1) and e^(−πs)/(s² + 1).\n2. 1/(s² + 1) is the transform of sin t (times u(t)).\n3. By the translation formula e^(−πs)/(s² + 1) is the transform of u(t − π)·sin(t − π).\n\nSo f(t) = sin t + u(t − π)sin(t − π). Technically correct, but you must **write it in cases**, or you lose credit:\n\n- 0 < t < π: only the first term is active, f = sin t.\n- t > π: sin(t − π) = −sin t, so f = sin t − sin t = 0.\n\nThe answer is one arch of a sine curve, then zero. *(The transcript ends before the final statement of this answer; the cases above are worked out from the formula. Marked verify.)*\n",
+          "contentStatus": "full",
+          "videoId": "_YVcjNmjHik",
+          "sourceUrl": "https://ocw.mit.edu/courses/18-03-differential-equations-spring-2010/resources/lecture-22-using-laplace-transform-to-solve-odes-with-discontinuous-inputs/"
+        },
+        {
+          "id": "lecture-23-use-with-impulse-inputs",
+          "title": "Lecture 23: Impulse inputs, the delta function and the weight function",
+          "startSeconds": 0,
+          "endSeconds": 2695,
+          "chapters": [
+            {
+              "title": "Impulse of a force",
+              "startSeconds": 60
+            },
+            {
+              "title": "The unit impulse as a box of area 1",
+              "startSeconds": 180
+            },
+            {
+              "title": "The limit as h → 0: the delta function",
+              "startSeconds": 540
+            },
+            {
+              "title": "Properties: L(δ) = 1 and f ∗ δ = f",
+              "startSeconds": 960
+            },
+            {
+              "title": "Example: a kicked spring",
+              "startSeconds": 1260
+            },
+            {
+              "title": "Interpreting the answer, and a pendulum demonstration",
+              "startSeconds": 1740
+            },
+            {
+              "title": "Engineering vocabulary: input, response, transfer function",
+              "startSeconds": 2160
+            },
+            {
+              "title": "The weight function w(t)",
+              "startSeconds": 2520
+            }
+          ],
+          "summary": "The impulse of a force F(t) over [a, b] is the integral of F, and equals F·(b − a) for a constant force. A unit impulse is a force of height 1/h acting for time h, so its area is 1: (1/h)·u_{0h}(t). Its transform is (1 − e^(−hs))/(hs), which tends to 1 as h → 0. The limit is not a function but is treated as one, the Dirac delta function δ(t): zero except at 0 where it is infinitely high, with total area 1 and L(δ) = 1. Consequences: L(δ(t − a)) = e^(−as); f ∗ δ = f, because L(f ∗ δ) = F·1 = F; and, informally, δ is the derivative of the unit step. Example: y″ + y = a·δ(t − π/2), y(0) = 1, y′(0) = 0, a mass on a spring kicked with impulse a as it passes equilibrium. Transforming, (s² + 1)Y = s + a·e^(−πs/2), so y = cos t + a·u(t − π/2)sin(t − π/2) = cos t for t < π/2 and (1 − a)cos t for t > π/2. With a = 1 the motion stops, a > 1 reverses it, a < 1 reduces the amplitude. For y″ + ay′ + by = f(t) with zero initial conditions, Y = W(s)F(s), where W(s) = 1/(s² + as + b) is the transfer function; the solution is y = w ∗ f, where w = L⁻¹(W) is the weight function: the response to a unit impulse at time 0. The transfer function depends only on the system, not on the input.",
+          "quiz": [
+            {
+              "question": "What is the Laplace transform of the delta function δ(t)?",
+              "choices": [
+                "1/s",
+                "0",
+                "1"
+              ],
+              "correctIndex": 2,
+              "explanation": "The transform of the unit impulse box (1 − e^(−hs))/(hs) tends to 1 as h → 0."
+            },
+            {
+              "question": "y″ + y = a·δ(t − π/2), y(0) = 1, y′(0) = 0. What is y(t) for t > π/2?",
+              "choices": [
+                "(1 − a)cos t",
+                "(1 + a)cos t",
+                "cos t + a sin t"
+              ],
+              "correctIndex": 0,
+              "explanation": "y = cos t + a·u(t − π/2)sin(t − π/2), and sin(t − π/2) = −cos t. With a = 1 the mass is stopped."
+            },
+            {
+              "question": "For y″ + ay′ + by = f(t) with zero initial conditions, what is the weight function w(t)?",
+              "choices": [
+                "The transform F(s)",
+                "The inverse transform of 1/(s² + as + b), the response to a unit impulse at 0",
+                "The input f(t)"
+              ],
+              "correctIndex": 1,
+              "explanation": "Y = F/(s² + as + b), so y = w ∗ f where w = L⁻¹(1/(s² + as + b)). It describes how the system responds to a unit kick."
+            }
+          ],
+          "exercise": {
+            "prompt": "(a) Solve y″ + 4y = δ(t), y(0) = 0, y′(0) = 0 with the Laplace transform. (b) Write the solution of y″ + 4y = f(t), y(0) = y′(0) = 0 as a convolution. (c) For the spring example y″ + y = a·δ(t − π/2), y(0) = 1, y′(0) = 0, what value of a stops the mass for t > π/2?",
+            "hint": "(a) (s² + 4)Y = 1, so Y = 1/(s² + 4) and y = (1/2)sin 2t. (b) w(t) = (1/2)sin 2t, so y = ∫₀^t (1/2)sin(2(t − u)) f(u) du. (c) a = 1: the solution is (1 − a)cos t for t > π/2."
+          },
+          "content": "## Impulses\n\nFor a force F(t) acting along a straight line, the **impulse** over [a, b] is the integral of F over that interval. For a constant force this is just F·(b − a), the force times the time it acts. We apply this to the mass on a spring.\n\nA **unit impulse** is a force that acts for a short time h with total impulse 1. Starting at time 0 it is a box of width h, so the height must be 1/h to make the area 1:\n\n```text\n(1/h)·u_{0h}(t) = (1/h)·( u(t) − u(t − h) )\n```\n\nThe narrower the box, the taller it must be.\n\n## The limit as h → 0\n\nBy the translation formula its transform is\n\n```text\n(1/h)·( 1/s − e^(−hs)/s ) = (1 − e^(−hs))/(hs)\n```\n\nAs h → 0 write u = hs: (1 − e^(−u))/u ≈ (u − u²/2 + ⋯)/u → 1. So the transforms tend to **1**.\n\nThe boxes themselves tend to something that is zero everywhere except at 0, where it is infinitely high, but whose area is still 1. That is not a function, and mathematicians call it a **distribution**. Physicists, following Dirac, treat it as a function anyway, the **Dirac delta function** δ(t). The lecturer warns that the rest of the lecture has \"a slight fictional element\".\n\n| Property | Formula |\n|---|---|\n| Area | ∫ δ(t) dt = 1 over any interval containing 0 |\n| Transform | L(δ) = 1 |\n| Shifted | L(δ(t − a)) = e^(−as) (a > 0) |\n| Convolution | f ∗ δ = f, since L(f ∗ δ) = F·1 = F (with f = 0 for t < 0) |\n| Derivative of the step | δ(t) = u′(t), informally; the step jumps by 1 at 0 and has slope 0 elsewhere |\n\n## Example: kicking a spring\n\nA mass on a spring, y″ + y = 0, is pulled to y(0) = 1 and let go (y′(0) = 0). It reaches equilibrium at t = π/2, where it is hit with an impulse a:\n\n```text\ny″ + y = a·δ(t − π/2),    y(0) = 1,   y′(0) = 0\n```\n\nTransform: s²Y − s + Y = a·e^(−πs/2), so\n\n```text\nY = s/(s² + 1) + a·e^(−πs/2)/(s² + 1)\ny = cos t + a·u(t − π/2)·sin(t − π/2)\n```\n\nSince sin(t − π/2) = −cos t:\n\n- for t < π/2: y = cos t;\n- for t > π/2: y = (1 − a)·cos t.\n\nThe solution is continuous at π/2 (both give 0), as it must be. The velocity jumps. **a = 1** stops the mass dead; **a > 1** reverses its direction; **a < 1** leaves it going the same way with smaller amplitude. The lecture demonstrates this with a pendulum and a volunteer who tries to hit it with exactly the right impulse.\n\n## Engineering words\n\nFor y″ + ay′ + by = f(t) with **zero initial conditions** (system at rest):\n\n- f(t) is the **input** (any function: exponential, sinusoid, delta function or a sum) and y(t) the **response** (the output).\n- Transforming: (s² + as + b)Y = F(s), so **Y = W(s)·F(s)**, where\n\n```text\nW(s) = 1/(s² + as + b)\n```\n\nis the **transfer function**. It depends only on the system (mass, damping, spring constant), not on the input.\n\n- Inverting with the convolution theorem: **y = w ∗ f**, where w(t) = L⁻¹(W) is the **weight function**.\n\n## What is the weight function?\n\nTake the input to be a unit impulse at time 0: y″ + ay′ + by = δ(t), with the system at rest. Then F = 1, so Y = W and y = w. So the weight function is the **response of the system to a unit kick at time 0**. The solution for any input f is then a convolution: each piece of the input is a small kick, the system responds as w to each, and the responses are added up (the same idea as the waste-dumping example). The lecture's notation uses a for the damping coefficient and b for the spring constant.\n",
+          "contentStatus": "full",
+          "videoId": "peYvLk_HZdw",
+          "sourceUrl": "https://ocw.mit.edu/courses/18-03-differential-equations-spring-2010/resources/lecture-23-use-with-impulse-inputs/"
+        }
+      ]
+    }
+  ],
+  "summarySource": "transcript"
+}
