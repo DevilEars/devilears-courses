@@ -1,0 +1,1295 @@
+{
+  "id": "mit-6-0001-intro-computer-science-python",
+  "title": "Introduction to Computer Science and Programming in Python (MIT 6.0001)",
+  "description": "MIT’s first programming course, in Python: what computation is, variables, strings, branching and loops, guess-and-check, approximation and bisection, functions, tuples, lists, recursion and dictionaries, testing, debugging, exceptions and assertions, object-oriented programming and inheritance, and finally program efficiency, Big O, searching and sorting. Twelve written lessons, one per lecture from MIT OpenCourseWare’s 6.0001 (Fall 2016) by Dr. Ana Bell, Prof. Eric Grimson and Prof. John Guttag. Each lesson has notes with code, a quiz and an exercise, so you can learn without watching the video.",
+  "level": "Beginner",
+  "category": "Python",
+  "source": {
+    "name": "MIT OpenCourseWare",
+    "channelUrl": "https://www.youtube.com/@mitocw",
+    "creator": "Dr. Ana Bell, Prof. Eric Grimson and Prof. John Guttag",
+    "videoTitle": "MIT 6.0001 Introduction to Computer Science and Programming in Python (Fall 2016), lectures 1–12",
+    "videoId": "nykOeWgQcHM",
+    "videoUrl": "https://www.youtube.com/watch?v=nykOeWgQcHM",
+    "duration": "9:01:06",
+    "durationSeconds": 32466,
+    "kind": "ocw",
+    "courseUrl": "https://ocw.mit.edu/courses/6-0001-introduction-to-computer-science-and-programming-in-python-fall-2016/",
+    "license": {
+      "name": "CC BY-NC-SA 4.0",
+      "url": "https://creativecommons.org/licenses/by-nc-sa/4.0/"
+    }
+  },
+  "thumbnailUrl": "https://ocw.mit.edu/courses/6-0001-introduction-to-computer-science-and-programming-in-python-fall-2016/bb7bc760922abfcd37f5d8b9203d771f_6-0001f16.jpg",
+  "modules": [
+    {
+      "id": "computation-and-python-basics",
+      "title": "Part 1: Computation and Python basics",
+      "lessons": [
+        {
+          "id": "lecture-1-what-is-computation",
+          "title": "Lecture 1: What is computation?",
+          "startSeconds": 0,
+          "endSeconds": 2577,
+          "chapters": [
+            {
+              "title": "Welcome and how to succeed in the course",
+              "startSeconds": 0
+            },
+            {
+              "title": "What you will learn: programming, good style, comparing programs",
+              "startSeconds": 240
+            },
+            {
+              "title": "What a computer does: calculate and remember",
+              "startSeconds": 400
+            },
+            {
+              "title": "Declarative and imperative knowledge",
+              "startSeconds": 480
+            },
+            {
+              "title": "Example: a recipe for square roots",
+              "startSeconds": 750
+            },
+            {
+              "title": "Fixed-program and stored-program computers",
+              "startSeconds": 900
+            },
+            {
+              "title": "Basic machine architecture",
+              "startSeconds": 1020
+            },
+            {
+              "title": "Turing's six primitives",
+              "startSeconds": 1200
+            },
+            {
+              "title": "Syntax, static semantics and semantics",
+              "startSeconds": 1320
+            },
+            {
+              "title": "Kinds of errors",
+              "startSeconds": 1560
+            },
+            {
+              "title": "Python objects and types",
+              "startSeconds": 1740
+            },
+            {
+              "title": "Casting and print",
+              "startSeconds": 1860
+            },
+            {
+              "title": "Expressions and operators",
+              "startSeconds": 2040
+            },
+            {
+              "title": "Variables, assignment and rebinding",
+              "startSeconds": 2160
+            }
+          ],
+          "summary": "Dr. Ana Bell opens 6.0001 with how to succeed (read the problem sets early, practise, don't fear breaking the computer) and the three aims: concepts, programming skills and problem solving. A computer does two things: it calculates and it remembers. It only does what it is told. Declarative knowledge is a statement of fact; imperative knowledge is a recipe, as in the guess-and-average method for square roots, which has a sequence of steps, flow of control and a way to stop. Stored-program computers (memory, control unit with a program counter, arithmetic logic unit, input and output) can run any sequence of instructions, and Turing showed six primitives are enough to compute anything. Languages build expressions from primitives: syntax errors are caught early, static semantic errors sometimes, and the worst case is a program that runs but means something other than you intended. Python objects have types (int, float, bool, NoneType, plus non-scalar ones). Casting converts between types, / always gives a float, = binds a name to a value, and rebinding a name does not recompute earlier results.",
+          "quiz": [
+            {
+              "question": "Which of these is imperative knowledge?",
+              "choices": [
+                "The statement that someone will win a prize before class ends",
+                "The square root of x is y such that y*y = x",
+                "A step-by-step recipe: guess g, check g*g is close to x, otherwise average g and x/g and repeat"
+              ],
+              "correctIndex": 2,
+              "explanation": "Imperative knowledge is the how-to: a sequence of steps, with decisions, repetition and a stopping rule. The other two are statements of fact (declarative)."
+            },
+            {
+              "question": "After radius = 2.2, area = pi * radius**2, then radius = radius + 1, what happens to area?",
+              "choices": [
+                "It stays the same until the area line is run again",
+                "It becomes an error",
+                "It is recalculated automatically"
+              ],
+              "correctIndex": 0,
+              "explanation": "Assignment binds a name to a value; it doesn't create a link. The computer only does what it is told, and nobody told it to recompute area."
+            },
+            {
+              "question": "What does int(3.9) give?",
+              "choices": [
+                "4",
+                "3",
+                "3.9"
+              ],
+              "correctIndex": 1,
+              "explanation": "Converting a float to an int truncates (drops the decimal part). It does not round."
+            }
+          ],
+          "exercise": {
+            "prompt": "Write down, in plain English numbered steps, a recipe for finding the square root of 25 starting from the guess 3, using the lecture's method (average g and x/g). Do three rounds by hand, then say what your stopping rule is. In Python, evaluate these and predict each type first: 7 / 2, 7 % 2, 2 ** 3, and float(7) + 1.",
+            "hint": "Round 1: g = 3, x/g = 8.33, new g = 5.67. Round 2: x/g = 4.41, new g = 5.04. Round 3: x/g = 4.96, new g = 5.0004, so the guess is close enough. A stopping rule: stop when abs(g*g - x) is below 0.01. Types: 7 / 2 is 3.5 (float), 7 % 2 is 1 (int), 2 ** 3 is 8 (int), float(7) + 1 is 8.0 (float)."
+          },
+          "content": "## Why this course, and how to do well\n\nDr. Ana Bell is a lecturer in MIT's EECS department. 6.0001 is a fast-paced introduction to programming, and she names three aims: **knowledge of concepts**, **programming skills**, and **problem solving** (mostly through the problem sets). Underneath all three is **practice**. You won't absorb programming by watching someone else type, so read each problem set as soon as it comes out, download the code before the lecture, follow along, and don't be afraid of breaking the computer: typing commands into Anaconda can't do that.\n\nThe course has three parts: learning to program (objects and data structures, and control flow), writing good code (readable, organised, modular), and the computer-science part: how to compare programs and algorithms for efficiency (that is the last three lectures here).\n\n## What a computer does\n\nA computer does two things: it **performs calculations** (billions per second) and it **remembers results**. Some calculations are built in (addition, subtraction, comparisons); programmers combine them into new ones. The key point repeated all lecture: **a computer only does what you tell it to do.**\n\nThere are two kinds of knowledge:\n\n| Kind | What it is | Example |\n|---|---|---|\n| Declarative | A statement of fact | \"y is the square root of x if y × y = x\" |\n| Imperative | A recipe: how to get the answer | \"Guess, check, improve, repeat\" |\n\nA computer can't use the first kind. It needs the second, called an **algorithm**.\n\n## A recipe for square roots\n\nTo find the square root of x (say 16), start with a guess g (say 3):\n\n1. Compute g × g.\n2. If g × g is close enough to x, stop: g is the answer.\n3. Otherwise make a new guess: the average of g and x/g.\n4. Repeat with the new guess.\n\nEvery recipe has three parts: a **sequence of steps**, **flow of control** (decisions and repetition), and **a way to stop**. Without a stopping rule you would be \"baking bread forever\".\n\n## Inside a computer\n\nEarly machines were **fixed-program**: a calculator can only do the one job it was built for. A **stored-program** computer keeps the instructions in memory, so the same machine can run any program. Its parts:\n\n- **Memory**: holds data and the sequence of instructions.\n- **Control unit**: has a **program counter**. It fetches the current instruction, sends it to the ALU, then adds 1 to the counter. A test instruction can instead set the counter somewhere else, which is how you skip or repeat instructions.\n- **ALU** (arithmetic logic unit): does the primitive operations (add, subtract, logic, comparisons) and can move data to and from memory.\n- **Input and output.**\n\nAlan Turing showed that six primitives (move left, move right, read, write, scan, do nothing) are enough to compute anything. So anything computable in Python is, in theory, computable in any other language.\n\n## Syntax, semantics and errors\n\nLike English, a language has primitives (words), and rules for phrases:\n\n- **Syntax**: is the form valid? \"cat hugs boy\" is, \"cat dog boy\" isn't. In Python, a name followed by the number 5 isn't a valid expression.\n- **Static semantics**: does the valid form make sense? \"I are hungry\" doesn't. In Python, adding a word to a number has no meaning.\n- **Semantics**: what does it mean? English phrases can mean several things (\"flying planes can be dangerous\"). A program has exactly **one** meaning, but it may not be the one you intended.\n\nErrors fall into those groups. **Syntax errors** are caught immediately, with the line pointed out. Static semantic errors are caught only if the program reaches that branch. The most frustrating are programs that give a different answer than you expected, crash, or never stop: the computer ran exactly what you wrote.\n\n## Python objects and types\n\nEverything in Python is an **object**, and every object has a **type** that decides which operations are allowed.\n\n```python\ntype(5)        # int\ntype(3.14)     # float\ntype(True)     # bool   (only True and False; note the capitals)\ntype(None)     # NoneType (a single value, None, meaning \"no value\")\nfloat(3)       # 3.0\nint(3.9)       # 3  (truncates, doesn't round)\n```\n\nThese are **scalar** objects: they can't be subdivided. A list like [5, 6, 7, 8] is **non-scalar** because it has internal structure.\n\n### print versus the shell\n\nTyping 3 + 2 in the shell shows 5, but that is only the shell peeking at the value. In a program file, only **print(3 + 2)** shows anything to the user.\n\n## Expressions and operators\n\nAn expression is *object operator object* and it evaluates to a value. On numbers: +, -, *, / and % (remainder) and ** (power). If both operands are ints, +, - and * give an int; if either is a float, the result is a float. **/ always gives a float.** Normal precedence applies, and parentheses override it.\n\n## Variables and assignment\n\n```python\npi = 3.14159\nradius = 2.2\narea = pi * (radius ** 2)\nradius = radius + 1\n```\n\nThe = sign is an **assignment**, not an equation. The right side is an expression that gets evaluated to a value; the left side is a single variable name. The assignment **binds** the name to a value in memory. Rebinding radius makes it point at 3.2; the old value 2.2 is no longer reachable (Python's garbage collector can reclaim it). **area does not change**, because you never told the computer to recompute it. Unlike math, programming never says \"solve for x\": you must give the exact formula.\n\n## Key takeaways\n\n- A computer calculates and remembers, and only does what it's told.\n- Algorithms are imperative recipes: steps, flow of control, a stop.\n- Syntax errors are easy; wrong meaning is the hard kind of bug.\n- Every object has a type; = binds a name to a value and nothing updates automatically.\n",
+          "contentStatus": "full",
+          "videoId": "nykOeWgQcHM",
+          "sourceUrl": "https://ocw.mit.edu/courses/6-0001-introduction-to-computer-science-and-programming-in-python-fall-2016/resources/lecture-1-what-is-computation/",
+          "speaker": "Dr. Ana Bell"
+        },
+        {
+          "id": "lecture-2-branching-and-iteration",
+          "title": "Lecture 2: Branching and iteration",
+          "startSeconds": 0,
+          "endSeconds": 2602,
+          "chapters": [
+            {
+              "title": "Recap and strings",
+              "startSeconds": 0
+            },
+            {
+              "title": "Concatenation and repetition",
+              "startSeconds": 180
+            },
+            {
+              "title": "print: commas versus plus",
+              "startSeconds": 360
+            },
+            {
+              "title": "input and casting",
+              "startSeconds": 540
+            },
+            {
+              "title": "Comparison operators",
+              "startSeconds": 780
+            },
+            {
+              "title": "Logic operators: not, and, or",
+              "startSeconds": 900
+            },
+            {
+              "title": "Branching: the MIT maze and if / elif / else",
+              "startSeconds": 1020
+            },
+            {
+              "title": "The Lost Woods problem and while loops",
+              "startSeconds": 1560
+            },
+            {
+              "title": "Counters and infinite loops",
+              "startSeconds": 1860
+            },
+            {
+              "title": "for loops and range",
+              "startSeconds": 2040
+            },
+            {
+              "title": "break",
+              "startSeconds": 2400
+            },
+            {
+              "title": "while versus for",
+              "startSeconds": 2520
+            }
+          ],
+          "summary": "Strings are sequences of characters in quotes. + concatenates (no space added), and * repeats a string. print with commas inserts spaces and accepts any types; with + you control spacing but everything must be a string. input() always returns a string, so cast it (int(input(...))) when you want a number. Comparison operators (==, !=, <, >, <=, >=) give Booleans, and strings compare alphabetically. not, and, or combine Booleans. Branching uses if, elif and else with indented code blocks; only the first true branch runs. A while loop repeats while its condition is true, and a counter needs initialising and incrementing or the loop never ends (Ctrl-C stops it). A for loop over range(start, stop, step) runs stop - start values, ending at stop - 1, with start 0 and step 1 as defaults. break exits the innermost loop at once. Use for when the number of iterations is known, while when it isn't (like user input); every for loop can be written as a while loop but not the other way round.",
+          "quiz": [
+            {
+              "question": "A user types 5 at x = input('Number? '). What does print(2 * x) show?",
+              "choices": [
+                "55",
+                "Error",
+                "10"
+              ],
+              "correctIndex": 0,
+              "explanation": "input always returns a string, so 2 * '5' is the string repeated twice: 55. Use int(input(...)) to get the number 10."
+            },
+            {
+              "question": "In an if / elif / elif / else chain where two conditions are true, which block runs?",
+              "choices": [
+                "Both blocks",
+                "Only the first true one",
+                "Only the last true one"
+              ],
+              "correctIndex": 1,
+              "explanation": "Python tests in order and enters the first block whose condition is true, then skips the rest."
+            },
+            {
+              "question": "How many times does for n in range(5, 12, 2): print(n) run its body?",
+              "choices": [
+                "3",
+                "4",
+                "7"
+              ],
+              "correctIndex": 1,
+              "explanation": "n takes 5, 7, 9 and 11. It stops before reaching 12, so the body runs 4 times."
+            }
+          ],
+          "exercise": {
+            "prompt": "Write a program that asks the user for an integer n, then prints the sum of all the multiples of 3 from 3 up to n inclusive, using a for loop with range. Then rewrite it with a while loop with a counter. Finally add a check that prints a friendly message and stops early with break if the user typed a negative number.",
+            "hint": "For loop: total = 0; for i in range(3, n + 1, 3): total += i; print(total). While version: i = 3; while i <= n: total += i; i += 3. Check: if n < 0: print('Please type a positive number'). For n = 10 the answer is 3 + 6 + 9 = 18."
+          },
+          "content": "## Strings\n\nA **string** is a sequence of characters (letters, digits, symbols and spaces) written in matching single or double quotes. Two operations:\n\n- **Concatenation** with +: \"hello there\" + \"ana\" gives \"hello thereana\". Python never adds a space for you, so add one yourself: hi + \" \" + name.\n- **Repetition** with *: 3 * \"ab\" gives \"ababab\". Use parentheses to control what gets repeated.\n\n## Printing and input\n\n```python\nx = 1\nprint(\"my fav num is\", x, \".\", \"Right?\")      # commas: spaces added, any types\nprint(\"my fav num is \" + str(x) + \". Right?\")  # plus: you control spaces, all strings\n```\n\nWith **commas**, Python inserts a space between items and they don't all have to be strings. With **+**, nothing is added, but every item must already be a string (so cast numbers with str()).\n\n**input()** shows a prompt, waits for the user to press Enter, and returns **a string**, even if they type a number.\n\n```python\ntext = input(\"Type anything... \")\nprint(5 * text)        # type ha  -> hahahahaha ; type 5 -> 55555\nnum = int(input(\"Type a number... \"))\nprint(5 * num)         # type 5   -> 25\n```\n\n## Comparisons and logic\n\nComparisons give **True** or **False**: >, >=, <, <=, == (equal), != (not equal). A single = is an assignment, a double == is a test. You can compare numbers with numbers and strings with strings (alphabetical order, so \"a\" > \"b\" is False), but not a string with a number.\n\nBooleans combine with **not**, **and** (true only if both are true) and **or** (false only if both are false).\n\n## Branching\n\nBranching lets *you* build decisions into a program; the computer only follows them. Lecture 2 uses a \"keep your right hand on the wall\" maze algorithm to show plain-English ifs and otherwises that map straight to code.\n\n```python\nif x == y:\n    print(\"equal\")\n    if y != 0:\n        print(\"and y is non-zero\")   # nested: only checked when x == y\nelif x > y:\n    print(\"x is bigger\")\nelse:\n    print(\"y is bigger\")\n```\n\nThe **indentation is the structure**: everything indented under the if is its code block (four spaces is typical). You enter **only the first** block whose condition is true. Writing = instead of == in an if gives a syntax error, which helps you spot it.\n\n## while loops\n\nThe Zelda \"Lost Woods\" screen repeats until the player goes the right way, and nobody knows how many tries that takes. A chain of nested ifs can't do it, but a loop can:\n\n```python\nwhere = input(\"You're in the Lost Forest. Go left or right? \")\nwhile where == \"right\":\n    where = input(\"You're in the Lost Forest. Go left or right? \")\nprint(\"You got out of the Lost Forest!\")\n```\n\nPython checks the condition, runs the indented block, checks again, and stops when the condition is false. The challenge version in the lecture counts the wrong turns using a counter.\n\n### Counters and infinite loops\n\n```python\nn = 0                # initialise\nwhile n < 5:\n    print(n)\n    n = n + 1        # increment, or this loop never ends\n```\n\nForget the increment and you print zeros forever. If that happens, press **Ctrl-C** in the console to stop the program.\n\n## for loops and range\n\nThe same counting loop is shorter as a for loop:\n\n```python\nfor n in range(5):      # n = 0, 1, 2, 3, 4\n    print(n)\n```\n\nrange takes up to three arguments: **range(stop)**, **range(start, stop)**, **range(start, stop, step)**. The defaults are start 0 and step 1, and the sequence always ends at **stop - 1**. The arguments must be integers.\n\n```python\nmy_sum = 0\nfor i in range(7, 10):       # 7, 8, 9\n    my_sum += i              # my_sum ends at 24\nfor i in range(5, 11, 2):    # 5, 7, 9\n    print(i)\n```\n\n## break\n\n**break** exits the **innermost** loop immediately; later statements in that loop body are skipped, and code after the loop (or in the outer loop) carries on.\n\n## for or while?\n\n| | for | while |\n|---|---|---|\n| Use when | You know how many times to repeat | You don't know (e.g. user input) |\n| Counter | Built into the loop | You initialise and increment it yourself |\n| break | Works | Works |\n| Rewrite | Can always become a while | Can't always become a for |\n\n## Key takeaways\n\n- input always returns a string: cast it.\n- == tests, = assigns. Indentation defines blocks.\n- Only the first true branch of an if / elif / else runs.\n- while needs a way for its condition to become false; for repeats over a fixed sequence such as range.\n",
+          "contentStatus": "full",
+          "videoId": "0jljZRnHwOI",
+          "sourceUrl": "https://ocw.mit.edu/courses/6-0001-introduction-to-computer-science-and-programming-in-python-fall-2016/resources/lecture-2-branching-and-iteration/",
+          "speaker": "Dr. Ana Bell (verify)"
+        },
+        {
+          "id": "lecture-3-string-manipulation-guess-and-check-approximations-bisection",
+          "title": "Lecture 3: String manipulation, guess and check, approximations, bisection",
+          "startSeconds": 0,
+          "endSeconds": 2694,
+          "chapters": [
+            {
+              "title": "Recap and the plan",
+              "startSeconds": 0
+            },
+            {
+              "title": "len and indexing",
+              "startSeconds": 120
+            },
+            {
+              "title": "Slicing",
+              "startSeconds": 360
+            },
+            {
+              "title": "Strings are immutable",
+              "startSeconds": 600
+            },
+            {
+              "title": "for loops over characters",
+              "startSeconds": 780
+            },
+            {
+              "title": "The robot cheerleaders",
+              "startSeconds": 960
+            },
+            {
+              "title": "Three algorithms for the cube root",
+              "startSeconds": 1260
+            },
+            {
+              "title": "Guess and check (exhaustive enumeration)",
+              "startSeconds": 1320
+            },
+            {
+              "title": "Approximate solutions and epsilon",
+              "startSeconds": 1680
+            },
+            {
+              "title": "When the loop never ends",
+              "startSeconds": 1920
+            },
+            {
+              "title": "Bisection search: a guessing game",
+              "startSeconds": 2160
+            },
+            {
+              "title": "Bisection code and why it's logarithmic",
+              "startSeconds": 2400
+            }
+          ],
+          "summary": "Strings support len(s), indexing s[i] (from 0; negative indexes count from the end; too large an index is an IndexError) and slicing s[start:stop:step] (stop is excluded; s[::-1] reverses). Strings are immutable: you can't assign s[0] = 'y', you can only rebind s to a new string. A for loop can iterate directly over the characters of a string, which is more readable than looping over indexes. Three ways to find a cube root: guess and check (exhaustive enumeration) works for perfect cubes and stops when the guess cubed reaches the target; an approximate solution steps a guess by a small increment until the answer is within epsilon, and needs a guess**3 < cube check or it can jump over the target and loop forever; bisection search halves the interval between low and high on every guess. Bisection needs about log2(N) guesses instead of N (6 guesses instead of 76 in the lecture's game), and this version works for cubes above 1 only.",
+          "quiz": [
+            {
+              "question": "If s = 'abcdefgh', what is s[3:6]?",
+              "choices": [
+                "def",
+                "cdef",
+                "defg"
+              ],
+              "correctIndex": 0,
+              "explanation": "Indexing starts at 0, so s[3] is 'd'. The slice stops before index 6, so it takes d, e, f."
+            },
+            {
+              "question": "Why can s[0] = 'y' not turn 'hello' into 'yello'?",
+              "choices": [
+                "'y' is not a valid character",
+                "Strings are immutable: an existing string object can't be changed, only replaced by a new one",
+                "Index 0 is not allowed"
+              ],
+              "correctIndex": 1,
+              "explanation": "Write s = 'y' + s[1:] instead. That builds a new string and rebinds s; the old 'hello' object is simply left behind."
+            },
+            {
+              "question": "Searching 0 to 100 for a hidden number, about how many guesses does bisection need compared with guess and check?",
+              "choices": [
+                "About 50 versus up to 100",
+                "The same number",
+                "About 7 versus up to 100"
+              ],
+              "correctIndex": 2,
+              "explanation": "Each bisection guess halves the interval, so it needs about log2(100), roughly 7 guesses. Guess and check may try every number."
+            }
+          ],
+          "exercise": {
+            "prompt": "(a) Write a for loop over the characters of a word entered by the user that counts how many are vowels. (b) Print the word reversed using slicing. (c) Write the bisection search for the square root of a positive number x (x >= 1) within epsilon = 0.01, counting the number of guesses.",
+            "hint": "(a) count = 0; for char in word: if char in 'aeiou': count += 1. (b) print(word[::-1]). (c) low = 0; high = x; guess = (low + high) / 2; while abs(guess**2 - x) >= epsilon: if guess**2 < x: low = guess else: high = guess; guess = (low + high) / 2; num_guesses += 1. For x = 25 it finishes in about a dozen guesses near 5."
+          },
+          "content": "## Working with strings\n\nA string is a **sequence of characters**, case sensitive, and it is an object. Three more things you can do with it:\n\n### len and indexing\n\n```python\ns = \"abc\"\nlen(s)      # 3: counts every character, including spaces\ns[0]        # 'a'  (Python counts from 0)\ns[1]        # 'b'\ns[-1]       # 'c'  (negative indexes count back from the end)\ns[20]       # IndexError: string index out of range\n```\n\nThe error message points to the offending line and names the kind of error. It is \"angry text\", but it is usually easy to read.\n\n### Slicing\n\n```python\ns = \"abcdefgh\"\ns[3:6]      # 'def'   start 3, stop before 6\ns[3:6:2]    # 'df'    every second character\ns[::]       # 'abcdefgh' (the whole string)\ns[::-1]     # 'hgfedcba' (reversed)\n```\n\nThe notation is **s[start:stop:step]**, like range. Omitted values default to start 0, stop at the end and step 1. If you aren't sure what a slice gives, type it into the shell and look.\n\n### Strings are immutable\n\nOnce created, a string object can't be modified. s[0] = \"y\" is an error. To get \"yello\", build a new string and rebind the name:\n\n```python\ns = \"hello\"\ns = \"y\" + s[1:]   # s now points at a new object 'yello'; 'hello' is left behind\n```\n\n## for loops over characters\n\nA for loop works over any sequence, not just numbers:\n\n```python\nfor char in s:\n    if char == \"i\" or char == \"u\":\n        print(\"There is an i or a u\")\n```\n\nThis is more readable (and more **Pythonic**) than looping over range(len(s)) and indexing s[index]. In the lecture's \"robot cheerleader\" program (which prints \"Give me an R... What does that spell?\" for each letter), replacing the while loop with an index counter by for char in word removes the counter and the increment and gives the same result. Along the way you meet the **in** keyword: char in \"aefhilmnorsxAEFHILMNORSX\" checks membership.\n\n## Three algorithms for one problem: the cube root\n\n### 1. Guess and check (exhaustive enumeration)\n\nYou need a way to *check* an answer. Try 0, 1, 2, ... until guess**3 equals the cube, or until you have exhausted the search space. A friendlier version loops while guess**3 < abs(cube), then tells the user \"not a perfect cube\" if the final guess cubed isn't equal, and negates the answer for a negative cube. Once the guess cubed is already at or above the target, searching further is pointless.\n\n### 2. Approximate solution\n\nSometimes \"close enough\" is fine. Start from guess = 0, step by a small increment, and stop when the guess is within epsilon:\n\n```python\ncube = 27\nepsilon = 0.1\nguess = 0.0\nincrement = 0.01\nnum_guesses = 0\nwhile abs(guess**3 - cube) >= epsilon and guess <= cube:\n    guess += increment\n    num_guesses += 1\n```\n\nTrade-offs: a smaller increment is more accurate but slower, and a bigger epsilon is faster but less accurate. **Careful:** without the second condition (guess <= cube), a bad choice of increment and epsilon (the lecture's 10,000 example) can make the guess jump over the target, move further away each time, and loop forever. Ctrl-C stops it.\n\n### 3. Bisection search\n\nThe lecturer plays a game with a student: \"pick a whole number between 0 and 100\". She guesses 50 (higher), 75 (higher), 87 (lower), 81 (lower), 78 (lower), 76 (correct). Every answer **eliminates half of the remaining numbers**, so it took 6 guesses, where guess and check would have needed 76.\n\n```python\ncube = 27\nepsilon = 0.01\nlow = 0\nhigh = cube\nguess = (high + low) / 2.0\nwhile abs(guess**3 - cube) >= epsilon:\n    if guess**3 < cube:\n        low = guess      # guess too small: discard everything below it\n    else:\n        high = guess     # guess too big: discard everything above it\n    guess = (high + low) / 2.0\n```\n\n### Why bisection is so powerful\n\nThe search space starts at N and is N/2 after one guess, N/4 after two, and N/2^k after k guesses. It is down to one value when 2^k = N, so **k = log2 N**. For N = 100 that is a bit under 7, so the lecture's game could have been won by \"no more than seven guesses\". Doubling the size of the problem adds only **one** extra guess.\n\nThe code as shown only works for cubes greater than 1: the cube root of 0.5 is about 0.79, which lies *outside* the interval [0, 0.5], so a small if statement is needed to set the interval to [0, 1] for such numbers.\n\n## Key takeaways\n\n- Index from 0, negative from the end; slice with [start:stop:step]; strings can't be changed in place.\n- Prefer for char in string over index counters.\n- Guess and check, approximate and bisection are three ways to solve the same problem; bisection halves the search space each step, giving log N guesses.\n",
+          "contentStatus": "full",
+          "videoId": "SE4P7IVCunE",
+          "sourceUrl": "https://ocw.mit.edu/courses/6-0001-introduction-to-computer-science-and-programming-in-python-fall-2016/resources/lecture-3-string-manipulation-guess-and-check-approximations-bisection/",
+          "speaker": "Dr. Ana Bell"
+        }
+      ]
+    },
+    {
+      "id": "functions-and-data-structures",
+      "title": "Part 2: Functions, tuples, lists, recursion and dictionaries",
+      "lessons": [
+        {
+          "id": "lecture-4-decomposition-abstraction-and-functions",
+          "title": "Lecture 4: Decomposition, abstraction and functions",
+          "startSeconds": 0,
+          "endSeconds": 2460,
+          "chapters": [
+            {
+              "title": "Recap and why code gets messy",
+              "startSeconds": 0
+            },
+            {
+              "title": "Decomposition and abstraction",
+              "startSeconds": 240
+            },
+            {
+              "title": "Writing and using functions",
+              "startSeconds": 600
+            },
+            {
+              "title": "Definition, docstring and call",
+              "startSeconds": 660
+            },
+            {
+              "title": "return and scope",
+              "startSeconds": 840
+            },
+            {
+              "title": "Formal and actual parameters",
+              "startSeconds": 960
+            },
+            {
+              "title": "Tracing a function call",
+              "startSeconds": 1080
+            },
+            {
+              "title": "No return means None",
+              "startSeconds": 1260
+            },
+            {
+              "title": "print versus return",
+              "startSeconds": 1320
+            },
+            {
+              "title": "Functions are objects",
+              "startSeconds": 1560
+            },
+            {
+              "title": "Three scope situations",
+              "startSeconds": 1800
+            },
+            {
+              "title": "Global variables and Python Tutor",
+              "startSeconds": 1980
+            },
+            {
+              "title": "Nested functions",
+              "startSeconds": 2160
+            }
+          ],
+          "summary": "Functions let you structure code (decomposition) and hide details (abstraction), like using a projector without knowing its insides, or using many projectors to fill a huge stage. A function has a name, parameters, a docstring (its specification: inputs, what it does, what it returns), a body and a return value. def starts a definition, and a call replaces itself with the returned value. Each call creates its own scope: parameters are mapped from the actual values to the formal names, local variables vanish on return, and the caller's variables are unaffected. A function with no return statement returns None, so check that you return something rather than only printing. Functions are objects and can be passed as arguments. Inside a function you can read a variable from the enclosing scope, but you can't both read and reassign it without defining it there first; global variables are a loophole that makes code messy. Python Tutor shows scopes step by step, and functions can be nested.",
+          "quiz": [
+            {
+              "question": "What does a function return if it has no return statement?",
+              "choices": [
+                "An error is raised",
+                "0",
+                "None"
+              ],
+              "correctIndex": 2,
+              "explanation": "Python adds an implicit return None. If you see None in your output, check that the function returns a value instead of only printing."
+            },
+            {
+              "question": "Given def f(x): x = x + 1; return x, then x = 3; z = f(x), what are x and z afterwards?",
+              "choices": [
+                "x is 3 and z is 4",
+                "x is 3 and z is 3",
+                "x is 4 and z is 4"
+              ],
+              "correctIndex": 0,
+              "explanation": "The function's x lives in its own scope. The global x stays 3, and the value 4 is returned and bound to z."
+            },
+            {
+              "question": "What is the docstring of a function for?",
+              "choices": [
+                "It makes the code run faster",
+                "It tells users what the inputs are, what the function does and what it returns, so they needn't read the body",
+                "It declares the function's variables"
+              ],
+              "correctIndex": 1,
+              "explanation": "The specification is how abstraction is achieved: a caller only needs the contract, not the implementation."
+            }
+          ],
+          "exercise": {
+            "prompt": "(a) Write is_even(i) with a docstring and a return statement, then use it in a loop to print whether each of 0 to 9 is even or odd. (b) Write the same function without return (print only) and print its result: what do you see and why? (c) Trace by hand: def g(x): x = x + 1; def h(): x = 'abc'; h(); return x, with x = 3 and z = g(x). What are the values of x and z, and what does h return?",
+            "hint": "(a) def is_even(i): '''Input: i, a positive int. Returns True if i is even, otherwise False.''' return i % 2 == 0. (b) It prints None because without return the function returns None. (c) x stays 3 in the global scope, z is 4, and h returns None (its x = 'abc' is a separate local variable)."
+          },
+          "content": "## Why functions?\n\nSo far each program has been one file of instructions. That is fine for small problems, but copying the same loop into several places means finding and changing every copy when you need to fix it. Good programming isn't about writing more lines but about giving the program more **features**, in a way that stays organised. Functions achieve two key ideas.\n\n### Abstraction: the projector as a black box\n\nAlmost nobody could build a projector from resistors, a fan, a bulb and a lens. But many people could work out how to plug one into a computer. You know its inputs and what it does at a high level, not how the parts cooperate. That is **abstraction**: suppress the details so you can use something.\n\n### Decomposition: many projectors on a big stage\n\nTo fill an enormous stage you don't build one enormous projector. You take several ordinary ones and feed each a different input. They do the same job on different inputs, and together they achieve a bigger goal. That is **decomposition**: dividing code into self-contained, reusable modules that take inputs, do a task and give back a result. Write it once, debug it once, reuse it with different inputs. (Classes, later in the course, give another way to decompose.)\n\n## Anatomy of a function\n\nA function has:\n\n- a **name** (make it descriptive),\n- **parameters** (zero or more inputs),\n- a **docstring** (optional but strongly recommended): what the inputs are, what the function does and what it returns,\n- a **body**: the indented code,\n- a **return value**.\n\n```python\ndef is_even(i):\n    \"\"\"\n    Input: i, a positive int\n    Returns True if i is even, otherwise False\n    \"\"\"\n    remainder = i % 2\n    return remainder == 0\n\nis_even(3)      # the call is replaced by the returned value: False\n```\n\ndef tells Python you are defining a function. The docstring sits between triple quotes and is how you achieve abstraction. While writing a function you wear the *implementer's hat*; when calling one you wear the *user's hat* and trust the specification.\n\n## Scope\n\nThink of a function as a mini-program with its **own environment** (scope). When Python reaches a call it:\n\n1. leaves the current scope and creates a new one,\n2. **maps the actual parameters** (the values you passed) **to the formal parameters** (the names in the def, which have no value until the call),\n3. runs the body,\n4. at return, hands one value back, **deletes the scope** and its variables, and resumes the caller with the call replaced by that value.\n\n```python\ndef f(x):\n    x = x + 1\n    print(\"in f(x): x =\", x)\n    return x\n\nx = 3\nz = f(x)      # prints 4; afterwards x is still 3 and z is 4\n```\n\nA def line only stores the code in the scope where it appears. Nothing inside runs until you call it. The lecture recommends tracing examples with pen and paper, and using **Python Tutor** (made by an MIT grad student), which steps through code and shows every scope and variable.\n\n## None, print and return\n\nIf there is no return, Python adds return None, the single value of NoneType. Compare:\n\n```python\ndef is_even_with_return(i):\n    print(\"with return\")\n    return i % 2 == 0      # gives back True or False\n\ndef is_even_without_return(i):\n    print(\"without return\")\n    remainder = i % 2      # no return: gives back None\n\nis_even_with_return(3)             # the False is computed but not shown anywhere\nprint(is_even_with_return(3))      # False\nprint(is_even_without_return(3))   # None\n```\n\nA returned value only shows up if you print it or use it. If your problem set prints None where you expected an answer, you printed inside the function but forgot to return.\n\nOnce is_even exists, the calling code reads nicely: for i in range(20): if is_even(i): print(i, \"even\") else: print(i, \"odd\").\n\n## Functions are objects too\n\nEverything in Python is an object, including functions, so you can pass one as an argument:\n\n```python\ndef func_a():\n    print(\"inside func_a\")\n\ndef func_b(y):\n    print(\"inside func_b\")\n    return y\n\ndef func_c(z):\n    print(\"inside func_c\")\n    return z()          # z is func_a, so this calls func_a\n\nprint(func_a())          # prints the message, then None\nprint(5 + func_b(2))     # 7\nprint(func_c(func_a))    # func_c prints, calls func_a, which returns None\n```\n\nTrace it by mapping func_a to z, replacing z() with func_a(), and following the returned None back out.\n\n## Three scope situations\n\n1. **Same name inside and outside.** A function's x = x + 1 changes only its own x. They don't interfere.\n2. **Reading an outer variable.** If g never defines x but uses it, Python looks in the calling scope and finds the outer x. That is allowed.\n3. **Reading and reassigning without defining.** A function that does x += 1 without ever defining its own x fails: you can't modify what you haven't initialised locally.\n\nThere is a way round this using **global** variables, but it is frowned on: it breaks the separation functions are meant to provide, so you can modify state outside the function and code becomes messy. (The course comes back to a legitimate use later.)\n\n## Nested functions\n\nFunctions can be defined inside functions, like nested loops. Inside g(x), defining def h(): x = \"abc\" only stores code. Calling h() creates a new scope with its own x, h returns None, and g's x (which was incremented to 4) is returned to the global scope, so z = 4.\n\n## Key takeaways\n\n- Decomposition = structure in your code; abstraction = hiding details behind a specification.\n- Parameters go in, a return value comes out, and the function's variables live in its own scope.\n- No return means None; print doesn't return.\n- Avoid global variables; use Python Tutor and pen and paper to trace scopes.\n",
+          "contentStatus": "full",
+          "videoId": "MjbuarJ7SE0",
+          "sourceUrl": "https://ocw.mit.edu/courses/6-0001-introduction-to-computer-science-and-programming-in-python-fall-2016/resources/lecture-4-decomposition-abstraction-and-functions/",
+          "speaker": "Dr. Ana Bell (verify)"
+        },
+        {
+          "id": "lecture-5-tuples-lists-aliasing-mutability-and-cloning",
+          "title": "Lecture 5: Tuples, lists, aliasing, mutability and cloning",
+          "startSeconds": 0,
+          "endSeconds": 2479,
+          "chapters": [
+            {
+              "title": "Recap and compound data types",
+              "startSeconds": 0
+            },
+            {
+              "title": "Tuples",
+              "startSeconds": 120
+            },
+            {
+              "title": "Using tuples: swapping and returning several values",
+              "startSeconds": 300
+            },
+            {
+              "title": "Tuples of tuples: a data example",
+              "startSeconds": 540
+            },
+            {
+              "title": "Lists",
+              "startSeconds": 900
+            },
+            {
+              "title": "Mutability",
+              "startSeconds": 1020
+            },
+            {
+              "title": "List operations: append, +, extend",
+              "startSeconds": 1140
+            },
+            {
+              "title": "Deleting: del, remove, pop",
+              "startSeconds": 1380
+            },
+            {
+              "title": "Strings and lists: list, split, join",
+              "startSeconds": 1620
+            },
+            {
+              "title": "sort versus sorted, reverse",
+              "startSeconds": 1740
+            },
+            {
+              "title": "Aliasing: one object, many names",
+              "startSeconds": 1860
+            },
+            {
+              "title": "Cloning with [:]",
+              "startSeconds": 2100
+            },
+            {
+              "title": "sort and sorted with side effects",
+              "startSeconds": 2160
+            },
+            {
+              "title": "Nested lists and iterating while mutating",
+              "startSeconds": 2340
+            }
+          ],
+          "summary": "Tuples and lists are compound data types. A tuple is immutable, written with parentheses and commas (a one-element tuple needs a trailing comma), and supports indexing and slicing; it lets you swap variables, x, y = y, x, and return several values from a function, as in a quotient and remainder using // and %. Tuples of tuples can hold data you loop over directly. A list uses square brackets and is mutable: L.append(e), L.extend(other), del L[i], L.remove(e) and L.pop() change the same object, and these methods usually return None, so don't assign their result. L1 + L2 builds a new list. list(s) splits a string into characters, s.split(' ') into words, and ''.join(L) goes back. L.sort() mutates and returns None, sorted(L) returns a new list, and L.reverse() mutates. Because lists are mutable, two names can alias one list: a change through either shows through both. Make a copy with L[:] (a clone) to avoid side effects, remember nested lists share their inner lists, and never mutate a list while iterating over it; loop over a clone instead.",
+          "quiz": [
+            {
+              "question": "How do you write a tuple with exactly one element, 5?",
+              "choices": [
+                "(5,)",
+                "[5]",
+                "(5)"
+              ],
+              "correctIndex": 0,
+              "explanation": "The comma is what makes it a tuple. (5) is just the number 5 in parentheses."
+            },
+            {
+              "question": "After warm = ['red', 'yellow']; hot = warm; hot.append('pink'), what is warm?",
+              "choices": [
+                "['red', 'yellow']",
+                "['red', 'yellow', 'pink']",
+                "An error"
+              ],
+              "correctIndex": 1,
+              "explanation": "hot = warm makes both names point to the same list, so mutating through hot changes what warm shows (an alias). Use hot = warm[:] for an independent copy."
+            },
+            {
+              "question": "x = [3, 1, 2].sort() leaves x as...?",
+              "choices": [
+                "[3, 1, 2]",
+                "[1, 2, 3]",
+                "None"
+              ],
+              "correctIndex": 2,
+              "explanation": "sort() mutates the list in place and returns None. Use sorted(L) to get a new sorted list back."
+            }
+          ],
+          "exercise": {
+            "prompt": "(a) Write a function quotient_and_remainder(x, y) that returns both values as a tuple, then unpack the result. (b) Start with L = [9, 6, 0, 3]. Make a sorted copy without changing L, then sort L in place. (c) Given L1 = [1, 2, 3, 4] and L2 = [1, 2, 5, 6], write a function that removes from L1 every element also in L2, without skipping any because you are changing the list while looping.",
+            "hint": "(a) def quotient_and_remainder(x, y): return (x // y, x % y); q, r = quotient_and_remainder(4, 5) gives q = 0, r = 4. (b) s = sorted(L); then L.sort(). (c) Loop over a clone: for e in L1[:]: if e in L2: L1.remove(e). Result [3, 4]. Looping over L1 itself would skip the element after each removal."
+          },
+          "content": "## Compound data types\n\nInts, floats, Booleans and strings are the building blocks. **Tuples** and **lists** are *compound* types: they are made of other objects of any type.\n\n## Tuples\n\nA tuple is an ordered sequence, usually written in parentheses, whose elements can be mixed types. It is **immutable**, like a string.\n\n```python\nte = ()                    # empty tuple\nt = (2, \"mit\", 3)\nt[0]                       # 2\n(t[1], t[2])               # ('mit', 3)  (a new tuple)\nt[1:2]                     # ('mit',)\nt[1:3]                     # ('mit', 3)\nlen(t)                     # 3\nt[1] = 4                   # TypeError: tuples are immutable\n```\n\nA tuple with a single element needs a trailing comma: (\"mit\",). Without it, the parentheses mean nothing and you just have a string.\n\n### What tuples are good for\n\n**Swapping** two variables. The naive x = y; y = x loses a value. With tuples it works: **(x, y) = (y, x)**.\n\n**Returning more than one value.** A function can only return one object, but that object can be a tuple:\n\n```python\ndef quotient_and_remainder(x, y):\n    q = x // y      # integer division: keep the whole part\n    r = x % y\n    return (q, r)\n\n(quot, rem) = quotient_and_remainder(4, 5)   # quot = 0, rem = 4\n```\n\n**Holding data.** The lecture analyses a tuple of (year, name) pairs (a list of years and the person a pop star wrote a song about that year). A get_data function loops over the outer tuple directly, builds up one tuple of numbers and another of unique words (adding a singleton tuple each time, since tuples can't be changed), and returns the min, max and number of unique names as one tuple.\n\n## Lists\n\nA list uses **square brackets**, holds elements of any type (including other lists) and is **mutable**. You can index, slice and use len just as with strings and tuples. len counts only the outer elements, not what's inside a nested list. Indexing a list that contains a list gives you that inner list.\n\n### Mutability\n\nChanging an element, L[1] = 5, **modifies the same object in memory**; no new object is created. That differs from strings and tuples, where any \"change\" binds the name to a new object. This one difference is the source of the rest of the lecture.\n\nIterate directly over elements, as with strings (for e in L: ... is cleaner than for i in range(len(L)): L[i]).\n\n### Operations that change a list\n\n```python\nL = [2, 1, 3]\nL.append(5)              # L is [2, 1, 3, 5]  (mutates)\nL1 = [2, 1, 3]\nL2 = [4, 5, 6]\nL3 = L1 + L2             # new list; L1 and L2 unchanged\nL1.extend([0, 6])        # mutates L1: [2, 1, 3, 0, 6]\n```\n\nThe dot means \"apply this function to the object before the dot\", and it only works for functions defined for that type (so no append on an int). The details come when objects are explained properly in later lectures.\n\n```python\nL = [2, 1, 3, 6, 3, 7, 0]\nL.remove(2)       # removes the first 2:  [1, 3, 6, 3, 7, 0]\ndel L[1]          # removes index 1:      [1, 6, 3, 7, 0]\nL.pop()           # removes and returns the last element (0): [1, 6, 3, 7]\n```\n\nEvery one of these mutates L, so later lines work on the changed list. Because they are procedures for their side effect, they usually **return None**: print(L.remove(2)) prints None, and x = L.remove(2) does not give you the list.\n\n### Between strings and lists\n\n```python\nlist(\"abc\")                 # ['a', 'b', 'c']\n\"I <3 cs\".split(\" \")        # ['I', '<3', 'cs']   (split on a delimiter)\n\"\".join([\"a\", \"b\", \"c\"])    # 'abc'\n\"_\".join([\"a\", \"b\", \"c\"])   # 'a_b_c'\n```\n\n### sort versus sorted\n\n```python\nL = [9, 6, 0, 3]\nsorted(L)     # returns a NEW sorted list; L unchanged\nL.sort()      # mutates L itself; returns None\nL.reverse()   # mutates L; last element becomes first\n```\n\n## Aliasing\n\nA name is a **handle** to an object. If hot = warm, both names point to the same list, so a change through one shows through the other. The lecture's analogy: a celebrity has many nicknames. Give him a new attribute and every nickname refers to the changed person.\n\n```python\nwarm = [\"red\", \"yellow\", \"orange\"]\nhot = warm\nhot.append(\"pink\")\nprint(hot)      # ['red', 'yellow', 'orange', 'pink']\nprint(warm)     # the same: the side effect of mutability\n```\n\nWhen dealing with lists, always ask, \"what **side effects** could happen?\"\n\n### Cloning\n\n```python\ncool = [\"blue\", \"green\", \"grey\"]\nchill = cool[:]       # a new copy of the list\nchill.append(\"black\")\nprint(cool)           # unchanged\n```\n\nNested lists don't escape this: if bright_colors = [warm] and you append hot to it, each element just points at the original lists, so changing warm changes what bright_colors shows.\n\n### Mutating while iterating\n\n```python\ndef remove_dups(L1, L2):\n    for e in L1[:]:        # loop over a clone\n        if e in L2:\n            L1.remove(e)\n```\n\nLooping directly over the list you modify makes Python's internal position drift, so it skips an element after each removal. Run both versions in Python Tutor to see it.\n\n## Key takeaways\n\n- Tuples are immutable; they swap values and return several values. Lists are mutable.\n- Mutating methods change the list and return None; sorted returns a new list.\n- Two names can alias one mutable object. Clone with [:] to avoid side effects.\n- Don't mutate a list you are looping over: loop over a copy.\n",
+          "contentStatus": "full",
+          "videoId": "RvRKT-jXvko",
+          "sourceUrl": "https://ocw.mit.edu/courses/6-0001-introduction-to-computer-science-and-programming-in-python-fall-2016/resources/lecture-5-tuples-lists-aliasing-mutability-and-cloning/",
+          "speaker": "Dr. Ana Bell (verify)"
+        },
+        {
+          "id": "lecture-6-recursion-and-dictionaries",
+          "title": "Lecture 6: Recursion and dictionaries",
+          "startSeconds": 0,
+          "endSeconds": 2893,
+          "chapters": [
+            {
+              "title": "Introduction and recap",
+              "startSeconds": 0
+            },
+            {
+              "title": "What is recursion?",
+              "startSeconds": 120
+            },
+            {
+              "title": "Divide and conquer, base cases",
+              "startSeconds": 240
+            },
+            {
+              "title": "Iterative versus recursive multiplication",
+              "startSeconds": 300
+            },
+            {
+              "title": "Factorial",
+              "startSeconds": 540
+            },
+            {
+              "title": "Tracing fact(4) with frames",
+              "startSeconds": 600
+            },
+            {
+              "title": "Iterative or recursive?",
+              "startSeconds": 840
+            },
+            {
+              "title": "Mathematical induction",
+              "startSeconds": 1020
+            },
+            {
+              "title": "Towers of Hanoi",
+              "startSeconds": 1200
+            },
+            {
+              "title": "Fibonacci and rabbits",
+              "startSeconds": 1500
+            },
+            {
+              "title": "Palindromes",
+              "startSeconds": 1740
+            },
+            {
+              "title": "Dictionaries",
+              "startSeconds": 2000
+            },
+            {
+              "title": "Dictionary operations and rules for keys",
+              "startSeconds": 2160
+            },
+            {
+              "title": "Word frequencies in a song",
+              "startSeconds": 2460
+            },
+            {
+              "title": "Memoization: Fibonacci with a dictionary",
+              "startSeconds": 2760
+            }
+          ],
+          "summary": "Prof. Eric Grimson introduces recursion: reduce a problem to a simpler version of the same problem plus something you can do directly, and stop at one or more base cases so the calls unwind. Multiplication a*b is a + a*(b-1); factorial is n * fact(n-1) with fact(1) = 1. Each call gets its own frame (scope), so each n is separate. The recursive version is often crisper than the iterative loop with state variables, and the proof it terminates mirrors mathematical induction: base case, then assume it works for smaller input. Towers of Hanoi (move n-1 to the spare peg, move the bottom disk, move n-1 on top) has two recursive calls on the same smaller size; Fibonacci has two base cases and calls on n-1 and n-2; palindromes are checked by comparing the ends and recursing on the middle. A dictionary stores key: value pairs in curly braces; keys must be immutable and unique, values can be anything, order is arbitrary, and a missing key raises KeyError. Methods include keys() and values(), in, del and assignment of new keys. Counting word frequencies in a lyric shows dictionaries in use. Memoization stores already computed Fibonacci values in a dictionary and cuts fib(34) from over 11 million calls to a few dozen.",
+          "quiz": [
+            {
+              "question": "What two parts must a recursive function always have?",
+              "choices": [
+                "A loop and a counter",
+                "A base case and a recursive case that works on a smaller version of the problem",
+                "Two parameters and a return value"
+              ],
+              "correctIndex": 1,
+              "explanation": "The base case stops the unwinding; the recursive step reduces the problem toward it. Without a base case you get infinite recursion."
+            },
+            {
+              "question": "For fact(4) with def fact(n): if n == 1: return 1; else: return n * fact(n - 1), what is returned, and why does n not get confused between calls?",
+              "choices": [
+                "10, because the calls add up",
+                "24, because every call has its own frame with its own n",
+                "24, because n is a global variable"
+              ],
+              "correctIndex": 1,
+              "explanation": "fact(4) = 4 * (3 * (2 * 1)) = 24. Each recursive call creates a new frame in which n is bound to its own value."
+            },
+            {
+              "question": "Which of these can be a dictionary key?",
+              "choices": [
+                "A tuple of ints",
+                "Neither",
+                "A list"
+              ],
+              "correctIndex": 0,
+              "explanation": "Keys must be immutable (ints, strings, tuples, Booleans; floats work but are risky). Lists are mutable, so they can't be keys."
+            }
+          ],
+          "exercise": {
+            "prompt": "(a) Write a recursive function power(a, b) that computes a to the power b for b >= 0. State its base case. (b) Write a recursive is_pal(s) that checks a string that is already lowercase with no spaces. (c) Using a dictionary, write word_counts(text) that returns how many times each word appears, then print the most frequent word.",
+            "hint": "(a) def power(a, b): if b == 0: return 1; return a * power(a, b - 1). (b) def is_pal(s): if len(s) <= 1: return True; return s[0] == s[-1] and is_pal(s[1:-1]). (c) d = {}; for w in text.split(): if w in d: d[w] += 1 else: d[w] = 1; best = max(d, key=d.get)."
+          },
+          "content": "## Recursion\n\nProf. Eric Grimson (a former head of MIT's course 6, now MIT's chancellor for academic advancement) shares the lectures with Ana and John. He opens with recursion, \"perhaps one of the most mysterious concepts in computer science\". The jokes (\"to understand recursion you must first understand recursion\", the Droste effect, a 3D printer printing 3D printers) all have the same flaw: nothing stops them.\n\n### The idea\n\nRecursion is a form of **divide and conquer** (or *decrease and conquer*): take a problem, reduce it to a **simpler version of the same problem plus some steps you can do directly**, and keep reducing until you reach something you can solve directly. In code, a function **calls itself in its own body**. To avoid infinite recursion you need at least one **base case** that is solved directly.\n\n### Multiplication, iteratively and recursively\n\na × b means adding a to itself b times. Iteratively you keep two state variables: a counter that goes down from b, and a result that accumulates a.\n\n```python\ndef mult_iter(a, b):\n    result = 0\n    while b > 0:\n        result += a\n        b -= 1\n    return result\n```\n\nRecursively: a × b = a + a × (b - 1), and a × 1 = a.\n\n```python\ndef mult(a, b):\n    if b == 1:\n        return a\n    else:\n        return a + mult(a, b - 1)\n```\n\n### Factorial\n\nn! = n × (n - 1) × ... × 1, so n! = n × (n - 1)! with 1! = 1.\n\n```python\ndef fact(n):\n    if n == 1:\n        return 1\n    else:\n        return n * fact(n - 1)\n\nprint(fact(4))   # 24\n```\n\n### Tracing fact(4)\n\nUsing the frames from the earlier lecture: a call creates a new frame in which n is bound to the passed-in value, and the frame is enclosed by the global frame. fact(4) returns 4 * fact(3); fact(3) returns 3 * fact(2); fact(2) returns 2 * fact(1); fact(1) hits the base case and returns 1. The pending multiplications then collapse: 2 × 1, then 3 × 2, then 4 × 6 = **24**. Two observations: each call has its own n, so there is never confusion about which variable you mean, and the flow of control is a stack of frames that grows to the base case and then unwinds.\n\n### Iteration or recursion?\n\nFor the same problem, the recursive version is crisper and doesn't need interior variables, which is often quicker for the programmer (the lecturer notes it may not be as efficient on some machines). Termination works the same way in both: the iterative loop stops because b decreases every time around; the recursive version because each call reduces b by one until it reaches the base case.\n\n### Mathematical induction\n\nTo prove a statement for all integers n, prove it for the smallest case, then show that *if it holds for k, it holds for k + 1*. For example, 0 + 1 + ... + n = n(n+1)/2: true at n = 0; assuming it for k, adding k + 1 gives (k+1)(k+2)/2. Recursive code works the same way: check the base case, assume the recursive call returns the right answer for the smaller problem, and check that combining it gives the right answer for the larger one.\n\n## More examples\n\n### Towers of Hanoi\n\nThe legend: priests move 64 gold disks between three spikes, one disk at a time, never putting a larger disk on a smaller one; when they finish, the world ends. Moving a tower of n disks from one spike to another with a spare:\n\n1. Move a stack of n - 1 from the start to the **spare**.\n2. Move the bottom disk to the target.\n3. Move the stack of n - 1 from the spare onto the target.\n\n```python\ndef printMove(fr, to):\n    print(\"move from \" + str(fr) + \" to \" + str(to))\n\ndef Towers(n, fr, to, spare):\n    if n == 1:\n        printMove(fr, to)\n    else:\n        Towers(n - 1, fr, spare, to)\n        Towers(1, fr, to, spare)\n        Towers(n - 1, spare, to, fr)\n```\n\nThis is hard to solve iteratively, but trivial recursively. It has **two recursive calls on the same smaller size**.\n\n### Fibonacci\n\nFibonacci's rabbit puzzle: pairs mature after a month and then produce a new pair each month, and none die. The number of females in month n is the number in month n - 1 plus the number in month n - 2. That needs **two base cases** and two recursive calls with different arguments:\n\n```python\ndef fib(x):\n    \"\"\"assumes x an int >= 0; returns Fibonacci of x\"\"\"\n    if x == 0 or x == 1:\n        return 1\n    else:\n        return fib(x - 1) + fib(x - 2)\n```\n\nThis gives 1, 1, 2, 3, 5, ... (it starts counting at 1 for both x = 0 and x = 1). If Python complains oddly, read the error: the demo hit a bug because the file contained two versions of fib.\n\n### Palindromes\n\n\"Able was I, ere I saw Elba\" reads the same forwards and backwards. Clean the string (lower() and drop spaces and punctuation), then recurse: a string of length 0 or 1 is a palindrome; otherwise compare the first and last characters and check the middle slice.\n\n```python\ndef isPalindrome(s):\n    def toChars(s):\n        s = s.lower()\n        ans = \"\"\n        for c in s:\n            if c in \"abcdefghijklmnopqrstuvwxyz\":\n                ans = ans + c\n        return ans\n\n    def isPal(s):\n        if len(s) <= 1:\n            return True\n        else:\n            return s[0] == s[-1] and isPal(s[1:-1])\n\n    return isPal(toChars(s))\n```\n\n## Dictionaries\n\nStoring grades in two parallel lists (names and grades at the same index) works but is ugly: you must keep them aligned and look things up by integer position. A **dictionary** indexes by a **key** you choose.\n\n```python\ngrades = {\"Ana\": \"B\", \"Matt\": \"A\", \"John\": \"B\", \"Katy\": \"A\"}\ngrades[\"John\"]            # 'B'  (a missing key raises KeyError)\ngrades[\"Sylvan\"] = \"A\"    # add an entry\n\"John\" in grades          # True  (tests the keys)\ndel grades[\"Ana\"]         # remove an entry\ngrades.keys()             # all the keys, in arbitrary order\ngrades.values()           # all the values\n```\n\n| | Keys | Values |\n|---|---|---|\n| Allowed types | Immutable and unique: int, string, tuple, bool (floats work but are risky because they must match exactly) | Anything, including lists and other dictionaries |\n| Duplicates | No | Yes |\n| Order | None; stored arbitrarily | None |\n\nSo lists are ordered sequences indexed by integers, and a dictionary is a generalisation that matches arbitrary keys to values.\n\n### Word frequencies in a song\n\n```python\ndef lyrics_to_frequencies(lyrics):\n    myDict = {}\n    for word in lyrics:\n        if word in myDict:\n            myDict[word] += 1\n        else:\n            myDict[word] = 1\n    return myDict\n```\n\nRun this on the Beatles' \"She Loves You\" and you get a dictionary of word counts. To find the most common words, take max(freqs.values()), collect all keys with that count into a list, then delete those entries and repeat until a minimum frequency is reached.\n\n### Memoization\n\nPlain recursive Fibonacci recomputes the same values over and over: fib(34) takes **over 11 million recursive calls**. Keep a dictionary of values you have already computed, initialised with the base cases:\n\n```python\ndef fib_efficient(n, d):\n    if n in d:\n        return d[n]\n    else:\n        ans = fib_efficient(n - 1, d) + fib_efficient(n - 2, d)\n        d[n] = ans\n        return ans\n\nd = {1: 1, 2: 2}\nprint(fib_efficient(34, d))\n```\n\nThe technique is called **memoization**. The lecturer says the same computation then takes only a few dozen calls (the transcript's figure is cut off: verify the exact count).\n\n## Key takeaways\n\n- Reduce to a smaller version of the same problem, with at least one base case.\n- Each recursive call gets its own frame; the answer is assembled as the calls unwind.\n- Dictionaries map immutable keys to any values, without order.\n- Store computed results in a dictionary to avoid repeating work.\n",
+          "contentStatus": "full",
+          "videoId": "WPSeyjX1-4s",
+          "sourceUrl": "https://ocw.mit.edu/courses/6-0001-introduction-to-computer-science-and-programming-in-python-fall-2016/resources/lecture-6-recursion-and-dictionaries/",
+          "speaker": "Prof. Eric Grimson"
+        }
+      ]
+    },
+    {
+      "id": "testing-and-objects",
+      "title": "Part 3: Testing, debugging and object-oriented programming",
+      "lessons": [
+        {
+          "id": "lecture-7-testing-debugging-exceptions-and-assertions",
+          "title": "Lecture 7: Testing, debugging, exceptions and assertions",
+          "startSeconds": 0,
+          "endSeconds": 2485,
+          "chapters": [
+            {
+              "title": "The bugs-in-the-soup analogy",
+              "startSeconds": 0
+            },
+            {
+              "title": "Defensive programming and the testing process",
+              "startSeconds": 240
+            },
+            {
+              "title": "Unit, regression and integration testing",
+              "startSeconds": 360
+            },
+            {
+              "title": "Black box testing",
+              "startSeconds": 480
+            },
+            {
+              "title": "Glass box testing and path-complete suites",
+              "startSeconds": 600
+            },
+            {
+              "title": "The first computer bug (1947)",
+              "startSeconds": 780
+            },
+            {
+              "title": "Debugging tools and print statements",
+              "startSeconds": 900
+            },
+            {
+              "title": "Debugging steps, error messages and rubber ducks",
+              "startSeconds": 1020
+            },
+            {
+              "title": "Dos and don'ts",
+              "startSeconds": 1200
+            },
+            {
+              "title": "Exceptions and try / except",
+              "startSeconds": 1320
+            },
+            {
+              "title": "else, finally and raise",
+              "startSeconds": 1620
+            },
+            {
+              "title": "get_ratios and the class-average example",
+              "startSeconds": 1860
+            },
+            {
+              "title": "Assertions",
+              "startSeconds": 2220
+            }
+          ],
+          "summary": "Debugging is easier if you program defensively: write testable functions with specifications, test each as you go, then debug. Testing means choosing inputs, deciding the expected outputs and comparing. Unit testing checks each function, regression testing re-runs old tests after a fix so you don't reintroduce bugs, and integration testing checks the whole program. Black box tests come from the specification only (natural partitions and boundaries, extremes such as tiny or huge epsilon); glass box tests are guided by the code, with every branch exercised, loops run zero, one and many times, and path-complete suites that can still miss boundary cases like -1. For debugging, be systematic: print statements (even bisecting the code with prints), read the error message (IndexError, TypeError, NameError, SyntaxError), form a hypothesis, test it on a simple case, take a break, explain it to a rubber duck, and keep backups of versions. Exceptions can be handled with try / except (specific types first, a bare except last), plus optional else and finally; failing silently or returning an error value are poor choices, so raise your own exception instead, for example raise ValueError('...'). Assertions, assert condition, 'message', check preconditions and stop the program early, before bad values spread.",
+          "quiz": [
+            {
+              "question": "Which kind of testing uses only the function's specification to pick the inputs?",
+              "choices": [
+                "Regression testing",
+                "Black box testing",
+                "Glass box testing"
+              ],
+              "correctIndex": 1,
+              "explanation": "Black box tests come from the spec (partitions and boundaries), so they stay valid whoever implements the function and however they do it. Glass box tests follow the code's structure."
+            },
+            {
+              "question": "A function averages grades with sum(grades) / len(grades). What happens for an empty list, and how can you handle it?",
+              "choices": [
+                "It raises ZeroDivisionError; catch it with try / except, or assert len(grades) > 0 first",
+                "It returns None",
+                "It returns 0 automatically"
+              ],
+              "correctIndex": 0,
+              "explanation": "Dividing by len([]) is dividing by 0. You can handle the exception (and return a flagged value) or use an assertion as a precondition."
+            },
+            {
+              "question": "Why is assert a good example of defensive programming?",
+              "choices": [
+                "It hides errors from the user",
+                "It stops the program as soon as a precondition fails, before a bad value spreads",
+                "It makes the function run faster"
+              ],
+              "correctIndex": 1,
+              "explanation": "Failing early at the point where an assumption is broken makes the real cause far easier to find than a strange result much later."
+            }
+          ],
+          "exercise": {
+            "prompt": "Write average(grades) in three ways: (a) with try / except ZeroDivisionError that prints a warning and returns 0.0 for an empty list, (b) with assert len(grades) != 0, 'no grades data', (c) a version that raises ValueError('no grades data'). Then list four black box test inputs for it, and say which glass box tests would be needed to cover your try / except version.",
+            "hint": "(a) try: return sum(grades) / len(grades) / except ZeroDivisionError: print('warning: no grades data'); return 0.0. (b) assert before the division. (c) if not grades: raise ValueError('no grades data'). Black box inputs: an empty list, one grade, several grades, grades that are all equal (also floats). Glass box: one test that raises ZeroDivisionError (empty list) and one that doesn't."
+          },
+          "content": "## Bugs in the soup\n\nAna Bell starts with an analogy: bugs keep falling into your soup from the ceiling. What do you do? Check the soup, keep the lid closed (**defensive programming**: stop bugs getting in), clean the kitchen (**eliminate the source**, which is hard in programming), or declare it a feature (not recommended). In practice you will still write bugs, so this lecture is about making them easier to find.\n\n## The testing and debugging process\n\nStart with a **defensive attitude**: design with decomposition and abstraction, so each function has a specification (inputs, behaviour, output) you can test on its own. **Testing** is: choose inputs, decide the expected outputs, run, and compare. If they don't match you go to **debugging**, the hard part: finding why the program crashed or gave the wrong answer.\n\nFirst make the code *run*: remove syntax errors and static semantic errors (Python finds these easily). Then write test cases (input and expected output pairs) and use three levels of testing:\n\n| Level | What it checks |\n|---|---|\n| **Unit** testing | Each function or module on its own |\n| **Regression** testing | After fixing a bug, re-run all the earlier tests so the fix hasn't reintroduced old bugs |\n| **Integration** testing | The whole program: do the pieces work together? |\n\nAlternate unit and regression testing, then integrate.\n\n## Choosing test cases\n\n### Black box testing\n\nDesign tests from the **specification only**, ignoring the code. Look for **natural partitions** of the input space. For a function comparing x and y, test x < y, x > y and x = y (and boundary values). For a square root with tolerance epsilon, try very large and very small x, very large and very small epsilon, and combinations. Any implementation (approximation, bisection) must pass the same tests. If there are no natural partitions, use **random testing**: the more you run, the more confident you can be.\n\n### Glass box testing\n\nUse the **code** to guide the tests. A suite is **path complete** if it runs every path through the code, but that can explode, so use guidelines:\n\n- **Branches**: exercise every part of each conditional.\n- **for loops**: a test where the loop isn't entered, one where it is entered once, and one where it runs more than once.\n- **while loops**: the same, plus a test for each way of leaving the loop (including break).\n\nExample: a function that returns -1 for x < -1 and 1 otherwise. Tests with -2 and 2 are path complete, yet both pass while -1 is classified wrongly. So in addition to covering paths, **test the boundaries** (here -1).\n\n## Debugging\n\nIn 1947 engineers tracking down a fault in a relay computer found a moth stuck in panel F, relay 70, and taped it in the logbook: \"first actual case of bug being found\". You won't have that luck. Tools include the debugger in your IDE, Python Tutor, and above all **print statements**: print function inputs and outputs, loop values and intermediate results so you can see which values are passed where.\n\nYou can even **bisect** your program: put a print halfway; if the values are as expected, the bug is later, otherwise earlier, and repeat to pin down a line or function.\n\n### Steps\n\n1. **Study the code.** Don't ask *what* is wrong (tests told you that); ask *how* the result came about.\n2. Form a hypothesis, then pick a simple test case that can confirm or refute it.\n3. Read error messages: IndexError (going past the end of a list), TypeError (e.g. converting a list to an int), NameError (using a variable you never created), SyntaxError (the usual mistakes are a missing colon or a missing bracket).\n4. Use the **rubber duck**: explaining your code out loud, line by line, often shows the bug.\n5. If stuck, take a break (nap, food). Sometimes start again on paper.\n\n### Dos and don'ts\n\n- Don't write the entire program, test the entire program, and debug the entire program at once. Write one function, test it, debug it, then move on.\n- Do back up your code and keep a copy of what worked and what didn't before making big changes.\n\n## Exceptions\n\nWhen Python can't continue, it stops and **raises an exception**. IndexError, TypeError, NameError, SyntaxError, ValueError and ZeroDivisionError are all exceptions. You can **handle** them:\n\n```python\ntry:\n    a = int(input(\"Tell me one number: \"))\n    b = int(input(\"Tell me another number: \"))\n    print(\"a/b = \", a / b)\n    print(\"a+b = \", a + b)\nexcept ValueError:\n    print(\"Could not convert to a number.\")\nexcept ZeroDivisionError:\n    print(\"Can't divide by zero\")\nexcept:\n    print(\"Something went very wrong.\")\n```\n\nPut the risky lines in the **try** block. If nothing is raised, the block runs as normal. If an exception occurs, Python jumps to the matching **except**. The except blocks work like if / elif, tried in order, and a bare except at the end catches everything else. Two rarely used extras:\n\n- **else**: runs when the try block finished without raising.\n- **finally**: always runs, whatever happened; used for clean-up (for example closing a file).\n\n### What to do with an error\n\n- **Fail silently** (replace the bad value with something else): a bad idea. The user thinks all is fine and gets a strange result.\n- **Return an error value** such as 0 or -1: also bad, because every caller must remember to check for it.\n- **Raise your own exception**: **raise ValueError(\"user entered a negative number\")**: the best way to signal an error condition.\n\n```python\ndef get_ratios(L1, L2):\n    \"\"\"Assumes L1 and L2 are lists of equal length of numbers.\n       Returns a list of the ratios of corresponding elements.\"\"\"\n    ratios = []\n    for index in range(len(L1)):\n        try:\n            ratios.append(L1[index] / L2[index])\n        except ZeroDivisionError:\n            ratios.append(float(\"NaN\"))   # not a number\n        except:\n            raise ValueError(\"get_ratios called with bad arguments\")\n    return ratios\n```\n\n### Example: class averages\n\n```python\ndef avg(grades):\n    return sum(grades) / len(grades)       # ZeroDivisionError for an empty list\n```\n\nFor a student with no grades, the plain version crashes. Option 1: catch the error, print a warning and return nothing (so the average becomes **None**). Option 2: also **return 0.0** after the warning. Either way the problem is flagged.\n\n## Assertions\n\nAn **assertion** checks that an assumption holds, typically at the **start** (preconditions) or end (postconditions) of a function:\n\n```python\ndef avg(grades):\n    assert len(grades) != 0, \"no grades data\"\n    return sum(grades) / len(grades)\n```\n\nIf the condition is false, Python raises an AssertionError with your message and the function stops right there. This is defensive programming: a bad input is caught as the function is entered, instead of spreading and surfacing as a strange result you must trace back later. Use assertions to check the types of inputs and the invariants of your data structures.\n\n## Key takeaways\n\n- Test as you go: unit, regression, then integration; black box from the spec, glass box from the code.\n- Debug systematically: read the error, form a hypothesis, test it on a simple case, use prints, bisect, and explain it to a duck.\n- Handle expected problems with try / except; signal your own with raise.\n- Use assert to fail early when an assumption is broken.\n",
+          "contentStatus": "full",
+          "videoId": "9H6muyZjms0",
+          "sourceUrl": "https://ocw.mit.edu/courses/6-0001-introduction-to-computer-science-and-programming-in-python-fall-2016/resources/lecture-7-testing-debugging-exceptions-and-assertions/",
+          "speaker": "Dr. Ana Bell (verify)"
+        },
+        {
+          "id": "lecture-8-object-oriented-programming",
+          "title": "Lecture 8: Object-oriented programming",
+          "startSeconds": 0,
+          "endSeconds": 2497,
+          "chapters": [
+            {
+              "title": "Objects: data representation and interface",
+              "startSeconds": 0
+            },
+            {
+              "title": "What you can do with objects",
+              "startSeconds": 120
+            },
+            {
+              "title": "Cars and lists as data abstractions",
+              "startSeconds": 180
+            },
+            {
+              "title": "Implementing a class versus using it",
+              "startSeconds": 480
+            },
+            {
+              "title": "Defining the Coordinate class",
+              "startSeconds": 660
+            },
+            {
+              "title": "Data and procedural attributes",
+              "startSeconds": 720
+            },
+            {
+              "title": "The __init__ method and self",
+              "startSeconds": 840
+            },
+            {
+              "title": "Creating instances and the dot notation",
+              "startSeconds": 1080
+            },
+            {
+              "title": "Methods: distance",
+              "startSeconds": 1260
+            },
+            {
+              "title": "Calling methods two ways",
+              "startSeconds": 1440
+            },
+            {
+              "title": "Printing objects: __str__",
+              "startSeconds": 1620
+            },
+            {
+              "title": "Types, classes and isinstance",
+              "startSeconds": 1800
+            },
+            {
+              "title": "Special operators like __add__",
+              "startSeconds": 1920
+            },
+            {
+              "title": "A Fraction class",
+              "startSeconds": 2040
+            },
+            {
+              "title": "Layers of abstraction",
+              "startSeconds": 2460
+            }
+          ],
+          "summary": "Everything in Python is an object, and each object has a type, an internal data representation and an interface of operations. A list, for instance, is stored as values linked by pointers, but users only need append, index, sort and the rest: a data abstraction. Object-oriented programming separates implementing a type (a class) from using it (creating instances). A class has a name, a parent (object) and attributes: data attributes (the values that make up an instance) and procedural attributes (methods). __init__(self, ...) is the special method that creates an instance, and self stands for the instance, so inside the class you use self.x to reach its data. Instances are created with Coordinate(3, 4) (self is passed implicitly), and data is accessed with c.x. A method such as distance(self, other) is called as c.distance(origin), which Python treats as Coordinate.distance(c, origin). Define __str__ so print shows something useful. type(c) is the class, isinstance(c, Coordinate) tests membership, and special methods such as __add__, __sub__, __eq__, __lt__ and __len__ let your class use operators. A Fraction class (numerator and denominator as ints, with add, subtract, float and inverse) shows methods returning new objects of the same class. You can build layers of abstraction on top of each other.",
+          "quiz": [
+            {
+              "question": "In a method definition such as def distance(self, other), what is self?",
+              "choices": [
+                "The instance the method is being called on",
+                "A global variable",
+                "The class itself"
+              ],
+              "correctIndex": 0,
+              "explanation": "self is a placeholder for the particular instance. In c.distance(origin), self is c and other is origin."
+            },
+            {
+              "question": "Which call is equivalent to c.distance(origin)?",
+              "choices": [
+                "distance(c, origin)",
+                "Coordinate.distance(c, origin)",
+                "c.Coordinate.distance(origin)"
+              ],
+              "correctIndex": 1,
+              "explanation": "The dot form is shorthand: Python looks up distance in the class of c and passes c as the first argument, self."
+            },
+            {
+              "question": "What does print(c) show for your own class if you haven't defined __str__?",
+              "choices": [
+                "Nothing",
+                "The x and y values",
+                "Something like <__main__.Coordinate object at 0x...>"
+              ],
+              "correctIndex": 2,
+              "explanation": "By default Python prints the type and a memory address. Defining __str__ lets you choose the text."
+            }
+          ],
+          "exercise": {
+            "prompt": "Write a class Coordinate with __init__(self, x, y), a method distance(self, other), __str__ that prints <x,y>, and __add__ so that two coordinates can be added with +. Create two instances, print the distance between them, print their sum, and check isinstance on one. Then add a method to Fraction (numerator, denominator) that multiplies two fractions and returns a new Fraction.",
+            "hint": "class Coordinate(object): def __init__(self, x, y): self.x = x; self.y = y. distance: return ((self.x - other.x)**2 + (self.y - other.y)**2)**0.5. __str__: return '<' + str(self.x) + ',' + str(self.y) + '>'. __add__: return Coordinate(self.x + other.x, self.y + other.y). Fraction.__mul__: return Fraction(self.numerator * other.numerator, self.denominator * other.denominator)."
+          },
+          "content": "## Objects\n\nEverything in Python is an **object**: numbers, strings, lists, dictionaries, even functions. Every object has a **type**, and behind the scenes two more things:\n\n- an **internal data representation** (how Python stores it), and\n- a set of **procedures for interaction**, the *interface* (what you can do with it).\n\nYou can create objects, manipulate them (index, add, append, sort...), and destroy them (delete, or forget them by rebinding; Python's garbage collector reclaims dead objects).\n\n### Objects as data abstractions\n\nTake two cars, a blue one and a pink one. The data representation of a car might be its number of wheels, doors, length and height. Its interface: you can paint it, honk it, drive it. A list like [1, 2, 3, 4] works the same way. Internally it is a chain of values and pointers to the next location, but you never needed to know that. You only use append, indexing, +, len, sort and reverse. The representation is **private** to whoever implemented it; as a user you only need the interface. That is what makes code reusable and readable, and it extends the decomposition and abstraction ideas from functions.\n\nAs with functions, there are two roles: **implementing** a new type (writing a class), and **using** it (creating and using instances).\n\n## Defining a class\n\n```python\nclass Coordinate(object):\n    \"\"\"A coordinate made up of an x and y value\"\"\"\n```\n\nThe class keyword defines a new type. Its name is Coordinate and (object) says it is a kind of Python object (more on that next lecture). **Attributes** are data and procedures that *belong to the class*:\n\n- **Data attributes**: the values that make up an instance (for a coordinate, an x and a y).\n- **Procedural attributes (methods)**: functions that work only with this type. A distance method on Coordinates won't work on two lists.\n\n### __init__ and self\n\n```python\nclass Coordinate(object):\n    def __init__(self, x, y):\n        self.x = x\n        self.y = y\n```\n\n__init__ is a special method (note the double underscores) that Python calls to create an instance. **self** is a placeholder for the instance being created, and by convention it is the first parameter of every method. Inside the class, **self.x** means \"the x data attribute of this instance\", and the left and right x here needn't have the same name. Document the expected types in the docstring, or enforce them with an assert inside __init__.\n\n### Creating instances\n\n```python\nc = Coordinate(3, 4)       # self is passed implicitly: __init__ has 3 parameters, you give 2\norigin = Coordinate(0, 0)\nprint(c.x)                 # 3\nprint(origin.x)            # 0\n```\n\nEach call creates a separate **instance** of the class, and you can make as many as you like. The dot notation reads data attributes, just as L.append works on lists.\n\n## Methods\n\n```python\nclass Coordinate(object):\n    def __init__(self, x, y):\n        self.x = x\n        self.y = y\n    def distance(self, other):\n        x_diff_sq = (self.x - other.x) ** 2\n        y_diff_sq = (self.y - other.y) ** 2\n        return (x_diff_sq + y_diff_sq) ** 0.5\n```\n\nAlways be clear *whose* data you mean: self.x is this instance's x, other.x is the other one's. A bare x would just be some unrelated variable. Calling the method, two equivalent ways:\n\n```python\nc.distance(origin)                 # Python fills in self = c, other = origin\nCoordinate.distance(c, origin)     # explicit: class name, method, then all the arguments\n```\n\nThe first form is the convention. Python looks at the type of c, finds distance in that class, and passes c as self.\n\n## Printing your own objects\n\nIf you print(c) for a class that has no __str__, you get something like <__main__.Coordinate object at 0x7fa...>, which isn't useful. Define the special method **__str__** (it must return a string) and print will use it:\n\n```python\n    def __str__(self):\n        return \"<\" + str(self.x) + \",\" + str(self.y) + \">\"\n\nprint(c)      # <3,4>\n```\n\n## Types and classes\n\n```python\nprint(type(c))            # <class '__main__.Coordinate'>\nprint(Coordinate)         # <class '__main__.Coordinate'>\nprint(type(Coordinate))   # <class 'type'>\nisinstance(c, Coordinate) # True\n```\n\nThe type of an instance is its class, and the type of a class is type. Use isinstance to check whether an object is an instance of a class.\n\n## Special operators\n\nMethods whose names start and end with double underscores customise how your class works with Python operators:\n\n| Method | Operator or function |\n|---|---|\n| __add__(self, other) | self + other |\n| __sub__(self, other) | self - other |\n| __eq__(self, other) | self == other |\n| __lt__(self, other) | self < other |\n| __len__(self) | len(self) |\n| __str__(self) | print(self) |\n\nIf you haven't implemented __add__, adding two of your objects is an error, because Python doesn't know what it means.\n\n## Example: a Fraction class\n\n```python\nclass Fraction(object):\n    \"\"\"A number represented as a fraction\"\"\"\n    def __init__(self, num, denom):\n        assert type(num) == int and type(denom) == int, \"ints not used\"\n        self.num = num\n        self.denom = denom\n    def __str__(self):\n        return str(self.num) + \"/\" + str(self.denom)\n    def __add__(self, other):\n        top = self.num * other.denom + self.denom * other.num\n        bott = self.denom * other.denom\n        return Fraction(top, bott)\n    def __sub__(self, other):\n        top = self.num * other.denom - self.denom * other.num\n        bott = self.denom * other.denom\n        return Fraction(top, bott)\n    def __float__(self):\n        return self.num / self.denom\n    def inverse(self):\n        return Fraction(self.denom, self.num)\n\na = Fraction(1, 4)\nb = Fraction(3, 4)\nc = a + b             # calls Fraction.__add__\nprint(c)              # 16/16 (not simplified)\nprint(float(c))       # 1.0\nprint(Fraction.__float__(c))    # 1.0, the same call written the other way\nprint(float(b.inverse()))       # 1.333...\n```\n\nNotice that add returns a **new Fraction**, the same type as the class, so you can keep doing all the fraction operations on the result. The lecture chooses to represent a fraction with two ints (the assert rejects floats), keeps a __str__ for debugging, and adds __float__ and a custom inverse method.\n\n## Layers of abstraction\n\nThe power of OOP is bundling together objects of the same type, with the same data representation and the same methods. You build layers: ints and floats at the base, lists and dictionaries on top of them, and your own types (a Coordinate, a Fraction) on top of those.\n\n## Key takeaways\n\n- A class defines a type; an instance is one object of that type.\n- __init__ builds an instance; self is the instance; dot notation reaches its data and methods.\n- c.method(args) is shorthand for Class.method(c, args).\n- Special methods (__str__, __add__, ...) make your types work with print and operators.\n",
+          "contentStatus": "full",
+          "videoId": "-DP1i2ZU9gk",
+          "sourceUrl": "https://ocw.mit.edu/courses/6-0001-introduction-to-computer-science-and-programming-in-python-fall-2016/resources/lecture-8-object-oriented-programming/",
+          "speaker": "Dr. Ana Bell (verify)"
+        },
+        {
+          "id": "lecture-9-python-classes-and-inheritance",
+          "title": "Lecture 9: Python classes and inheritance",
+          "startSeconds": 0,
+          "endSeconds": 2839,
+          "chapters": [
+            {
+              "title": "Recap: implementing and using a class",
+              "startSeconds": 0
+            },
+            {
+              "title": "Why OOP: modelling real things",
+              "startSeconds": 360
+            },
+            {
+              "title": "The Animal class: __init__, getters, setters, __str__",
+              "startSeconds": 540
+            },
+            {
+              "title": "Information hiding",
+              "startSeconds": 780
+            },
+            {
+              "title": "What Python lets you break",
+              "startSeconds": 960
+            },
+            {
+              "title": "Default arguments",
+              "startSeconds": 1080
+            },
+            {
+              "title": "Hierarchies and inheritance",
+              "startSeconds": 1260
+            },
+            {
+              "title": "Subclass Cat: new and overridden methods",
+              "startSeconds": 1500
+            },
+            {
+              "title": "Person and calling the parent's __init__",
+              "startSeconds": 1680
+            },
+            {
+              "title": "Student and a random speak()",
+              "startSeconds": 1920
+            },
+            {
+              "title": "Class variables versus instance variables",
+              "startSeconds": 2160
+            },
+            {
+              "title": "The Rabbit class with a shared tag",
+              "startSeconds": 2220
+            },
+            {
+              "title": "Adding and comparing rabbits",
+              "startSeconds": 2580
+            }
+          ],
+          "summary": "A class is implemented once and used through instances. Classes can model real things, such as an Animal with an age and a name, built with __init__ (name starts as None), getters and setters (get_age, set_name) and __str__. Getters and setters support information hiding: users should depend on the interface, not on data attribute names, so you can change the implementation (age to years, say) without breaking callers. Python doesn't enforce this: you can read or assign a.age directly, and even create new attributes outside the class, which you shouldn't. Default arguments, such as def set_name(self, newname=''), let a method be called with or without the value. Inheritance builds hierarchies: Cat(Animal) gets everything an Animal has, can add methods (speak prints meow) and override others (__str__), and Python searches the instance's class, then its parents. Person calls Animal.__init__(self, name, age) to reuse initialisation; Student(Person) adds a major and overrides speak with random choices. Class variables, defined in the class body (Rabbit.tag), are shared by all instances and accessed through the class name, while instance variables (self.rid) belong to one object. Special methods let rabbits be added to produce a child with parents and compared by their parents' ids.",
+          "quiz": [
+            {
+              "question": "Why use getters and setters instead of reading a.age directly?",
+              "choices": [
+                "They run faster",
+                "They hide the implementation, so you can change how age is stored without breaking the code that uses the class",
+                "Python forbids accessing attributes directly"
+              ],
+              "correctIndex": 1,
+              "explanation": "With a getter, a class that changes from age to years can update get_age and callers keep working. Python doesn't stop you accessing a.age, but you shouldn't."
+            },
+            {
+              "question": "In class Cat(Animal), what happens when you create a Cat and Cat has no __init__ of its own?",
+              "choices": [
+                "A default empty object is created",
+                "An error",
+                "Python uses Animal's __init__"
+              ],
+              "correctIndex": 2,
+              "explanation": "Python looks in the instance's class first, then the parent class, and so on up the hierarchy, until it finds the method."
+            },
+            {
+              "question": "What is the difference between a class variable and an instance variable?",
+              "choices": [
+                "A class variable is shared by all instances (e.g. Rabbit.tag), an instance variable (self.rid) is separate for each object",
+                "Class variables can only hold numbers",
+                "There is none"
+              ],
+              "correctIndex": 0,
+              "explanation": "Class variables live in the class body and are accessed via the class name, so all instances see and can change the same value. Each instance's rid is its own copy."
+            }
+          ],
+          "exercise": {
+            "prompt": "(a) Write class Animal(object) with __init__(self, age), get_age, set_name(self, newname=''), get_name and __str__. (b) Write class Cat(Animal) with speak() printing meow and its own __str__. (c) Write class Person(Animal) whose __init__(self, name, age) calls Animal.__init__ and then sets the name, and class Student(Person) with a major. (d) Add a class variable to count how many Student objects have been created and give each one an id.",
+            "hint": "Cat: class Cat(Animal): def speak(self): print('meow'); def __str__(self): return 'cat:' + str(self.name) + ':' + str(self.age). Person.__init__: Animal.__init__(self, age); self.set_name(name). Student.__init__(self, name, age, major=None): Person.__init__(self, name, age); self.major = major. Counter: class Student(Person): count = 0; in __init__: Student.count += 1; self.sid = Student.count."
+          },
+          "content": "## Where we are\n\nLast time you saw how to **implement** a class (decide its data attributes and methods) and how to **use** it (create instances and call methods). self lets the class refer to any instance's data (self.x) or methods (self.distance(...)) in a general way. You can create many instances, each with its own attribute values but the same attributes and methods.\n\nOOP can also model real things, not only numbers like coordinates and fractions. A cat and a rabbit could each be a class. You decide, as the programmer, what data and methods each should have.\n\n## An Animal class\n\n```python\nclass Animal(object):\n    def __init__(self, age):\n        self.age = age\n        self.name = None\n    def get_age(self):\n        return self.age\n    def get_name(self):\n        return self.name\n    def set_age(self, newage):\n        self.age = newage\n    def set_name(self, newname=\"\"):\n        self.name = newname\n    def __str__(self):\n        return \"animal:\" + str(self.name) + \":\" + str(self.age)\n```\n\n- __init__ takes an age and starts the name as None.\n- **Getters** (get_age, get_name) return data attributes; **setters** (set_age, set_name) change them.\n- __str__ says how to print an Animal. Without it you would get the uninformative \"object of type Animal at this memory location\".\n\n```python\na = Animal(3)\na.age                # 3, allowed\na.get_age()          # 3, the same (preferred)\na.set_name(\"fluffy\")\nprint(a)             # animal:fluffy:3\n```\n\n## Information hiding\n\nThe reason for classes is abstraction: users shouldn't need to know how a class is implemented. Suppose you later decide to store years instead of age. If everyone used get_age(), you only update that method (it returns self.years). Anyone who accessed a.age directly would now get an error, because the instance no longer has an age attribute. So **write getters and setters and use them** in your own code.\n\nPython is **not good at enforcing** information hiding. It lets you:\n\n- read or assign data attributes from outside the class (a.age = \"infinite\"), which breaks the assumption that age is an int and every method would have to re-check it,\n- **create new attributes outside the class** (a.size = \"tiny\"), which you shouldn't do.\n\n## Default arguments\n\n```python\ndef set_name(self, newname=\"\"):\n    self.name = newname\n\na = Animal(4)\na.set_name()           # newname defaults to \"\", so the name is ''\na.set_name(\"fluffy\")   # the name is 'fluffy'\n```\n\nIf a parameter has no default and you leave it out, Python raises an error (\"expected one argument, got zero\"). Default arguments work for any function, since methods are functions.\n\n## Hierarchies and inheritance\n\nTreat each of animals, people, cats and rabbits as an object. They all have an age, so Animal sits at the top. Below it are more specialised groups: cats (maybe with a number of lives left), people, rabbits. A **student** is a person is an animal, and adds a major. In this terminology the Animal is the **parent class** (superclass) and Cat, Person and Rabbit are **child classes** (subclasses). A subclass:\n\n- **inherits** all data attributes and methods of its parent,\n- can **add** new information or behaviour (a cat can climb trees),\n- can **override** a method (an animal doesn't speak, a person says \"hello\", a student says \"I have homework\").\n\n### Subclass Cat\n\n```python\nclass Cat(Animal):\n    def speak(self):\n        print(\"meow\")\n    def __str__(self):\n        return \"cat:\" + str(self.name) + \":\" + str(self.age)\n```\n\nCat(Animal) says the parent is Animal (instead of object). With no __init__ of its own, Cat uses Animal's. speak is new; __str__ overrides the parent's.\n\n### Method lookup\n\nPython searches the instance's own class first for a method; if it isn't there it goes to the parent, then the grandparent, and so on, tracing back up the ancestry. A hierarchy can have many levels.\n\n### Person: reusing the parent's __init__\n\n```python\nclass Person(Animal):\n    def __init__(self, name, age):\n        Animal.__init__(self, age)   # let Animal set up age and name\n        self.set_name(name)\n        self.friends = []\n    def get_friends(self):\n        return self.friends\n    def add_friend(self, fname):\n        if fname not in self.friends:\n            self.friends.append(fname)\n    def speak(self):\n        print(\"hello\")\n    def age_diff(self, other):\n        diff = self.age - other.age\n        print(abs(diff), \"year difference\")\n    def __str__(self):\n        return \"person:\" + str(self.name) + \":\" + str(self.age)\n```\n\nCalling Animal.__init__(self, age) reuses code that already initialises the shared attributes. (In the lecture's example nobody wrote a method to remove friends, so friends are for life.)\n\n### Student: another level, with a random speak\n\n```python\nimport random\n\nclass Student(Person):\n    def __init__(self, name, age, major=None):\n        Person.__init__(self, name, age)\n        self.major = major\n    def change_major(self, major):\n        self.major = major\n    def speak(self):\n        r = random.random()          # a float in [0, 1)\n        if r < 0.25:\n            print(\"i have homework\")\n        elif 0.25 <= r < 0.5:\n            print(\"i need sleep\")\n        elif 0.5 <= r < 0.75:\n            print(\"i should eat\")\n        else:\n            print(\"i am watching tv\")\n    def __str__(self):\n        return \"student:\" + str(self.name) + \":\" + str(self.age) + \":\" + str(self.major)\n```\n\nA Student inherits everything from Person and Animal, and run twice, speak() will say different things.\n\n## Class variables\n\nAn **instance variable** such as self.name or self.age belongs to one instance: every instance has one, but each has its own value. A **class variable** is defined *inside the class body but outside __init__*, and its value is **shared** by all instances. Access it with the **class name**, not self.\n\n```python\nclass Rabbit(Animal):\n    tag = 1                       # class variable\n    def __init__(self, age, parent1=None, parent2=None):\n        Animal.__init__(self, age)\n        self.parent1 = parent1\n        self.parent2 = parent2\n        self.rid = Rabbit.tag     # instance variable takes the current tag\n        Rabbit.tag += 1           # shared: the next rabbit sees the new value\n    def get_rid(self):\n        return str(self.rid).zfill(3)   # 1 becomes '001'\n```\n\nThe first rabbit gets rid 1 and sets tag to 2, the next gets 2, then 3, and so on. tag counts the rabbits created across the whole program; each rid stays that rabbit's own.\n\n### Adding and comparing rabbits\n\n```python\n    def __add__(self, other):\n        # returns a new Rabbit of age 0 whose parents are self and other\n        return Rabbit(0, self, other)\n    def __eq__(self, other):\n        parents_same = self.parent1.rid == other.parent1.rid and self.parent2.rid == other.parent2.rid\n        parents_opposite = self.parent2.rid == other.parent1.rid and self.parent1.rid == other.parent2.rid\n        return parents_same or parents_opposite\n```\n\nThe comparison tests whether two rabbits have the same parents (in either order). It compares the **ids**, not the objects, and the very first rabbits have parents None, so asking None for its parent attribute would raise an AttributeError. The lecture's code tests these cases.\n\n## Key takeaways\n\n- Getters and setters hide the implementation; Python won't stop you bypassing them, but you shouldn't.\n- Subclasses inherit, add and override; Python looks up methods from the child class up the parents.\n- Call Parent.__init__(self, ...) to reuse initialisation.\n- Class variables are shared by all instances; instance variables are per object.\n",
+          "contentStatus": "full",
+          "videoId": "FlGjISF3l78",
+          "sourceUrl": "https://ocw.mit.edu/courses/6-0001-introduction-to-computer-science-and-programming-in-python-fall-2016/resources/lecture-9-python-classes-and-inheritance/",
+          "speaker": "Dr. Ana Bell"
+        }
+      ]
+    },
+    {
+      "id": "efficiency-searching-sorting",
+      "title": "Part 4: Efficiency, searching and sorting",
+      "lessons": [
+        {
+          "id": "lecture-10-understanding-program-efficiency-part-1",
+          "title": "Lecture 10: Understanding program efficiency, part 1",
+          "startSeconds": 0,
+          "endSeconds": 3085,
+          "chapters": [
+            {
+              "title": "Where the course has got to, and the efficiency question",
+              "startSeconds": 0
+            },
+            {
+              "title": "Why efficiency matters even with fast computers",
+              "startSeconds": 240
+            },
+            {
+              "title": "Time versus space, and the three approaches",
+              "startSeconds": 420
+            },
+            {
+              "title": "Approach 1: timing",
+              "startSeconds": 600
+            },
+            {
+              "title": "Approach 2: counting operations",
+              "startSeconds": 760
+            },
+            {
+              "title": "Approach 3: orders of growth",
+              "startSeconds": 1140
+            },
+            {
+              "title": "Best, average and worst case",
+              "startSeconds": 1260
+            },
+            {
+              "title": "Big O notation",
+              "startSeconds": 1560
+            },
+            {
+              "title": "Complexity classes and dominant terms",
+              "startSeconds": 1800
+            },
+            {
+              "title": "Reasoning: additive and multiplicative laws",
+              "startSeconds": 2040
+            },
+            {
+              "title": "How the classes compare",
+              "startSeconds": 2220
+            },
+            {
+              "title": "Linear search and constant-time list access",
+              "startSeconds": 2340
+            },
+            {
+              "title": "Searching a sorted list, summing digits",
+              "startSeconds": 2640
+            },
+            {
+              "title": "Nested loops: subsets and intersection",
+              "startSeconds": 2760
+            }
+          ],
+          "summary": "Prof. Eric Grimson asks how efficient algorithms are, mainly in time, and why it matters even though computers keep getting faster: data sets and problems are growing too. Efficiency is a trade-off with space (the dictionary-based Fibonacci spends memory to save time). Three ways to measure: timing with the time module (varies with the machine and the implementation, and doesn't predict well for large inputs), counting basic operations (independent of the machine, but changes if you swap a for for a while loop, 3x + 2 versus 4x + 2), and orders of growth, which describe how cost grows with input size and ignore constants. Express cost in terms of input size, and focus on the worst case (the best case for list search is one step, the worst is the whole list). Big O gives an upper bound on growth: 5n + 2 is O(n), n squared + 2n + 2 is O(n squared). Keep the dominant term and drop constants. Sequential code adds (so the larger wins) and nested code multiplies. The classes run from constant, logarithmic, linear and log-linear to quadratic and exponential. Linear search, summing digits of a string, and searching a sorted list are all O(n); nested loops over two lists (subset test, intersection) are quadratic, and list access is constant time because of how Python stores lists.",
+          "quiz": [
+            {
+              "question": "Why is counting operations better than timing for comparing algorithms?",
+              "choices": [
+                "It takes no time to do",
+                "It is more precise to the nanosecond",
+                "It doesn't depend on which machine you run on, and it reflects the algorithm more than the hardware"
+              ],
+              "correctIndex": 2,
+              "explanation": "Timing varies with the machine and the implementation. Counting primitive operations (assume each takes about the same time) depends only on the algorithm and its input size."
+            },
+            {
+              "question": "What is the order of growth of an algorithm that takes n squared + 2n + 2 steps?",
+              "choices": [
+                "O(n squared)",
+                "O(2n)",
+                "O(n)"
+              ],
+              "correctIndex": 0,
+              "explanation": "Keep the dominant term and drop constants. For large n, n squared dwarfs 2n + 2."
+            },
+            {
+              "question": "Two nested loops, the outer over list L1 and the inner over list L2, with constant work inside. What is the complexity?",
+              "choices": [
+                "O(len(L1) + len(L2))",
+                "O(len(L1) * len(L2))",
+                "O(1)"
+              ],
+              "correctIndex": 1,
+              "explanation": "Nested code multiplies: the inner loop runs up to len(L2) times for each of the len(L1) outer iterations. For lists of similar size that is quadratic."
+            }
+          ],
+          "exercise": {
+            "prompt": "(a) For def f(x): total = 0; for i in range(x + 1): total += i; return total, count the operations as a function of x and give the order of growth. (b) State the worst-case complexity of searching for e in an unsorted list, and say what the best case is. (c) What is the complexity of a function with two sequential loops, the first over n items and the second a nested loop of n by n? (d) Write a function that returns True if any element of L1 is in L2 and say its complexity.",
+            "hint": "(a) About 3x + 2 operations: O(x), linear. (b) Worst case O(n), when the element isn't there; best case is 1 step (it is first). (c) O(n) + O(n squared) is O(n squared). (d) for e1 in L1: for e2 in L2: if e1 == e2: return True; return False. That is O(len(L1) * len(L2)), quadratic for similar lengths."
+          },
+          "content": "## Where we are\n\nProf. Eric Grimson steps back: you have now met mutable and immutable data, dictionaries, iterative and recursive algorithms, divide and conquer, greedy algorithms, bisection search and classes. The next question: **how efficient are my algorithms?** Efficiency is about both **time** and **space**, mainly time, and it comes in two directions:\n\n1. **Predict.** I have an algorithm that runs on a small input. How long will it take on a huge one?\n2. **Design.** How do choices inside an algorithm affect the cost?\n\n### Why does it matter?\n\nFaster machines don't make it irrelevant, because **the problems grow too**. In 2014, Google served billions of search queries a day against an enormous index. Genomics data sets and government data keep growing. Designing the algorithm well makes a bigger difference than hardware.\n\n### Time versus space\n\nThere is often a trade-off. The dictionary version of Fibonacci from the earlier lecture spends **memory** to save **time**. This lecture is mostly about time.\n\n## Three ways to measure\n\n| Approach | Idea | Problem |\n|---|---|---|\n| **Timing** | Import the time module and time runs | Varies by machine and implementation (a while loop versus a for loop), and small runs don't predict large ones |\n| **Counting operations** | Count basic steps (+, comparisons, assignments, memory fetches), assuming each takes about the same time | Counts still change with minor implementation choices |\n| **Orders of growth** | Describe how the cost grows as the input grows, ignoring constants | (This is what computer scientists use.) |\n\n### Counting operations\n\n```python\ndef f(x):\n    total = 0                 # 1 operation\n    for i in range(x + 1):    # i gets a value each time\n        total += i            # 2 operations: add, then assign\n    return total\n```\n\nSetting total = 0 is one; each time around the loop there is one operation to set i and two for the addition and assignment, so roughly **3x + 2** operations. For x = 10 that is 32, for 100 it is 302 and for 1000 it is 3,002. If you rewrite the for as a while loop (set i = 0 outside, then test i, change i, and add), you get about **4x + 2**. The implementation changed the count, but not what we care about: if you double x, you double the time either way.\n\nWhat we want to know is not \"37.42 femtoseconds\" but: if I **double** the input, does time double, quadruple, or barely change? So ignore the small stuff.\n\n## Orders of growth\n\n- Express cost in terms of **the size of the input**: the integer itself, the length of a list, and so on.\n- Focus on the **worst case**. For a list search (for i in L: if i == e: return True), the **best case** is one step (the element is first), the **average case** needs trials, and the **worst case** (the element isn't there) goes through the whole list: double the length and the time doubles. The worst case is an **upper bound**, which is what you can rely on.\n- Describe growth by its **order**, not exact counts.\n\n## Big O notation\n\nThe name comes from the Greek letter omicron. **O(f(n))** says that for large enough n, the running time is bounded above by a constant times f(n). An iterative factorial that does about 5n + 2 operations is O(n): the 5 and the 2 don't matter. Doubling n doubles the time, even if for small n the count (52 for n = 10, 102 for n = 20) isn't *exactly* double. We care about **asymptotic** behaviour.\n\n### Keep the dominant term, drop the constants\n\n- n squared + 2n + 2 is **O(n squared)**.\n- n squared + 100000n + 3^100000 is also O(n squared): for really large n the squared term dominates.\n- For a polynomial, the highest-order term wins. n beats log n, and exponentials beat powers.\n\n### Complexity classes\n\n| Class | Name | Notes |\n|---|---|---|\n| O(1) | Constant | Same cost whatever the size |\n| O(log n) | Logarithmic | Grows very slowly |\n| O(n) | Linear | Simple loops |\n| O(n log n) | Log-linear | Very common in valuable algorithms; between linear and quadratic |\n| O(n squared) | Quadratic | Nested loops |\n| O(c to the n) | Exponential | Blows up; some problems are believed to have only exponential solutions |\n\nWith n = 10, 100, 1000 and a million, constant is wonderful, log barely moves, and exponential is hopeless: the lecturer thought of printing 2 to the n and decided it would take pages. Your goal is to be as high up in this list as possible.\n\n## Reasoning about code\n\n- **Sequential statements add**: a loop that is O(n) followed by a loop that is O(n squared) is O(n) + O(n squared), which is **O(n squared)** (the larger term wins).\n- **Nested statements multiply**: for each of n outer iterations you do order n inner work, so n × n, **O(n squared)**.\n\n### Linear examples\n\nA search loop is linear:\n\n```python\ndef search(L, e):\n    found = False\n    for i in range(len(L)):\n        if e == L[i]:\n            found = True\n    return found\n```\n\nAbout 4n + 2 steps, so O(n). Adding the digits of a string of numbers, for char in s: total += int(char), is also O(n).\n\nIf the list is **sorted**, you can stop as soon as an element is bigger than e:\n\n```python\ndef search_sorted(L, e):\n    for i in L:\n        if i == e:\n            return True\n        if i > e:\n            return False\n    return False\n```\n\nIt stops earlier, but in the worst case it's still **O(n)**.\n\n### Is list access really constant time?\n\nPython makes it so. If a list holds only ints, each takes the same amount of memory (say 4 bytes), so the i-th element's address is the start plus i times 4: one calculation, no walking down the list. For lists of arbitrary objects, Python uses **indirection**: it stores a fixed-size address for each element and follows it. Either way, getting the i-th element takes constant time.\n\n### Nested loops\n\n```python\ndef isSubset(L1, L2):\n    for e1 in L1:\n        matched = False\n        for e2 in L2:\n            if e1 == e2:\n                matched = True\n                break\n        if not matched:\n            return False\n    return True\n```\n\nThe inner loop runs up to len(L2) times for each of len(L1) outer iterations, with constant work inside. By the multiplicative law that is **O(len(L1) * len(L2))**, which is quadratic for similar sizes. An intersection function with two nested loops is also quadratic. Its clean-up loop (removing duplicates by testing e in a list) is a loop whose inner test, in, can itself take up to the length of the list, so it is quadratic too. In general, **nested loops give quadratic behaviour**; simple loops give linear.\n\n## Key takeaways\n\n- Count operations rather than time: it reflects the algorithm, not the machine.\n- Big O describes the worst-case growth: keep the dominant term, ignore constants.\n- Sequential code adds, nested code multiplies.\n- Linear search is O(n), nested loops O(n squared). Next: more interesting classes.\n\n*Related: the free Data Structures and Big O course on this site covers Big O in more depth, with the time complexity of common data structures.*\n",
+          "contentStatus": "full",
+          "videoId": "o9nW0uBqvEo",
+          "sourceUrl": "https://ocw.mit.edu/courses/6-0001-introduction-to-computer-science-and-programming-in-python-fall-2016/resources/lecture-10-understanding-program-efficiency-part-1/",
+          "speaker": "Prof. Eric Grimson (verify)"
+        },
+        {
+          "id": "lecture-11-understanding-program-efficiency-part-2",
+          "title": "Lecture 11: Understanding program efficiency, part 2",
+          "startSeconds": 0,
+          "endSeconds": 2952,
+          "chapters": [
+            {
+              "title": "Recap: orders of growth",
+              "startSeconds": 0
+            },
+            {
+              "title": "The complexity classes again",
+              "startSeconds": 180
+            },
+            {
+              "title": "Constant time",
+              "startSeconds": 420
+            },
+            {
+              "title": "Logarithmic: binary search",
+              "startSeconds": 480
+            },
+            {
+              "title": "The hidden cost of copying slices",
+              "startSeconds": 780
+            },
+            {
+              "title": "Binary search with low and high indexes",
+              "startSeconds": 1020
+            },
+            {
+              "title": "Logarithmic: converting an integer to a string",
+              "startSeconds": 1260
+            },
+            {
+              "title": "Linear: iterative and recursive factorial",
+              "startSeconds": 1380
+            },
+            {
+              "title": "Quadratic: nested loops",
+              "startSeconds": 1560
+            },
+            {
+              "title": "Exponential: Towers of Hanoi",
+              "startSeconds": 1620
+            },
+            {
+              "title": "Exponential: the power set",
+              "startSeconds": 1920
+            },
+            {
+              "title": "Recognising patterns",
+              "startSeconds": 2580
+            },
+            {
+              "title": "Fibonacci: iterative versus recursive",
+              "startSeconds": 2640
+            },
+            {
+              "title": "Costs of list and dictionary operations",
+              "startSeconds": 2880
+            }
+          ],
+          "summary": "Prof. Eric Grimson recaps big O and then shows standard algorithm shapes. Constant time doesn't depend on input size. Logarithmic algorithms cut the problem by a constant factor each step: binary search on a sorted list throws half away each time, so it takes about log n steps; but copying slices at each recursive call costs O(n) and makes it linear again, so pass low and high indexes instead. Converting an integer to a string by dividing by 10 is logarithmic in the integer. Linear algorithms reduce the problem by 1 each step: iterative and recursive factorial are both O(n). Nested loops or nested recursion give quadratic behaviour. Exponential: Towers of Hanoi satisfies t(n) = 2t(n-1) + 1, which unrolls to 2 to the n minus 1 moves (so 64 disks would take far longer than the age of the universe at one move per second); generating the power set doubles in size each call, so it is O(2 to the n); recursive Fibonacci with two recursive calls is exponential (the golden ratio to the n), while an iterative Fibonacci is linear. Multiple recursive calls at each step suggest exponential; halving suggests logarithmic; subtracting 1 suggests linear. List indexing and append are constant while searching or removing is O(n); dictionary costs are in the final minutes (verify).",
+          "quiz": [
+            {
+              "question": "Why does recursive binary search written with slices (L[:half], L[half:]) lose its logarithmic speed?",
+              "choices": [
+                "Slicing is not allowed in recursion",
+                "Binary search is always linear",
+                "Slicing copies the list, which costs O(n) per call, so the total becomes linear"
+              ],
+              "correctIndex": 2,
+              "explanation": "There are about log n calls, but each copies up to n elements. Passing low and high indexes instead means constant work per call and O(log n) in total."
+            },
+            {
+              "question": "Which recurrence describes the number of moves for Towers of Hanoi with n disks, and what is its order of growth?",
+              "choices": [
+                "t(n) = t(n-1) + 1, linear",
+                "t(n) = 2 t(n-1) + 1, exponential (2 to the n minus 1 moves)",
+                "t(n) = n t(n-1), factorial"
+              ],
+              "correctIndex": 1,
+              "explanation": "Move n-1 disks aside, move one, move n-1 back: 2t(n-1) + 1. Unrolling gives 2 to the n minus 1."
+            },
+            {
+              "question": "A recursive function reduces the problem from n to n-1 with one recursive call and constant work per call. What is its order of growth?",
+              "choices": [
+                "O(2 to the n)",
+                "O(log n)",
+                "O(n)"
+              ],
+              "correctIndex": 2,
+              "explanation": "n calls at constant cost each: linear, like factorial. Halving the problem would give logarithmic; two recursive calls would suggest exponential."
+            }
+          ],
+          "exercise": {
+            "prompt": "(a) Write binary search on a sorted list using low and high indexes (no slicing), and state its complexity. (b) Write int_to_str(i) that builds the digits by repeated division by 10 and explain why it is O(log i). (c) Write gen_subsets(L) recursively. Why is its complexity exponential? (d) Compare the iterative and recursive Fibonacci in terms of cost for n = 40.",
+            "hint": "(a) def bsearch(L, e, low, high): if low == high: return L[low] == e; mid = (low + high) // 2; if L[mid] == e: return True; elif L[mid] > e: if low == mid: return False; return bsearch(L, e, low, mid - 1); else: return bsearch(L, e, mid + 1, high). O(log n). (b) Each loop iteration divides i by 10, so the number of digits (log10 i) is the number of iterations. (c) The result list doubles with each element of L, so building it takes O(2 to the n). (d) Iterative is about n loop steps (linear); recursive makes roughly 1.6 to the n calls (exponential), more than a hundred million for n = 40."
+          },
+          "content": "## Recap\n\nLast time Prof. Grimson introduced **big O notation**, a way of describing how the cost of an algorithm grows as the input gets very large. The question is not just \"how long will this take?\" but also the reverse: how does a *design choice* affect the cost? The aim today is to recognise standard classes of algorithm by their shape. We look for an upper bound on growth that's as tight as we can (you could cheat and pick an enormous bound, but it isn't useful).\n\n| Class | Meaning |\n|---|---|\n| O(1) | Constant: cost doesn't change with input size |\n| O(log n) | Logarithmic: grows very slowly |\n| O(n) | Linear |\n| O(n log n) | Log-linear (next lecture) |\n| O(n squared) | Quadratic |\n| O(c to the n) | Exponential: painful |\n\nConstant code can still have a loop or a recursive call, as long as it doesn't depend on the input size.\n\n## Logarithmic: binary search\n\nWe met bisection search for numbers. Here it is on a **sorted list**. Searching in order is still linear in the worst case. But look at the **middle** element: if it isn't the target, it is bigger or smaller, so you throw away half the list. Each step cuts n to n/2, then n/4, and so on, and you are done when n / 2 to the i is 1, that is, after at most **log n** steps. That's divide and conquer. Each step of a linear algorithm only reduces the size from n to n - 1.\n\n```python\ndef bisect_search1(L, e):\n    if L == []:\n        return False\n    elif len(L) == 1:\n        return L[0] == e\n    else:\n        half = len(L) // 2\n        if L[half] > e:\n            return bisect_search1(L[:half], e)\n        else:\n            return bisect_search1(L[half:], e)\n```\n\nThe number of recursive calls is O(log n), and the work inside each call looks constant. But **it isn't**: L[:half] **copies** the list. The sizes go n, n/2, n/4, ... so the copying adds up to order n in total, giving something like O(n) + O(log n), which is linear. The implementation hid a cost.\n\n### The fix: pass indexes, don't copy\n\n```python\ndef bisect_search2(L, e):\n    def bisect_search_helper(L, e, low, high):\n        if high == low:\n            return L[low] == e\n        mid = (low + high) // 2\n        if L[mid] == e:\n            return True\n        elif L[mid] > e:\n            if low == mid:       # nothing left to search\n                return False\n            else:\n                return bisect_search_helper(L, e, low, mid - 1)\n        else:\n            return bisect_search_helper(L, e, mid + 1, high)\n    if len(L) == 0:\n        return False\n    else:\n        return bisect_search_helper(L, e, 0, len(L) - 1)\n```\n\nNow the helper keeps pointers low and high into the same list and only does constant work per call, so the whole search really is **O(log n)**. The lesson: we usually ignore the implementation and judge the algorithm, but here a hidden copy changed the complexity. Check for hidden costs.\n\n### Another logarithmic example\n\n```python\ndef intToStr(i):\n    digits = \"0123456789\"\n    if i == 0:\n        return \"0\"\n    result = \"\"\n    while i > 0:\n        result = digits[i % 10] + result\n        i = i // 10\n    return result\n```\n\nEach iteration divides i by 10 (a constant factor), so the number of iterations is the number of digits of i: **O(log i)**.\n\n## Linear\n\nReducing the problem by 1 each time is typical of linear algorithms. Iterative factorial loops n times with a constant cost per loop. The recursive version, fact(n) = n * fact(n - 1) with a base case at n <= 1, makes n calls with constant work each. They are written differently but both are **O(n)**.\n\n## Quadratic\n\nTypically from **nested loops** or nested recursive calls: an outer linear loop doing linear work each time is n times n, so O(n squared).\n\n## Exponential\n\n### Towers of Hanoi\n\nTo move n disks: move n - 1 to the spare peg, move the bottom disk, move the n - 1 back on top. If t(n) is the number of moves, then\n\n```text\nt(n) = 2 t(n-1) + 1\n     = 4 t(n-2) + 2 + 1\n     = 8 t(n-3) + 4 + 2 + 1\n     = ... = 2^(n-1) + ... + 4 + 2 + 1 = 2^n - 1\n```\n\nThe sum is a geometric series, so the cost is **O(2 to the n)**. For the legend's 64 disks at one move a second, \"we're certainly going to be here a while before the universe ends\".\n\n### The power set\n\nThe power set of {1, ..., n} is the collection of all subsets. Recursive idea: assume you have all subsets of the first n - 1 elements; the subsets of n elements are those, plus each of them with the new element added. The size doubles each time.\n\n```python\ndef genSubsets(L):\n    if len(L) == 0:\n        return [[]]            # a list holding the empty list: the one subset of nothing\n    smaller = genSubsets(L[:-1])   # all subsets without the last element\n    extra = L[-1:]                 # a list holding just the last element\n    new = []\n    for small in smaller:\n        new.append(small + extra)  # the same subsets, with the last element added\n    return smaller + new\n```\n\nThere is only **one** recursive call, but the loop's work grows with the size of smaller, which is 2 to the n - 1. With t(n) = t(n-1) + (size of smaller) + c, unrolling gives about 2 to the n. So exponential behaviour can be hidden in the **size of what you build**, as well as in having several recursive calls.\n\n## Recognising patterns\n\n| Shape of the algorithm | Typical complexity |\n|---|---|\n| Halving the problem each step (no hidden cost) | Logarithmic |\n| Reducing by 1 each step | Linear |\n| Nested loops or nested recursion | Polynomial, usually quadratic |\n| Several recursive calls at each step | Exponential |\n\nWhen you are given a new problem, try to get a linear (or log-linear) algorithm, and stay away from exponential ones. Later in the course we'll see problems for which no better-than-exponential algorithm is known.\n\n### Fibonacci\n\nThe n-th Fibonacci number is the sum of the previous two. (This lecture uses fib(0) = 0, fib(1) = 1, which differs from the earlier version that returned 1 for both.)\n\n```python\ndef fib_iter(n):\n    if n == 0:\n        return 0\n    elif n == 1:\n        return 1\n    else:\n        fib_i = 0\n        fib_ii = 1\n        for i in range(n - 1):\n            tmp = fib_i\n            fib_i = fib_ii\n            fib_ii = tmp + fib_ii\n        return fib_ii\n\ndef fib_recur(n):\n    if n == 0:\n        return 0\n    elif n == 1:\n        return 1\n    else:\n        return fib_recur(n - 1) + fib_recur(n - 2)\n```\n\nThe iterative version loops about n times: **linear**. The recursive one is much nicer to read but makes two recursive calls per call. The tree isn't balanced (the right side gets smaller faster), so the base changes, but it is still **exponential**: it grows like the golden ratio to the n (the lecturer suggests looking it up).\n\n## Costs of list and dictionary operations\n\nList indexing and appending are constant time. Searching for an element, or removing one, can need a pass over the whole list, so O(n). Dictionaries aren't ordered, which gives them different costs; the closing minutes of the lecture list these, but the transcript text for that part is incomplete, so **verify** the exact table against the slides before relying on it.\n\n## Key takeaways\n\n- Learn the shapes: halving is logarithmic, minus-one is linear, nested is quadratic, branching recursion is exponential.\n- Watch for hidden costs, such as copying a list slice in each recursive call.\n- Exponential cost can also come from how fast the data you build grows.\n\n*Related: the free Data Structures and Big O course on this site goes into the time complexity of lists, dictionaries, trees and more.*\n",
+          "contentStatus": "full",
+          "videoId": "7lQXYl_L28w",
+          "sourceUrl": "https://ocw.mit.edu/courses/6-0001-introduction-to-computer-science-and-programming-in-python-fall-2016/resources/lecture-11-understanding-program-efficiency-part-2/",
+          "speaker": "Prof. Eric Grimson"
+        },
+        {
+          "id": "lecture-12-searching-and-sorting",
+          "title": "Lecture 12: Searching and sorting",
+          "startSeconds": 0,
+          "endSeconds": 2903,
+          "chapters": [
+            {
+              "title": "Recap of search algorithms",
+              "startSeconds": 0
+            },
+            {
+              "title": "Linear, sorted-list and bisection search compared",
+              "startSeconds": 180
+            },
+            {
+              "title": "When is it worth sorting first?",
+              "startSeconds": 420
+            },
+            {
+              "title": "Monkey (bogo) sort",
+              "startSeconds": 660
+            },
+            {
+              "title": "Bubble sort",
+              "startSeconds": 780
+            },
+            {
+              "title": "Selection sort and the loop invariant",
+              "startSeconds": 1080
+            },
+            {
+              "title": "Merge sort: divide and conquer",
+              "startSeconds": 1560
+            },
+            {
+              "title": "Merging two sorted lists",
+              "startSeconds": 1980
+            },
+            {
+              "title": "Running the sorts",
+              "startSeconds": 2280
+            },
+            {
+              "title": "Why merge sort is O(n log n)",
+              "startSeconds": 2400
+            },
+            {
+              "title": "The best worst case, and what the course taught",
+              "startSeconds": 2580
+            },
+            {
+              "title": "Computational thinking",
+              "startSeconds": 2760
+            }
+          ],
+          "summary": "Searching a collection can be linear (look at everything, any order, O(n)), linear on a sorted list with early exit (still O(n) in the worst case), or bisection on a sorted list, O(log n). Sorting first only pays off if you search many times: sorting costs at least O(n) because every element must be examined, and a sort plus k bisection searches (sort + k log n) beats k linear searches (k n) for large k. Monkey (bogo) sort shuffles until sorted and is factorial in the worst case. Bubble sort repeatedly swaps adjacent out-of-order pairs, pushing the largest to the end each pass and stopping when a pass makes no swaps: two nested loops, O(n squared). Selection sort keeps a sorted prefix and finds the smallest remaining element for each position, with the loop invariant that the prefix is sorted and every suffix element is at least as big: also O(n squared). Merge sort splits the list in half, sorts each half recursively and merges the two sorted lists by repeatedly taking the smaller front element; merging is O(n), there are log n levels, so it is O(n log n), the best worst case known for comparison sorting. Python's built-in sort is also in this class. The course closes on computational thinking: abstraction, algorithms and automated execution.",
+          "quiz": [
+            {
+              "question": "Why can the cost of sorting a list never be lower than O(n)?",
+              "choices": [
+                "Because sorting is always quadratic",
+                "Because every element must be looked at at least once to decide where it goes",
+                "Because lists are immutable"
+              ],
+              "correctIndex": 1,
+              "explanation": "You can't place an element without examining it. So sorting plus a single search can't be cheaper than a linear search; sorting only pays off over many searches."
+            },
+            {
+              "question": "What is the complexity of merge sort, and why?",
+              "choices": [
+                "O(log n), because it halves the list",
+                "O(n squared), because it compares every pair",
+                "O(n log n): about log n levels of halving, with O(n) merging work at each level"
+              ],
+              "correctIndex": 2,
+              "explanation": "At each level the total size of the sublists is n, so merging costs O(n), and halving gives log n levels."
+            },
+            {
+              "question": "What stops bubble sort when it's finished?",
+              "choices": [
+                "A pass through the list in which no swap happens",
+                "The largest item reaches the front",
+                "A fixed count of n passes"
+              ],
+              "correctIndex": 0,
+              "explanation": "If a full pass makes no swaps, every adjacent pair is in order, so the list is sorted."
+            }
+          ],
+          "exercise": {
+            "prompt": "(a) Write bubble_sort(L) that sorts in place and stops when a pass makes no swaps. (b) Write merge(left, right) for two sorted lists and then merge_sort(L). (c) Sort [5, 11, 6, 2, 1] by hand with bubble sort and write down the list after each pass. (d) You must search the same list of a million items 1000 times. Explain whether to sort first, using sort cost and search costs.",
+            "hint": "(a) swap = False; while not swap: swap = True; for j in range(1, len(L)): if L[j-1] > L[j]: swap = False; L[j-1], L[j] = L[j], L[j-1]. (b) merge: result = []; i = j = 0; take the smaller of left[i] and right[j] until one list is used up, then copy the rest. merge_sort: if len(L) < 2: return L[:]; mid = len(L) // 2; return merge(merge_sort(L[:mid]), merge_sort(L[mid:])). (c) After pass 1: [5, 6, 2, 1, 11]; pass 2: [5, 2, 1, 6, 11]; pass 3: [2, 1, 5, 6, 11]; pass 4: [1, 2, 5, 6, 11]. (d) Yes: 1000 linear searches cost about 1000 x 1,000,000 = 10 to the 9; sorting costs about n log n = 20 million plus 1000 x 20 for the bisection searches."
+          },
+          "content": "## The idea\n\nOver the last two lectures you learned to analyse algorithms. This lecture adds a **log-linear** algorithm, and uses it to look at the most valuable family: **searching and sorting**. A search algorithm finds an element in a collection. The collection can be *implicit* (the numbers between two bounds, as in bisection or Newton-Raphson) or *explicit* (a list of student records).\n\n## Search: a recap\n\n| Algorithm | Needs sorted list? | Worst case |\n|---|---|---|\n| **Linear search** (a.k.a. British Museum algorithm or exhaustive enumeration) | No | O(n): the element may not be there, so look at everything |\n| **Linear search on a sorted list** (stop when you pass the target) | Yes | O(n): the average case is better, but the worst case is the same |\n| **Bisection search** | Yes | O(log n): throw away half the list every step, so you're done when n over 2 to the k is 1 |\n\nReturning True as soon as you find the element would improve the average case but not the worst case, which is what we measure. Bisection uses one recursive call per step, not two, because you decide which half to keep.\n\n## When is it worth sorting first?\n\nBisection is fast but needs a sorted list. So when does *sorting and then searching* beat plain linear search? If **sort** is the cost of sorting, we need sort + log n to be less than n. But sorting must examine every element, so **sorting is at least O(n)**: for a single search, it is never worth it.\n\nThe answer changes for **many searches**. For k searches, you compare:\n\n- linear searches: k × n,\n- sort once, then k bisection searches: sort + k × log n.\n\nFor large k, sorting costs become negligible next to the savings. So how do we sort efficiently?\n\n## Monkey (bogo) sort\n\nSpread the cards out randomly, check whether they are in order, and if not, shuffle again. Also called stupid sort, slow sort, permutation sort or shotgun sort. You could instead search through all permutations. Either way the worst case is about **n factorial**, so for n bigger than about 2, don't.\n\n## Bubble sort\n\nWalk down the list comparing adjacent pairs, and **swap** when the earlier one is bigger. After the first pass the largest element is at the end (\"bubbled up\"). Repeat. Stop when you complete a pass with **no swaps**: everything is in order.\n\n```python\ndef bubble_sort(L):\n    swap = False\n    while not swap:\n        swap = True\n        for j in range(1, len(L)):\n            if L[j - 1] > L[j]:\n                swap = False\n                temp = L[j]\n                L[j] = L[j - 1]\n                L[j - 1] = temp\n```\n\nTrace on [1, 5, 11, 6, 2]: 11 bubbles to the end in the first pass, 6 in the second, and so on. Cost: the for loop is O(n) with constant work inside, and the while loop can run up to about n times. Nested loops, so **O(n squared)**. In practice it may finish earlier, but the worst case is quadratic.\n\n## Selection sort\n\nThink of the list as a **sorted prefix** and an **unsorted suffix**. At each step find the smallest element of the suffix and put it at the end of the prefix.\n\nThe **loop invariant**: the prefix is sorted, and everything in the suffix is at least as big as everything in the prefix. At the start the prefix is empty, so it is trivially true. Moving the smallest element of the suffix onto the end of the prefix keeps it true, and when the suffix is empty the whole list is sorted.\n\n```python\ndef selection_sort(L):\n    suffixSt = 0\n    while suffixSt != len(L):\n        for i in range(suffixSt, len(L)):\n            if L[i] < L[suffixSt]:\n                L[suffixSt], L[i] = L[i], L[suffixSt]\n        suffixSt += 1\n```\n\nThe pointer suffixSt moves from 0 to n - 1, and the inner loop looks at what's left: order n times order n (even though the inner loop shrinks, the n term dominates). **O(n squared)**. This version may make a few extra swaps along the way, but it guarantees the next smallest element lands in the right place. The lecture shows a video where students are sorted by height with selection sort (the lecture counts 55 comparisons; verify the figure).\n\n## Merge sort\n\nMerge sort is divide and conquer, \"one of the prettiest algorithms around\":\n\n1. If the list has length 0 or 1, it is already sorted: return a copy.\n2. Otherwise split it into two halves.\n3. Sort each half (recursively).\n4. **Merge** the two sorted halves.\n\n### Merging\n\nTake the front element of each sorted list, put the smaller one in the result, and move on in that list. When one list runs out, copy the rest of the other.\n\n```python\ndef merge(left, right):\n    result = []\n    i, j = 0, 0\n    while i < len(left) and j < len(right):\n        if left[i] < right[j]:\n            result.append(left[i])\n            i += 1\n        else:\n            result.append(right[j])\n            j += 1\n    while i < len(left):\n        result.append(left[i])\n        i += 1\n    while j < len(right):\n        result.append(right[j])\n        j += 1\n    return result\n\ndef merge_sort(L):\n    if len(L) < 2:\n        return L[:]\n    else:\n        middle = len(L) // 2\n        left = merge_sort(L[:middle])\n        right = merge_sort(L[middle:])\n        return merge(left, right)\n```\n\nEach element of each list is looked at a bounded number of times, so merging is linear in the total length (the number of copies is the length of left plus the length of right).\n\n### Why O(n log n)?\n\nDraw the recursion as a tree. At the top there is one merge of two lists of size n/2: O(n) work. At the next level there are two merges of lists of size n/4 each (4 sorted lists in all), but the key fact is that **the total size of the problems at each level is n**, so each level costs O(n). Halving gives **log n levels**. Total: **O(n log n)** (\"log-linear\"), much better than n squared and just above linear. The lecture's video (students sorted by height with merge sort) shows a count of 28 against selection sort's 55 (verify these counts).\n\nThis is the best **worst case** we can do for sorting by comparison: faster average cases exist, but nobody has beaten n log n in the worst case. Python's own sort is based on the same idea.\n\n## What the course covered\n\nProf. Grimson ends by summing up. You've seen how to represent knowledge with data structures (tuples, lists, dictionaries), computational metaphors (iteration, recursion), abstraction and decomposition (functions, classes), and testing and debugging. Beyond the Python, the aim is **computational thinking**: the three A's, **abstraction, algorithms and automated execution**, so that you can take a problem and turn it into an algorithm and make the computer do what you want. Clear algorithmic thinking also clarifies your ideas, and recursion appears everywhere: \"This lecture will end when I'm done talking about this lecture...\"\n\n## Key takeaways\n\n- Searching: linear is O(n); bisection on a sorted list is O(log n).\n- Sorting once is worth it only when you search many times.\n- Bubble and selection sort are O(n squared); merge sort is O(n log n).\n- Merge sort halves the problem (log n levels) and merges in linear time at each level.\n\n*Related: the free **Data Structures and Big O** course on this site (Programming topic) covers Big O and the time complexity of common data structures.*\n",
+          "contentStatus": "full",
+          "videoId": "6LOwPhPDwVc",
+          "sourceUrl": "https://ocw.mit.edu/courses/6-0001-introduction-to-computer-science-and-programming-in-python-fall-2016/resources/lecture-12-searching-and-sorting/",
+          "speaker": "Prof. Eric Grimson (verify)"
+        }
+      ]
+    }
+  ],
+  "summarySource": "transcript"
+}
