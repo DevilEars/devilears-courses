@@ -100,6 +100,11 @@ describe("groupLanding", () => {
     expect(out.map((g) => g.topic.id)).toEqual(["programming"]);
   });
 
+  it("puts the Python category under Programming", () => {
+    const out = groupLanding([fakeCourse("py", "Python")], []);
+    expect(out.map((g) => g.topic.id)).toEqual(["programming"]);
+  });
+
   it("keeps topic order and sends unknown categories to More courses", () => {
     const out = groupLanding(
       [fakeCourse("a", "Mathematics"), fakeCourse("b", "Cooking"), fakeCourse("c", "JavaScript")],

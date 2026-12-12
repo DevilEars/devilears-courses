@@ -96,6 +96,7 @@ describe("isPublishedCourse", () => {
       "mit-18-06-unit-2-least-squares-determinants-eigenvalues",
       "mit-18-06-unit-3-positive-definite-matrices-and-applications",
       "data-structures-big-o",
+      "mit-6-0001-intro-computer-science-python",
     ]);
     expect(hidden).toEqual([
       "become-great-engineering-manager",

@@ -24,6 +24,7 @@ This repository has two licences.
    - public/courses/mit-18-06-unit-1-ax-b-four-subspaces.json
    - public/courses/mit-18-06-unit-2-least-squares-determinants-eigenvalues.json
    - public/courses/mit-18-06-unit-3-positive-definite-matrices-and-applications.json
+   - public/courses/mit-6-0001-intro-computer-science-python.json
 
    Any future course file whose `source.kind` is "ocw" is covered the same
    way, and must be added to this list.
@@ -56,6 +57,8 @@ Attribution for the MIT OpenCourseWare-derived content
   Massachusetts Institute of Technology.
   https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/
   Related: https://ocw.mit.edu/courses/18-06sc-linear-algebra-fall-2011/
+- Original work: "6.0001 Introduction to Computer Science and Programming in Python", Fall 2016 (video lectures 1 to 12), Dr. Ana Bell, Prof. Eric Grimson and Prof. John Guttag, MIT OpenCourseWare, Massachusetts Institute of Technology.
+  https://ocw.mit.edu/courses/6-0001-introduction-to-computer-science-and-programming-in-python-fall-2016/
 - Licence: CC BY-NC-SA 4.0, https://creativecommons.org/licenses/by-nc-sa/4.0/
 - Changes made: the written lessons, summaries, quiz questions, exercises and
   timestamps are new text written for this site, adapted from the lecture
