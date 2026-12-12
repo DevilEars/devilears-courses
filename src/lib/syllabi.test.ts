@@ -46,11 +46,12 @@ describe("syllabus JSON", () => {
     }
   });
 
-  it("gives built courses units and the others none", () => {
+  it("gives built and partly built courses units and the others none", () => {
     for (const s of syllabi) {
       for (const c of s.courses) {
-        expect(["built", "next", "coming-later"]).toContain(c.status);
-        if (c.status === "built") expect(c.units.length, c.code).toBeGreaterThan(0);
+        expect(["built", "in-progress", "next", "coming-later"]).toContain(c.status);
+        if (c.status === "built" || c.status === "in-progress")
+          expect(c.units.length, c.code).toBeGreaterThan(0);
         else expect(c.units.length, c.code).toBe(0);
       }
     }

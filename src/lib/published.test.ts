@@ -97,6 +97,7 @@ describe("isPublishedCourse", () => {
       "mit-18-06-unit-3-positive-definite-matrices-and-applications",
       "data-structures-big-o",
       "mit-6-0001-intro-computer-science-python",
+      "mit-18-03-unit-1-first-order-differential-equations",
     ]);
     expect(hidden).toEqual([
       "become-great-engineering-manager",

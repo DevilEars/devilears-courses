@@ -5,6 +5,7 @@ import { lessonCount } from "./progress";
 
 export const STATUS_LABEL: Record<SyllabusStatus, string> = {
   built: "Built",
+  "in-progress": "Partly built",
   next: "Next",
   "coming-later": "Coming later",
 };
