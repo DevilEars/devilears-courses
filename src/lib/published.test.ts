@@ -100,6 +100,7 @@ describe("isPublishedCourse", () => {
       "mit-18-03-unit-1-first-order-differential-equations",
       "mit-18-03-unit-2-second-order-linear-equations",
       "mit-18-03-unit-3-fourier-series-and-laplace-transform",
+      "mit-18-03-unit-4-first-order-systems",
     ]);
     expect(hidden).toEqual([
       "become-great-engineering-manager",
