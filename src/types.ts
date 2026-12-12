@@ -99,8 +99,8 @@ export type CourseProgress = {
 
 export type ProgressState = Record<string, CourseProgress>;
 
-/** Where a course in a syllabus is: `built` has units, `next` is queued, `coming-later` is planned. */
-export type SyllabusStatus = "built" | "next" | "coming-later";
+/** Where a course in a syllabus is: `built` has all its units, `in-progress` has some units, `next` is queued, `coming-later` is planned. */
+export type SyllabusStatus = "built" | "in-progress" | "next" | "coming-later";
 
 /** One unit course (a normal course in index.json) inside a syllabus course. */
 export type SyllabusUnit = {

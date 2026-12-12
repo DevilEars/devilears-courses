@@ -25,6 +25,7 @@ This repository has two licences.
    - public/courses/mit-18-06-unit-2-least-squares-determinants-eigenvalues.json
    - public/courses/mit-18-06-unit-3-positive-definite-matrices-and-applications.json
    - public/courses/mit-6-0001-intro-computer-science-python.json
+   - public/courses/mit-18-03-unit-1-first-order-differential-equations.json
 
    Any future course file whose `source.kind` is "ocw" is covered the same
    way, and must be added to this list.
@@ -59,6 +60,9 @@ Attribution for the MIT OpenCourseWare-derived content
   Related: https://ocw.mit.edu/courses/18-06sc-linear-algebra-fall-2011/
 - Original work: "6.0001 Introduction to Computer Science and Programming in Python", Fall 2016 (video lectures 1 to 12), Dr. Ana Bell, Prof. Eric Grimson and Prof. John Guttag, MIT OpenCourseWare, Massachusetts Institute of Technology.
   https://ocw.mit.edu/courses/6-0001-introduction-to-computer-science-and-programming-in-python-fall-2016/
+- Original work: "18.03 Differential Equations", Spring 2010 edition (video lectures 1 to 8 for Unit 1; the video lectures are by Prof. Arthur Mattuck, recorded in Spring 2003, and OCW lists Prof. Haynes Miller and Prof. Arthur Mattuck as instructors of the 2010 course; units follow OCW's 18.03SC Scholar edition, which uses lectures by the same instructors), MIT OpenCourseWare, Massachusetts Institute of Technology.
+  https://ocw.mit.edu/courses/18-03-differential-equations-spring-2010/
+  Related: https://ocw.mit.edu/courses/18-03sc-differential-equations-fall-2011/
 - Licence: CC BY-NC-SA 4.0, https://creativecommons.org/licenses/by-nc-sa/4.0/
 - Changes made: the written lessons, summaries, quiz questions, exercises and
   timestamps are new text written for this site, adapted from the lecture

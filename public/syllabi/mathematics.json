@@ -44,8 +44,10 @@
       "code": "18.03",
       "title": "Differential Equations",
       "instructor": "Prof. Arthur Mattuck",
-      "status": "next",
-      "units": []
+      "status": "in-progress",
+      "units": [
+        { "courseId": "mit-18-03-unit-1-first-order-differential-equations", "label": "Unit 1: First-Order Differential Equations" }
+      ]
     },
     {
       "code": "6.042",

@@ -1,0 +1,815 @@
+{
+  "id": "mit-18-03-unit-1-first-order-differential-equations",
+  "title": "Differential Equations, Unit 1: First-Order Differential Equations (MIT 18.03)",
+  "description": "Unit 1 of MIT’s differential equations course: direction fields and isoclines, Euler’s method and its improvements, first-order linear equations and integrating factors, substitution methods (scaling, Bernoulli and homogeneous equations), autonomous equations with critical points and stability, complex numbers and complex exponentials, and the response of a first-order system to sinusoidal input (amplitude and phase lag). Eight written lessons, one per lecture from MIT OpenCourseWare’s 18.03 Differential Equations video lectures by Prof. Arthur Mattuck. Each lesson has notes, a quiz and an exercise, so you can learn without watching the video.",
+  "level": "Intermediate",
+  "category": "Mathematics",
+  "source": {
+    "name": "MIT OpenCourseWare",
+    "channelUrl": "https://www.youtube.com/@mitocw",
+    "creator": "Prof. Arthur Mattuck",
+    "videoTitle": "MIT 18.03 Differential Equations (video lectures by Prof. Arthur Mattuck, recorded Spring 2003 and published with the Spring 2010 course), lectures 1–8",
+    "videoId": "XDhJ8lVGbl8",
+    "videoUrl": "https://www.youtube.com/watch?v=XDhJ8lVGbl8",
+    "duration": "6:23:02",
+    "durationSeconds": 22982,
+    "kind": "ocw",
+    "courseUrl": "https://ocw.mit.edu/courses/18-03-differential-equations-spring-2010/",
+    "license": {
+      "name": "CC BY-NC-SA 4.0",
+      "url": "https://creativecommons.org/licenses/by-nc-sa/4.0/"
+    }
+  },
+  "thumbnailUrl": "https://ocw.mit.edu/courses/18-03-differential-equations-spring-2010/e51bbed857b0ae65e7536f120c1473d9_18-03s10.jpg",
+  "modules": [
+    {
+      "id": "part-a-direction-fields-and-numerical-methods",
+      "title": "Part A: Direction fields and Euler’s method",
+      "lessons": [
+        {
+          "id": "lecture-1-the-geometrical-view-of-y-f-x-y",
+          "title": "Lecture 1: The geometrical view of y′ = f(x, y)",
+          "startSeconds": 0,
+          "endSeconds": 2932,
+          "chapters": [
+            {
+              "title": "First-order ODEs in standard form",
+              "startSeconds": 60
+            },
+            {
+              "title": "Solvable and recalcitrant equations",
+              "startSeconds": 120
+            },
+            {
+              "title": "Analytic view versus geometric view",
+              "startSeconds": 240
+            },
+            {
+              "title": "Direction fields and integral curves",
+              "startSeconds": 360
+            },
+            {
+              "title": "Why solutions are integral curves",
+              "startSeconds": 540
+            },
+            {
+              "title": "How a computer draws a direction field",
+              "startSeconds": 840
+            },
+            {
+              "title": "How a human draws one: isoclines",
+              "startSeconds": 960
+            },
+            {
+              "title": "Example 1: y′ = −x/y",
+              "startSeconds": 1200
+            },
+            {
+              "title": "Limited domain of a solution",
+              "startSeconds": 1560
+            },
+            {
+              "title": "Example 2: y′ = 1 + x − y, the lobster trap",
+              "startSeconds": 1740
+            },
+            {
+              "title": "Two integral curves cannot cross or touch",
+              "startSeconds": 2160
+            },
+            {
+              "title": "Existence and uniqueness theorem",
+              "startSeconds": 2460
+            },
+            {
+              "title": "Example 3: where the theorem fails",
+              "startSeconds": 2640
+            }
+          ],
+          "summary": "A first-order ODE in standard form is y′ = f(x, y). Many such equations (for example y′ = x − y² or y′ = y − x²) cannot be solved by elementary functions, so we study them geometrically. The equation is a direction field: at each point (x, y) draw a small line element of slope f(x, y). A function y₁(x) is a solution exactly when its graph is an integral curve, a curve tangent to the direction field everywhere. A computer plots the field on a grid; a human is better off choosing a slope c and plotting the isocline f(x, y) = c (dashed), then drawing many line elements of slope c along it. For y′ = −x/y the isoclines are lines through the origin and the integral curves are circles, each solution living on only part of the x-axis. Integral curves cannot cross, because the field gives only one slope at a point, and they cannot even touch, by the existence and uniqueness theorem: if f and ∂f/∂y are continuous near (x₀, y₀), exactly one solution passes through that point. For the lecture's last example, whose solutions are the lines y = 1 − Cx, the right side is undefined on x = 0, so the theorem does not apply there: no solution passes through (0, b) for b ≠ 1, and many pass through (0, 1). Euler's numerical method is left to the notes.",
+          "quiz": [
+            {
+              "question": "What does the direction field of y′ = f(x, y) show at the point (x, y)?",
+              "choices": [
+                "The value of the solution at that point",
+                "A short line element with slope f(x, y)",
+                "A short line element with slope y"
+              ],
+              "correctIndex": 1,
+              "explanation": "The ODE tells you the slope of any solution through (x, y), so the direction field is just a picture of the right-hand side f(x, y)."
+            },
+            {
+              "question": "Why is it better for a person to plot isoclines than to compute f at a grid of points?",
+              "choices": [
+                "Isoclines are the same thing as solution curves",
+                "Isoclines give exact solutions",
+                "Each isocline f(x, y) = c fixes the slope c along a whole curve, so one calculation gives many line elements"
+              ],
+              "correctIndex": 2,
+              "explanation": "Along the curve f(x, y) = c every line element has slope c, so you draw as many as you like without recomputing f. Isoclines are drawn dashed because they are not solutions."
+            },
+            {
+              "question": "Why can two integral curves of y′ = f(x, y) not cross at an angle?",
+              "choices": [
+                "The direction field assigns only one slope to each point",
+                "Integral curves always run parallel",
+                "f must be zero at a crossing"
+              ],
+              "correctIndex": 0,
+              "explanation": "At a crossing the two curves would have two different slopes at the same point, but the field allows only the single slope f(x, y)."
+            }
+          ],
+          "exercise": {
+            "prompt": "(a) Find the isoclines of y′ = y − x² and sketch the ones for c = 0, 1 and −1. (b) For y′ = −x/y, check by separating variables that the solutions are circles x² + y² = C. (c) For the family y = 1 − Cx (the solutions of x y′ = y − 1), name the points where existence and uniqueness is not guaranteed, and say what happens through (0, 1) and (0, 2).",
+            "hint": "(a) y − x² = c gives the parabolas y = x² + c. (b) y dy = −x dx gives y²/2 = −x²/2 + C, so x² + y² = C₁. (c) The theorem fails along x = 0, where f is undefined. Every line y = 1 − Cx passes through (0, 1), so uniqueness fails there; no solution passes through (0, 2), so existence fails there."
+          },
+          "content": "## First-order ODEs and why geometry helps\n\nA first-order ordinary differential equation (ODE) is written in **standard form** by isolating the derivative:\n\n```text\ny′ = f(x, y)\n```\n\nSome of these are easy: `y′ = x/y` separates into `y dy = x dx`. Others look almost the same but cannot be separated, such as `y′ = x − y²`. For that one **no elementary function** is a solution. Equations like this are the rule, not the exception, so the first lecture is about what to do with them: look at them **geometrically** (and, briefly, numerically).\n\n## Two views of the same thing\n\n| Analytic view | Geometric view |\n|---|---|\n| The ODE `y′ = f(x, y)` | The **direction field** |\n| A solution `y₁(x)` | An **integral curve** |\n\nA **direction field** is made by picking points (x, y) in the plane and drawing at each a little **line element** whose slope is f(x, y). An **integral curve** is a curve that is tangent to the line element at every point it passes through.\n\n**Theorem.** y₁(x) is a solution of y′ = f(x, y) if and only if its graph is an integral curve of the direction field.\n\nThe reason is that both sides say the same thing. Being a solution means y₁′(x) = f(x, y₁(x)). Being an integral curve means the slope of the graph, y₁′(x), equals the slope of the field at (x, y₁(x)), which is f(x, y₁(x)).\n\n## How to draw a direction field\n\n**A computer** picks equally spaced points and, at each, computes f(x, y) and draws the line element. It is fast but repeats the calculation at every point.\n\n**A human** works in the other order. Pick a slope value c and ask: where is the slope c? Those points satisfy\n\n```text\nf(x, y) = c\n```\n\nThis is an ordinary curve called an **isocline** (a level curve of f). Draw isoclines **dashed**, because they are not solutions, then draw as many line elements of slope c along each as you like. Solutions are drawn solid.\n\n## Example 1: y′ = −x/y\n\nSetting −x/y = c gives y = −x/c, so the isoclines are **lines through the origin**. (To include the y-axis, write the isocline as cy = −x: it is c = 0. The x-axis is not covered, but by common agreement it counts as c = ∞, with vertical line elements.) The line element on each ray has slope c, while the ray has slope −1/c. Negative reciprocals mean the elements are **perpendicular** to the rays. Curves that are everywhere perpendicular to rays through the origin are **circles**.\n\nSeparating variables confirms it: y dy = −x dx, so x² + y² = C₁. A single solution, such as y = √(C₁ − x²), is defined only on part of the x-axis. You cannot tell that from the ODE alone: how far a solution extends is hard to predict.\n\n## Example 2: y′ = 1 + x − y (the lobster trap)\n\nThe isoclines 1 + x − y = c are the parallel lines y = x + 1 − c. For c = 1 the isocline is y = x, whose line elements have slope 1, the same as the line itself. So **y = x is both an isocline and an integral curve**. Check: if y = x then y′ = 1 and 1 + x − y = 1.\n\nLook at the corridor between the isoclines c = 0 and c = 2. Every slope there is between 0 and 2, so a solution that enters cannot leave, like an insect in a pitcher plant. To escape on one side it would have to be horizontal at the boundary (slope 0) after having had positive slope, which is impossible without first having a negative slope; to escape on the other side it would need a slope above 2, but the field there is shallower. So solutions in the corridor squeeze toward y = x as x grows. We have found the exact solution y = x and the long-term behaviour of all the others without solving the ODE (it cannot be separated).\n\n## Two rules for integral curves\n\n1. **Integral curves cannot cross at an angle.** At the crossing point the field has just one slope.\n2. **Integral curves cannot even touch** (be tangent). This follows from the **existence and uniqueness theorem**.\n\n## Existence and uniqueness\n\n> For y′ = f(x, y), if f(x, y) is continuous near (x₀, y₀), there is **at least one** solution through that point (existence). If in addition ∂f/∂y is continuous near (x₀, y₀), there is **only one** (uniqueness).\n\nThe equation must be in standard form to apply the theorem.\n\n## Example 3: where the theorem fails\n\nThe lecture solves the equation by separating variables, writes the answer as **y = 1 − Cx** (a family of lines through the point (0, 1) with every slope), and notes the right-hand side has an x in the denominator. *Verify: for these lines y′ = −C and y − 1 = −Cx, so they solve x y′ = y − 1, that is y′ = (y − 1)/x. The lecture writes the standard form as (1 − y)/x, which has the opposite sign, so this looks like a sign slip. The conclusions below are the same either way.*\n\n- Through any point off the y-axis there is exactly one such line.\n- Through points (0, b) with b ≠ 1 there is **no** solution: existence fails.\n- Through (0, 1) there are **infinitely many** (every line of the family): uniqueness fails.\n\nIs that a contradiction of the theorem? No. In standard form the right-hand side is **undefined at x = 0**, so the theorem makes no promise there. In practice this is how existence and uniqueness usually fails: f(x, y) is not defined at some bad points.\n\nThe lecture runs out of time before Euler's numerical method, and points to the course notes for it.\n",
+          "contentStatus": "full",
+          "videoId": "XDhJ8lVGbl8",
+          "sourceUrl": "https://ocw.mit.edu/courses/18-03-differential-equations-spring-2010/resources/lecture-1-the-geometrical-view-of-y-f-x-y/"
+        },
+        {
+          "id": "lecture-2-eulers-numerical-method-for-y-f-x-y",
+          "title": "Lecture 2: Euler's numerical method for y′ = f(x, y)",
+          "startSeconds": 0,
+          "endSeconds": 3039,
+          "chapters": [
+            {
+              "title": "Why numerical methods matter",
+              "startSeconds": 0
+            },
+            {
+              "title": "Initial value problems",
+              "startSeconds": 60
+            },
+            {
+              "title": "Euler's method: the idea",
+              "startSeconds": 120
+            },
+            {
+              "title": "Deriving the Euler equations",
+              "startSeconds": 300
+            },
+            {
+              "title": "Worked example: y′ = x² − y², y(0) = 1, h = 0.1",
+              "startSeconds": 540
+            },
+            {
+              "title": "Too high or too low? Convexity and y″",
+              "startSeconds": 960
+            },
+            {
+              "title": "Error is proportional to the step size h",
+              "startSeconds": 1440
+            },
+            {
+              "title": "A better slope: Heun's method (RK2)",
+              "startSeconds": 2100
+            },
+            {
+              "title": "Counting function evaluations and RK4",
+              "startSeconds": 2520
+            },
+            {
+              "title": "Pitfall: solutions that blow up",
+              "startSeconds": 2820
+            }
+          ],
+          "summary": "Most differential equations are solved numerically. An initial value problem (IVP) is y′ = f(x, y) together with y(x₀) = y₀. Euler's method takes a step size h and repeats three equations: xₙ₊₁ = xₙ + h, yₙ₊₁ = yₙ + h·Aₙ, Aₙ = f(xₙ, yₙ). For y′ = x² − y², y(0) = 1, h = 0.1 the first step has A₀ = −1 and gives y₁ = 0.9, the second has A₁ = 0.01 − 0.81 = −0.80 and gives y₂ = 0.82. To see whether Euler's answer is too high or too low, use the second derivative from the ODE itself: if the true solution is convex (y″ > 0) Euler is too low, if concave Euler is too high; here y″(0) = 2 > 0, so too low. The error is roughly a constant times h, so Euler is a first-order method: halving the step halves the error. Heun's method (also called improved or modified Euler, or RK2) averages the slope Aₙ with the slope Bₙ at a temporary point, and its error is about a constant times h², so halving the step quarters the error, at the price of two slope evaluations per step. Runge-Kutta of fourth order (RK4) uses four slopes in a weighted average and has error about h⁴. Since the cost is the number of times f is evaluated, a fancy method is not automatically better. A numerical method also cannot warn you that a solution blows up (has a singularity) at a place that depends on the initial condition.",
+          "quiz": [
+            {
+              "question": "In Euler's method for y′ = f(x, y), how do you get yₙ₊₁ from (xₙ, yₙ)?",
+              "choices": [
+                "yₙ₊₁ = yₙ + f(xₙ₊₁, yₙ₊₁)",
+                "yₙ₊₁ = h·f(xₙ, yₙ)",
+                "yₙ₊₁ = yₙ + h·f(xₙ, yₙ)"
+              ],
+              "correctIndex": 2,
+              "explanation": "Follow the line element at (xₙ, yₙ), of slope Aₙ = f(xₙ, yₙ), for a horizontal distance h. The rise is h·Aₙ."
+            },
+            {
+              "question": "You halve the step size. Roughly what happens to the error of (a) Euler's method and (b) Heun's method?",
+              "choices": [
+                "(a) it halves, (b) it falls to a quarter",
+                "(a) it falls to a quarter, (b) it halves",
+                "Both halve"
+              ],
+              "correctIndex": 0,
+              "explanation": "Euler's error behaves like C·h (first order) and Heun's like C·h² (second order). The constants C differ between the methods."
+            },
+            {
+              "question": "For y′ = x² − y² with y(0) = 1, y″(0) = 2 > 0. What does that tell you about Euler's value near x = 0?",
+              "choices": [
+                "It is exact, because y″ is a constant",
+                "It is too low, because the solution is convex",
+                "It is too high, because the solution is convex"
+              ],
+              "correctIndex": 1,
+              "explanation": "A convex solution curves upward, away from its tangent lines, and Euler follows tangent lines, so it undershoots. This only holds while you stay near the starting point."
+            }
+          ],
+          "exercise": {
+            "prompt": "(a) Use Euler's method with h = 0.1 for y′ = x + y, y(0) = 1 to estimate y(0.2). (b) Is your answer too high or too low? Use y″ = 1 + y′. (c) Repeat step one of the calculation with Heun's method and compare.",
+            "hint": "(a) A₀ = 0 + 1 = 1, y₁ = 1 + 0.1·1 = 1.1; A₁ = 0.1 + 1.1 = 1.2, y₂ = 1.1 + 0.12 = 1.22. (b) y″(0) = 1 + 1 = 2 > 0, so convex and Euler is too low. (c) Heun step 1: A₀ = 1, temporary ỹ = 1.1, B₀ = f(0.1, 1.1) = 1.2, y₁ = 1 + 0.1·(1 + 1.2)/2 = 1.11. (The exact value is 2e^0.1 − 0.1 − 1 ≈ 1.1103.)"
+          },
+          "content": "## Why a numerical method\n\nLast time we looked at ODEs geometrically. In real life most differential equations are solved **numerically**, and when a computer screen draws solution curves it is doing exactly that. The set-up is an **initial value problem (IVP)**: two things together,\n\n```text\ny′ = f(x, y),    y(x₀) = y₀\n```\n\nthe differential equation and the starting point (x₀, y₀).\n\n## Euler's method\n\nEuler used the idea to prove that solutions exist; today it is used to compute them. At the starting point all we know is the line element, so we follow it for a short distance (the **step size** h), arrive at a new point, recompute the line element there, and repeat. The result is a **broken-line approximation**.\n\nFrom (xₙ, yₙ) let the slope there be Aₙ. Going a horizontal distance h along that line raises y by h·Aₙ, so the three **Euler equations** are:\n\n```text\nxₙ₊₁ = xₙ + h\nyₙ₊₁ = yₙ + h·Aₙ\nAₙ   = f(xₙ, yₙ)\n```\n\n## A worked example\n\nTake y′ = x² − y², y(0) = 1, h = 0.1 (an equation with no elementary solution). **Work in a table**, with columns n, xₙ, yₙ, Aₙ and h·Aₙ, so mistakes are easy to find.\n\n| n | xₙ | yₙ | Aₙ = xₙ² − yₙ² | h·Aₙ |\n|---|---|---|---|---|\n| 0 | 0 | 1 | 0 − 1 = −1 | −0.10 |\n| 1 | 0.1 | 0.9 | 0.01 − 0.81 = −0.80 | −0.08 |\n| 2 | 0.2 | 0.82 | | |\n\nSo Euler's estimate of y(0.2) is **0.82**.\n\n## Is the answer too high or too low?\n\nYou can tell without knowing the true solution. If the solution is **convex** (curving upward, y″ > 0) the tangent-line steps of Euler's method stay below it, so Euler is **too low**. If it is **concave** (y″ < 0), Euler is **too high**. To find y″ without solving, differentiate the ODE:\n\n```text\ny′ = x² − y²   gives   y″ = 2x − 2y·y′\nat (0, 1):  y″ = 0 − 2·1·(−1) = 2 > 0\n```\n\nSo the solution is convex at the start and Euler's value is too low, as long as the curve does not change from convex to concave. The wider point of the example: you can learn about solutions from the ODE itself.\n\n## How the error depends on the step size\n\nTaking smaller steps follows the curve more closely. For Euler's method the error e satisfies, approximately,\n\n```text\ne ≈ C·h\n```\n\nso Euler is a **first-order method**. (\"First order\" here is about the power of h, not about the order of the differential equation.) **Halve the step, halve the error.** The lecture compares this to \"feed a cold, starve a fever\" in construction: if you do one, you get the other.\n\n## A better method: Heun (RK2)\n\nEuler's slope is wrong for a curved solution, so look for a better slope.\n\n1. Compute Aₙ = f(xₙ, yₙ) as before.\n2. Make a temporary Euler step: ỹₙ₊₁ = yₙ + h·Aₙ.\n3. Compute the slope at the new point: Bₙ = f(xₙ₊₁, ỹₙ₊₁).\n4. Use the **average**: yₙ₊₁ = yₙ + h·(Aₙ + Bₙ)/2.\n\nThis is called **Heun's method**, the **improved** or **modified Euler method**, or **RK2** (Runge-Kutta, second order). Its error is about C·h², so **halving the step quarters the error**.\n\n## Cost: counting function evaluations\n\nWhat makes a method slow is how often it must evaluate f, since real-life f can be long. Euler evaluates f once per step, Heun twice. **Runge-Kutta fourth order (RK4)** evaluates it four times per step and takes a weighted average of the four slopes (divided by 6, the sum of the weights), with error about C·h⁴. Halving the step and paying for four evaluations is not free, so a fancier method is not automatically better. RK4 is the standard, accurate method behind the curves you see on screen.\n\n## A pitfall: blow-up\n\nConsider an ODE whose solutions are y = 1/(c − x). Starting at y(0) = 1 the solution blows up at x = 1, so asking a program for y(2) makes it wander off to infinity and it never discovers the other branch. Each solution has its own private singularity, and you cannot tell from the ODE where it will be. *The lecture does not state the ODE in the transcript; solutions of the form 1/(c − x) belong to y′ = y², which is marked verify.*\n\nThe lecture also mentions a first pitfall that is left as an exercise on the problem set.\n",
+          "contentStatus": "full",
+          "videoId": "LbKKzMag5Rc",
+          "sourceUrl": "https://ocw.mit.edu/courses/18-03-differential-equations-spring-2010/resources/lecture-2-eulers-numerical-method-for-y-f-x-y/"
+        }
+      ]
+    },
+    {
+      "id": "part-b-linear-equations-and-substitutions",
+      "title": "Part B: Linear equations and substitution methods",
+      "lessons": [
+        {
+          "id": "lecture-3-solving-first-order-linear-odes",
+          "title": "Lecture 3: Solving first-order linear ODEs",
+          "startSeconds": 0,
+          "endSeconds": 3024,
+          "chapters": [
+            {
+              "title": "Linear first-order equations: why they matter",
+              "startSeconds": 0
+            },
+            {
+              "title": "Standard linear form y′ + p(x)y = q(x)",
+              "startSeconds": 180
+            },
+            {
+              "title": "Models: conduction, diffusion, mixing",
+              "startSeconds": 420
+            },
+            {
+              "title": "The conduction (Newton cooling) model",
+              "startSeconds": 660
+            },
+            {
+              "title": "The diffusion model: same maths",
+              "startSeconds": 960
+            },
+            {
+              "title": "Solving with an integrating factor",
+              "startSeconds": 1380
+            },
+            {
+              "title": "The method in four steps",
+              "startSeconds": 1740
+            },
+            {
+              "title": "Example: x y′ − y = x³",
+              "startSeconds": 1860
+            },
+            {
+              "title": "Example: (1 + cos x) y′ − sin x · y = 2x",
+              "startSeconds": 2100
+            },
+            {
+              "title": "Constant coefficients: T′ + kT = kTₑ",
+              "startSeconds": 2580
+            },
+            {
+              "title": "Definite-integral form and the steady state",
+              "startSeconds": 2880
+            }
+          ],
+          "summary": "A first-order linear ODE has the form a(x)y′ + b(x)y = c(x). It is homogeneous when c = 0. The standard linear form divides by a so that y′ + p(x)y = q(x); in this course always use this form, and never y′ = −py + q, because a wrong sign of p ruins the answer. Linear equations always can be solved and model many things, such as conduction (Newton's law of cooling, T′ = k(Tₑ − T)), diffusion (the same equation with concentration C) and mixing. To solve y′ + p y = q: (0) put it in standard linear form, (1) compute the integrating factor u = e^{∫p dx} (one antiderivative, no constant), (2) multiply both sides, including q, by u so that the left side becomes (u y)′, (3) integrate both sides, (4) solve for y. The common mistakes are not using standard form and forgetting to multiply q by u. With constant coefficient, T′ + kT = kTₑ(t) the integrating factor is e^{kt} and T = e^{−kt}[∫ kTₑ e^{kt} dt + C]. Written with a definite integral from 0 to t, the constant becomes the initial temperature T₀, the T₀e^{−kt} part dies away as t → ∞ (because k > 0), and what remains is the steady state, which does not depend on the initial condition.",
+          "quiz": [
+            {
+              "question": "Which is the standard linear form this course uses for a first-order linear ODE?",
+              "choices": [
+                "y′ + p(x)y = q(x)",
+                "y′ = p(x)y + q(x)",
+                "a(x)y′ + b(x)y = c(x)"
+              ],
+              "correctIndex": 0,
+              "explanation": "Dividing by the coefficient of y′ gives y′ + p y = q. The form y′ = −p y + q is a different convention for first-order equations and is a recipe for sign errors in the integrating factor."
+            },
+            {
+              "question": "For x y′ − y = x³ (x > 0), what is the integrating factor?",
+              "choices": [
+                "eˣ",
+                "1/x",
+                "x"
+              ],
+              "correctIndex": 1,
+              "explanation": "In standard form y′ − (1/x)y = x², so p = −1/x and u = e^{∫p dx} = e^{−ln x} = 1/x."
+            },
+            {
+              "question": "In T′ + kT = kTₑ(t), what is the right side, and what survives as t → ∞ when k > 0?",
+              "choices": [
+                "Tₑ, and T₀e^{−kt}",
+                "kTₑ, and T₀e^{−kt}",
+                "kTₑ, and only the part that does not depend on T₀ (the steady state)"
+              ],
+              "correctIndex": 2,
+              "explanation": "The right side must have the same units as kT, so it is kTₑ, not Tₑ. The term T₀e^{−kt} (the transient) goes to zero, so in the long run the initial condition does not matter."
+            }
+          ],
+          "exercise": {
+            "prompt": "(a) Solve x y′ − y = x³ by the four-step method, and check that your answer satisfies the ODE. (b) Solve (1 + cos x) y′ − sin x · y = 2x with y(0) = 1. (c) A body at temperature T obeys T′ + 3T = 3Tₑ with Tₑ = 20 (constant) and T(0) = 80. Find T(t) and its steady state.",
+            "hint": "(a) Standard form y′ − y/x = x², u = 1/x, (y/x)′ = x, so y/x = x²/2 + C and y = x³/2 + Cx. (b) u = 1 + cos x, ((1 + cos x)y)′ = 2x, so y = (x² + 2)/(1 + cos x). (c) u = e^{3t}, (e^{3t}T)′ = 60e^{3t}, T = 20 + Ce^{−3t}; T(0) = 80 gives C = 60, so T = 20 + 60e^{−3t} with steady state 20."
+          },
+          "content": "## The most important first-order equation\n\nAfter separation of variables, the single most important first-order equation is the **linear** one: it can always be solved, and it appears in many models. In general form:\n\n```text\na(x)·y′ + b(x)·y = c(x)\n```\n\nIt is called linear because it is linear in y and y′, like a high-school equation a·y₂ + b·y₁ = c. If c = 0 it is **homogeneous** (the right side is zero).\n\n## Standard linear form\n\nDivide by a(x) so that the coefficient of y′ is 1, and rename the coefficients p and q:\n\n```text\ny′ + p(x)·y = q(x)\n```\n\nThis is **the** standard form in this course. Be careful: as a plain first-order equation you might write y′ = −p y + q, and half the textbooks do. Do not. The only difference is the sign of p, but a wrong sign of p changes the behaviour of every solution.\n\n## Models that use it\n\nThe temperature-concentration model, the mixing model, radioactive decay, a bank account, and some motion problems (for example a rocket) all lead to linear equations.\n\n**Conduction (Newton's law of cooling).** A metal cube with partly insulated walls sits in a water bath. Let T be its temperature and Tₑ the external temperature, in degrees Celsius, and t be time:\n\n```text\ndT/dt = k·(Tₑ − T),    k > 0\n```\n\nWrite the difference as Tₑ − T so that the conductivity k is positive: if Tₑ > T the temperature should rise, so dT/dt > 0.\n\n**Diffusion.** Replace the temperature with the salt concentration C inside a semi-permeable membrane and Tₑ with the outside concentration Cₑ: dC/dt = k₁(Cₑ − C). It is **word for word the same equation**, so solving it once solves both.\n\nIn standard linear form, T′ + kT = kTₑ(t). Here k and Tₑ can vary with time, so this really is the general linear equation.\n\n## Solving with an integrating factor\n\nMultiply y′ + p y = q by an unknown function u(x):\n\n```text\nu·y′ + p·u·y = q·u\n```\n\nWe want the left side to be (u·y)′ = u·y′ + u′·y. That holds exactly when **u′ = p·u**. Separate variables: du/u = p dx, so ln u = ∫p dx and\n\n```text\nu = e^{∫p dx}\n```\n\nYou only need **one** such u, so no arbitrary constant. Then (u·y)′ = q·u and you integrate.\n\n## The method\n\n0. Put the equation in **standard linear form** (so you get the right p).\n1. Compute the integrating factor u = e^{∫p dx}.\n2. Multiply **both sides** by u. The left side becomes (u·y)′, and it is wise to check that with the product rule.\n3. Integrate both sides.\n4. Divide by u to solve for y.\n\nThe two typical mistakes: not starting in standard form, and multiplying only the left side (forgetting q).\n\n## Example 1: x y′ − y = x³\n\nStandard form: y′ − (1/x)y = x². Then p = −1/x, so ∫p dx = −ln x and u = e^{−ln x} = 1/x. Multiply both sides: (1/x)y′ − (1/x²)y = x, which is ((1/x)·y)′ = x. Check the left side with the product rule. Integrate: y/x = x²/2 + C, so\n\n```text\ny = x³/2 + Cx\n```\n\n*Verify: on the board the lecture writes the original equation with right side \"x²\", but its working after dividing by x uses x² on the right of the standard form, which means the equation actually solved is x y′ − y = x³. The answer above is correct for that equation (y′ − y/x = (3x²/2 + C) − (x²/2 + C) = x²).*\n\n## Example 2: (1 + cos x) y′ − sin x · y = 2x\n\nStandard form: y′ − (sin x/(1 + cos x))y = 2x/(1 + cos x). Since the top of p is the derivative of the bottom (up to sign), ∫p dx = ln(1 + cos x) and **u = 1 + cos x**. Multiplying just gives back the original equation, which is fine: its left side is exactly ((1 + cos x)·y)′. So\n\n```text\n(1 + cos x)·y = x² + C,    y = (x² + C)/(1 + cos x)\n```\n\nWith y(0) = 1: 2 = C, so y = (x² + 2)/(1 + cos x).\n\n## Constant coefficient: the temperature model\n\nFor T′ + kT = kTₑ(t): p = k, u = e^{kt}, so (e^{kt}T)′ = kTₑ(t)e^{kt} and\n\n```text\nT = e^{−kt}·[ ∫ kTₑ(t)e^{kt} dt + C ]\n```\n\nA common error: write kTₑ on the right, not Tₑ, since both sides of an ODE must have the same units as kT.\n\n## Definite integrals and the steady state\n\nAn indefinite integral is vague, so engineers prefer a definite integral from 0 to t with a dummy variable τ, and then the constant is the initial temperature T₀:\n\n```text\nT = e^{−kt}·∫₀ᵗ kTₑ(τ)e^{kτ} dτ + T₀·e^{−kt}\n```\n\nBecause k > 0, the term T₀e^{−kt} (the **transient**) dies out as t → ∞. What remains is the **steady state**, which does not depend on the initial condition. In the long run for this model the initial temperature makes no difference.\n",
+          "contentStatus": "full",
+          "videoId": "tVzaX9u6YAE",
+          "sourceUrl": "https://ocw.mit.edu/courses/18-03-differential-equations-spring-2010/resources/lecture-3-solving-first-order-linear-odes/"
+        },
+        {
+          "id": "lecture-4-first-order-substitution-methods",
+          "title": "Lecture 4: First-order substitution methods",
+          "startSeconds": 0,
+          "endSeconds": 2997,
+          "chapters": [
+            {
+              "title": "Why change variables",
+              "startSeconds": 0
+            },
+            {
+              "title": "Scaling the axes",
+              "startSeconds": 120
+            },
+            {
+              "title": "Example: the fourth-power cooling law",
+              "startSeconds": 300
+            },
+            {
+              "title": "Direct versus inverse substitution",
+              "startSeconds": 660
+            },
+            {
+              "title": "Bernoulli equations y′ = p(x)y + q(x)yⁿ",
+              "startSeconds": 840
+            },
+            {
+              "title": "Bernoulli example: y′ = y/x − y²",
+              "startSeconds": 1200
+            },
+            {
+              "title": "Homogeneous equations y′ = F(y/x)",
+              "startSeconds": 1560
+            },
+            {
+              "title": "Invariance under zoom",
+              "startSeconds": 1800
+            },
+            {
+              "title": "Solving with y = zx",
+              "startSeconds": 1980
+            },
+            {
+              "title": "Example: the lighthouse and the boat",
+              "startSeconds": 2160
+            },
+            {
+              "title": "The solution: an exponential spiral",
+              "startSeconds": 2820
+            }
+          ],
+          "summary": "Apart from separable and linear equations, other first-order equations are solved by a change of variables that turns them into one of those two types. Scaling (x₁ = x/a, y₁ = y/b) changes units, makes variables dimensionless and lumps constants. For T′ = k(M⁴ − T⁴) with the constant external temperature M, substituting T = M·T₁ gives T₁′ = kM³(1 − T₁⁴) = k₁(1 − T₁⁴), with k₁ having units of inverse time. A direct substitution defines the new variable by itself (v = 1 − x²); an inverse substitution writes the old variable in terms of the new one (x = sin θ), and it is the better choice when the old variable is what appears in the equation. A Bernoulli equation y′ = p(x)y + q(x)yⁿ is solved by dividing by yⁿ and putting v = y^{1−n}, which gives the linear equation v′/(1 − n) = p v + q. For y′ = y/x − y² this gives y = 2x/(x² + C₁). A homogeneous equation y′ = F(y/x) is unchanged by the zoom (x, y) → (ax, ay). Substitute y = z·x, so y′ = z′x + z, and the equation x z′ = F(z) − z separates. In the lighthouse problem the boat keeps a constant 45° angle to the beam, which gives y′ = (x + y)/(x − y); with z = y/x one gets arctan z − ½ ln(1 + z²) = ln x + c, which in polar coordinates is r = Ceᶿ, an exponential spiral.",
+          "quiz": [
+            {
+              "question": "What is the first step for solving a Bernoulli equation y′ = p(x)y + q(x)yⁿ (n ≠ 0, 1)?",
+              "choices": [
+                "Set y = zx",
+                "Divide through by yⁿ and set v = y^{1−n}",
+                "Multiply through by eˣ"
+              ],
+              "correctIndex": 1,
+              "explanation": "After dividing by yⁿ the term y′/yⁿ is a multiple of v′ with v = y^{1−n}, and the equation becomes linear in v. Afterwards you must convert v back to y."
+            },
+            {
+              "question": "Which kind of equation is y′ = (x² + y²)/(xy) in the sense of this lecture?",
+              "choices": [
+                "Linear",
+                "Bernoulli",
+                "Homogeneous, because it can be written as F(y/x)"
+              ],
+              "correctIndex": 2,
+              "explanation": "Dividing top and bottom by x² gives (1 + (y/x)²)/(y/x), a function of y/x only."
+            },
+            {
+              "question": "For a homogeneous equation, why write y = zx rather than z = y/x?",
+              "choices": [
+                "It makes y′ = z′x + z easy, while differentiating z = y/x by the quotient rule gets messy",
+                "It is the only substitution that works",
+                "It removes the constant of integration"
+              ],
+              "correctIndex": 0,
+              "explanation": "Look at what you must substitute for: y′ is on the left, so you want an expression for y. This is the inverse substitution."
+            }
+          ],
+          "exercise": {
+            "prompt": "(a) Solve the Bernoulli equation y′ = y/x − y² with y(1) = 1. (b) Show that y′ = (x² + y²)/(xy) is homogeneous and solve it with y = zx. (c) In T′ = k(M⁴ − T⁴), what are the units of k₁ = kM³ if k has units of 1/(s·°C³)?",
+            "hint": "(a) v = 1/y gives v′ + v/x = 1, so (xv)′ = x, v = x/2 + C/x, y = 2x/(x² + C₁); y(1) = 1 gives C₁ = 1, so y = 2x/(x² + 1). (b) y′ = (1 + z²)/z, so x z′ = 1/z, z dz = dx/x, z²/2 = ln x + c, y² = 2x²(ln x + c). (c) M³ has units °C³, so kM³ has units 1/s."
+          },
+          "content": "## Why change variables\n\nSo far there are two general methods for first-order equations: separate variables, and the linear equation. Every other solvable equation is solved by **changing variables** until it becomes one of these two.\n\n## Scaling\n\nThe simplest change of variables is **scaling**: x₁ = x/a, y₁ = y/b with a, b constants (stretching or contracting the axes). Reasons to do it: change units; make variables **dimensionless** (pure numbers, no units); **lump constants** together and give the lump a new name.\n\n**Example.** At high temperatures Newton's cooling law is replaced by a fourth-power law, with M the constant external temperature:\n\n```text\ndT/dt = k·(M⁴ − T⁴)\n```\n\nSet T₁ = T/M, which has no units. The trick is to substitute **for T** (the thing you see in the equation), so write T = M·T₁ and dT = M·dT₁:\n\n```text\nM·dT₁/dt = k·M⁴·(1 − T₁⁴)    so    dT₁/dt = k₁(1 − T₁⁴),    k₁ = kM³\n```\n\nThe equation is neither harder nor easier to solve, but it is neater: T₁ is dimensionless, so it does not matter how temperature is measured, and k₁ now has the units of inverse time.\n\n## Direct versus inverse substitution\n\n- **Direct substitution:** the new variable stands alone on the left, such as u = 1 − x² in ∫x√(1 − x²) dx.\n- **Inverse substitution:** the old variable is written in terms of the new one, such as x = sin θ in ∫√(1 − x²) dx.\n\nThe two integrals look almost the same, but need different substitutions. For differential equations the same distinction matters, and the lecture illustrates it with two cases.\n\n## Bernoulli equations (a direct substitution)\n\n```text\ny′ = p(x)·y + q(x)·yⁿ\n```\n\nEvery term must contain y (a pure x-term, even a constant, makes it a different equation). For n = 0 it is linear and for n = 1 it separates, so take n ≠ 0, 1. n can be any number, such as ½ or −5.\n\n**Method.** Divide by yⁿ (ignore any formula you were given):\n\n```text\ny′/yⁿ = p·y^{1−n} + q\n```\n\nLet **v = y^{1−n}**. Then v′ = (1 − n)·y^{−n}·y′, so the left side is v′/(1 − n) and the equation is **linear in v**: v′/(1 − n) = p·v + q. Solve it with an integrating factor, then **convert back to y**.\n\n**Example.** y′ = y/x − y² (n = 2). Divide by y²: y′/y² = 1/(xy) − 1. Put v = 1/y so v′ = −y′/y². Then −v′ = v/x − 1, that is v′ + v/x = 1. The integrating factor is x, so (xv)′ = x, xv = x²/2 + C, v = x/2 + C/x. Turn it upside down:\n\n```text\ny = 2x/(x² + C₁)\n```\n\nThe constant is not additive here; it is tucked into the formula.\n\n## Homogeneous equations (an inverse substitution)\n\nA first-order equation is **homogeneous** if it can be written\n\n```text\ny′ = F(y/x)\n```\n\nExamples: y′ = x²y/(x³ + y³), which becomes (y/x)/(1 + (y/x)³) after dividing top and bottom by x³; and x y′ = √(x² + y²), where dividing by x gives y′ = √(1 + (y/x)²). (This is a second use of the word \"homogeneous\" in the course; the two meanings share the same root.)\n\n**Zoom test.** A homogeneous equation is unchanged by the zoom (x, y) → (ax, ay): dy/dx = dy₁/dx₁ and y/x = y₁/x₁.\n\n**Method.** Substitute **y = z·x**, so y′ = z′x + z. The equation becomes\n\n```text\nx·z′ + z = F(z)    so    x·dz/dx = F(z) − z\n```\n\nwhich **separates**. At the end, replace z by y/x. Writing it the other way round, z = y/x, makes you differentiate a quotient and many students get lost in two pages of algebra.\n\n## Example: the lighthouse and the boat\n\nA lighthouse at the origin keeps its beam on a boat. The boat tries to escape by keeping a constant **45° angle** to the beam. If α is the angle of the beam with the horizontal, tan α = y/x, and the boat's slope is the tangent of α + 45°:\n\n```text\ny′ = (tan α + 1)/(1 − tan α) = (y/x + 1)/(1 − y/x) = (x + y)/(x − y)\n```\n\nWith y = zx: x z′ + z = (z + 1)/(1 − z), so x z′ = (1 + z²)/(1 − z), and\n\n```text\n((1 − z)/(1 + z²)) dz = dx/x\narctan z − ½ ln(1 + z²) = ln x + c\n```\n\nUsing z = y/x, arctan(y/x) = ln √(x² + y²) + c. In **polar coordinates** this says θ = ln r + c, or\n\n```text\nr = C·e^θ\n```\n\nthe **exponential spiral**. Had the problem been set in polar coordinates from the start, the answer would have come out at once.\n",
+          "contentStatus": "full",
+          "videoId": "WBJ_iXudb-s",
+          "sourceUrl": "https://ocw.mit.edu/courses/18-03-differential-equations-spring-2010/resources/lecture-4-first-order-substitution-methods/"
+        }
+      ]
+    },
+    {
+      "id": "part-c-autonomous-equations",
+      "title": "Part C: Autonomous equations and stability",
+      "lessons": [
+        {
+          "id": "lecture-5-first-order-autonomous-odes",
+          "title": "Lecture 5: First-order autonomous ODEs",
+          "startSeconds": 0,
+          "endSeconds": 2742,
+          "chapters": [
+            {
+              "title": "Autonomous equations: no t on the right",
+              "startSeconds": 0
+            },
+            {
+              "title": "Why study them without solving",
+              "startSeconds": 120
+            },
+            {
+              "title": "Horizontal isoclines and translation invariance",
+              "startSeconds": 180
+            },
+            {
+              "title": "Critical points",
+              "startSeconds": 360
+            },
+            {
+              "title": "The method: critical points, graph of f(y), arrows",
+              "startSeconds": 660
+            },
+            {
+              "title": "Example: interest and embezzlement y′ = ry − w",
+              "startSeconds": 840
+            },
+            {
+              "title": "Logistic equation y′ = (a − by)y",
+              "startSeconds": 1320
+            },
+            {
+              "title": "Stable, unstable and semi-stable critical points",
+              "startSeconds": 1980
+            },
+            {
+              "title": "Logistic growth with harvesting",
+              "startSeconds": 2160
+            },
+            {
+              "title": "Effect of the harvesting rate h",
+              "startSeconds": 2340
+            },
+            {
+              "title": "The maximal harvest hₘ",
+              "startSeconds": 2640
+            }
+          ],
+          "summary": "An autonomous equation dy/dt = f(y) has no independent variable on the right. Every horizontal line y = y₀ is an isocline, so integral curves are translations of each other. A critical point is a number y₀ with f(y₀) = 0, and then the constant function y = y₀ is a solution; these horizontal solutions are barriers that other solutions cannot cross. To analyse such an equation without solving it: (1) find the critical points, (2) graph f(y) against y and mark where f > 0 (y increasing, arrow to the right) and where f < 0 (y decreasing, arrow to the left), (3) sketch solutions between the critical lines as translations of one another. For y′ = ry − w (money earning interest with embezzlement) the only critical point is w/r and solutions above it grow ever faster, those below it fall ever faster. For the logistic equation y′ = (a − by)y the critical points are 0 and a/b; between them solutions rise to a/b, above a/b they fall to it, so a/b is stable and 0 is unstable. A critical point can also be semi-stable (stable on one side only), when the graph of f touches the axis without crossing it. With harvesting at a constant rate h, y′ = ay − by² − h, increasing h lowers the parabola; the two critical points move together, merge at a maximum sustainable rate hₘ, and for h > hₘ there are none, so the population always falls to zero.",
+          "quiz": [
+            {
+              "question": "What makes dy/dt = f(y) autonomous?",
+              "choices": [
+                "The right-hand side is linear in y",
+                "The solutions are constant",
+                "The right-hand side does not contain t"
+              ],
+              "correctIndex": 2,
+              "explanation": "Autonomous means no independent variable on the right. This is why every horizontal line is an isocline and solutions are horizontal translations of each other."
+            },
+            {
+              "question": "For y′ = (a − by)y with a, b > 0, which critical point is stable?",
+              "choices": [
+                "y = a/b",
+                "y = 0",
+                "Both are stable"
+              ],
+              "correctIndex": 0,
+              "explanation": "Between 0 and a/b the parabola f is positive (solutions rise toward a/b), above a/b it is negative (solutions fall toward a/b). Near 0 solutions move away, so 0 is unstable."
+            },
+            {
+              "question": "In the harvesting model y′ = ay − by² − h, what happens when h is larger than the maximal value hₘ?",
+              "choices": [
+                "The population grows without bound",
+                "There are no critical points and the population falls to zero",
+                "There is exactly one stable critical point"
+              ],
+              "correctIndex": 1,
+              "explanation": "Lowering the parabola by more than hₘ pushes it entirely below the y-axis, so f(y) < 0 everywhere and every solution decreases."
+            }
+          ],
+          "exercise": {
+            "prompt": "Sketch the phase line and the solution curves of y′ = y² − 4y + 3 = (y − 1)(y − 3). (a) Find the critical points. (b) For each, say whether it is stable, unstable or semi-stable. (c) What happens to a solution starting at y(0) = 2? At y(0) = 4? (d) Repeat for y′ = y²(1 − y) and explain why 0 is semi-stable.",
+            "hint": "(a) y = 1 and y = 3. (b) f is positive for y < 1, negative for 1 < y < 3, positive for y > 3, so 1 is stable and 3 is unstable. (c) From 2 the solution falls to 1; from 4 it increases without bound. (d) f = y²(1 − y) is positive on both sides of 0 for y < 1 (it touches the axis at 0 without crossing), so solutions below 0 rise toward 0 while those above 0 rise away from it: 0 is semi-stable; 1 is stable."
+          },
+          "content": "## Autonomous equations\n\nThe topic is a special equation that occurs a lot:\n\n```text\ndy/dt = f(y)\n```\n\nThere is **no t on the right-hand side**; the word for that is **autonomous** (the term \"time-independent\" would be wrong when the independent variable is not time). You could separate variables, but the aim today is to get useful information about the solutions **without solving** the equation. It is fast, gives insight, and the integrals may be hard or not worth the effort.\n\n## What the direction field looks like\n\nAlong any horizontal line y = y₀ the slope is f(y₀), a constant. So **every horizontal line is an isocline**. Hence integral curves are **invariant under translation** in t: slide one solution along the t-axis and it is still a solution. All solutions have the same shape.\n\n## Critical points\n\nA **critical point** is a number y₀ with\n\n```text\nf(y₀) = 0\n```\n\nThen the **constant function y = y₀ is a solution**: both sides of dy/dt = f(y) are zero. These horizontal solutions are barriers, since integral curves cannot cross one another.\n\n## The method\n\n1. **Find the critical points**: solve f(y) = 0.\n2. **Graph f(y)** against y. (The vertical axis can be called dy/dt.) Where f > 0, y is increasing, so draw an arrow to the right; where f < 0, y is decreasing, arrow to the left.\n3. **Sketch solutions** between the critical lines, remembering that they are translations of one another and cannot cross the horizontal solutions.\n\n## Example: money with embezzlement\n\nContinuous interest at rate r gives dy/dt = ry. If a teller embezzles a constant w dollars per day (a fixed amount, not a fraction):\n\n```text\ndy/dt = ry − w\n```\n\nThe only critical point is y = w/r. The graph of f is a line crossing the axis there: positive to the right, negative to the left. A balance above w/r grows faster and faster. A balance below falls faster and faster (towards zero and beyond).\n\n## Example: the logistic equation\n\nPopulation growth dy/dt = ky has a constant growth rate k. In reality resources run out, so let the rate decline linearly with y: k = a − by.\n\n```text\ndy/dt = (a − by)·y = ay − by²\n```\n\nThe explicit solution needs partial fractions and is unpleasant; the qualitative picture is easy. The critical points are y = 0 and y = a/b. The graph of f is a downward-opening parabola with zeros at 0 and a/b:\n\n- between 0 and a/b, f > 0: solutions **rise** to a/b;\n- above a/b, f < 0: solutions **fall** to a/b;\n- below 0, f < 0: solutions decrease away from 0 (no physical meaning).\n\nThe same equation models the spread of disease or a rumour.\n\n## Stable, unstable, semi-stable\n\n- **Stable** critical point: arrows point toward it from both sides, so every nearby solution approaches it. Here y = a/b.\n- **Unstable**: arrows point away from it. Here y = 0.\n- **Semi-stable**: stable on one side and unstable on the other, which happens when the graph of f touches the axis without crossing it.\n\n## Example: logistic growth with harvesting\n\nFish (in a farm) are removed at a constant rate h (400 pounds a day, not a fraction of the stock):\n\n```text\ndy/dt = ay − by² − h\n```\n\nDo **not** start with the quadratic formula. Instead, graph f(y) = ay − by² and see what lowering it by h does:\n\n- **Small h:** the parabola drops a little; the critical points move closer together (no longer at 0 and a/b) but the analysis is as before.\n- **h = hₘ:** the parabola is lowered exactly until its top touches the axis: **one** critical point (semi-stable).\n- **h > hₘ:** **no** critical points; f < 0 everywhere and every solution decreases to zero.\n\nSo **hₘ is the maximum sustainable harvest**: harvest at less than hₘ and, if you start above the lower critical point, the stock stays up; harvest more and the tank is emptied.\n",
+          "contentStatus": "full",
+          "videoId": "te6Mplq3DCU",
+          "sourceUrl": "https://ocw.mit.edu/courses/18-03-differential-equations-spring-2010/resources/lecture-5-first-order-autonomous-odes/"
+        }
+      ]
+    },
+    {
+      "id": "part-d-complex-numbers-and-sinusoidal-input",
+      "title": "Part D: Complex numbers and sinusoidal input",
+      "lessons": [
+        {
+          "id": "lecture-6-complex-numbers-and-complex-exponentials",
+          "title": "Lecture 6: Complex numbers and complex exponentials",
+          "startSeconds": 0,
+          "endSeconds": 2750,
+          "chapters": [
+            {
+              "title": "Dividing complex numbers with the conjugate",
+              "startSeconds": 0
+            },
+            {
+              "title": "Polar form r(cos θ + i sin θ)",
+              "startSeconds": 180
+            },
+            {
+              "title": "Euler's definition e^{iθ} = cos θ + i sin θ",
+              "startSeconds": 300
+            },
+            {
+              "title": "What we want from an exponential",
+              "startSeconds": 420
+            },
+            {
+              "title": "Check 1: the exponential law",
+              "startSeconds": 600
+            },
+            {
+              "title": "Check 2: derivative of e^{it} is ie^{it}",
+              "startSeconds": 960
+            },
+            {
+              "title": "Complex exponentials e^{a+ib}",
+              "startSeconds": 1380
+            },
+            {
+              "title": "Modulus, argument and multiplication",
+              "startSeconds": 1500
+            },
+            {
+              "title": "Complexifying an integral: ∫e^{−x}cos x dx",
+              "startSeconds": 1800
+            },
+            {
+              "title": "The n-th roots of 1",
+              "startSeconds": 2340
+            },
+            {
+              "title": "Fifth roots of unity",
+              "startSeconds": 2460
+            }
+          ],
+          "summary": "To divide complex numbers multiply top and bottom by the conjugate of the denominator, since (a + bi)(a − bi) = a² + b²: for example (2 + i)/(1 − 3i) = (2 + i)(1 + 3i)/10 = −1/10 + (7/10)i. In polar form a + bi = r(cos θ + i sin θ), with modulus r and argument θ. Euler's definition e^{iθ} = cos θ + i sin θ is a definition, chosen so that e^{iθ} behaves like an exponential: it satisfies the exponential law e^{iθ₁}e^{iθ₂} = e^{i(θ₁+θ₂)} (which is exactly the addition formulas for cosine and sine), and d/dt e^{it} = i e^{it} with value 1 at t = 0, so it is the solution of y′ = iy, y(0) = 1. A complex-valued function of a real variable is differentiated component by component. Define e^{a+ib} = e^a e^{ib}. The polar form r e^{iθ} makes multiplication clear: multiply the moduli and add the arguments. Integrals of e^{ax}cos bx or e^{ax}sin bx are done by complexifying: ∫e^{−x}cos x dx = Re ∫e^{(−1+i)x}dx = e^{−x}(sin x − cos x)/2 + C. The n-th roots of 1 are the n equally spaced points on the unit circle starting at 1; for n = 5, ζ = e^{2πi/5} and its powers.",
+          "quiz": [
+            {
+              "question": "How do you simplify (2 + i)/(1 − 3i) into the form a + bi?",
+              "choices": [
+                "Multiply top and bottom by 1 + 3i",
+                "Multiply top and bottom by 1 − 3i",
+                "Multiply only the top by 1 + 3i"
+              ],
+              "correctIndex": 0,
+              "explanation": "Multiply by the conjugate of the denominator: the denominator becomes 1² + 3² = 10 and the numerator (2 + i)(1 + 3i) = −1 + 7i, giving −1/10 + 7i/10."
+            },
+            {
+              "question": "What is the product of the complex numbers r₁e^{iθ₁} and r₂e^{iθ₂}?",
+              "choices": [
+                "r₁r₂·e^{iθ₁θ₂}",
+                "r₁r₂·e^{i(θ₁+θ₂)}",
+                "(r₁ + r₂)·e^{i(θ₁θ₂)}"
+              ],
+              "correctIndex": 1,
+              "explanation": "Multiply the moduli and add the arguments, by the exponential law."
+            },
+            {
+              "question": "Why can ∫e^{−x}cos x dx be done by integrating e^{(−1+i)x}?",
+              "choices": [
+                "Because cos x = e^{ix}",
+                "Because e^{−x}cos x is complex",
+                "cos x is the real part of e^{ix}, so the integral is the real part of ∫e^{(−1+i)x}dx"
+              ],
+              "correctIndex": 2,
+              "explanation": "e^{−x}cos x = Re(e^{−x}e^{ix}) = Re e^{(−1+i)x}, and an exponential is the easiest function to integrate."
+            }
+          ],
+          "exercise": {
+            "prompt": "(a) Write (3 + 2i)/(1 + i) as a + bi. (b) Write −1 + i in polar form r e^{iθ}. (c) Use complex exponentials to find ∫e^{x}sin 2x dx. (d) Find the five fifth roots of 1 in the form e^{iθ} and say which one is ζ.",
+            "hint": "(a) (3 + 2i)(1 − i)/2 = (5 − i)/2. (b) r = √2, θ = 3π/4, so √2 e^{3πi/4}. (c) Im ∫e^{(1+2i)x}dx = Im[e^{x}(cos 2x + i sin 2x)(1 − 2i)/5] = e^{x}(sin 2x − 2cos 2x)/5 + C. (d) e^{2πik/5} for k = 0, 1, 2, 3, 4; ζ = e^{2πi/5} and the others are ζ², ζ³, ζ⁴, and 1."
+          },
+          "content": "## Dividing complex numbers\n\nAddition and multiplication follow from i² = −1. **Division** uses the **complex conjugate**: if z = a + bi then z̄ = a − bi, and\n\n```text\nz·z̄ = a² + b²\n```\n\nis real. To divide, multiply top and bottom by the conjugate of the denominator. For example,\n\n```text\n(2 + i)/(1 − 3i) = (2 + i)(1 + 3i)/(1 + 9) = (−1 + 7i)/10 = −1/10 + (7/10)i\n```\n\n*(The lecture's own numerator is not visible in the transcript; this example reproduces its result, −1/10 + 7i/10, with a denominator 1 − 3i. Marked verify.)* Learn to do the multiplication without writing every step, as you will do it often later in the course.\n\n## Polar form and Euler's definition\n\nA complex number a + bi at distance r from the origin and angle θ is\n\n```text\na + bi = r·(cos θ + i sin θ)\n```\n\nr is the **modulus** |α| and θ is the **argument** arg α. Euler took the decisive step of **defining**\n\n```text\ne^{iθ} = cos θ + i sin θ\n```\n\nThis is a definition, not a formula to be proved. The test of a good definition is that e^{iθ} behaves like an exponential. We want:\n\n1. **The exponential law**: e^{iθ₁}·e^{iθ₂} = e^{i(θ₁+θ₂)}.\n2. **The differential-equation property**: y = e^{at} is the solution of y′ = ay, y(0) = 1.\n3. (Optionally, the right infinite series, not covered here.)\n\n## Check 1: the exponential law\n\nMultiply (cos θ₁ + i sin θ₁)(cos θ₂ + i sin θ₂) and group real and imaginary parts:\n\n```text\n(cos θ₁ cos θ₂ − sin θ₁ sin θ₂) + i(sin θ₁ cos θ₂ + cos θ₁ sin θ₂)\n= cos(θ₁ + θ₂) + i sin(θ₁ + θ₂)\n```\n\nSo the two addition formulas of trigonometry say exactly the same as the exponential law, in half the space.\n\n## Check 2: the derivative\n\ne^{it} = cos t + i sin t is a **complex-valued function of a real variable**. You differentiate it **component by component**, like a velocity vector:\n\n```text\nd/dt e^{it} = −sin t + i cos t = i(cos t + i sin t) = i·e^{it}\n```\n\nand at t = 0 it equals cos 0 + i sin 0 = 1. So e^{it} solves y′ = iy, y(0) = 1, exactly as an exponential should.\n\n## General complex exponentials and multiplication\n\nDefine e^{a+ib} = e^a·e^{ib} so that the exponential law holds. The polar form is then r·e^{iθ}, and\n\n```text\n(r₁e^{iθ₁})(r₂e^{iθ₂}) = r₁r₂·e^{i(θ₁+θ₂)}\n```\n\nTo multiply complex numbers, **multiply the moduli and add the arguments**. In Cartesian form this is invisible.\n\n## Complexifying an integral\n\nTo find ∫e^{−x}cos x dx without integration by parts twice, note that cos x = Re(e^{ix}), so e^{−x}cos x = Re e^{(−1+i)x} and\n\n```text\n∫e^{−x}cos x dx = Re ∫e^{(−1+i)x}dx = Re[ e^{(−1+i)x}/(−1+i) ]\n```\n\nWrite 1/(−1 + i) = (−1 − i)/2, expand e^{(−1+i)x} = e^{−x}(cos x + i sin x), and take the real part:\n\n```text\n= e^{−x}·( −cos x + sin x )/2 + C\n```\n\nWhenever you see e^{ax} times cos bx or sin bx, think of passing to complex exponentials. It is the standard method for the next weeks.\n\n## Roots of unity\n\nIn the real numbers x⁵ = 1 has one solution; in the complex numbers there are **n** n-th roots of 1, equally spaced around the unit circle starting at 1. For n = 5 the first one after 1 is\n\n```text\nζ = e^{2πi/5}\n```\n\nand ζ⁵ = e^{2πi} = 1. The five fifth roots are 1, ζ, ζ², ζ³, ζ⁴. (The lecture ends here, saying more on finding roots comes in the next class.)\n",
+          "contentStatus": "full",
+          "videoId": "EQJBp6Ym-6A",
+          "sourceUrl": "https://ocw.mit.edu/courses/18-03-differential-equations-spring-2010/resources/lecture-6-complex-numbers-and-complex-exponentials/"
+        },
+        {
+          "id": "lecture-7-first-order-linear-with-constant-coefficients",
+          "title": "Lecture 7: First-order linear equations with constant coefficients",
+          "startSeconds": 0,
+          "endSeconds": 2467,
+          "chapters": [
+            {
+              "title": "The form y′ + ky = kqₑ(t)",
+              "startSeconds": 0
+            },
+            {
+              "title": "The solution and its two parts",
+              "startSeconds": 120
+            },
+            {
+              "title": "Steady state and transient",
+              "startSeconds": 180
+            },
+            {
+              "title": "Many steady-state solutions: which one?",
+              "startSeconds": 360
+            },
+            {
+              "title": "Input and response",
+              "startSeconds": 480
+            },
+            {
+              "title": "Superposition",
+              "startSeconds": 720
+            },
+            {
+              "title": "Sinusoidal input cos ωt",
+              "startSeconds": 840
+            },
+            {
+              "title": "Angular frequency ω",
+              "startSeconds": 960
+            },
+            {
+              "title": "Complexify the equation",
+              "startSeconds": 1080
+            },
+            {
+              "title": "Solve ỹ with the integrating factor",
+              "startSeconds": 1380
+            },
+            {
+              "title": "Polar form of the coefficient",
+              "startSeconds": 1680
+            },
+            {
+              "title": "Amplitude and phase lag",
+              "startSeconds": 2040
+            },
+            {
+              "title": "How k affects amplitude and lag",
+              "startSeconds": 2340
+            }
+          ],
+          "summary": "For y′ + ky = kqₑ(t) with k > 0 (the temperature or concentration model), the solution is y = e^{−kt}∫kqₑ(t)e^{kt}dt + c·e^{−kt}. The term ce^{−kt} depends on the initial condition and dies out, so it is called the transient; what remains is the steady-state (long-term) solution. The steady state is not unique, since you can choose the constant, and in practice you choose the simplest. The terminology only makes sense for k > 0. The right-hand side qₑ is the physical input and the solution y is the response of the system. The equation is linear, so superposition holds: if inputs q₁ and q₂ give responses y₁ and y₂, then q₁ + q₂ gives y₁ + y₂ and c·q₁ gives c·y₁. For the sinusoidal input qₑ = cos ωt (ω is the angular frequency, so cos ωt repeats every 2π/ω), complexify: replace cos ωt by e^{iωt} and solve ỹ′ + kỹ = ke^{iωt} to get ỹ = e^{iωt}/(1 + iω/k). In polar form 1/(1 + iω/k) = A·e^{−iφ} with amplitude A = 1/√(1 + (ω/k)²) and phase lag φ = arctan(ω/k). The real part is the response y₁ = A cos(ωt − φ). A larger k (faster conduction) gives a larger amplitude, nearer to 1, and a smaller phase lag.",
+          "quiz": [
+            {
+              "question": "In y = e^{−kt}∫kqₑe^{kt}dt + c·e^{−kt} with k > 0, which part is the transient?",
+              "choices": [
+                "Both terms",
+                "c·e^{−kt}, because it depends on the initial condition and tends to zero",
+                "The integral term"
+              ],
+              "correctIndex": 1,
+              "explanation": "The c-term shrinks as t grows and carries the initial value. What is left is the steady-state response. If k < 0 this terminology no longer applies."
+            },
+            {
+              "question": "For y′ + ky = k cos ωt, what are the amplitude and phase lag of the steady-state response?",
+              "choices": [
+                "A = √(1 + (ω/k)²) and φ = arctan(k/ω)",
+                "A = 1 and φ = 0",
+                "A = 1/√(1 + (ω/k)²) and φ = arctan(ω/k)"
+              ],
+              "correctIndex": 2,
+              "explanation": "ỹ = e^{iωt}/(1 + iω/k). The modulus of 1/(1 + iω/k) is 1/√(1 + (ω/k)²) and its argument is −arctan(ω/k), giving y = A cos(ωt − φ)."
+            },
+            {
+              "question": "If the conductivity k is increased, what happens to the response to cos ωt?",
+              "choices": [
+                "The amplitude moves nearer to 1 and the phase lag decreases",
+                "The amplitude decreases and the lag increases",
+                "Nothing changes"
+              ],
+              "correctIndex": 0,
+              "explanation": "With ω fixed, ω/k gets smaller, so A rises toward 1 and φ = arctan(ω/k) falls toward 0: the inside temperature follows the outside more closely."
+            }
+          ],
+          "exercise": {
+            "prompt": "Solve y′ + 2y = 2cos 3t for its steady-state response. (a) Complexify and find ỹ. (b) Give the amplitude A and phase lag φ. (c) Write y₁ = A cos(3t − φ). (d) By superposition, what is the steady-state response of y′ + 2y = 2cos 3t + 10?",
+            "hint": "(a) ỹ′ + 2ỹ = 2e^{3it}, ỹ = 2e^{3it}/(2 + 3i) = e^{3it}/(1 + 1.5i). (b) A = 1/√(1 + 2.25) = 1/√3.25 ≈ 0.555, φ = arctan(1.5) ≈ 0.983 rad. (c) y₁ = 0.555 cos(3t − 0.983). (d) The constant part: 2y = 10 gives y = 5. So by superposition y = 5 + 0.555 cos(3t − 0.983)."
+          },
+          "content": "## The model form\n\nFor the temperature or concentration model it is natural to put the constant k on the right too:\n\n```text\ny′ + k·y = k·qₑ(t),    k > 0\n```\n\nThis does not suit every first-order model (an RC circuit or radioactive decay have no natural k on the right), but it is a useful special case.\n\n## Solution: steady state and transient\n\nAfter the integrating factor e^{kt}:\n\n```text\ny = e^{−kt}·∫ k·qₑ(t)·e^{kt} dt + c·e^{−kt}\n```\n\nThe signs of the two exponents are opposite, which helps you remember it. For **k > 0** (and only then):\n\n- c·e^{−kt} **tends to zero**. It carries the initial value y(0), and is called the **transient**.\n- What remains is the **steady-state** (long-term) solution.\n\nAll solution curves approach the steady-state one, like groupies around a rock star, and they do not cross it.\n\n**Which steady-state solution?** Each choice of constant gives another curve that all the others approach. There is no unique answer: use the simplest-looking one, usually c = 0. The terms steady state and transient make no sense if k < 0, as the picture is quite different.\n\n## Input and response\n\nThink of the equation as a system: the **input** is the right-hand side and the **response** is the solution y. Here the physical input is qₑ(t), the external temperature, with the factor k separate. (If you divide through by k you get an equation with a coefficient on y′ that is not in standard linear form, but is the natural form for input-response analysis; the course sticks to standard linear form.)\n\n## Superposition\n\nBecause the equation is **linear**, if the input q₁ produces the response y₁ and q₂ produces y₂, then\n\n```text\nq₁ + q₂  →  y₁ + y₂,        c·q₁  →  c·y₁\n```\n\nThis would fail for a nonlinear equation (one with, say, y² in it).\n\n## Sinusoidal input\n\nTake qₑ = cos ωt. The number ω is the **angular (circular) frequency**: cos ωt completes ω oscillations in an interval of length 2π, which is not the usual meaning of frequency. We solve\n\n```text\ny′ + k·y = k·cos ωt\n```\n\n**Complexify.** cos ωt is the real part of e^{iωt}, so solve the complex equation with a new name for the unknown,\n\n```text\nỹ′ + k·ỹ = k·e^{iωt}\n```\n\nand at the end take the real part, y₁ = Re ỹ. (Re of the complex solution solves the original real equation because real and imaginary parts separate.)\n\nWith the integrating factor e^{kt}: (e^{kt}ỹ)′ = k·e^{(k+iω)t}, so e^{kt}ỹ = k·e^{(k+iω)t}/(k + iω), and\n\n```text\nỹ = k/(k + iω) · e^{iωt} = 1/(1 + iω/k) · e^{iωt}\n```\n\n## Going polar\n\nWrite 1/(1 + iω/k) in polar form. The complex number 1 + iω/k has modulus √(1 + (ω/k)²) and angle φ with tan φ = ω/k. The reciprocal has the reciprocal modulus and the **negative** angle:\n\n```text\n1/(1 + iω/k) = A·e^{−iφ},   A = 1/√(1 + (ω/k)²),   φ = arctan(ω/k)\n```\n\nSo ỹ = A·e^{i(ωt − φ)}, and the real response is\n\n```text\ny₁ = A·cos(ωt − φ)\n```\n\nA is the **amplitude** and φ is the **phase lag** (or delay). Careful: the φ is subtracted from the whole angle ωt, not from t. The curve is cos ωt shifted right by φ/ω in time. For example, with φ = π/2 it is cos(ωt − π/2) = sin ωt.\n\n## What changes when k grows\n\nIf k rises (heat gets in faster), ω/k falls, so the amplitude A rises toward 1 and the lag φ falls toward 0: the inside temperature follows the outside one closely.\n",
+          "contentStatus": "full",
+          "videoId": "SioXozu-Loo",
+          "sourceUrl": "https://ocw.mit.edu/courses/18-03-differential-equations-spring-2010/resources/lecture-7-first-order-linear-with-constant-coefficients/"
+        },
+        {
+          "id": "lecture-8-continuation",
+          "title": "Lecture 8: Sinusoidal response (continued) and a survey of linear models",
+          "startSeconds": 0,
+          "endSeconds": 3031,
+          "chapters": [
+            {
+              "title": "Recap of the polar method",
+              "startSeconds": 0
+            },
+            {
+              "title": "The Cartesian method",
+              "startSeconds": 180
+            },
+            {
+              "title": "Combining a cos θ + b sin θ",
+              "startSeconds": 420
+            },
+            {
+              "title": "Proof 1: high school (addition formula)",
+              "startSeconds": 780
+            },
+            {
+              "title": "Proof 2: 18.02 (dot product)",
+              "startSeconds": 900
+            },
+            {
+              "title": "Proof 3: 18.03 (complex numbers)",
+              "startSeconds": 1080
+            },
+            {
+              "title": "Survey of first-order linear models",
+              "startSeconds": 1320
+            },
+            {
+              "title": "Mixing model",
+              "startSeconds": 1560
+            },
+            {
+              "title": "Mixing as a concentration equation",
+              "startSeconds": 1920
+            },
+            {
+              "title": "Sinusoidal pollutant input",
+              "startSeconds": 2220
+            },
+            {
+              "title": "RC circuit",
+              "startSeconds": 2400
+            },
+            {
+              "title": "Radioactive chain A → B",
+              "startSeconds": 2640
+            },
+            {
+              "title": "What if k is negative?",
+              "startSeconds": 2820
+            }
+          ],
+          "summary": "The sinusoidal response of y′ + ky = k cos ωt can also be found in Cartesian form: multiply 1/(1 + iω/k) by its conjugate and take the real part, giving (cos ωt + (ω/k) sin ωt)/(1 + (ω/k)²). To match the polar answer you need the identity a cos θ + b sin θ = c cos(θ − φ), with c = √(a² + b²), a = c cos φ, b = c sin φ (draw a right triangle with legs a and b, φ opposite b and hypotenuse c); it needs the same θ in both terms. Three proofs: from the addition formula for cosine (high school), as the dot product ⟨a, b⟩·⟨cos θ, sin θ⟩ evaluated two ways (18.02), and as the real part of (a − bi)e^{iθ} = c e^{−iφ}e^{iθ} (18.03). The lecture then surveys first-order linear equations: constant k with k on the right; constant k with a general q(t); and general k(t). In mixing, a tank of volume V with flow rate r through it and incoming concentration cₑ satisfies x′ = r·cₑ − (r/V)x for the amount x, or c′ = (r/V)(cₑ − c) for the concentration, the same form as conduction with k = r/V (the fractional rate of outflow, units 1/time). A pollutant input cos ωt is followed more closely when r is large. An RC circuit gives q′ + q/(RC) = E(t)/R with k = 1/RC, and a radioactive chain gives B′ + k₂B = k₁A₀e^{−k₁t}. For k < 0 (growth, as for living things) the technique is the same but there is no transient or steady state, and the initial condition matters forever.",
+          "quiz": [
+            {
+              "question": "What is the identity a cos θ + b sin θ = ?",
+              "choices": [
+                "c·cos(θ + φ) with c = a + b",
+                "(a + b)·cos θ",
+                "c·cos(θ − φ) with c = √(a² + b²) and tan φ = b/a"
+              ],
+              "correctIndex": 2,
+              "explanation": "Draw a right triangle with legs a and b: φ is the angle opposite b and c is the hypotenuse. Then a = c cos φ and b = c sin φ."
+            },
+            {
+              "question": "A tank of volume V has flow r in and out. For the amount x of salt, which is the equation?",
+              "choices": [
+                "x′ = r·cₑ − (r/V)·x",
+                "x′ = r·cₑ − r·x",
+                "x′ = (r/V)·cₑ − x"
+              ],
+              "correctIndex": 0,
+              "explanation": "Salt in = flow rate × incoming concentration. Salt out = flow rate × concentration in the tank, which is x/V. Always multiply a flow rate by a concentration, never by an amount."
+            },
+            {
+              "question": "Why do transient and steady state lose their meaning when k < 0 in y′ + ky = q?",
+              "choices": [
+                "Because there is no solution",
+                "The term c·e^{−kt} then grows instead of dying out, so the initial condition matters forever",
+                "Because the equation is no longer linear"
+              ],
+              "correctIndex": 1,
+              "explanation": "The solution method is the same, but with k < 0 the homogeneous part grows exponentially. This is typical of living things: P′ − aP = 0 has P = P₀e^{at}."
+            }
+          ],
+          "exercise": {
+            "prompt": "(a) Write 3 cos θ + 4 sin θ as c cos(θ − φ). (b) A 100-litre tank is fed at 2 L/min with salt at concentration 3 g/L, starts with no salt, and is well mixed with outflow 2 L/min. Write the equation for the amount x and solve it. (c) For the RC circuit with R = 2, C = 0.5 and E = 1 (constant), write the equation for q and find its steady state.",
+            "hint": "(a) c = √(9 + 16) = 5, tan φ = 4/3 so φ ≈ 0.927 rad: 5cos(θ − 0.927). (b) x′ = 2·3 − (2/100)x = 6 − 0.02x, so x′ + 0.02x = 6; x = 300(1 − e^{−0.02t}), which tends to 300 g (concentration 3 g/L). (c) q′ + q/(RC) = E/R gives q′ + q = 0.5; steady state q = 0.5 (and the transient is Ce^{−t})."
+          },
+          "content": "## Finishing the sinusoidal response (the Cartesian way)\n\nLast time we solved y′ + ky = k cos ωt in polar form and got y = A cos(ωt − φ). The same solution can be found in Cartesian form. Start from ỹ = e^{iωt}/(1 + iω/k) and multiply the top and bottom by the conjugate of the denominator:\n\n```text\nỹ = (1 − iω/k)/(1 + (ω/k)²) · (cos ωt + i sin ωt)\n```\n\nThe real part (the i·(−i) term gives +1) is\n\n```text\ny₁ = (cos ωt + (ω/k)·sin ωt)/(1 + (ω/k)²)\n```\n\nThis must equal the polar answer, so you need to convert quickly between the two forms. (The lecture corrects a slip on the board: the exponent should read iωt.)\n\n## The identity a cos θ + b sin θ = c cos(θ − φ)\n\n```text\na·cos θ + b·sin θ = c·cos(θ − φ),   c = √(a² + b²),   a = c cos φ,  b = c sin φ\n```\n\nDo not memorise formulas for c and φ. **Memorise the picture:** a and b are the legs of a right triangle, φ is the angle opposite b, and c is the hypotenuse. The two terms must have the **same** θ (the same ωt). Here a = 1 and b = ω/k, so c = √(1 + (ω/k)²) and φ = arctan(ω/k); so the Cartesian answer equals (c/(1 + (ω/k)²))·cos(ωt − φ) = A·cos(ωt − φ) with A = 1/√(1 + (ω/k)²), exactly the polar result. The right-hand form is easy to read: amplitude c and a shift φ. The left-hand form is what a book's answer often looks like, with ugly numbers.\n\n### Three proofs\n\n1. **High school.** Expand c cos(θ − φ) = c cos φ cos θ + c sin φ sin θ and match coefficients. It runs the wrong way for actually using the formula.\n2. **18.02 (dot product).** Take the vector ⟨a, b⟩ and the unit vector ⟨cos θ, sin θ⟩. Their dot product is a cos θ + b sin θ by components, and c·1·cos(θ − φ) by the geometric formula, since the angle between them is θ − φ.\n3. **18.03 (complex numbers).** Multiply (a − bi) by e^{iθ}. Since a − bi = c·e^{−iφ}, the product is c·e^{i(θ − φ)}. Take real parts: a cos θ + b sin θ = c cos(θ − φ).\n\n(The lecture remarks it took mathematicians 300 to 400 years to get used to complex numbers, so a few weeks is fine.)\n\n## A survey of first-order linear models\n\nThree levels of generality, with k > 0 assumed so far:\n\n1. **k constant, with k on the right too**: y′ + ky = kqₑ(t). The model of temperature, diffusion and mixing.\n2. **k constant, general q(t)**: y′ + ky = q(t). The RC circuit and radioactive decay.\n3. **k = k(t)**: the general linear equation.\n\n### Mixing\n\nA tank of volume V; liquid flows in and out at rate r; the incoming salt concentration is cₑ (g per litre). Let x(t) be the **amount** of salt. Work with flows (rate × concentration):\n\n```text\nx′ = r·cₑ − r·(x/V)\n```\n\nThe concentration in the tank is c = x/V, so x = Vc and\n\n```text\nc′ = (r/V)·(cₑ − c)\n```\n\nThat is word for word the conduction equation with **k = r/V**, the fractional rate of outflow (if r/V = 1/10, a tenth of the tank is replaced each minute), with units of 1/time. Only this ratio matters. For a pollutant that varies as cos ωt, the tank follows it more closely when r is large, since k is larger: the phase lag is small and the amplitude is close to 1.\n\n### RC circuit\n\nBy Kirchhoff's voltage law the voltage drops across the resistor, the capacitor and the source add up, so with q the charge on the capacitor\n\n```text\nq′ + q/(RC) = E(t)/R\n```\n\nHere k = 1/RC, and the right side E/R is not naturally k times something.\n\n### Radioactive chain\n\nA decays to B, and B decays further. With A = A₀e^{−k₁t}, the amount of B satisfies\n\n```text\nB′ + k₂B = k₁A₀e^{−k₁t}\n```\n\nHere the constant on the right has nothing to do with k₂.\n\n## When k is negative\n\nIf the equation is y′ − ay = q with a > 0 (so k = −a), the technique is identical: y = e^{at}∫q e^{−at}dt + ce^{at}. But now the ce^{at} term **does not go to zero**, so the initial condition matters forever, and the words transient, steady state and input-response do not apply. Typical of living things: a population has P′ − aP = 0. The rule of thumb at the end: k is positive for inanimate systems, and likely negative when life is involved.\n",
+          "contentStatus": "full",
+          "videoId": "MdzfsfBNJIw",
+          "sourceUrl": "https://ocw.mit.edu/courses/18-03-differential-equations-spring-2010/resources/lecture-8-continuation/"
+        }
+      ]
+    }
+  ],
+  "summarySource": "transcript"
+}
