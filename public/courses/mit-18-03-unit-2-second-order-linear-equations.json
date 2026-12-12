@@ -1,0 +1,643 @@
+{
+  "id": "mit-18-03-unit-2-second-order-linear-equations",
+  "title": "Differential Equations, Unit 2: Second-Order Constant Coefficient Linear Equations (MIT 18.03)",
+  "description": "Unit 2 of MIT’s differential equations course: second-order linear equations with constant coefficients, the characteristic equation and its three cases (over-damped, under-damped and critically damped), complex roots and damped oscillations, the general theory of linear homogeneous equations (superposition, the Wronskian, normalized solutions, existence and uniqueness), the inhomogeneous equation y = y_p + y_c and stability, finding particular solutions with exponential input, and resonance and beats. Six written lessons, one per lecture from MIT OpenCourseWare’s 18.03 Differential Equations video lectures by Prof. Arthur Mattuck. Each lesson has notes, a quiz and an exercise, so you can learn without watching the video.",
+  "level": "Intermediate",
+  "category": "Mathematics",
+  "source": {
+    "name": "MIT OpenCourseWare",
+    "channelUrl": "https://www.youtube.com/@mitocw",
+    "creator": "Prof. Arthur Mattuck",
+    "videoTitle": "MIT 18.03 Differential Equations (video lectures by Prof. Arthur Mattuck, recorded Spring 2003 and published with the Spring 2010 course), lectures 9–14",
+    "videoId": "vP-oRQqmeg4",
+    "videoUrl": "https://www.youtube.com/watch?v=vP-oRQqmeg4",
+    "duration": "4:45:19",
+    "durationSeconds": 17119,
+    "kind": "ocw",
+    "courseUrl": "https://ocw.mit.edu/courses/18-03-differential-equations-spring-2010/",
+    "license": {
+      "name": "CC BY-NC-SA 4.0",
+      "url": "https://creativecommons.org/licenses/by-nc-sa/4.0/"
+    }
+  },
+  "thumbnailUrl": "https://ocw.mit.edu/courses/18-03-differential-equations-spring-2010/e51bbed857b0ae65e7536f120c1473d9_18-03s10.jpg",
+  "modules": [
+    {
+      "id": "part-a-characteristic-equation-and-damped-oscillations",
+      "title": "Part A: The characteristic equation and damped oscillations",
+      "lessons": [
+        {
+          "id": "lecture-9-solving-second-order-linear-odes-with-constant-coefficients",
+          "title": "Lecture 9: Solving second-order linear ODEs with constant coefficients",
+          "startSeconds": 0,
+          "endSeconds": 2996,
+          "chapters": [
+            {
+              "title": "The equation y″ + Ay′ + By = 0",
+              "startSeconds": 0
+            },
+            {
+              "title": "Two arbitrary constants, two independent solutions",
+              "startSeconds": 180
+            },
+            {
+              "title": "The spring-mass-dashpot system",
+              "startSeconds": 360
+            },
+            {
+              "title": "Finding solutions: try y = eʳᵗ",
+              "startSeconds": 780
+            },
+            {
+              "title": "The characteristic equation r² + Ar + B = 0",
+              "startSeconds": 900
+            },
+            {
+              "title": "Case 1: real distinct roots",
+              "startSeconds": 1020
+            },
+            {
+              "title": "Example: y″ + 4y′ + 3y = 0 and its initial values",
+              "startSeconds": 1140
+            },
+            {
+              "title": "What it looks like: over-damped",
+              "startSeconds": 1440
+            },
+            {
+              "title": "Case 2: complex roots",
+              "startSeconds": 1620
+            },
+            {
+              "title": "Theorem: real and imaginary parts are solutions",
+              "startSeconds": 1740
+            },
+            {
+              "title": "Example: y″ + 4y′ + 5y = 0, under-damped",
+              "startSeconds": 2100
+            },
+            {
+              "title": "Critical damping: equal roots",
+              "startSeconds": 2520
+            },
+            {
+              "title": "Finding the second solution y = u·e^{−at}",
+              "startSeconds": 2700
+            }
+          ],
+          "summary": "The equation y″ + Ay′ + By = 0 (A and B constants, right side zero) has a general solution c₁y₁ + c₂y₂ made from two independent solutions, meaning neither is a constant multiple of the other, and the two constants are fixed by two initial conditions. A standard model is a spring-mass-dashpot system, m x″ + c x′ + k x = 0 (the dashpot resists velocity). Trying y = eʳᵗ gives the characteristic equation r² + Ar + B = 0, and there are three cases. (1) Real distinct roots r₁, r₂: y = c₁e^{r₁t} + c₂e^{r₂t}. For y″ + 4y′ + 3y = 0 the roots are −1 and −3; with y(0) = 1, y′(0) = 0 you get y = (3/2)e^{−t} − (1/2)e^{−3t}. This is the over-damped case (no oscillation). (2) Complex roots a ± bi: if u + iv is a complex solution of a real equation, then u and v are both real solutions, so y = e^{at}(c₁cos bt + c₂ sin bt). For y″ + 4y′ + 5y = 0 the roots are −2 ± i and with the same initial values y = e^{−2t}(cos t + 2 sin t), a damped oscillation (under-damped). (3) Equal roots r = −a: the equation is y″ + 2ay′ + a²y = 0 and e^{−at} is one solution. Looking for another of the form e^{−at}u(t) gives u″ = 0, so u = t and the second solution is te^{−at}. This is the critically damped case.",
+          "quiz": [
+            {
+              "question": "What is the characteristic equation of y″ + 4y′ + 3y = 0, and what is the general solution?",
+              "choices": [
+                "r² + 4r + 3 = 0, so y = c₁e^{−t} + c₂e^{−3t}",
+                "r² + 3r + 4 = 0, so y = c₁e^{t} + c₂e^{3t}",
+                "r + 4 = 0, so y = ce^{−4t}"
+              ],
+              "correctIndex": 0,
+              "explanation": "Substituting y = eʳᵗ and cancelling eʳᵗ gives r² + Ar + B = 0. Here (r + 1)(r + 3) = 0, so r = −1 and r = −3."
+            },
+            {
+              "question": "y″ + 4y′ + 5y = 0 has roots −2 ± i. Which is a pair of independent real solutions?",
+              "choices": [
+                "cos t and sin t",
+                "e^{−2t}cos t and e^{−2t}sin t",
+                "e^{−2t} and e^{−t}"
+              ],
+              "correctIndex": 1,
+              "explanation": "If u + iv is a complex solution of a real equation, then u and v are separately real solutions. For e^{(−2+i)t} they are e^{−2t}cos t and e^{−2t}sin t."
+            },
+            {
+              "question": "For the critically damped equation y″ + 2ay′ + a²y = 0, what is a second independent solution?",
+              "choices": [
+                "e^{at}",
+                "2e^{−at}",
+                "t·e^{−at}"
+              ],
+              "correctIndex": 2,
+              "explanation": "2e^{−at} is just a constant multiple of the first solution, so it is not independent. Writing y = e^{−at}u and substituting gives u″ = 0, so u = c₁t + c₂, and u = t gives a new solution."
+            }
+          ],
+          "exercise": {
+            "prompt": "(a) Solve y″ + 5y′ + 6y = 0 with y(0) = 2, y′(0) = −3. (b) Solve y″ + 2y′ + 5y = 0 with y(0) = 1, y′(0) = 0, and write the answer as e^{−t}(c₁cos 2t + c₂ sin 2t). (c) Verify by substitution that te^{−at} solves y″ + 2ay′ + a²y = 0. (d) Classify each case as over-, under- or critically damped.",
+            "hint": "(a) r = −2, −3; c₁ + c₂ = 2 and −2c₁ − 3c₂ = −3, so c₂ = −1, c₁ = 3: y = 3e^{−2t} − e^{−3t} (over-damped). (b) r = −1 ± 2i; c₁ = 1 and −c₁ + 2c₂ = 0, so c₂ = 1/2: y = e^{−t}(cos 2t + ½ sin 2t) (under-damped). (c) y = te^{−at}: y′ = (1 − at)e^{−at}, y″ = (−2a + a²t)e^{−at}; then y″ + 2ay′ + a²y = [−2a + a²t + 2a − 2a²t + a²t]e^{−at} = 0. (d) Part (a) is over-damped; part (b) is under-damped; y″ + 2ay′ + a²y = 0 is critically damped."
+          },
+          "content": "## The equation\n\nThe topic for a good while is the **linear second-order equation with constant coefficients**. Today's version has right-hand side zero:\n\n```text\ny″ + A·y′ + B·y = 0\n```\n\nA, B are constants. (If the right side is a function of the independent variable, the equation is **inhomogeneous**, which has a different physical meaning and comes in two lectures' time.) Getting experience with this simple case first makes the general theory easier to understand.\n\n## What a solution looks like\n\nA second-order equation needs two integrations, so the general solution has **two arbitrary constants**:\n\n```text\ny = c₁·y₁ + c₂·y₂\n```\n\nSo the task is to find two solutions y₁ and y₂ that are **independent**: neither is a constant multiple of the other. (2y₁ is not allowed as a second solution, since it gives only a one-parameter family.) The two constants are then fixed by two initial conditions, y(0) and y′(0).\n\n## A model: spring, mass and dashpot\n\nA mass m on a track is attached to a spring of constant k and to a **dashpot** (like a door closer) that resists the velocity with constant c. Let x be the displacement from equilibrium. Newton's law, with Hooke's law for the spring and a damping force proportional to the velocity, gives\n\n```text\nm·x″ + c·x′ + k·x = 0     or     x″ + (c/m)·x′ + (k/m)·x = 0\n```\n\nThis is by far the most important simple model.\n\n## The method: try an exponential\n\nSubstitute y = e^{rt}. Each derivative brings out a factor r, so\n\n```text\nr²·e^{rt} + A·r·e^{rt} + B·e^{rt} = 0   ⟹   r² + A·r + B = 0\n```\n\nThis is the **characteristic equation**, a quadratic, so there are three cases for its roots.\n\n## Case 1: real distinct roots r₁ ≠ r₂\n\n```text\ny = c₁·e^{r₁t} + c₂·e^{r₂t}\n```\n\n**Example.** y″ + 4y′ + 3y = 0 has characteristic equation r² + 4r + 3 = (r + 3)(r + 1) = 0, so r = −3, −1 and y = c₁e^{−3t} + c₂e^{−t}.\n\nSuppose y(0) = 1 and y′(0) = 0 (the mass is released at rest from position 1). Then y′ = −3c₁e^{−3t} − c₂e^{−t}, and the two conditions form a pair of simultaneous linear equations:\n\n```text\nc₁ + c₂ = 1,    −3c₁ − c₂ = 0    ⟹    c₁ = −1/2,  c₂ = 3/2\n```\n\nSo y = (3/2)e^{−t} − (1/2)e^{−3t}. It starts at 1 with slope 0 and decays. With strong damping, even a negative initial push cannot carry the mass through equilibrium twice. This no-oscillation case is the **over-damped** case.\n\n## Case 2: complex roots a ± bi\n\nNow e^{(a+bi)t} is a **complex** solution, but we want real ones.\n\n**Theorem.** If A and B are real and u + iv is a solution, then u and v are both real solutions.\n\n*Why.* Plug in: (u″ + Au′ + Bu) + i(v″ + Av′ + Bv) = 0. A complex number is zero only if its real and imaginary parts are both zero, and this uses the fact that A and B are real.\n\nFor e^{(a+bi)t} = e^{at}(cos bt + i sin bt) the real and imaginary parts give\n\n```text\ny = e^{at}·(c₁·cos bt + c₂·sin bt)\n```\n\nThe factor e^{at} controls the amplitude, and the rest is a pure oscillation, which can be written A·cos(bt − φ) with the trigonometric identity from before.\n\n**Example.** y″ + 4y′ + 5y = 0 (a stiffer spring than before). r² + 4r + 5 = 0 gives r = (−4 ± √(16 − 20))/2 = −2 ± i, so y = e^{−2t}(c₁cos t + c₂ sin t). With y(0) = 1, y′(0) = 0: c₁ = 1 and −2c₁ + c₂ = 0, so c₂ = 2:\n\n```text\ny = e^{−2t}(cos t + 2 sin t)\n```\n\ncos t + 2 sin t = √5·cos(t − φ) with tan φ = 2, so φ is about 63°. (The transcript's number for this angle is garbled; 63° follows from tan φ = 2. Marked verify.) The solution is a delayed cosine with decaying amplitude: **under-damped**. It never stops oscillating in theory.\n\n## Case 3: equal roots (critical damping)\n\nLike Goldilocks: the over-damped case is too slow and the under-damped case too bouncy; the case in between is **critically damped**. Call the double root −a, so the equation is\n\n```text\ny″ + 2a·y′ + a²·y = 0\n```\n\nand e^{−at} is one solution. We need an independent second one. If y₁ is a solution of a linear equation, there is another of the form y₁·u. Put y = e^{−at}u. Then\n\n```text\ny′ = e^{−at}(u′ − a·u),    y″ = e^{−at}(u″ − 2a·u′ + a²·u)\n```\n\nAdd y″ + 2a·y′ + a²·y, and the terms in u and u′ cancel, leaving e^{−at}·u″ = 0, so **u″ = 0** and u = c₁t + c₂. Taking u = t gives the second solution:\n\n```text\ny = (c₁ + c₂t)·e^{−at}\n```\n\nThe lecture mentions other ways of getting the second solution, set as problems and for a later lecture.\n",
+          "contentStatus": "full",
+          "videoId": "vP-oRQqmeg4",
+          "sourceUrl": "https://ocw.mit.edu/courses/18-03-differential-equations-spring-2010/resources/lecture-9-solving-second-order-linear-odes-with-constant-coefficients/"
+        },
+        {
+          "id": "lecture-10-continuation-complex-characteristic-roots",
+          "title": "Lecture 10: Complex characteristic roots and damped oscillations",
+          "startSeconds": 0,
+          "endSeconds": 2788,
+          "chapters": [
+            {
+              "title": "Review: complex roots give oscillations",
+              "startSeconds": 0
+            },
+            {
+              "title": "Question 1: why not use the root a − bi?",
+              "startSeconds": 180
+            },
+            {
+              "title": "Question 2: using both complex roots",
+              "startSeconds": 360
+            },
+            {
+              "title": "When is C₁e^{(a+bi)t} + C₂e^{(a−bi)t} real?",
+              "startSeconds": 480
+            },
+            {
+              "title": "The real form C·e^{(a+bi)t} + conj",
+              "startSeconds": 840
+            },
+            {
+              "title": "Converting back with cos and sin",
+              "startSeconds": 960
+            },
+            {
+              "title": "The damped oscillator y″ + 2p·y′ + ω₀²y = 0",
+              "startSeconds": 1440
+            },
+            {
+              "title": "Undamped case: simple harmonic motion",
+              "startSeconds": 1740
+            },
+            {
+              "title": "When do we get oscillations: p < ω₀",
+              "startSeconds": 1860
+            },
+            {
+              "title": "The solution and its pseudo-frequency ω₁",
+              "startSeconds": 1980
+            },
+            {
+              "title": "What depends on the ODE and what on initial values",
+              "startSeconds": 2640
+            }
+          ],
+          "summary": "For y″ + Ay′ + By = 0 with complex roots a ± bi there are two common questions. First, using the root a − bi instead of a + bi gives the same pair of real solutions up to sign (cos is even, sin is odd), so nothing new. Second, a general complex combination C₁e^{(a+bi)t} + C₂e^{(a−bi)t} is real exactly when C₂ is the complex conjugate of C₁ (change i to −i and demand the expression is unchanged), giving C·e^{(a+bi)t} + C̄·e^{(a−bi)t}, which engineers and physicists write instead of sines and cosines. Using cos θ = (e^{iθ} + e^{−iθ})/2 and sin θ = (e^{iθ} − e^{−iθ})/(2i) this equals e^{at}(c₁ cos bt + c₂ sin bt) with c₁ and c₂ real and arbitrary. For the damped oscillator m x″ + c x′ + k x = 0, writing it as y″ + 2p·y′ + ω₀²y = 0 simplifies the quadratic formula: r = −p ± √(p² − ω₀²). With no damping (p = 0) the solution is a pure oscillation A cos(ω₀t − φ) of circular frequency ω₀. With p < ω₀ the roots are complex, r = −p ± iω₁ with ω₁ = √(ω₀² − p²), and y = A·e^{−pt}cos(ω₁t − φ), a decaying oscillation with pseudo-frequency ω₁ and pseudo-period 2π/ω₁. More damping lowers the pseudo-frequency. ω₁ depends only on the ODE (damping and spring), while A and φ depend on the initial conditions.",
+          "quiz": [
+            {
+              "question": "Why is there no need to use the root a − bi as well as a + bi to get real solutions?",
+              "choices": [
+                "It gives solutions that are not real",
+                "It gives the same two real solutions, up to a sign on the sine term",
+                "It gives different solutions that must be added"
+              ],
+              "correctIndex": 1,
+              "explanation": "Replacing b by −b changes cos(bt) to itself and sin(bt) to −sin(bt), which only changes the sign of the arbitrary constant c₂."
+            },
+            {
+              "question": "When is C₁e^{(a+bi)t} + C₂e^{(a−bi)t} a real function?",
+              "choices": [
+                "When C₁ = C₂",
+                "When C₁ and C₂ are both real",
+                "When C₂ is the complex conjugate of C₁"
+              ],
+              "correctIndex": 2,
+              "explanation": "A function is real if replacing i by −i leaves it unchanged. That swaps the two exponentials and conjugates the coefficients, so we need C̄₂ = C₁."
+            },
+            {
+              "question": "For y″ + 2p·y′ + ω₀²y = 0 with p < ω₀, what is the pseudo-frequency, and what happens to it as p increases?",
+              "choices": [
+                "ω₁ = √(ω₀² − p²), and it decreases",
+                "ω₁ = √(ω₀² + p²), and it increases",
+                "ω₁ = ω₀, and it does not change"
+              ],
+              "correctIndex": 0,
+              "explanation": "The roots are −p ± √(p² − ω₀²) = −p ± iω₁. The more damping, the smaller ω₁, so the oscillation slows."
+            }
+          ],
+          "exercise": {
+            "prompt": "A spring-mass-dashpot system has m = 1, c = 2 and k = 5, so x″ + 2x′ + 5x = 0. (a) Find p, ω₀ and ω₁. (b) Is it oscillating? (c) Write the general real solution. (d) With x(0) = 1 and x′(0) = 0, write x = A e^{−pt}cos(ω₁t − φ) and give A and φ. (e) Write 2Re[(1 − i)e^{(−1+2i)t}] as a combination of cos 2t and sin 2t times e^{−t}.",
+            "hint": "(a) 2p = 2 so p = 1; ω₀² = 5 so ω₀ = √5; ω₁ = √(5 − 1) = 2. (b) Yes, p < ω₀. (c) x = e^{−t}(c₁cos 2t + c₂ sin 2t). (d) c₁ = 1 and −c₁ + 2c₂ = 0 so c₂ = 1/2; A = √(1 + 1/4) = √5/2 ≈ 1.118, tan φ = 1/2 so φ ≈ 0.464 rad. (e) (1 − i)(cos 2t + i sin 2t) has real part cos 2t + sin 2t, so the answer is 2e^{−t}(cos 2t + sin 2t)."
+          },
+          "content": "## Two questions about complex roots\n\nWhen the characteristic equation r² + Ar + B = 0 has complex roots a ± bi, last time we took the root a + bi, wrote e^{(a+bi)t} = e^{at}(cos bt + i sin bt), and used the real and imaginary parts as two real solutions y₁ = e^{at}cos bt and y₂ = e^{at}sin bt. Two natural questions follow.\n\n### 1. Why not use a − bi?\n\nWith a − bi the exponential is e^{at}(cos bt − i sin bt), since cos(−bt) = cos bt and sin(−bt) = −sin bt. The real parts are y₁ and −y₂. Because c₂ is an arbitrary constant, replacing y₂ by −y₂ changes nothing. There is no reason to use the other root.\n\n### 2. What if I use both roots?\n\nThe two exponentials are independent, so a general complex solution is\n\n```text\nC₁·e^{(a+bi)t} + C₂·e^{(a−bi)t}\n```\n\nwith complex constants (written in capitals). Which choices of C₁, C₂ give a **real** solution?\n\n**Trick.** A complex expression is real if it does not change when i is replaced by −i. Make that replacement: C₁ becomes C̄₁, C₂ becomes C̄₂, and the two exponentials swap, so we need\n\n```text\nC̄₂ = C₁\n```\n\n(one condition; the other is the same condition conjugated). So the real solutions are\n\n```text\nC·e^{(a+bi)t} + C̄·e^{(a−bi)t}\n```\n\nand this is how many scientists and engineers write real solutions. To convert it, write C = c + id, and use the formulas that run Euler's formula backwards:\n\n```text\ncos θ = (e^{iθ} + e^{−iθ})/2,     sin θ = (e^{iθ} − e^{−iθ})/(2i)\n```\n\n(do not forget the division by i in the sine). Then the sum is e^{at}·(2c·cos bt − 2d·sin bt), which is the usual real form, with 2c and −2d as the two arbitrary constants. Both forms have two arbitrary real constants.\n\n## The damped oscillator\n\nFor the spring system m·x″ + c·x′ + k·x = 0 (with y in place of x) we write\n\n```text\ny″ + 2p·y′ + ω₀²·y = 0\n```\n\nWriting 2p in place of c/m removes the twos from the quadratic formula:\n\n```text\nr = −p ± √(p² − ω₀²)\n```\n\n**No damping (p = 0).** Simple harmonic motion: y = c₁cos ω₀t + c₂ sin ω₀t = A·cos(ω₀t − φ). ω₀ is the circular frequency.\n\n**With damping.** We get oscillations only when the roots are really complex, that is when p² − ω₀² < 0:\n\n```text\np < ω₀\n```\n\n(Note p is half of c/m, not the damping itself.) Then r = −p ± iω₁ with\n\n```text\nω₁ = √(ω₀² − p²)\n```\n\nand the solution is\n\n```text\ny = A·e^{−pt}·cos(ω₁t − φ)\n```\n\nThe exponential e^{−pt} guides the amplitude; in between, the curve is a delayed cosine. The curve is not periodic since its amplitude decays, so ω₁ is called the **pseudo-frequency**, 2π/ω₁ the **pseudo-period**, and the time between successive zero crossings in the same direction is 2π/ω₁.\n\n## What depends on what\n\n- **ω₁** depends only on the ODE: ω₁² = ω₀² − p², the sides of a right triangle with hypotenuse ω₀. More damping (larger p) gives a smaller ω₁, so the oscillation is slower.\n- **A and φ** depend on the **initial conditions**. A says how big the exponential envelope is, and φ how far the cosine is shifted.\n- **p** (the decay rate) also depends only on the ODE.\n",
+          "contentStatus": "full",
+          "videoId": "YQ7HEE8-OfA",
+          "sourceUrl": "https://ocw.mit.edu/courses/18-03-differential-equations-spring-2010/resources/lecture-10-continuation-complex-characteristic-roots/"
+        }
+      ]
+    },
+    {
+      "id": "part-b-general-theory-and-stability",
+      "title": "Part B: General theory and stability",
+      "lessons": [
+        {
+          "id": "lecture-11-theory-of-general-second-order-linear-homogeneous-odes",
+          "title": "Lecture 11: Theory of general second-order linear homogeneous ODEs",
+          "startSeconds": 0,
+          "endSeconds": 3029,
+          "chapters": [
+            {
+              "title": "Why theory: independent solutions",
+              "startSeconds": 0
+            },
+            {
+              "title": "Question 1: why are c₁y₁ + c₂y₂ solutions?",
+              "startSeconds": 180
+            },
+            {
+              "title": "Question 2: why are these all the solutions?",
+              "startSeconds": 240
+            },
+            {
+              "title": "The operator form L = D² + pD + q",
+              "startSeconds": 360
+            },
+            {
+              "title": "Linear operators",
+              "startSeconds": 540
+            },
+            {
+              "title": "Proof of the superposition principle",
+              "startSeconds": 780
+            },
+            {
+              "title": "The initial value problem and a 2×2 system",
+              "startSeconds": 1020
+            },
+            {
+              "title": "The Wronskian",
+              "startSeconds": 1500
+            },
+            {
+              "title": "Abel's theorem: never zero or always zero",
+              "startSeconds": 1680
+            },
+            {
+              "title": "Other pairs of independent solutions",
+              "startSeconds": 1920
+            },
+            {
+              "title": "Normalized solutions Y₁ and Y₂",
+              "startSeconds": 2040
+            },
+            {
+              "title": "Example: y″ − y = 0, cosh and sinh",
+              "startSeconds": 2220
+            },
+            {
+              "title": "Existence and uniqueness theorem",
+              "startSeconds": 2700
+            },
+            {
+              "title": "Why these are all the solutions",
+              "startSeconds": 2820
+            }
+          ],
+          "summary": "Take the homogeneous linear equation y″ + p(x)y′ + q(x)y = 0, which can be written Ly = 0 with the operator L = D² + pD + q (D = d/dx). L is a linear operator: L(u₁ + u₂) = L(u₁) + L(u₂) and L(cu) = c·L(u). Hence the superposition principle: if y₁ and y₂ are solutions, so is any linear combination c₁y₁ + c₂y₂, since L(c₁y₁ + c₂y₂) = c₁L(y₁) + c₂L(y₂) = 0. To fit initial values y(x₀) = a, y′(x₀) = b we must solve the linear system c₁y₁(x₀) + c₂y₂(x₀) = a, c₁y₁′(x₀) + c₂y₂′(x₀) = b, which has a unique solution exactly when the Wronskian W(y₁, y₂) = y₁y₂′ − y₂y₁′ is nonzero at x₀. For two solutions of the ODE (Abel), W is either zero for all x or never zero, and independent solutions have W ≠ 0. Normalized solutions Y₁ and Y₂ at x₀ = 0 satisfy Y₁(0) = 1, Y₁′(0) = 0 and Y₂(0) = 0, Y₂′(0) = 1, so the solution of the initial value problem is simply y = y(0)Y₁ + y′(0)Y₂. For y″ − y = 0 they are cosh x and sinh x. The existence and uniqueness theorem says that the initial value problem has exactly one solution, so any solution u(x) equals u(0)Y₁ + u′(0)Y₂, and therefore c₁y₁ + c₂y₂ gives all the solutions.",
+          "quiz": [
+            {
+              "question": "Why is c₁y₁ + c₂y₂ a solution of y″ + p y′ + q y = 0 whenever y₁ and y₂ are?",
+              "choices": [
+                "Because c₁ and c₂ are constants",
+                "Because the equation is second order",
+                "The operator L is linear, so L(c₁y₁ + c₂y₂) = c₁L(y₁) + c₂L(y₂) = 0"
+              ],
+              "correctIndex": 2,
+              "explanation": "Linearity (sums go to sums, constants pull out) is the whole reason. It fails for a nonlinear equation."
+            },
+            {
+              "question": "What condition makes the initial value problem solvable for any initial values at x₀?",
+              "choices": [
+                "The Wronskian y₁y₂′ − y₂y₁′ is nonzero at x₀",
+                "y₁ and y₂ are both zero at x₀",
+                "y₁ = y₂"
+              ],
+              "correctIndex": 0,
+              "explanation": "The coefficient matrix of the two linear equations for c₁ and c₂ is invertible exactly when its determinant, the Wronskian, is nonzero."
+            },
+            {
+              "question": "What is the advantage of the normalized solutions Y₁ and Y₂ at x₀ = 0?",
+              "choices": [
+                "They have no arbitrary constants",
+                "y(0)Y₁ + y′(0)Y₂ solves the initial value problem with no equations to solve",
+                "They are always exponentials"
+              ],
+              "correctIndex": 1,
+              "explanation": "Y₁ has value 1 and slope 0 at 0, and Y₂ has value 0 and slope 1, so the combination automatically has value y(0) and slope y′(0)."
+            }
+          ],
+          "exercise": {
+            "prompt": "(a) Compute the Wronskian of y₁ = eˣ and y₂ = e^{−x}, and of y₁ = cos x and y₂ = sin x. (b) For y″ − y = 0 find the normalized solutions at x₀ = 0 and write the solution with y(0) = 3, y′(0) = −1. (c) For y″ + y = 0 write the normalized solutions at 0 and the solution with y(0) = 2, y′(0) = 5. (d) Why can y₁ = x and y₂ = 3x not be used as the two solutions?",
+            "hint": "(a) W = eˣ·(−e^{−x}) − e^{−x}·eˣ = −2; for cos and sin, W = cos²x + sin²x = 1. (b) Y₁ = cosh x, Y₂ = sinh x, so y = 3cosh x − sinh x. (c) Y₁ = cos x, Y₂ = sin x, so y = 2cos x + 5 sin x. (d) y₂ = 3y₁ is a constant multiple, W = x·3 − 3x·1 = 0: they are dependent, so only a one-parameter family."
+          },
+          "content": "## Today is theory\n\nRemember the method: find two **independent** solutions y₁, y₂ of\n\n```text\ny″ + p(x)·y′ + q(x)·y = 0\n```\n\n(neither is a constant multiple of the other; note you need to say both ways, since the zero function is a multiple of anything) and write the general solution c₁y₁ + c₂y₂. Two questions have been left open: **(1)** why are all these combinations solutions? and **(2)** why are they *all* the solutions?\n\n## Operators and linearity\n\nWrite D for differentiation. Then the equation is\n\n```text\n(D² + p·D + q)·y = 0,    that is,    L·y = 0\n```\n\nwhere **L = D² + pD + q** is an **operator**: a black box into which you put a function and out comes a function. Solving a differential equation is an inverse problem: you want zero to come out and ask what to put in.\n\nAn operator is **linear** if it obeys two laws:\n\n```text\nL(u₁ + u₂) = L(u₁) + L(u₂)         L(c·u) = c·L(u)\n```\n\nThe derivative D is linear (these are the first rules of calculus), and so is multiplication by p(x) or q(x); hence L is linear.\n\n## Superposition principle\n\n> If y₁ and y₂ solve Ly = 0, then so does every **linear combination** c₁y₁ + c₂y₂.\n\n*Proof.* L(c₁y₁ + c₂y₂) = L(c₁y₁) + L(c₂y₂) = c₁L(y₁) + c₂L(y₂) = c₁·0 + c₂·0 = 0. The reason is not a long calculation but linearity. This works for equations of any order, as long as they are linear and homogeneous.\n\n## The initial value problem and the Wronskian\n\nWhy are these all the solutions? First check that these are enough to solve every initial value problem y(x₀) = a, y′(x₀) = b. The constants must satisfy\n\n```text\nc₁·y₁(x₀) + c₂·y₂(x₀) = a\nc₁·y₁′(x₀) + c₂·y₂′(x₀) = b\n```\n\nThis is a pair of simultaneous linear equations in the unknowns c₁, c₂ (the values of y₁, y₂ at x₀ are just numbers). It has a unique solution when the determinant of the coefficients is nonzero. That determinant is the **Wronskian**:\n\n```text\nW(y₁, y₂)(x) = | y₁   y₂  |  = y₁·y₂′ − y₂·y₁′\n               | y₁′  y₂′ |\n```\n\nIf y₂ = c·y₁ (dependent), then W = 0. For two solutions of the ODE, there are only two possibilities (**Abel's theorem**, set as a problem): **either W is zero for all x, or W is never zero**. So for independent solutions W ≠ 0 everywhere, in particular at x₀. (Niels Henrik Abel, 1802–1829... the lecture quotes his dates as 1801–1826; marked verify.)\n\n## Normalized solutions\n\nAny other pair of independent solutions gives the same family of combinations. A particularly good pair, **normalized at x₀ = 0**, is defined by the initial conditions\n\n```text\nY₁(0) = 1, Y₁′(0) = 0        Y₂(0) = 0, Y₂′(0) = 1\n```\n\n**Example 1.** y″ + y = 0: Y₁ = cos x, Y₂ = sin x.\n\n**Example 2.** y″ − y = 0 has solutions eˣ and e^{−x}. Write Y₁ = c₁eˣ + c₂e^{−x}: Y₁(0) = c₁ + c₂ = 1 and Y₁′(0) = c₁ − c₂ = 0, so c₁ = c₂ = 1/2. Similarly Y₂ = (eˣ − e^{−x})/2:\n\n```text\nY₁ = cosh x = (eˣ + e^{−x})/2,     Y₂ = sinh x = (eˣ − e^{−x})/2\n```\n\nThis is where the hyperbolic functions enter mathematics.\n\nThe great advantage: for y(0) = y₀ and y′(0) = y₀′ the solution is simply\n\n```text\ny = y₀·Y₁ + y₀′·Y₂\n```\n\nwith no simultaneous equations to solve.\n\n## Why these are all the solutions\n\n**Existence and uniqueness theorem.** (It is the last thing proved in a real analysis course.) For y″ + p y′ + q y = 0 with continuous p, q, the initial value problem y(0) = y₀, y′(0) = y₀′ has **one and only one** solution.\n\nNow take *any* solution u(x). The function u(0)·Y₁ + u′(0)·Y₂ is a solution with the same initial values as u. By uniqueness the two are equal: u = u(0)Y₁ + u′(0)Y₂. So every solution is a combination of Y₁ and Y₂, and therefore (since the families are the same) of any independent pair y₁, y₂. This answers question 2.\n",
+          "contentStatus": "full",
+          "videoId": "rZ3-nFV6l8w",
+          "sourceUrl": "https://ocw.mit.edu/courses/18-03-differential-equations-spring-2010/resources/lecture-11-theory-of-general-second-order-linear-homogeneous-odes/"
+        },
+        {
+          "id": "lecture-12-continuation-general-theory-for-inhomogeneous-odes",
+          "title": "Lecture 12: General theory for inhomogeneous ODEs and stability",
+          "startSeconds": 0,
+          "endSeconds": 2792,
+          "chapters": [
+            {
+              "title": "The inhomogeneous equation y″ + py′ + qy = f",
+              "startSeconds": 0
+            },
+            {
+              "title": "Input, signal, response; associated homogeneous equation",
+              "startSeconds": 60
+            },
+            {
+              "title": "Complementary solution y_c",
+              "startSeconds": 180
+            },
+            {
+              "title": "Spring-mass-dashpot with an external force",
+              "startSeconds": 360
+            },
+            {
+              "title": "Passive versus forced systems",
+              "startSeconds": 480
+            },
+            {
+              "title": "The electrical circuit L, R, C",
+              "startSeconds": 600
+            },
+            {
+              "title": "The theorem: y = y_p + y_c",
+              "startSeconds": 1020
+            },
+            {
+              "title": "Proof that all of these are solutions",
+              "startSeconds": 1260
+            },
+            {
+              "title": "Proof that there are no others",
+              "startSeconds": 1440
+            },
+            {
+              "title": "Link with first-order equations",
+              "startSeconds": 1740
+            },
+            {
+              "title": "Stability: when does y_c die out?",
+              "startSeconds": 2100
+            },
+            {
+              "title": "Stability in each case of the roots",
+              "startSeconds": 2400
+            },
+            {
+              "title": "Condition: roots with negative real part",
+              "startSeconds": 2640
+            }
+          ],
+          "summary": "The inhomogeneous equation is y″ + p(x)y′ + q(x)y = f(x), that is Ly = f with L a linear operator. f is the input (signal, driving term) and the solution is the response (output). The equation with f replaced by 0 is the associated homogeneous equation, and its general solution c₁y₁ + c₂y₂ is the complementary solution y_c. Theorem: the general solution of Ly = f is y = y_p + y_c, where y_p is any one particular solution of Ly = f. Proof: L(y_p + y_c) = f + 0 = f, so these are all solutions; and if u is any solution, L(u − y_p) = f − f = 0, so u − y_p is in the homogeneous family and u = y_p + c̃₁y₁ + c̃₂y₂. This uses only linearity, not the order. Models: a spring-mass-dashpot with an external force, m x″ + b x′ + k x = f(t) (when f = 0 the system is passive, otherwise forced), and an LRC circuit L q″ + R q′ + q/C = E(t), which for the current i = q′ becomes L i″ + R i′ + i/C = E′(t) (Kirchhoff's law). For first-order y′ + ky = q the same theorem holds with y_p = e^{−kt}∫q e^{kt}dt and y_c = ce^{−kt}. The equation is called stable if y_c → 0 as t → ∞ for all c₁, c₂, so that the solution settles into the particular solution (the steady state) whatever the initial conditions. Checking real distinct roots, equal roots and complex roots in turn, stability holds exactly when all the characteristic roots have negative real part.",
+          "quiz": [
+            {
+              "question": "If y_p is one particular solution of Ly = f, what are all the solutions?",
+              "choices": [
+                "y_p + c₁y₁ + c₂y₂, with y₁, y₂ independent solutions of Ly = 0",
+                "c₁y_p + c₂y₂",
+                "Only y_p"
+              ],
+              "correctIndex": 0,
+              "explanation": "Any two solutions of Ly = f differ by a solution of Ly = 0, so adding the complementary solution c₁y₁ + c₂y₂ to one particular solution gives everything."
+            },
+            {
+              "question": "In m x″ + b x′ + k x = f(t), what does f(t) = 0 mean physically?",
+              "choices": [
+                "The spring is infinitely stiff",
+                "There is no external force: the passive system responds only to its initial conditions",
+                "The mass is zero"
+              ],
+              "correctIndex": 1,
+              "explanation": "f is the external driving force. With f = 0 the system does only what its initial position and velocity dictate."
+            },
+            {
+              "question": "When is y″ + Ay′ + By = f(t) called stable?",
+              "choices": [
+                "When the roots are real",
+                "When f(t) = 0",
+                "When every characteristic root has negative real part, so y_c → 0 for all c₁, c₂"
+              ],
+              "correctIndex": 2,
+              "explanation": "Stability concerns only the associated homogeneous equation. With negative real parts, e^{rt} decays (real roots, or complex roots a ± bi with a < 0)."
+            }
+          ],
+          "exercise": {
+            "prompt": "(a) y = 1 is a particular solution of y″ + 3y′ + 2y = 2. Write the general solution. (b) Use y(0) = 0, y′(0) = 0 to find the constants. (c) Is y″ + 3y′ + 2y = f stable? What about y″ − 2y′ + 5y = f and y″ + 4y = f? (d) Write the equation for the current in a circuit with L = 1, R = 2, C = 1/5 and E(t) = 10 sin t.",
+            "hint": "(a) r² + 3r + 2 = 0 gives r = −1, −2, so y = 1 + c₁e^{−t} + c₂e^{−2t}. (b) c₁ + c₂ = −1 and −c₁ − 2c₂ = 0 give c₂ = 1, c₁ = −2: y = 1 − 2e^{−t} + e^{−2t}. (c) The first is stable (roots −1, −2). The second has roots 1 ± 2i with real part +1 > 0, so it is not stable. The third has roots ±2i with real part 0, so it is not stable (it oscillates forever). (d) i″ + 2i′ + 5i = 10 cos t, from L i″ + R i′ + i/C = E′(t)."
+          },
+          "content": "## The inhomogeneous equation\n\nUp to now the right-hand side has been zero. Now\n\n```text\ny″ + p(x)·y′ + q(x)·y = f(x)      i.e.      L·y = f(x)\n```\n\nwith L the linear operator D² + pD + q. In applications x is usually time. Vocabulary: **f** is the **input** (also called signal or driving term) and the solution y is the **response** (or output), as for first-order equations.\n\nIf you replace f by 0 you get the **associated homogeneous equation** (also \"reduced equation\"). Its general solution\n\n```text\ny_c = c₁·y₁ + c₂·y₂\n```\n\nis called the **complementary solution** (some write y_h). You need it even if you want the forced system, because the system without any external drive is part of the answer.\n\n## Two models\n\n**Spring-mass-dashpot with an external force.** With x(t) the position,\n\n```text\nm·x″ + b·x′ + k·x = f(t)\n```\n\nThe forces on the mass are −kx (spring), −bx′ (dashpot) and the external force f(t). If f = 0 the system is **passive**: it does what its initial position and velocity dictate. Otherwise it is a **forced** system.\n\n**Electrical circuit.** Put an inductance L, a resistance R and a capacitance C in series with a source E(t). By Kirchhoff's law the voltage drops add up to the source voltage. With q the charge on the capacitor and i = q′ the current:\n\n```text\nL·q″ + R·q′ + q/C = E(t)     and, differentiating,     L·i″ + R·i′ + i/C = E′(t)\n```\n\nWith a constant source (a dry cell) E′ = 0 and you are back to the homogeneous equation: a passive circuit. People want circuits that do something, so they want the inhomogeneous case.\n\n## The main theorem\n\n> The general solution of Ly = f is **y = y_p + y_c**, where y_p is **one** (any) particular solution of Ly = f and y_c = c₁y₁ + c₂y₂ is the complementary solution.\n\n\"Particular\" here means just one solution, any one; it does not have to be special.\n\n**Proof, part 1: all of these are solutions.** L(y_p + y_c) = L(y_p) + L(y_c) = f + 0 = f.\n\n**Proof, part 2: there are no others.** Let u be any solution of Ly = f. Then L(u − y_p) = f − f = 0, so u − y_p solves the homogeneous equation and equals c̃₁y₁ + c̃₂y₂ for some constants. So u = y_p + c̃₁y₁ + c̃₂y₂ was one of the family all along.\n\nThe proof uses only linearity, so it works for linear equations of every order. What is left is to **find one particular solution**, which is the work of the next two weeks.\n\n## The first-order equation again\n\nFor y′ + ky = q the solution was y = e^{−kt}∫q·e^{kt}dt + c·e^{−kt}. The first term is a particular solution y_p (one choice of antiderivative, no arbitrary constant) and the second is the complementary solution y_c, the solution of y′ + ky = 0. That is the same theorem. For k > 0, y_c is the transient, which goes to zero and carries the initial condition, while y_p is what remains; for k < 0 the analysis is meaningless because y_c blows up.\n\n## Stability\n\nFor the second-order equation y″ + Ay′ + By = f(t) the same split applies: y = y_p + y_c, with c₁ and c₂ carrying the initial conditions. The equation is called **stable** if\n\n```text\nc₁y₁ + c₂y₂ → 0 as t → ∞, for all c₁, c₂\n```\n\nThen in the long run the initial conditions do not matter and the response settles into the particular solution (the steady state). It depends only on the associated homogeneous equation, so check it case by case on the roots r of r² + Ar + B = 0:\n\n| Roots | y_c | Goes to 0 for all c₁, c₂ when |\n|---|---|---|\n| real, distinct r₁, r₂ | c₁e^{r₁t} + c₂e^{r₂t} | r₁ < 0 and r₂ < 0 |\n| equal, r | (c₁ + c₂t)e^{rt} | r < 0 |\n| complex a ± bi | e^{at}(c₁cos bt + c₂ sin bt) | a < 0 |\n\nAll three can be said at once: **the equation is stable if and only if all the characteristic roots have negative real part.** (For real roots the real part is the root itself.)\n",
+          "contentStatus": "full",
+          "videoId": "eyNm7XGJr4s",
+          "sourceUrl": "https://ocw.mit.edu/courses/18-03-differential-equations-spring-2010/resources/lecture-12-continuation-general-theory-for-inhomogeneous-odes/"
+        }
+      ]
+    },
+    {
+      "id": "part-c-exponential-input-and-resonance",
+      "title": "Part C: Exponential input and resonance",
+      "lessons": [
+        {
+          "id": "lecture-13-finding-particular-sto-inhomogeneous-odes",
+          "title": "Lecture 13: Finding particular solutions with exponential input",
+          "startSeconds": 0,
+          "endSeconds": 2867,
+          "chapters": [
+            {
+              "title": "Goal: a particular solution y_p",
+              "startSeconds": 0
+            },
+            {
+              "title": "Important inputs: exponentials and sinusoids",
+              "startSeconds": 120
+            },
+            {
+              "title": "Writing the equation as p(D)y = f",
+              "startSeconds": 300
+            },
+            {
+              "title": "Substitution rule p(D)e^{αx} = p(α)e^{αx}",
+              "startSeconds": 420
+            },
+            {
+              "title": "Exponential input theorem",
+              "startSeconds": 660
+            },
+            {
+              "title": "Proof of the theorem",
+              "startSeconds": 780
+            },
+            {
+              "title": "Example: y″ − y′ + 2y = 10e^{−x} sin x",
+              "startSeconds": 960
+            },
+            {
+              "title": "Complexify, solve, take the imaginary part",
+              "startSeconds": 1080
+            },
+            {
+              "title": "When p(α) = 0: resonance",
+              "startSeconds": 1500
+            },
+            {
+              "title": "The exponential shift rule",
+              "startSeconds": 1560
+            },
+            {
+              "title": "Simple root: y_p = x e^{ax}/p′(a)",
+              "startSeconds": 2100
+            },
+            {
+              "title": "Double root: y_p = x² e^{ax}/p″(a)",
+              "startSeconds": 2340
+            },
+            {
+              "title": "Proof for a simple root",
+              "startSeconds": 2400
+            }
+          ],
+          "summary": "To solve p(D)y = f with p(D) = D² + AD + B, we need one particular solution y_p. Substitution rule: p(D)e^{αx} = p(α)e^{αx}, because D e^{αx} = αe^{αx}, D²e^{αx} = α²e^{αx}, and so on. Exponential input theorem: if p(α) ≠ 0 then y_p = e^{αx}/p(α) solves p(D)y = e^{αx} (and any constant multiple of the input gives the same multiple of the response). Exponentials, which may be complex, cover real exponentials (α real), pure oscillations (α = iω, using cos ωx = Re e^{iωx}) and damped oscillations (α = a + iω). Example: y″ − y′ + 2y = 10e^{−x}sin x. Complexify: the input is the imaginary part of 10e^{(−1+i)x}, with α = −1 + i, so p(α) = α² − α + 2 = 3 − 3i and ỹ_p = 10e^{(−1+i)x}/(3 − 3i) = (5/3)(1 + i)e^{−x}(cos x + i sin x). The imaginary part is y_p = (5/3)e^{−x}(cos x + sin x). When p(α) = 0 the formula fails (this is resonance). The exponential shift rule p(D)(e^{ax}u) = e^{ax}·p(D + a)u gives the replacement: if a is a simple root of p (p′(a) ≠ 0) then y_p = x·e^{ax}/p′(a), and if a is a double root, y_p = x²·e^{ax}/p″(a).",
+          "quiz": [
+            {
+              "question": "What is a particular solution of y″ + 3y′ + 2y = e^{x}?",
+              "choices": [
+                "e^{x}/3",
+                "e^{x}/6",
+                "e^{x}/2"
+              ],
+              "correctIndex": 1,
+              "explanation": "p(D) = D² + 3D + 2 and p(1) = 1 + 3 + 2 = 6 ≠ 0, so y_p = e^{x}/p(1) = e^{x}/6."
+            },
+            {
+              "question": "To find a particular solution of y″ + y = cos 2x, which complex input would you use?",
+              "choices": [
+                "e^{2x}, then take the real part",
+                "sin 2x, then take the imaginary part of cos",
+                "e^{2ix}, then take the real part"
+              ],
+              "correctIndex": 2,
+              "explanation": "cos 2x = Re e^{2ix}, so solve with α = 2i and take the real part: p(2i) = −4 + 1 = −3 gives y_p = Re(e^{2ix}/(−3)) = −cos(2x)/3."
+            },
+            {
+              "question": "For y″ − 2y′ + y = e^{x}, p(D) = (D − 1)², so α = 1 is a double root. What is y_p?",
+              "choices": [
+                "x²e^{x}/2",
+                "e^{x}/p(1)",
+                "xe^{x}"
+              ],
+              "correctIndex": 0,
+              "explanation": "p(α) = 0 and p′(α) = 0, so use y_p = x²e^{ax}/p″(a) = x²e^{x}/2."
+            }
+          ],
+          "exercise": {
+            "prompt": "Find a particular solution of each: (a) y″ + 4y′ + 3y = 6e^{2x}. (b) y″ + 2y′ + 2y = 5e^{−x}cos x (use α = −1 + i; check p(α)). (c) y″ − 3y′ + 2y = e^{x}. (d) y″ + 4y′ + 4y = e^{−2x}.",
+            "hint": "(a) p(2) = 4 + 8 + 3 = 15, so y_p = 6e^{2x}/15 = (2/5)e^{2x}. (b) p(α) = α² + 2α + 2 with α = −1 + i is (−2i) + (−2 + 2i) + 2 = 0, so this is resonance: p′(α) = 2α + 2 = 2i and y_p = Re[5x e^{(−1+i)x}/(2i)] = (5/2)x e^{−x} sin x. (c) p(D) = (D − 1)(D − 2), p′(1) = 2 − 3 = −1, so y_p = −x e^{x}. (d) p(D) = (D + 2)², a double root at −2, p″ = 2, so y_p = x²e^{−2x}/2."
+          },
+          "content": "## The task\n\nWe are solving the second-order equation with constant coefficients and a **non-zero right-hand side** (an input). By the theorem of last time the general solution is y = y_p + y_c, so everything depends on finding **one particular solution y_p**. Today: inputs that are exponentials.\n\n## Which inputs matter\n\n- **Exponentials** e^{αx}, the response of a spring to a push that grows or decays;\n- **pure oscillations** cos ωx, sin ωx (alternating current, forced vibration);\n- **damped or growing oscillations**, e^{ax}cos ωx.\n\nAll three come from the **complex exponential** e^{αx} with α = a + iω: ω = 0 gives a real exponential, a = 0 gives a pure oscillation (real or imaginary part), and both nonzero gives the third case. An arbitrary input can later be built from these (Fourier series, next week).\n\n## Operator notation and the substitution rule\n\nWrite the equation as\n\n```text\np(D)·y = f(x),     p(D) = D² + A·D + B\n```\n\np is a polynomial in D (the ideas work for higher degree, too). The basic fact:\n\n```text\np(D)·e^{αx} = p(α)·e^{αx}\n```\n\nReason: D e^{αx} = αe^{αx}, D² e^{αx} = α²e^{αx}, so p(D) e^{αx} = (α² + Aα + B)e^{αx}.\n\n## Exponential input theorem\n\n> For p(D)y = e^{αx}, if p(α) ≠ 0, then **y_p = e^{αx}/p(α)**.\n\n*Proof.* Substitute: p(D)[e^{αx}/p(α)] = (1/p(α))·p(α)·e^{αx} = e^{αx}, where the constant 1/p(α) is carried along by linearity. A constant multiple of the input gives the same multiple of the response.\n\n## Example: a damped-oscillation input\n\nSolve y″ − y′ + 2y = 10e^{−x}sin x. We do not need the characteristic roots to find y_p.\n\n1. **Complexify.** e^{−x}sin x is the imaginary part of e^{(−1+i)x}, so use α = −1 + i and the complex input 10e^{αx}.\n2. **Solve.** p(α) = α² − α + 2, with α² = (−1 + i)² = −2i, gives p(α) = −2i + (1 − i) + 2 = 3 − 3i. So\n\n```text\nỹ_p = 10e^{(−1+i)x}/(3 − 3i)\n```\n\n3. **Make it readable.** 1/(3 − 3i) = (3 + 3i)/18, so ỹ_p = (5/3)(1 + i)·e^{−x}(cos x + i sin x).\n4. **Take the imaginary part**, since the input was the imaginary part:\n\n```text\ny_p = (5/3)·e^{−x}·(cos x + sin x)\n```\n\nEngineers would also write cos x + sin x = √2·cos(x − π/4).\n\n## When p(α) = 0: resonance\n\nIf α is a root of the characteristic polynomial, the formula divides by zero. This case is extremely important (it is resonance, and behind many catastrophes). We need one more rule.\n\n**Exponential shift rule.**\n\n```text\np(D)·(e^{ax}·u) = e^{ax}·p(D + a)·u\n```\n\nMoving e^{ax} past the operator changes D into D + a. *Proof for D:* D(e^{ax}u) = e^{ax}(u′ + au) = e^{ax}(D + a)u. For D² apply the rule twice: D²(e^{ax}u) = D[e^{ax}(D + a)u] = e^{ax}(D + a)²u. The same argument works for any power of D.\n\n**Theorem (resonant exponential input).**\n\n- If a is a **simple** root of p (p(a) = 0, p′(a) ≠ 0): **y_p = x·e^{ax}/p′(a)**.\n- If a is a **double** root (p(a) = p′(a) = 0): **y_p = x²·e^{ax}/p″(a)**.\n\n*Proof of the simple case.* Write p(D) = (D − a)(D − b) with b ≠ a, so p′(a) = a − b. Then p(D)[x e^{ax}] = e^{ax}·p(D + a)x = e^{ax}·(D + a − b)(D)x = e^{ax}·(D + a − b)(1) = (a − b)e^{ax} = p′(a)e^{ax}. Dividing by p′(a) gives y_p.\n\nThe pattern continues: for a root of multiplicity k you need x^k and the k-th derivative of p.\n",
+          "contentStatus": "full",
+          "videoId": "9KbpbBMThTE",
+          "sourceUrl": "https://ocw.mit.edu/courses/18-03-differential-equations-spring-2010/resources/lecture-13-finding-particular-sto-inhomogeneous-odes/"
+        },
+        {
+          "id": "lecture-14-interpretation-of-the-exceptional-case-resonance",
+          "title": "Lecture 14: Interpretation of the exceptional case: resonance",
+          "startSeconds": 0,
+          "endSeconds": 2647,
+          "chapters": [
+            {
+              "title": "Review: p(D) and the exponential input rule",
+              "startSeconds": 0
+            },
+            {
+              "title": "Resonance in everyday life",
+              "startSeconds": 300
+            },
+            {
+              "title": "Driving an undamped oscillator with cos ω₁t",
+              "startSeconds": 420
+            },
+            {
+              "title": "Non-resonant response: same frequency, bigger amplitude",
+              "startSeconds": 540
+            },
+            {
+              "title": "Resonance ω₁ = ω₀: y_p = t sin ω₀t / 2ω₀",
+              "startSeconds": 780
+            },
+            {
+              "title": "Linearly growing amplitude",
+              "startSeconds": 1020
+            },
+            {
+              "title": "How does the non-resonant answer turn into the resonant one?",
+              "startSeconds": 1140
+            },
+            {
+              "title": "Adding a homogeneous solution and L'Hôpital",
+              "startSeconds": 1200
+            },
+            {
+              "title": "Cosine difference identity and beats",
+              "startSeconds": 1560
+            },
+            {
+              "title": "Beats and tuning a piano",
+              "startSeconds": 1980
+            },
+            {
+              "title": "Notation: ω₀, ω₁ (pseudo-frequency), ω",
+              "startSeconds": 2100
+            },
+            {
+              "title": "Practical resonance in a damped system",
+              "startSeconds": 2460
+            }
+          ],
+          "summary": "Resonance occurs when the driving frequency matches the natural frequency of the system. For y″ + ω₀²y = cos ω₁t, with p(D) = D² + ω₀² and input Re e^{iω₁t}, the non-resonant case ω₁ ≠ ω₀ gives y_p = cos(ω₁t)/(ω₀² − ω₁²): the response has the driving frequency with amplitude 1/|ω₀² − ω₁²|, large when ω₁ is near ω₀. When ω₁ = ω₀ the number iω₀ is a root of p, with p′(iω₀) = 2iω₀, so ỹ_p = t·e^{iω₀t}/(2iω₀) and the real particular solution is y_p = t sin(ω₀t)/(2ω₀), whose amplitude t/(2ω₀) grows linearly without bound. The resonant solution is the limit of the non-resonant one: add the homogeneous solution −cos(ω₀t)/(ω₀² − ω₁²) to get (cos ω₁t − cos ω₀t)/(ω₀² − ω₁²), and by L'Hôpital's rule (differentiating with respect to ω₁) the limit as ω₁ → ω₀ is t sin(ω₀t)/(2ω₀). Using cos B − cos A = 2 sin((A − B)/2) sin((A + B)/2), the expression is a fast oscillation of frequency (ω₀ + ω₁)/2 inside a slow envelope of frequency (ω₀ − ω₁)/2: beats, which piano tuners listen for. For a damped system y″ + 2p y′ + ω₀²y = cos ωt three frequencies appear: the natural frequency ω₀, the pseudo-frequency ω₁ = √(ω₀² − p²) of the free damped motion, and the driving frequency ω. True resonance with unbounded amplitude needs no damping; with damping the response amplitude is largest at a practical resonance frequency ω_r = √(ω₀² − 2p²).",
+          "quiz": [
+            {
+              "question": "For y″ + 4y = cos t, what is y_p?",
+              "choices": [
+                "cos(t)/5",
+                "t sin(2t)/4",
+                "cos(t)/3"
+              ],
+              "correctIndex": 2,
+              "explanation": "p(i) = (i)² + 4 = 3, so the complex solution is e^{it}/3 and its real part is cos(t)/3. (The resonant case would need ω₁ = 2.)"
+            },
+            {
+              "question": "For y″ + ω₀²y = cos ω₀t, what happens to the amplitude of y_p = t sin(ω₀t)/(2ω₀)?",
+              "choices": [
+                "It grows linearly in t, without bound",
+                "It stays constant",
+                "It decays to 0"
+              ],
+              "correctIndex": 0,
+              "explanation": "The factor t/(2ω₀) in front of the sine multiplies the oscillation, so the response grows steadily. Real systems break or are damped before this happens."
+            },
+            {
+              "question": "Two pure tones of nearly equal frequency ω₀ and ω₁ are added. What does the sum look like?",
+              "choices": [
+                "A constant",
+                "A fast oscillation of frequency (ω₀ + ω₁)/2 inside a slowly varying envelope: beats",
+                "A single pure tone of frequency ω₀ + ω₁"
+              ],
+              "correctIndex": 1,
+              "explanation": "By the cosine difference identity, cos ω₁t − cos ω₀t = 2 sin((ω₀ − ω₁)t/2) sin((ω₀ + ω₁)t/2): slow times fast."
+            }
+          ],
+          "exercise": {
+            "prompt": "(a) Find y_p for y″ + 9y = cos 2t. (b) Find y_p for y″ + 9y = cos 3t. (c) For (b) write the solution with y(0) = 0, y′(0) = 0. (d) Is y″ + 0.04y = cos(0.2t) resonant? Give y_p. (e) Compute lim as ω₁ → 3 of (cos ω₁t − cos 3t)/(9 − ω₁²) using L'Hôpital.",
+            "hint": "(a) p(2i) = −4 + 9 = 5, so y_p = cos(2t)/5. (b) iω₀ = 3i is a root of p, p′(D) = 2D so p′(3i) = 6i and y_p = t sin(3t)/6. (c) y = t sin(3t)/6 + c₁cos 3t + c₂ sin 3t; y(0) = 0 gives c₁ = 0, y′(0) = 0 gives c₂ = 0, so y = t sin(3t)/6. (d) ω₀² = 0.04 so ω₀ = 0.2, which equals the driving frequency: resonance; y_p = t sin(0.2t)/0.4. (e) Differentiate top and bottom with respect to ω₁: (−t sin ω₁t)/(−2ω₁) → t sin(3t)/6."
+          },
+          "content": "## Reminder: exponential input\n\nFor p(D)y = e^{αx} with p(α) ≠ 0, y_p = e^{αx}/p(α); if p(α) = 0 but p′(α) ≠ 0 then y_p = x·e^{αx}/p′(α). Here p(D) is a polynomial in D (a formal polynomial, which you can substitute into and differentiate) and a linear operator (which acts on functions). We use α complex, so the cases e^{ax}cos bx and e^{ax}sin bx are covered.\n\n## Resonance\n\nA child on a swing is the everyday example. The swing has a **natural frequency**, and a push at just the right moments builds up the motion, while a push at the wrong time stops it. The Tacoma Narrows Bridge is the famous disaster. Mathematically, we drive an oscillator with a frequency different from (or equal to) its own.\n\n## An undamped oscillator with sinusoidal driving\n\n```text\ny″ + ω₀²·y = cos ω₁t         (p(D) = D² + ω₀²)\n```\n\nω₀ is the natural frequency and ω₁ the **driving** (input, forcing) frequency. Complexify: the input is Re e^{iω₁t}.\n\n**Non-resonant case ω₁ ≠ ω₀.** p(iω₁) = ω₀² − ω₁² ≠ 0, so ỹ_p = e^{iω₁t}/(ω₀² − ω₁²) and, taking the real part,\n\n```text\ny_p = cos(ω₁t)/(ω₀² − ω₁²)\n```\n\nThe response has the **driving** frequency, not the natural one, and amplitude 1/|ω₀² − ω₁²|, which is large when ω₁ is near ω₀.\n\n**Resonance ω₁ = ω₀.** Now iω₀ is a root of p, with p′(D) = 2D so p′(iω₀) = 2iω₀:\n\n```text\nỹ_p = t·e^{iω₀t}/(2iω₀)     ⟹     y_p = Re ỹ_p = t·sin(ω₀t)/(2ω₀)\n```\n\n(the i in the denominator turns the cosine into a sine). The oscillation has a **steadily increasing amplitude**, t/(2ω₀), growing linearly. This looks very different from the formula above, so how does one turn into the other?\n\n## From the non-resonant answer to the resonant one\n\nAny particular solution will do, so add a piece of the complementary solution to y_p: use\n\n```text\ny = (cos ω₁t − cos ω₀t)/(ω₀² − ω₁²)\n```\n\n(the extra term is a solution of the homogeneous equation). As ω₁ → ω₀ numerator and denominator both tend to 0, so use L'Hôpital's rule, differentiating with respect to ω₁:\n\n```text\nlim = (−t sin ω₁t)/(−2ω₁) → t·sin(ω₀t)/(2ω₀)\n```\n\nwhich is exactly the resonant solution.\n\n## Beats\n\nUse cos B − cos A = 2 sin((A − B)/2)·sin((A + B)/2) (the lecture notes that your book gives this identity in an awkward form; derive it with complex exponentials). With A = ω₀t and B = ω₁t,\n\n```text\n(cos ω₁t − cos ω₀t)/(ω₀² − ω₁²) = [ 2·sin((ω₀ − ω₁)t/2)/(ω₀² − ω₁²) ] · sin((ω₀ + ω₁)t/2)\n```\n\nThe second factor is a fast oscillation of frequency (ω₀ + ω₁)/2. The first factor is a slowly varying **amplitude** with low frequency (ω₀ − ω₁)/2 and a large coefficient when ω₁ ≈ ω₀. As ω₁ → ω₀ the slow envelope's period goes to infinity and becomes the growing amplitude of resonance. When two close frequencies are combined you hear **beats** (\"wah, wah, wah\"); a piano tuner listens for them to disappear to know two strings are in tune.\n\n## Practical resonance in a damped system\n\nWith damping, write y″ + 2p·y′ + ω₀²·y = cos ωt. Three frequencies appear:\n\n| Symbol | Meaning |\n|---|---|\n| ω₀ | natural frequency of the undamped spring |\n| ω₁ = √(ω₀² − p²) | pseudo-frequency (natural damped frequency) of the free motion |\n| ω | driving frequency |\n\nBe careful with notation: your textbook and the computer visual use different symbols for the constants, so first identify what each constant means. With damping the amplitude can never become infinite, so true resonance does not happen, but the amplitude of the response is largest at a driving frequency\n\n```text\nω_r = √(ω₀² − 2p²)\n```\n\ncalled the **practical resonance** (the lecture gives the formula only briefly at the end, ending \"ω₀ squared minus two p squared\"; marked verify).\n",
+          "contentStatus": "full",
+          "videoId": "Y9_zrupnz0Q",
+          "sourceUrl": "https://ocw.mit.edu/courses/18-03-differential-equations-spring-2010/resources/lecture-14-interpretation-of-the-exceptional-case-resonance/"
+        }
+      ]
+    }
+  ],
+  "summarySource": "transcript"
+}
