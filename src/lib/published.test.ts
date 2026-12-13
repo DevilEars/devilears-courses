@@ -101,6 +101,7 @@ describe("isPublishedCourse", () => {
       "mit-18-03-unit-2-second-order-linear-equations",
       "mit-18-03-unit-3-fourier-series-and-laplace-transform",
       "mit-18-03-unit-4-first-order-systems",
+      "parallel-ai-agents-mobile-apps",
     ]);
     expect(hidden).toEqual([
       "become-great-engineering-manager",

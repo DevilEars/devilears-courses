@@ -1,0 +1,527 @@
+{
+  "id": "parallel-ai-agents-mobile-apps",
+  "title": "Build iOS & Android Apps Using Parallel AI Agents",
+  "description": "A structured path through freeCodeCamp's course by Codesistency on building a cross-platform travel planner app, Pocket Trip, for iOS and Android with Claude Code, React Native and Expo. It covers planning with an AI agent, setting up Expo and EAS, running cloud iOS and Android simulators in the browser, building the UI and features, testing with an AI agent, parallel testing with Expo QA Swarm, and generating a landing page with legal pages. Each lesson is a standalone written lesson with a quiz and exercise; the original video stays on YouTube as an optional reference.",
+  "level": "Beginner",
+  "category": "AI Agents",
+  "source": {
+    "name": "freeCodeCamp.org",
+    "channelUrl": "https://www.youtube.com/@freecodecamp",
+    "creator": "Codesistency",
+    "videoTitle": "Build iOS & Android Apps Using Parallel AI Agents",
+    "videoId": "DGDjlGCrHB0",
+    "videoUrl": "https://www.youtube.com/watch?v=DGDjlGCrHB0",
+    "duration": "40:40",
+    "durationSeconds": 2440
+  },
+  "thumbnailUrl": "https://i.ytimg.com/vi/DGDjlGCrHB0/hqdefault.jpg",
+  "summarySource": "transcript",
+  "modules": [
+    {
+      "id": "getting-started",
+      "title": "Getting started and planning",
+      "lessons": [
+        {
+          "id": "intro-and-app-demo",
+          "title": "Introduction and the Pocket Trip app demo",
+          "startSeconds": 0,
+          "endSeconds": 162,
+          "chapters": [
+            {
+              "title": "Introduction & App Demo",
+              "startSeconds": 0
+            }
+          ],
+          "summary": "Codesistency introduces a travel planner app, Pocket Trip, built for iOS and Android with React Native, Expo and Claude Code, and explains how Expo's cloud simulators let Windows users run iOS and let AI agents test the app.",
+          "quiz": [
+            {
+              "question": "Why does Expo Simulators help Windows users?",
+              "choices": [
+                "Because iOS simulators run in Expo's cloud and open in a browser, so no Mac is needed",
+                "Because it installs Xcode on Windows",
+                "Because it converts iOS apps into websites",
+                "Because it removes the need for React Native"
+              ],
+              "correctIndex": 0,
+              "explanation": "Apple's simulator comes with Xcode and needs a Mac; cloud simulators run on Expo's infrastructure instead."
+            },
+            {
+              "question": "What can AI agents do with the cloud simulators?",
+              "choices": [
+                "Only read the source code",
+                "Open the app, tap buttons, navigate screens and help find bugs",
+                "Publish the app to the stores automatically",
+                "Replace Node.js"
+              ],
+              "correctIndex": 1,
+              "explanation": "The presenter says agents can be given access to the simulators to interact with the app and find bugs."
+            },
+            {
+              "question": "What is the app built in this course?",
+              "choices": [
+                "A calorie tracker",
+                "A travel planner called Pocket Trip",
+                "A to-do app for teams",
+                "A chat app"
+              ],
+              "correctIndex": 1,
+              "explanation": "The project app is the Pocket Trip travel planner; the calorie tracker is the presenter's earlier published app."
+            }
+          ],
+          "exercise": {
+            "prompt": "Sketch the roadmap for building a small app of your own with an AI agent: list the stages from planning to the landing page, following the order in this lesson.",
+            "hint": "Use the ten-step roadmap above as a checklist."
+          },
+          "content": "## What this course builds\n\nThis lesson introduces a hands-on project from Codesistency, published by freeCodeCamp: building one mobile app that runs on both **iOS and Android**, using an AI coding agent for most of the work. The app is a small travel planner called **Pocket Trip**, where a user can create trips, add activities to each trip and tick activities off as they are done. The app itself is deliberately simple. The point of the video is the **whole process**: planning, setting up, building the interface, adding the features, testing, and finishing with a landing page and legal pages.\n\nThe tools in the stack are:\n\n| Tool | Role in the project |\n| --- | --- |\n| React Native | The framework for writing mobile apps in JavaScript or TypeScript that run on iOS and Android |\n| Expo | A framework and set of tools built around React Native that makes mobile development easier, including cloud simulators and builds |\n| Claude Code | The AI coding agent used to plan, write and test the app (the transcript spells this as \"Cloud Code\") |\n| Expo Simulators | iOS and Android simulators that run in Expo's cloud and open in a web browser |\n\n## Why cloud simulators matter\n\nNormally you cannot run an iOS simulator on Windows, because Apple's simulator comes with Xcode, which only runs on a Mac. That has long been frustrating for Windows users who want to build iPhone apps. With Expo Simulators, the simulator runs on Expo's cloud infrastructure instead of on your own computer, and you open it in a browser. So the same workflow works on Windows and on a Mac, and the presenter says you can follow along on either.\n\n## Giving AI agents access to the simulators\n\nThe second advantage of cloud simulators is that an AI coding agent can be given access to them. Instead of only writing code, the agent can open the app in the simulator, tap buttons, move between screens and help find bugs. Later in the course, this goes one step further: several AI agents test different parts of the app **at the same time**, each in its own cloud simulator. That parallel setup is Expo's QA Swarm workflow.\n\n## The presenter's background\n\nThe presenter says he built and published his own mobile app to the App Store in 14 days using AI, with the same React Native and Expo stack used here. He mentions that app, a calorie tracker, later in the video when showing his Expo dashboard. That experience is the basis for the process he walks through: plan first, then build, then test, then prepare the extra pages an app needs before release.\n\n## The roadmap\n\n1. Check the prerequisites and set up the editor with Claude Code.\n2. Learn what Expo and Expo Simulators are.\n3. Plan the app with Claude Code before writing any code.\n4. Create the Expo project and install Expo's skills for AI agents.\n5. Set up EAS and start a cloud simulator.\n6. Run the iOS simulator in the browser.\n7. Build the app's UI, then its core functionality.\n8. Have one AI agent test the app on iOS, then look at Android in the cloud.\n9. Set up parallel testing with Expo QA Swarm, including GitHub and environment variables, then run and review it.\n10. Generate a landing page with privacy policy and terms of service pages.\n\n## Common pitfalls\n\n- Judging the project by how many features the demo app has. The app is kept small on purpose so the workflow stays clear.\n- Assuming an iOS simulator needs a Mac. That is true for a local simulator, but not for a cloud simulator opened in the browser.\n\n## Key takeaways\n\n- The project builds one travel planner app, Pocket Trip, for both iOS and Android with React Native, Expo and Claude Code.\n- Expo Simulators run iOS and Android simulators in the cloud, so Windows users can test on iOS too.\n- AI agents can drive those simulators to tap through the app and find bugs.\n- Several agents can test different features in parallel with Expo QA Swarm.\n- The course covers the full path from planning to a landing page with legal pages.",
+          "contentStatus": "full"
+        },
+        {
+          "id": "prerequisites-and-expo",
+          "title": "Prerequisites, VS Code setup and Expo cloud simulators",
+          "startSeconds": 162,
+          "endSeconds": 374,
+          "chapters": [
+            {
+              "title": "Prerequisites & VS Code Setup",
+              "startSeconds": 162
+            },
+            {
+              "title": "Introduction to Expo & Cloud Simulators",
+              "startSeconds": 298
+            }
+          ],
+          "summary": "The presenter installs Node.js and VS Code, sets up the Claude Code extension in an empty Pocket Trip folder, and explains that Expo builds for iOS and Android from one codebase and that Expo Simulators run in the cloud.",
+          "quiz": [
+            {
+              "question": "Which tool is described as a must-have?",
+              "choices": [
+                "VS Code",
+                "Node.js",
+                "A Mac",
+                "Xcode"
+              ],
+              "correctIndex": 1,
+              "explanation": "Node.js is the one required tool; VS Code is recommended but optional."
+            },
+            {
+              "question": "How does the presenter open the new project folder in VS Code?",
+              "choices": [
+                "He runs a git clone",
+                "He drags and drops the folder into VS Code",
+                "He installs it as an extension",
+                "He creates it from the Expo dashboard"
+              ],
+              "correctIndex": 1,
+              "explanation": "He creates an empty folder on the desktop and drags it into VS Code."
+            },
+            {
+              "question": "What is a key advantage of Expo?",
+              "choices": [
+                "It only builds Android apps",
+                "One codebase can build apps for both iOS and Android",
+                "It replaces JavaScript with Swift",
+                "It only works on macOS"
+              ],
+              "correctIndex": 1,
+              "explanation": "Expo lets one codebase target both platforms and works on Windows or macOS."
+            }
+          ],
+          "exercise": {
+            "prompt": "Set up your own environment: install Node.js, open an empty folder in your editor, and install and sign in to an AI coding agent. Send it a short message to confirm it responds.",
+            "hint": "Any coding agent is fine; the workflow is the same."
+          },
+          "content": "## Getting ready\n\nBefore any code is written, the presenter checks the tools on his machine and sets up the editor. He then explains what Expo is and why its cloud simulators are central to this workflow.\n\n## Prerequisites\n\n| Item | Required? | Notes |\n| --- | --- | --- |\n| Node.js | Yes | Download it from nodejs.org, leave the install options as they are, and let the installer pick what suits your machine |\n| VS Code | Recommended, optional | Any editor works; VS Code is used so you can follow the same setup |\n| An AI coding agent | Yes, one of them | Claude Code is used here; Codex, Cursor or other agents follow the same workflow |\n\nThe presenter works on a Mac but says Windows and Linux are fine. Node.js is the one must-have, because the Expo command-line tools run on it.\n\n## Setting up the project folder\n\n1. Create an empty folder on your desktop. The presenter names his **Pocket Trip**, but any name works.\n2. Drag the folder into VS Code to open it.\n3. If you want to use Claude Code, open the Extensions view, search for Claude and install the extension.\n4. Click into the empty editor area and open the Claude Code panel.\n5. Sign in when asked. After signing in you can choose a model and start chatting.\n\nThe presenter sends a short \"hi\" message to check that the agent replies, which confirms the environment is ready.\n\n## What Expo is\n\n**Expo** is a framework and a set of tools that make building mobile apps much easier. Its biggest advantage here is that one codebase produces apps for **both iOS and Android**, so you do not write a separate app for iPhone and another for Android. Expo also works whether you develop on Windows or macOS.\n\n## Expo Simulators\n\nTraditionally, running an iOS simulator on your own computer needs a Mac, because Apple's simulator ships with Xcode. Expo's answer is **Expo Simulators**:\n\n- The iOS and Android simulators run **in the cloud**, not on your laptop.\n- You open them **in a web browser**.\n- **AI agents can interact with them**, opening the app, tapping and navigating.\n\nThis is the workflow used for the rest of the course.\n\n## Common pitfalls\n\n- Skipping Node.js. The Expo tools depend on it, and later steps use commands such as npx and npm.\n- Thinking the editor choice matters. VS Code is a convenience; the workflow is the same in other editors.\n- Thinking the agent choice matters. The presenter uses Claude Code, but says the same steps apply to other coding agents.\n\n## Key takeaways\n\n- Node.js is required; VS Code and Claude Code are the presenter's choices, not hard requirements.\n- Open an empty project folder in VS Code and install and sign in to the Claude Code extension.\n- Expo lets one codebase target both iOS and Android and works on Windows and macOS.\n- Expo Simulators move the iOS and Android simulators to the cloud, where a browser and AI agents can reach them.",
+          "contentStatus": "full"
+        },
+        {
+          "id": "planning-with-claude-code",
+          "title": "Planning the app with Claude Code",
+          "startSeconds": 374,
+          "endSeconds": 527,
+          "chapters": [
+            {
+              "title": "Planning the App with Claude Code",
+              "startSeconds": 374
+            }
+          ],
+          "summary": "Before any code is written, the presenter gives Claude Code a description of the app, its stack and features, and asks only for a beginner-friendly development plan, which he reviews before building.",
+          "quiz": [
+            {
+              "question": "Why does the presenter plan before building with AI?",
+              "choices": [
+                "To save disk space",
+                "So the AI does not have to guess everything and produce a result you dislike",
+                "Because Expo requires a plan file",
+                "To skip testing later"
+              ],
+              "correctIndex": 1,
+              "explanation": "Without a description, the AI guesses, and the result is likely to disappoint."
+            },
+            {
+              "question": "What does the planning prompt ask the agent not to do yet?",
+              "choices": [
+                "Not to use TypeScript",
+                "Not to implement anything",
+                "Not to mention Android",
+                "Not to name the app"
+              ],
+              "correctIndex": 1,
+              "explanation": "It asks for a beginner-friendly development plan only."
+            },
+            {
+              "question": "What should you do if part of the plan is not what you want?",
+              "choices": [
+                "Delete the project and start again",
+                "Follow up with the agent and ask it to update that part",
+                "Ignore it and fix it after release",
+                "Switch to Android only"
+              ],
+              "correctIndex": 1,
+              "explanation": "The presenter says you can ask the agent to change parts you are not happy with."
+            }
+          ],
+          "exercise": {
+            "prompt": "Write a planning prompt for a small app idea: describe the app, list its features and tech stack, say which platforms it targets, and ask for a beginner-friendly plan without any implementation.",
+            "hint": "End with an instruction such as 'for now, don't implement anything'."
+          },
+          "content": "## Why plan first\n\nBack in VS Code, the first real step is **planning**. The presenter says he always recommends planning when building with AI. Instead of asking the agent to build the whole app straight away, you explain what you want to build, which features you need and which technologies you want to use. If you skip this, the AI has to guess everything, and the result is likely to be something you are not happy with.\n\n## The planning prompt\n\nThe presenter has prepared a prompt in advance and pastes it into Claude Code. It describes:\n\n- **The goal**: a good-looking travel planner mobile app, with its name.\n- **The tech stack**: Expo with TypeScript and Expo Router, among other choices.\n- **The main features** of the app. The presenter invites viewers to pause and read them.\n- **The platforms**: it should work on both iOS and Android.\n- **The instruction**: do not implement anything yet; just produce a **beginner-friendly development plan**.\n\nHe mentions that he would normally use the agent's **plan mode** as well, but keeps it simple for this recording. The exact prompt text is not read out in the transcript, so this lesson describes its contents rather than reproducing it.\n\n## Reviewing the plan\n\nAfter some time Claude Code returns a full plan. The presenter says it looks beginner-friendly and, for the video, treats it as accepted without reading every line. He stresses that if you are building your own app, you should take the time to read the whole plan. If parts of it are not what you want, you can reply to the agent and ask it to change those parts before any code is written.\n\n## From plan to project\n\nOnce the plan is agreed, the next step would be to tell the agent to start with the first phase (phase zero). Instead, the presenter opens the terminal himself with **Cmd + J** on a Mac, or **Ctrl + J** on Windows, and creates the project with the Expo scaffolding command. That step is covered in the next lesson.\n\nThe habit to take away is the order: **describe, plan, review, then build**. The plan becomes the reference the later prompts point back to. For example, the UI prompt later asks the agent to implement the interface \"based on our development plan\".\n\n## Common pitfalls\n\n- Asking the agent to build everything in one go without a plan, so it fills the gaps with guesses.\n- Accepting the plan without reading it. In a real project, review it and ask for changes.\n- Mixing planning and building. The prompt explicitly says not to implement anything yet.\n\n## Key takeaways\n\n- Plan with the AI before building, by describing the app, its features and the tech stack.\n- Ask only for a beginner-friendly development plan at this stage.\n- Read the plan, and follow up with the agent to fix anything you disagree with.\n- Later build prompts refer back to the agreed plan.",
+          "contentStatus": "full"
+        }
+      ]
+    },
+    {
+      "id": "building",
+      "title": "Building the app in the cloud",
+      "lessons": [
+        {
+          "id": "expo-project-eas-simulators",
+          "title": "Creating the Expo project, installing skills and setting up EAS",
+          "startSeconds": 527,
+          "endSeconds": 996,
+          "chapters": [
+            {
+              "title": "Initializing the Expo Project & Installing Skills",
+              "startSeconds": 527
+            },
+            {
+              "title": "Setting Up EAS & Cloud Simulators",
+              "startSeconds": 678
+            }
+          ],
+          "summary": "The Expo project is scaffolded in the current folder, Expo skills for AI agents are installed, and EAS is installed, logged in and initialised so the project is linked and simulator access can be checked.",
+          "quiz": [
+            {
+              "question": "What does typing a dot as the app name do in create-expo-app?",
+              "choices": [
+                "Cancels the command",
+                "Creates the app in the current folder",
+                "Creates a hidden folder",
+                "Uses the latest SDK only"
+              ],
+              "correctIndex": 1,
+              "explanation": "The dot means use the current folder and its name."
+            },
+            {
+              "question": "Why install Expo skills?",
+              "choices": [
+                "To add app icons",
+                "To help AI coding agents follow Expo's recommended workflows",
+                "To unlock the free plan",
+                "To replace EAS CLI"
+              ],
+              "correctIndex": 1,
+              "explanation": "Skills teach agents how to handle builds, simulators and interacting with the app."
+            },
+            {
+              "question": "Which command links the project to your Expo account?",
+              "choices": [
+                "eas whoami",
+                "eas init",
+                "eas login",
+                "npm install -g eas-cli"
+              ],
+              "correctIndex": 1,
+              "explanation": "eas init links the project; the others install, log in and check the account."
+            },
+            {
+              "question": "What does 'available' equal to true from eas simulator:availability --json mean?",
+              "choices": [
+                "The app has no bugs",
+                "Your account has access to Expo Simulators",
+                "Node.js is installed",
+                "The GitHub repo is connected"
+              ],
+              "correctIndex": 1,
+              "explanation": "It confirms access to the cloud simulators."
+            }
+          ],
+          "exercise": {
+            "prompt": "Create an Expo project in an empty folder using the scaffolding command with a dot, then list the EAS commands you would run, in order, to install, log in, check the account and link the project.",
+            "hint": "The order is npm install -g eas-cli, eas login, eas whoami, eas init."
+          },
+          "content": "## Creating the Expo project\n\nThe presenter creates the project from the terminal with the Expo scaffolding command:\n\n```bash\nnpx create-expo-app@latest\n```\n\nHe uses the **default template** and the latest Expo SDK, which he says is SDK 58 at the time of recording (**verify**: the SDK number comes from the automatic transcript). When the command asks for the app name, he types a dot. The dot tells the tool to create the app **in the current folder** and use that folder's name, rather than making a new subfolder. His first attempt does not include the dot, so he stops it and runs it again with the dot at the end. After a few seconds the project is created: a simple starter mobile app.\n\n## Installing Expo skills for AI agents\n\nBecause he is working with an AI agent, the presenter installs **Expo skills**. He searches for \"Expo skills\" and opens the page \"Expo skills for AI agents\", which gives an install command for Claude Code. He runs that command in the terminal. In his case the tool reports that the skills are already installed on the machine, because he had installed them before; a first-time install completes normally.\n\n**Skills** are instructions and helpers that teach an AI coding agent how to work with Expo projects. With them, the agent does not have to work out on its own how to create builds, run simulators or interact with the app; it can follow Expo's recommended workflow. There is a specific skill for Expo Simulators, which is used later when the agent tests the app.\n\n## Setting up EAS\n\nThe cloud simulators need a free **Expo account**, which you create at expo.dev. The presenter is already logged in and shows his projects, including his published calorie tracker app.\n\nThe setup steps are:\n\n1. Install the EAS command-line tool globally:\n   ```bash\n   npm install -g eas-cli\n   ```\n2. Log in from the terminal:\n   ```bash\n   eas login\n   ```\n3. Check which account you are logged in as:\n   ```bash\n   eas whoami\n   ```\n4. Link the project to your Expo account:\n   ```bash\n   eas init\n   ```\n   The presenter picks his personal account and creates a project for Pocket Trip. The command reports that the project is successfully linked, and it appears in the Expo dashboard.\n\n## Checking simulator access and pricing\n\nThe presenter notes that Expo Simulators are currently available only on **paid plans**. He says that if you intend to publish to the App Store you will likely want a paid plan anyway, and mentions a plan at about \\$19 a month that covers building, simulators and publishing to the App Store or Play Store (**verify**: prices change and this figure is from the video). For demo projects he says the free plan is enough.\n\nTo check access, he runs:\n\n```bash\neas simulator:availability --json\n```\n\nThe output shows available equal to true, which means his account can use Expo Simulators.\n\n## Common pitfalls\n\n- Forgetting the dot when scaffolding inside an existing folder, which can create a nested folder instead.\n- Running eas init before logging in.\n- Expecting cloud simulators on a free plan. The presenter says they need a paid plan.\n\n## Key takeaways\n\n- npx create-expo-app@latest with a dot creates the app in the current folder.\n- Expo skills help AI agents follow Expo's recommended workflows, including the simulator skill.\n- EAS setup is: install eas-cli, eas login, eas whoami, then eas init to link the project.\n- eas simulator:availability --json checks whether your account can use cloud simulators.",
+          "contentStatus": "full"
+        },
+        {
+          "id": "ios-simulator-ui-functionality",
+          "title": "Running the iOS simulator in the browser, then building the UI and functionality",
+          "startSeconds": 996,
+          "endSeconds": 1321,
+          "chapters": [
+            {
+              "title": "Running the iOS Simulator in the Browser",
+              "startSeconds": 996
+            },
+            {
+              "title": "Building the App UI",
+              "startSeconds": 1144
+            },
+            {
+              "title": "Implementing Core App Functionality",
+              "startSeconds": 1233
+            }
+          ],
+          "summary": "A cloud iOS simulator session is started and opened in the browser, where code changes show live; Claude Code then builds the Pocket Trip UI and afterwards its core functionality, with trips and activities saved locally.",
+          "quiz": [
+            {
+              "question": "Where does the cloud simulator actually run?",
+              "choices": [
+                "In the browser's local storage",
+                "On Expo's cloud infrastructure, shown in the browser",
+                "Inside VS Code",
+                "On a connected phone"
+              ],
+              "correctIndex": 1,
+              "explanation": "The presenter stresses it is not running on his computer."
+            },
+            {
+              "question": "What layout problem appeared in the to-do list demo?",
+              "choices": [
+                "Buttons were missing",
+                "The content overlapped the status bar",
+                "The text was in the wrong language",
+                "The app would not start"
+              ],
+              "correctIndex": 1,
+              "explanation": "The content overlapped the status bar, to be fixed later with agent access to the simulator."
+            },
+            {
+              "question": "What could users do once the core functionality was added?",
+              "choices": [
+                "Only view sample trips",
+                "Create trips, add activities, and have everything saved locally",
+                "Publish to the App Store",
+                "Sign in with payments"
+              ],
+              "correctIndex": 1,
+              "explanation": "After the functionality prompt, trips and activities could be created and saved locally."
+            }
+          ],
+          "exercise": {
+            "prompt": "Write two separate prompts for an AI agent: one that asks only for the initial UI of a small app based on a plan, and one that asks for the main functionality and a check that everything works.",
+            "hint": "Keep UI and functionality as separate requests, as in the video."
+          },
+          "content": "## Starting a cloud simulator session\n\nThe presenter follows the Expo Simulators documentation, under the section for using simulators with **Expo Go**. The docs give a command to run in the terminal, and then a second command to run in a **second terminal**, where part of the command is replaced with a value copied from the docs. He copies the **Metro** option for that part. The exact commands are not read out in the transcript, so check the current Expo Simulators documentation for them (**verify**).\n\nThe first command returns an error message, but the session still works. The second command starts the simulator session, which first shows as queued, waiting for available capacity, and then starts. This works the same on Windows, where the iOS simulator runs in the cloud. When the session is ready, the terminal prints a **URL**. Opening it shows the iOS simulator on a web page.\n\nThe presenter puts the browser and the editor side by side and points out that the simulator is **not running on his computer**. It runs on Expo's cloud infrastructure and is only displayed in the browser.\n\n## Watching changes live\n\nAs a quick demonstration, he asks Claude Code to replace everything in the app with a simple to-do list. While the agent edits the files, the changes appear in the browser simulator in real time, without reloading. For a short while the app breaks, because the agent is deleting files as it works, and then the to-do list appears. One problem remains: the content overlaps the status bar. The presenter says this can be fixed by giving the agent access to the simulator so it can see and test the app, which comes later.\n\n## Building the app UI\n\nNext he asks Claude Code to build the real interface, using prepared prompts. The first prompt asks it to implement the initial UI for Pocket Trip **based on the development plan**. After that, off camera, he sends a second prompt that is still only about the UI, asking the agent to improve the current design and focus on particular options.\n\nThe result is a usable interface, which he calls fair rather than perfect:\n\n- You can **create trips**.\n- You can see your **upcoming trips**.\n- A trip has an **activities list**, like a to-do list, where items can be checked, unchecked and deleted.\n\nHe chooses not to spend a long time polishing the UI, because the goal is to show the workflow.\n\n## Adding the core functionality\n\nSo far only the interface exists. The next prompt asks the agent to implement the **main functionality** and lists the features, then asks it to check that everything works and fix any issues. The presenter sets the agent's effort level high for a better result. When it finishes, the previous placeholder data has been removed. You can now create new trips, add activities and have everything **saved locally**.\n\nHe tests it by hand: he enters test values, creates a trip, adds activities, checks and unchecks them and deletes one. It all works.\n\n## Common pitfalls\n\n- Treating an error message from the first simulator command as a failure when the session still starts.\n- Forgetting that UI and functionality are separate steps; the first builds screens, the second makes them work and save data.\n- Expecting the agent to notice layout problems such as overlapping the status bar if it cannot see the app.\n\n## Key takeaways\n\n- A cloud simulator session is started from the terminal and opened from a URL in the browser.\n- The browser simulator updates live as the agent changes the code.\n- The UI is built first, guided by the development plan, and then improved.\n- The core functionality comes next: creating trips, adding activities and saving locally.",
+          "contentStatus": "full"
+        }
+      ]
+    },
+    {
+      "id": "testing",
+      "title": "Testing with AI agents",
+      "lessons": [
+        {
+          "id": "ai-agent-testing-ios-android",
+          "title": "Automated testing with an AI agent on iOS and Android",
+          "startSeconds": 1321,
+          "endSeconds": 1581,
+          "chapters": [
+            {
+              "title": "Automated App Testing with an AI Agent",
+              "startSeconds": 1321
+            },
+            {
+              "title": "Running the Android Emulator in the Cloud",
+              "startSeconds": 1505
+            }
+          ],
+          "summary": "Claude Code uses the Expo EAS Simulator skill to drive the iOS cloud simulator, creating a trip and an activity, taking screenshots and reporting that all tests passed; the Android emulator is then started in the cloud the same way.",
+          "quiz": [
+            {
+              "question": "Which skill does the testing prompt tell the agent to use?",
+              "choices": [
+                "The Expo Router skill",
+                "The official Expo EAS Simulator skill",
+                "The Next.js skill",
+                "The GitHub skill"
+              ],
+              "correctIndex": 1,
+              "explanation": "The prompt says to use the official Expo EAS Simulator skill installed earlier."
+            },
+            {
+              "question": "What did the prompt ask the agent to return?",
+              "choices": [
+                "A new app icon",
+                "A report with evidence, including screenshots of important steps",
+                "A published App Store listing",
+                "A list of npm packages"
+              ],
+              "correctIndex": 1,
+              "explanation": "It asks for screenshots of important steps and a report with evidence."
+            },
+            {
+              "question": "What was the test result on iOS?",
+              "choices": [
+                "Several tests failed",
+                "Every test passed",
+                "The simulator crashed",
+                "No report was produced"
+              ],
+              "correctIndex": 1,
+              "explanation": "Claude Code reported that every test passed on iOS."
+            }
+          ],
+          "exercise": {
+            "prompt": "Write a testing prompt for an AI agent that names the simulator skill, lists the steps to test (open the app, create an item, edit it), and asks for screenshots and a report.",
+            "hint": "Then note how you would repeat it for Android."
+          },
+          "content": "## Why let an agent test the app\n\nPocket Trip is small enough to test by hand, as the presenter did at the end of the previous lesson. A real app can have hundreds of screens, though, and you cannot click through all of them manually in one go. The interesting option is to give Claude Code **access to the simulator**, so it can test what it has built itself.\n\n## The testing prompt\n\nThe presenter pastes a prepared prompt. In it he asks the agent to:\n\n- Use the official **Expo EAS Simulator skill**, which was installed earlier with the Expo skills.\n- Follow the official documentation, with a link to it.\n- **Test the application** by carrying out a list of steps: open the app, create a new trip with a given name, and add an activity.\n- **Capture screenshots** of the important steps.\n- Return a **report with the evidence**.\n\nThe exact prompt text is not in the transcript, so this is a description of what it asks for.\n\n## Watching the agent test\n\nThe agent picks up the Expo skill and starts driving the simulator. With the editor and the simulator side by side, the presenter does not touch anything: the agent launches the app, creates a new trip called **Tokyo Adventure**, opens it and adds an activity, taking screenshots along the way because the prompt asked for them. It reports each step as it goes.\n\nThe agent is now doing two jobs: building the app, and testing every feature it built. The final report says what works and what does not, so you can follow up and ask for fixes or improvements.\n\n## The result on iOS\n\nAfter some time Claude Code reports that **every test passed**. It adds that it has only tested on the iOS simulator and offers to test on Android as well.\n\n## Android in the cloud\n\nRunning the Android emulator in the cloud works the same way. The presenter runs the same simulator command as before, but for **Android** instead of iOS. In the Expo dashboard there are now two simulator sessions, one iOS and one Android. Opening the Android one and choosing continue shows the app running on an Android device in the browser.\n\nYou could then ask the agent to test on Android too; it would get access to that simulator just as it did on iOS. The presenter does not run that test in the video because it is the same process.\n\n## Common pitfalls\n\n- Asking the agent to test without naming the simulator skill or the steps to carry out, which makes the test less repeatable.\n- Not asking for screenshots or a report, so you have no evidence of what was tested.\n- Assuming an iOS pass means Android is fine too. Ask for an Android run separately if you need it.\n\n## Key takeaways\n\n- One AI agent can test the app by driving a cloud simulator with the Expo EAS Simulator skill.\n- A good testing prompt lists the steps, asks for screenshots and asks for a report with evidence.\n- In the demo, the agent created the trip \"Tokyo Adventure\", added an activity and reported that all tests passed.\n- The Android emulator runs in the cloud with the same command switched to Android.",
+          "contentStatus": "full"
+        },
+        {
+          "id": "parallel-qa-swarm",
+          "title": "Parallel testing with Expo QA Swarm: GitHub, environment variables and reviewing results",
+          "startSeconds": 1581,
+          "endSeconds": 2252,
+          "chapters": [
+            {
+              "title": "Parallel Testing with Expo QA Swarm",
+              "startSeconds": 1581
+            },
+            {
+              "title": "Setting Up GitHub & Environment Variables",
+              "startSeconds": 1695
+            },
+            {
+              "title": "Running & Reviewing the QA Swarm Workflow",
+              "startSeconds": 1993
+            }
+          ],
+          "summary": "Expo QA Swarm runs several AI agents in parallel, each with its own cloud simulator; the project is pushed to GitHub, the workflow is set up, tokens are added as environment variables, early failures are fixed, and the run succeeds after about 30 minutes.",
+          "quiz": [
+            {
+              "question": "How does QA Swarm differ from the earlier test?",
+              "choices": [
+                "It runs only on Android",
+                "It runs multiple AI agents in parallel, each testing a different part",
+                "It tests without simulators",
+                "It replaces GitHub"
+              ],
+              "correctIndex": 1,
+              "explanation": "Each agent gets its own cloud simulator and a specific feature to test."
+            },
+            {
+              "question": "Why did the first workflow run fail, according to the presenter?",
+              "choices": [
+                "Node.js was missing",
+                "The app ID could not be found, and the GitHub account needed connecting to the project",
+                "The prompt was too long",
+                "The app had no UI"
+              ],
+              "correctIndex": 1,
+              "explanation": "He connects the pocket-trip repository to the Expo project."
+            },
+            {
+              "question": "Which two kinds of token are added as environment variables?",
+              "choices": [
+                "A GitHub password and a Node key",
+                "An Expo access token and a Claude Code OAuth token",
+                "An Apple ID and a Google key",
+                "Two Expo passwords"
+              ],
+              "correctIndex": 1,
+              "explanation": "One comes from Expo dashboard access tokens, the other from a Claude Code token command."
+            },
+            {
+              "question": "What can you do if part of the QA Swarm run fails?",
+              "choices": [
+                "Nothing, start over",
+                "Open the report and logs and give them to the AI agent to fix",
+                "Delete the repository",
+                "Switch to manual testing only"
+              ],
+              "correctIndex": 1,
+              "explanation": "The presenter says you can feed the logs to the agent, which can fix issues quickly."
+            }
+          ],
+          "exercise": {
+            "prompt": "Plan a QA Swarm setup for an app with several features: list three or four test flows you would split across parallel agents, and write the checklist of setup steps (GitHub, connecting the repo, environment variables, commit and push).",
+            "hint": "Think of features like sign-in, payments or profiles that the presenter mentions for bigger apps."
+          },
+          "content": "## From one agent to a swarm\n\nSo far a single AI agent has tested the app. On a bigger project, with perhaps 20 screens, sign-in, payments, user profiles and many other features, one agent testing everything would take a long time. Expo's **QA Swarm** workflow solves this by running **several AI agents in parallel**. Each agent gets its own cloud simulator and a specific feature or flow to test, so different parts of the app are tested at the same time. The presenter points to the Expo QA Swarm documentation for the full breakdown.\n\n## Setting up GitHub first\n\nBefore running the setup prompt, the presenter decides the project needs to be pushed to GitHub. He notices some environment variables in the project and asks Claude Code to make sure everything that should be ignored is ignored before committing and pushing, so that secrets are not committed.\n\nThen he:\n\n1. Opens github.com/new (signing in first) and creates a new repository named **pocket-trip**. He makes it private for now, saying it will be public later.\n2. Stages all changes in VS Code, has the editor's AI write a commit message, and commits.\n3. Copies the commands GitHub shows for pushing an existing repository and runs them in a new terminal. The project is now on GitHub.\n\n## The QA Swarm setup prompt\n\nThe prepared prompt asks the agent to **set up the official Expo QA Swarm workflow** for the project, following the Expo documentation, and to **configure the QA test flows**. While it works, the agent asks a few questions. The presenter accepts the recommended option about public sites, keeps the suggested platforms and submits his answers.\n\n## Environment variables\n\nThe agent says two environment variables are needed. They are added in the Expo project's **Environment variables** settings:\n\n| Variable | Where it comes from |\n| --- | --- |\n| An Expo access token | Expo dashboard, then Settings, then Access tokens: create a token, name it (the presenter uses \"pocket trip\"), generate it and copy it |\n| A Claude Code OAuth token | Made by running a command in the terminal, which the presenter recalls as \"setup-token\" (**verify**: the exact command is unclear in the transcript). It opens the Claude website to authenticate and returns a token |\n\nThe presenter picks the **preview** environment for the variables. The transcript does not clearly read out the variable names, so use the names the agent or the Expo documentation gives you (**verify**). He adds both values off camera.\n\n## Running the workflow\n\nThe agent provides a command to run the workflow, which the presenter runs in the terminal. The first run **fails** because the app ID could not be found. He works out that the GitHub account needs to be **connected to the Expo project**, opens the link for that, finds the pocket-trip repository and connects it. The next run still fails, and this time the fix is to **commit and push** the workflow changes. After pushing and running again, the workflow starts and its logs can be opened. He notes that failures are normal in real projects, and you can ask the agent to fix them.\n\n## Reviewing the results\n\nAfter nearly 30 minutes the workflow finishes and shows as **succeeded**, with everything passed. If something had failed, you could open the report and its logs and give them to your AI agent, which can usually fix the problems quickly. The simulator sessions also keep **video recordings**, so you can watch what each agent did. Most sessions had ended once their agent finished, and two were still running, showing the app live.\n\nThe presenter sums up: QA Swarm runs several agents at once to test different parts of the app. The app is simple, but the workflow is what matters, and features such as sign-in, payments and profiles could be added later.\n\n## Common pitfalls\n\n- Committing environment variables or tokens. Ask the agent to ignore the right files first.\n- Running the workflow before the GitHub repository is connected to the Expo project.\n- Forgetting to commit and push the workflow files before running it.\n- Treating a failed run as a dead end instead of reading the logs and handing them to the agent.\n\n## Key takeaways\n\n- QA Swarm runs multiple AI agents in parallel, each with its own cloud simulator and test flow.\n- Push the project to GitHub, connect the repository to the Expo project, and add the Expo access token and Claude Code token as environment variables.\n- Commit and push workflow changes before running the workflow.\n- Review the report, logs and simulator recordings, and feed failures back to the agent.",
+          "contentStatus": "full"
+        }
+      ]
+    },
+    {
+      "id": "finishing",
+      "title": "Finishing touches",
+      "lessons": [
+        {
+          "id": "landing-page-and-legal",
+          "title": "Generating a landing page and legal policies",
+          "startSeconds": 2252,
+          "endSeconds": 2440,
+          "chapters": [
+            {
+              "title": "Generating a Landing Page & Legal Policies",
+              "startSeconds": 2252
+            }
+          ],
+          "summary": "In a new session, Claude Code creates a landing page with Next.js and Tailwind CSS in a separate landing-page folder, including privacy policy and terms of service pages that contain placeholders to fill in.",
+          "quiz": [
+            {
+              "question": "Which tools does the prompt ask for the landing page?",
+              "choices": [
+                "React Native and Expo Router",
+                "Next.js and Tailwind CSS",
+                "Swift and Xcode",
+                "Plain HTML only"
+              ],
+              "correctIndex": 1,
+              "explanation": "The prompt specifies Next.js and Tailwind CSS in a separate directory."
+            },
+            {
+              "question": "How do you run the landing page locally?",
+              "choices": [
+                "npx create-expo-app",
+                "cd landing-page then npm run dev",
+                "eas init",
+                "eas login"
+              ],
+              "correctIndex": 1,
+              "explanation": "It runs at localhost:3000."
+            },
+            {
+              "question": "Why do the generated legal pages contain placeholders?",
+              "choices": [
+                "The agent ran out of time",
+                "The AI does not know details such as the company's legal name or pricing",
+                "Placeholders are required by Next.js",
+                "They are links to the app"
+              ],
+              "correctIndex": 1,
+              "explanation": "Those details must be filled in by the developer."
+            }
+          ],
+          "exercise": {
+            "prompt": "List the details you would need to replace in AI-generated privacy policy and terms of service pages for an app of your own.",
+            "hint": "Think about legal name, contact details and pricing."
+          },
+          "content": "## Finishing an app\n\nThe app now works and its main features have been tested. The presenter points out that although Pocket Trip is simple because it is a tutorial project, any app follows the same process. After building, there is still more to do before release:\n\n- Create **legal pages**, such as a privacy policy and terms of service.\n- Create a **landing page**, a website where people can learn what the app is about.\n\nBoth can be generated with the AI agent.\n\n## The landing page prompt\n\nThe presenter starts a new Claude Code session and pastes a prepared prompt. It asks the agent to:\n\n- Create a good-looking **landing page** for the app.\n- Use **Next.js** and **Tailwind CSS**.\n- Put it in a **separate directory** called landing-page.\n- Include a **privacy policy** and **terms of service**, which he says you must have, especially for a mobile app.\n\nWhen the agent finishes, a landing-page folder appears, containing the landing page itself.\n\n## Running the landing page\n\nTo view it, change into the new folder and start the development server:\n\n```bash\ncd landing-page\nnpm run dev\n```\n\nThe site runs at localhost:3000. The presenter shows the result: the landing page displays app screenshots inside a phone mock-up and looks clean, and it links to the legal pages, including the terms of service.\n\n## Placeholder values\n\nThe legal pages contain **placeholder values** that you have to fill in yourself. The AI does not know details such as your company's legal name, your pricing and similar specifics. Treat the generated pages as a starting draft, not as finished legal documents.\n\n## Wrapping up\n\nThe presenter closes by reviewing what the course covered: building an app with AI and running it on a cloud simulator. He repeats the main benefit: running an iOS simulator used to be impossible on Windows, and Expo Simulators now make it possible. He also mentions his longer paid course, which is not part of this lesson.\n\n## Common pitfalls\n\n- Skipping the landing page and legal pages, which app stores and users expect.\n- Publishing AI-generated legal pages with placeholders still in them.\n- Building the landing page inside the mobile app's own folders instead of a separate directory.\n\n## Key takeaways\n\n- After building and testing, prepare a landing page plus privacy policy and terms of service pages.\n- The agent builds them with Next.js and Tailwind CSS in a separate landing-page folder.\n- Run it with cd landing-page and npm run dev, then open localhost:3000.\n- Replace placeholder legal details before publishing.",
+          "contentStatus": "full"
+        }
+      ]
+    }
+  ]
+}
