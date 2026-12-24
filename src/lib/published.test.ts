@@ -102,6 +102,7 @@ describe("isPublishedCourse", () => {
       "mit-18-03-unit-3-fourier-series-and-laplace-transform",
       "mit-18-03-unit-4-first-order-systems",
       "parallel-ai-agents-mobile-apps",
+      "hands-on-cybersecurity-ethical-hacking-kali",
     ]);
     expect(hidden).toEqual([
       "become-great-engineering-manager",
