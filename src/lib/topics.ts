@@ -14,6 +14,7 @@ export const TOPICS: Topic[] = [
   { id: "system-design", title: "System Design", categories: ["System Design"] },
   { id: "ai", title: "AI", categories: ["AI Agents"] },
   { id: "leadership", title: "Leadership", categories: ["Leadership"] },
+  { id: "security", title: "Security", categories: ["Security"] },
   { id: "mathematics", title: "Mathematics", categories: ["Mathematics"] },
 ];
 

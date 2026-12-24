@@ -1,0 +1,1052 @@
+{
+  "id": "hands-on-cybersecurity-ethical-hacking-kali",
+  "title": "Hands-On Cybersecurity and Ethical Hacking",
+  "description": "A structured path through freeCodeCamp's beginner course by Sunny Dimalu on cybersecurity and ethical hacking with Kali Linux. It covers the Linux command line and file management, users and sudo, installing packages, Nmap port scanning, wireless security with the Aircrack-ng suite (monitor mode, scanning, the four-way handshake, deauthentication and password recovery on your own network), detecting deauthentication attacks, and a Wireshark tutorial. Each lesson is a standalone written lesson with a quiz and exercise; the original video stays on YouTube as an optional reference. Only test systems and networks you own or have written permission to test.",
+  "level": "Beginner",
+  "category": "Security",
+  "source": {
+    "name": "freeCodeCamp.org",
+    "channelUrl": "https://www.youtube.com/@freecodecamp",
+    "creator": "Sunny Dimalu",
+    "videoTitle": "Hands-On Cybersecurity and Ethical Hacking – Full Course",
+    "videoId": "ug8W0sFiVJo",
+    "videoUrl": "https://www.youtube.com/watch?v=ug8W0sFiVJo",
+    "duration": "3:35:45",
+    "durationSeconds": 12945
+  },
+  "thumbnailUrl": "https://i.ytimg.com/vi/ug8W0sFiVJo/hqdefault.jpg",
+  "summarySource": "transcript",
+  "modules": [
+    {
+      "id": "kali-fundamentals",
+      "title": "Kali Linux fundamentals",
+      "lessons": [
+        {
+          "id": "intro-kali-and-terminal",
+          "title": "Introduction, Kali Linux and the terminal",
+          "startSeconds": 0,
+          "endSeconds": 424,
+          "chapters": [
+            {
+              "title": "Introduction",
+              "startSeconds": 0
+            },
+            {
+              "title": "What is Kali Linux",
+              "startSeconds": 123
+            },
+            {
+              "title": "Basic Commands & Terminal Customization",
+              "startSeconds": 202
+            }
+          ],
+          "summary": "Sunny Dimalu introduces the course and Kali Linux, then covers opening and customising the terminal and the first commands: whoami, hostname, clear, date, pwd and history.",
+          "quiz": [
+            {
+              "question": "What does the `$` at the end of the Kali prompt indicate?",
+              "choices": [
+                "The root user",
+                "A regular user",
+                "An error in the last command",
+                "The end of the command history"
+              ],
+              "correctIndex": 1,
+              "explanation": "The instructor explains that `$` represents regular users, while root is represented by `#`."
+            },
+            {
+              "question": "Which command shows the directory you are currently in?",
+              "choices": [
+                "whoami",
+                "hostname",
+                "pwd",
+                "history"
+              ],
+              "correctIndex": 2,
+              "explanation": "`pwd` stands for present working directory."
+            },
+            {
+              "question": "What is Kali Linux?",
+              "choices": [
+                "A Windows antivirus program",
+                "A Linux OS built for penetration testing and cybersecurity",
+                "A web browser",
+                "A word processor"
+              ],
+              "correctIndex": 1,
+              "explanation": "Kali is built for penetration testing and comes with more than 300 pre-installed security tools."
+            }
+          ],
+          "exercise": {
+            "prompt": "In your own Kali Linux virtual machine, open the terminal with Ctrl + Alt + T, then run `whoami`, `hostname`, `date`, `pwd` and `history`. Write down what each one printed and which symbol (`$` or `#`) your prompt shows.",
+            "hint": "If the text is small, change the font size under File, Preferences, Appearance."
+          },
+          "content": "## Introduction\n\nWelcome to *Hands-On Cybersecurity and Ethical Hacking*, a beginner-friendly course by Sunny Dimalu, published by freeCodeCamp.org. The course starts from zero: it assumes no prior ethical hacking knowledge and builds up from the Linux command line to administration, Nmap, wireless security and Wireshark. The instructor describes himself as a cybersecurity consultant and reverse engineer, and he lays out the route in four stages:\n\n1. **Kali Linux fundamentals**: navigating the file system and copying, moving and removing files.\n2. **Linux administration**: users, the root account, `sudo`, and installing and removing software.\n3. **Wireless security**: how Wi-Fi networks are attacked, and how to detect and defend against those attacks.\n4. **Tools**: Nmap for scanning and Wireshark for analysing network traffic.\n\n> **Legal and ethical note:** only test systems and networks that you own or have written permission to test. Scanning, capturing traffic from, or attacking other people's systems without permission can be illegal. Practise inside your own lab virtual machines and on your own Wi-Fi network.\n\n## What is Kali Linux?\n\n**Kali Linux** is a Linux operating system built specifically for penetration testing and cybersecurity work. It is widely used for ethical hacking tasks such as penetration testing, security research, computer forensics and reverse engineering, and it ships with **more than 300 pre-installed** hacking and forensic tools. The instructor points out that before using those tools you need the fundamentals of the command line, which is what the first part of the course covers. If Kali is not installed yet, he recommends installing it first (he has a separate installation video on his channel).\n\n## Opening and customising the terminal\n\nThere are several ways to open a terminal in Kali:\n\n- Press **Ctrl + Alt + T**, the quickest option.\n- Open the applications menu and search for **terminal**, then click the terminal emulator.\n- Click the terminal icon on the taskbar.\n\nIf the text is hard to read, increase the font size: open **File**, then **Preferences**, go to the **Appearance** tab, click the font **Change** button and raise the size. The instructor sets it to 13.\n\n## Reading the prompt\n\nWhen the terminal opens, the prompt shows two names separated by a symbol (the separator can vary). The name on the **left** is the currently logged-in **username**, and the name on the **right** is the **hostname**, the name of the system. At the end of the prompt a **`$`** means you are working as a **regular user**. Linux has two broad kinds of users, regular users and the root user; the `#` symbol is used for root, which is covered later.\n\n## First commands\n\n```bash\nwhoami     # prints the currently logged-in user, e.g. dimalu\nhostname   # prints the system name\nclear      # clears the terminal screen\ndate       # prints the current date and time\npwd        # present working directory: where you are in the file system\nhistory    # lists commands executed previously\n```\n\n`pwd` stands for **present working directory**. On a fresh login it usually shows your home directory, for example `/home/dimalu`. `history` is handy when you want to recall or repeat something you typed earlier.\n\n## Common pitfalls\n\n- Confusing the username and hostname in the prompt: the username is on the left, the hostname on the right.\n- Assuming `$` means nothing. It tells you that you are a regular user, which matters once you start administrative tasks.\n- Forgetting that Linux commands are case-sensitive; type them in lowercase as shown.\n\n## Key takeaways\n\n- Kali Linux is a penetration-testing distribution with over 300 pre-installed security tools.\n- Only test systems you own or have written permission to test.\n- Ctrl + Alt + T opens the terminal; the font size can be changed in the terminal preferences.\n- `whoami`, `hostname`, `clear`, `date`, `pwd` and `history` are the first commands to know.\n- A `$` prompt indicates a regular user.\n",
+          "contentStatus": "full"
+        },
+        {
+          "id": "ls-and-cd",
+          "title": "Listing and navigating directories: ls and cd",
+          "startSeconds": 424,
+          "endSeconds": 919,
+          "chapters": [
+            {
+              "title": "ls Command",
+              "startSeconds": 424
+            },
+            {
+              "title": "cd Command",
+              "startSeconds": 750
+            }
+          ],
+          "summary": "How to list files and directories with ls and its -a, -l and -h options, and how to move around the file system with cd, including .., cd with no argument and cd -.",
+          "quiz": [
+            {
+              "question": "Which option lists hidden files and directories?",
+              "choices": [
+                "ls -l",
+                "ls -a",
+                "ls -h",
+                "ls -r"
+              ],
+              "correctIndex": 1,
+              "explanation": "Hidden names start with a dot and are only shown with `ls -a`."
+            },
+            {
+              "question": "What does `cd -` do?",
+              "choices": [
+                "Goes to the home directory",
+                "Moves one directory up",
+                "Returns to the previous working directory",
+                "Lists the current directory"
+              ],
+              "correctIndex": 2,
+              "explanation": "The instructor uses `cd -` to go back after accidentally running `cd` with no argument."
+            },
+            {
+              "question": "What does `ls -lh` add compared with `ls -l`?",
+              "choices": [
+                "Hidden files",
+                "File sizes in a human-readable form such as KB or MB",
+                "Line numbers",
+                "The contents of each file"
+              ],
+              "correctIndex": 1,
+              "explanation": "`-h` stands for human readable and shows sizes in KB, MB or GB."
+            }
+          ],
+          "exercise": {
+            "prompt": "In your Kali VM, run `ls`, `ls -a` and `ls -lh` in your home directory and note the differences. Then move into `Desktop` with `cd`, go back up with `cd ..`, run `cd` alone, and return with `cd -`, checking `pwd` after each step.",
+            "hint": "Use `pwd` after every `cd` to confirm where you are."
+          },
+          "content": "## Introduction\n\nTwo of the most-used commands in any Linux system are `ls`, which lists what is in a directory, and `cd`, which moves you to another directory. Together they let you explore the file system quickly, which you will do constantly while working in Kali.\n\n## Listing with ls\n\n`ls` stands for **list**. By default it shows the files and directories in your current working directory.\n\n```bash\nls\n```\n\nIn Kali's terminal, **directories are shown in blue** and **files in white**. The white colour applies to all file types, such as `.sh`, `.txt`, `.mp4` and `.pdf`.\n\n### Hidden files: ls -a\n\nFiles and directories whose names start with a dot (`.`) are **hidden**, and plain `ls` does not show them. The `-a` option lists everything, including hidden items.\n\n```bash\nls -a\n```\n\n### Listing other directories\n\nYou can pass one or more directory names to `ls` to see their contents without moving there. Separate multiple directories with spaces.\n\n```bash\nls Desktop\nls Desktop /etc\n```\n\n### Long listing: ls -l and ls -lh\n\nPlain `ls` shows only names. `ls -l` (**long listing**) adds details for each item: permissions, owner, size, and the last modified date and time. The name appears in the rightmost field. The modified time updates when a file is edited; for a directory it updates when something inside it is added, removed or modified.\n\nSizes in `ls -l` are in bytes, which is hard to read for large files. Add `-h` (**human readable**) to show sizes in KB, MB or GB. Options can be combined:\n\n```bash\nls -l\nls -lh\n```\n\n## Moving with cd\n\n`cd` stands for **change directory**. Give it the name of the directory you want to move to, then check with `pwd`.\n\n```bash\ncd Desktop\npwd\n```\n\n### Going back up\n\n`cd ..` moves **one directory up** (to the parent). Chain them with slashes to go up several levels:\n\n```bash\ncd ..\ncd ../..     # two directories up\n```\n\n### Home and previous directory\n\n- `cd` with **no argument** takes you to your **home directory**. Because this is easy to trigger by accident, remember the next shortcut.\n- `cd -` takes you back to your **previous working directory**.\n\n```bash\ncd        # go to home\ncd -      # return to where you were before\n```\n\n## Common pitfalls\n\n- Thinking hidden files do not exist because plain `ls` does not show them. Use `ls -a`.\n- Typing a directory name with the wrong case; Linux names are case-sensitive.\n- Running `cd` with no argument by mistake and ending up in your home directory. Use `cd -` to get back.\n\n## Key takeaways\n\n- `ls` lists directory contents; blue means directory, white means file.\n- `ls -a` includes hidden dot-files; `ls -l` shows details; `ls -lh` shows readable sizes.\n- `ls` can list several directories at once.\n- `cd DIR` moves into a directory, `cd ..` goes up, `cd` alone goes home, and `cd -` returns to the previous directory.\n",
+          "contentStatus": "full"
+        },
+        {
+          "id": "nano-and-cat",
+          "title": "Editing and viewing files: nano and cat",
+          "startSeconds": 919,
+          "endSeconds": 1430,
+          "chapters": [
+            {
+              "title": "Nano Editor",
+              "startSeconds": 919
+            },
+            {
+              "title": "cat Command",
+              "startSeconds": 1214
+            }
+          ],
+          "summary": "Creating, saving and editing text files with the nano editor, and viewing file contents with cat, including line numbers, multiple files and files in other directories.",
+          "quiz": [
+            {
+              "question": "Which nano shortcut saves the file?",
+              "choices": [
+                "Ctrl + X",
+                "Ctrl + O",
+                "Ctrl + G",
+                "Ctrl + C"
+              ],
+              "correctIndex": 1,
+              "explanation": "Ctrl + O is 'write out', which saves; Ctrl + X exits."
+            },
+            {
+              "question": "What does nano do if you run `nano newfile.txt` and the file does not exist?",
+              "choices": [
+                "It shows an error",
+                "It creates the file",
+                "It opens the help screen",
+                "It deletes the directory"
+              ],
+              "correctIndex": 1,
+              "explanation": "Nano opens an existing file or creates a new one with that name."
+            },
+            {
+              "question": "What does `cat -n` add to the output?",
+              "choices": [
+                "Hidden files",
+                "Line numbers",
+                "File sizes",
+                "Colours"
+              ],
+              "correctIndex": 1,
+              "explanation": "`-n` numbers the lines, counting blank lines as well."
+            }
+          ],
+          "exercise": {
+            "prompt": "In your Kali VM, create `notes.txt` with nano, write three lines, save and exit. Reopen it, add a line, and save again. Then view it with `cat -n notes.txt` and view `/etc/passwd` with `cat`.",
+            "hint": "Start with `nano notes.txt` so the file is named from the beginning."
+          },
+          "content": "## Introduction\n\nSecurity work involves a lot of text files: notes, configuration files, scan output and captured data. This lesson covers **nano**, a simple terminal text editor, and **cat**, the command for printing file contents.\n\n## The nano editor\n\n**Nano** is a lightweight, terminal-based editor for creating, opening and modifying text files. It offers syntax highlighting, line numbering, search and replace, and cut, copy and paste. Start it with:\n\n```bash\nnano\n```\n\nType your text; press Enter for a new line. The shortcuts you need are shown along the bottom of the screen, where `^` means the Ctrl key:\n\n| Shortcut | Action |\n| --- | --- |\n| Ctrl + G | Help: shows nano's documentation (press Q to leave it) |\n| Ctrl + O | Write out: save the content to a file |\n| Ctrl + X | Exit nano |\n\n### Saving\n\nPress **Ctrl + O**. Nano asks for the *file name to write*; type a name such as `dummy.txt` and press Enter. Nano confirms with a message like \"Wrote 4 lines\". By default the file is saved in your **current working directory**. Press **Ctrl + X** to exit, then `ls` to confirm the file exists.\n\n### Editing and creating by name\n\nTo edit an existing file, give its name:\n\n```bash\nnano dummy.txt\n```\n\nIf you start nano with a file name that **does not exist**, nano creates that file; if it exists, nano opens it. This saves the step of naming the file when saving.\n\n```bash\nnano newfile.txt\n```\n\n## Viewing files with cat\n\n`cat` stands for **concatenation**. It is a multipurpose command used to view files, create files, append text and join files. To view a file:\n\n```bash\ncat dummy.txt\n```\n\n### Line numbers\n\nAdd `-n` to number the lines. Blank lines are counted too.\n\n```bash\ncat -n dummy.txt\n```\n\n### Multiple files and other directories\n\nList several file names separated by spaces to print them one after another:\n\n```bash\ncat dummy.txt d1.txt\n```\n\nYou can also give a path to a file elsewhere. The instructor prints `/etc/passwd`, which stores details of the user accounts on the system (covered in more depth later):\n\n```bash\ncat /etc/passwd\n```\n\n## Common pitfalls\n\n- Exiting nano without saving: use Ctrl + O before Ctrl + X if you want to keep changes.\n- Forgetting where the file was saved. Nano saves in the current working directory unless you give a path.\n- Expecting `cat` to pause on long files; it prints everything at once.\n\n## Key takeaways\n\n- `nano` creates and edits text files in the terminal; Ctrl + O saves, Ctrl + X exits, Ctrl + G opens help.\n- `nano filename` opens the file if it exists and creates it if it does not.\n- `cat file` prints a file, `cat -n` adds line numbers, and several names print several files.\n- `/etc/passwd` lists the system's user accounts.\n",
+          "contentStatus": "full"
+        },
+        {
+          "id": "creating-files-and-directories",
+          "title": "Creating files with cat and creating directories",
+          "startSeconds": 1430,
+          "endSeconds": 1871,
+          "chapters": [
+            {
+              "title": "Create Files Using cat",
+              "startSeconds": 1430
+            },
+            {
+              "title": "Create Directories",
+              "startSeconds": 1736
+            }
+          ],
+          "summary": "Using cat with > and >> to create, overwrite and append to files, joining files into one, and creating directories with mkdir and mkdir -p.",
+          "quiz": [
+            {
+              "question": "What does `cat > file` do if the file already has content?",
+              "choices": [
+                "It appends to the existing content",
+                "It overwrites the existing content",
+                "It refuses to write",
+                "It renames the file"
+              ],
+              "correctIndex": 1,
+              "explanation": "A single `>` replaces the old content; `>>` appends."
+            },
+            {
+              "question": "Which command joins `a.txt` and `b.txt` into `c.txt`?",
+              "choices": [
+                "cat a.txt b.txt > c.txt",
+                "cat c.txt > a.txt b.txt",
+                "mkdir c.txt",
+                "cp a.txt b.txt"
+              ],
+              "correctIndex": 0,
+              "explanation": "The source files come before `>` and the destination after it; the sources are not changed."
+            },
+            {
+              "question": "Why is `mkdir -p` needed for `sunny/dimalu`?",
+              "choices": [
+                "To print the directory",
+                "To create the parent directory if it does not exist",
+                "To delete the directory",
+                "To make the directory hidden"
+              ],
+              "correctIndex": 1,
+              "explanation": "`-p` stands for parents and creates missing parent directories."
+            }
+          ],
+          "exercise": {
+            "prompt": "In your Kali VM, create `a.txt` with `cat > a.txt`, then add lines with `cat >> a.txt`. Create `b.txt`, merge both into `merged.txt`, and check that `a.txt` and `b.txt` are unchanged. Then create the nested directories `lab/notes` with a single command.",
+            "hint": "Use `mkdir -p` for nested directories."
+          },
+          "content": "## Introduction\n\nBesides displaying files, `cat` can create them, add text to them and join several files into one. Directories (folders) are created with a separate command, `mkdir`. This lesson covers both, so you can build a tidy working area for your notes and scan results.\n\n## Creating a file with cat\n\nTo create a file, use `cat` with the **output redirection** operator `>` and the new file name:\n\n```bash\ncat > dummy.txt\n```\n\nThe cursor waits for input. Type your lines, pressing Enter after each one, then press **Ctrl + C** to finish. Check the result with `ls` and `cat dummy.txt`.\n\n### Overwriting versus appending\n\n`cat > file` behaves like redirection: if the file does not exist it is created; if it **already exists, its old content is removed** and replaced by what you type. The instructor demonstrates this by writing new text into `dummy.txt` and showing that only the new text remains.\n\nTo **keep** the existing content and add new lines at the end, use two greater-than signs, `>>`:\n\n```bash\ncat >> dummy.txt\n```\n\nAfter typing more lines and pressing Ctrl + C, `cat dummy.txt` shows the original content followed by the new lines.\n\n## Joining files\n\n`cat` can merge the contents of several files into one. List the source files, then `>` and the destination file:\n\n```bash\ncat d1.txt dummy.txt > merged.txt\nls\ncat merged.txt\n```\n\n`merged.txt` is created and contains the contents of `d1.txt` followed by `dummy.txt`. Merging does **not** change or remove the source files; it only copies their contents into the destination.\n\n## Creating directories with mkdir\n\nFolders are called **directories** in Linux. `mkdir` is short for **make directory**:\n\n```bash\nmkdir dummy\nls\n```\n\nCreate several directories at once by separating the names with spaces:\n\n```bash\nmkdir d1 d2\n```\n\n### Nested directories: mkdir -p\n\nTo create a directory inside another directory that does not exist yet, for example `sunny/dimalu`, plain `mkdir` fails with an error saying it cannot create the directory. Add `-p` (**parents**), which creates any missing parent directories:\n\n```bash\nmkdir sunny/dimalu      # error if sunny does not exist\nmkdir -p sunny/dimalu   # creates sunny and dimalu inside it\nls sunny\n```\n\n## Common pitfalls\n\n- Using `>` when you meant `>>`: a single `>` overwrites an existing file without warning.\n- Forgetting Ctrl + C to leave `cat` input mode.\n- Creating nested directories without `-p`.\n\n## Key takeaways\n\n- `cat > file` creates a file or overwrites it; `cat >> file` appends to it.\n- `cat a b > c` joins files `a` and `b` into `c` without altering `a` and `b`.\n- `mkdir name` creates a directory; several names create several directories.\n- `mkdir -p parent/child` creates nested directories.\n",
+          "contentStatus": "full"
+        }
+      ]
+    },
+    {
+      "id": "files-and-text",
+      "title": "Searching, redirection and file management",
+      "lessons": [
+        {
+          "id": "grep-and-wc",
+          "title": "Searching and counting: grep and wc",
+          "startSeconds": 1871,
+          "endSeconds": 2355,
+          "chapters": [
+            {
+              "title": "grep Command",
+              "startSeconds": 1871
+            },
+            {
+              "title": "wc Command",
+              "startSeconds": 2214
+            }
+          ],
+          "summary": "Searching text in files with grep and grep -n, and counting lines, words and characters with wc, including counting user accounts in /etc/passwd.",
+          "quiz": [
+            {
+              "question": "What does `grep` print when it finds no match?",
+              "choices": [
+                "An error message",
+                "Nothing",
+                "The whole file",
+                "The word 'none'"
+              ],
+              "correctIndex": 1,
+              "explanation": "If grep finds no match, it produces no output."
+            },
+            {
+              "question": "Which option makes grep show line numbers?",
+              "choices": [
+                "-l",
+                "-n",
+                "-w",
+                "-a"
+              ],
+              "correctIndex": 1,
+              "explanation": "`grep -n` prints the line number at the start of each matching line."
+            },
+            {
+              "question": "What is the order of the fields in plain `wc` output?",
+              "choices": [
+                "Words, lines, characters, file name",
+                "Characters, words, lines, file name",
+                "Lines, words, characters, file name",
+                "File name, lines, words, characters"
+              ],
+              "correctIndex": 2,
+              "explanation": "From left to right, wc shows lines, words, characters and then the file name."
+            },
+            {
+              "question": "How can `wc` count the user accounts on the system?",
+              "choices": [
+                "By counting words in /etc/passwd",
+                "By counting the lines in /etc/passwd",
+                "By counting characters in the home directory",
+                "By listing hidden files"
+              ],
+              "correctIndex": 1,
+              "explanation": "/etc/passwd has one line per account, so `wc -l /etc/passwd` gives the number of accounts."
+            }
+          ],
+          "exercise": {
+            "prompt": "In your Kali VM, save a manual page to a file with `man useradd > out.txt`. Search it for `user` with and without `-n`, search `/etc/passwd` for your own username, and search for a word that does not exist. Then run `wc out.txt`, `wc -l`, `wc -w`, `wc -c`, and `wc -l /etc/passwd`.",
+            "hint": "Press q to leave a manual page."
+          },
+          "content": "## Introduction\n\nWhen files grow large, such as logs, configuration files or scan output, you need ways to find specific text and to measure how much is there. `grep` searches for text patterns and `wc` counts lines, words and characters.\n\n## What grep does\n\n`grep` stands for **global regular expression print**. It searches for text or patterns in files and prints the matching lines. It is heavily used for searching files, filtering output and analysing logs. To see its many options:\n\n```bash\ngrep --help\n```\n\n## Preparing a sample file\n\nTo have a long file to search, the instructor saves the manual page of the `useradd` command into a file with output redirection (explained in the next lesson). The resulting `out.txt` has almost 500 lines.\n\n```bash\nman useradd > out.txt\n```\n\n## Basic searches\n\n`grep` needs at least two things: the **search term** and the **file** to search. Putting the term in quotes is good practice.\n\n```bash\ngrep \"user\" out.txt\n```\n\nBy default `grep` prints every line that contains the term, and the match is highlighted in red.\n\n### Line numbers: grep -n\n\nTo see where each match is, add `-n`, which prints the line number at the start of each matching line:\n\n```bash\ngrep -n \"user\" out.txt\n```\n\n### Searching files in other directories\n\nGive a path to search a file elsewhere. The instructor searches `/etc/passwd`, which stores information about all user accounts, to check whether the account `dimalu` exists:\n\n```bash\ngrep \"dimalu\" /etc/passwd\n```\n\nIf a matching line is printed, the account exists. If `grep` finds **no match**, it prints **nothing**.\n\n## Counting with wc\n\n`wc` stands for **word count**. It counts lines, words and characters in a file:\n\n```bash\nwc out.txt\n```\n\nThe output has four fields. From left to right they are the **number of lines**, the **number of words**, the **number of characters**, and the **file name**.\n\n| Option | Shows |\n| --- | --- |\n| `-l` | Lines only |\n| `-w` | Words only |\n| `-c` | Characters only |\n\n```bash\nwc -w out.txt\nwc -l out.txt\nwc -c out.txt\n```\n\nThe transcript's spoken word count for the sample file is unclear (it sounds like \"2,0831\"), so verify the exact number on your own file rather than relying on it.\n\n### A practical example\n\nBecause `/etc/passwd` has one line per user account, counting its lines tells you how many accounts exist on the system. The instructor's system shows 59 lines:\n\n```bash\nwc -l /etc/passwd\n# 59 /etc/passwd\n```\n\n## Common pitfalls\n\n- Forgetting the file name, unless the text is coming from a pipe (covered later).\n- Assuming no output means an error; with `grep` it usually means no match.\n- Mixing up the order of `wc` fields: lines, words, characters, file name.\n\n## Key takeaways\n\n- `grep \"term\" file` prints lines containing the term; `-n` adds line numbers.\n- No output from `grep` means no match was found.\n- `wc` reports lines, words and characters; `-l`, `-w` and `-c` select one.\n- `wc -l /etc/passwd` counts the user accounts on the system.\n",
+          "contentStatus": "full"
+        },
+        {
+          "id": "redirection-and-piping",
+          "title": "Output redirection and piping",
+          "startSeconds": 2355,
+          "endSeconds": 3141,
+          "chapters": [
+            {
+              "title": "Output Redirection",
+              "startSeconds": 2355
+            },
+            {
+              "title": "Piping",
+              "startSeconds": 2743
+            }
+          ],
+          "summary": "Saving command output to files with > and >>, and connecting commands with the pipe character so the output of one becomes the input of the next.",
+          "quiz": [
+            {
+              "question": "Which operator appends output to the end of a file?",
+              "choices": [
+                ">",
+                ">>",
+                "|",
+                "<"
+              ],
+              "correctIndex": 1,
+              "explanation": "`>>` appends, while `>` overwrites."
+            },
+            {
+              "question": "What does the pipe character `|` do?",
+              "choices": [
+                "Saves output to a file",
+                "Sends the output of one command as input to another",
+                "Runs two commands one after another without sharing data",
+                "Deletes a file"
+              ],
+              "correctIndex": 1,
+              "explanation": "With piping, the receiving command processes the output of the previous command."
+            },
+            {
+              "question": "In `cat out.txt | grep \"user\"`, why does grep get no file name?",
+              "choices": [
+                "Because grep never uses file names",
+                "Because it searches the text it receives through the pipe",
+                "Because the file is hidden",
+                "Because cat deletes the file"
+              ],
+              "correctIndex": 1,
+              "explanation": "The output of cat becomes grep's input."
+            }
+          ],
+          "exercise": {
+            "prompt": "In your Kali VM, save the output of `ls` to `out.txt`, then redirect `date` to `date.txt` twice, once with `>` and once with `>>`, and compare the results with `cat`. Then run `ls | grep Desktop` in your home directory.",
+            "hint": "Use `cat` to inspect each file after redirecting."
+          },
+          "content": "## Introduction\n\nBy default, a command prints its output in the terminal. Two features of the Linux command line let you send that output somewhere else: **output redirection** saves it to a file, and **piping** sends it to another command. Both are essential for analysing results later and for combining tools.\n\n## Output redirection\n\nOutput redirection takes the output a command produces and saves it to a file instead of showing it on screen. You might want this to analyse output later or to process it with other tools.\n\nThe syntax is the command, the redirection operator `>` (the **output redirection operator**), and the file name:\n\n```bash\nls > out.txt\n```\n\nNothing appears on screen, because the output went to `out.txt`. If the file does not exist it is created; if it exists, it is used. Check with:\n\n```bash\nls\ncat out.txt\n```\n\nAny command's output can be redirected, for example the date:\n\n```bash\ndate > date.txt\ncat date.txt\n```\n\n### Overwriting\n\nBe careful: `>` **overwrites** the existing content of a file. If `date.txt` already holds the date and you run `ls > date.txt`, the date is removed and only the `ls` output remains.\n\n### Appending with >>\n\nTo keep existing content, use two operators, `>>`, which **appends** the new output at the end:\n\n```bash\ndate >> date.txt\ncat date.txt\n```\n\nThe earlier content is still there, and the date has been added at the end.\n\n## Piping\n\n**Piping** sends the output of one command to another command. It uses the **pipe character** `|`, usually found above the Enter key. The output of the first command becomes the **input** of the next command. This lets you combine commands to finish a task in one step instead of running them separately and handling intermediate files.\n\n```bash\ncat out.txt | grep \"user\"\n```\n\nHere `cat` prints `out.txt`, and the pipe passes that text to `grep`, which prints only the lines containing `user`. Notice that `grep` is given **no file name**: it searches the text it receives through the pipe. Most Linux commands are designed to accept input this way.\n\n### Finding an item in a long listing\n\nIf a directory has hundreds of entries, finding one by eye is hard. Pipe `ls` into `grep`:\n\n```bash\nls | grep \"Desktop\"\n```\n\nIf `Desktop` is printed, it exists in the listing. The same pattern works for any command output: take the output of any command and pipe it into another.\n\n## Common pitfalls\n\n- Using `>` on a file you wanted to keep; use `>>` to append.\n- Confusing `>` and `|`: `>` writes to a file, `|` passes output to another command.\n- Giving `grep` a file name when it is already receiving piped input, which makes it search the file instead.\n\n## Key takeaways\n\n- `command > file` saves output to a file, overwriting it.\n- `command >> file` appends output to a file.\n- `command1 | command2` sends the output of the first command as input to the second.\n- `ls | grep \"name\"` quickly checks whether something is in a listing.\n",
+          "contentStatus": "full"
+        },
+        {
+          "id": "copying-and-removing",
+          "title": "Copying and removing files and directories",
+          "startSeconds": 3141,
+          "endSeconds": 3940,
+          "chapters": [
+            {
+              "title": "Copy Files",
+              "startSeconds": 3141
+            },
+            {
+              "title": "Remove Files & Directories",
+              "startSeconds": 3531
+            }
+          ],
+          "summary": "Copying files and directories with cp and cp -r, and removing them with rm, rm -r, and the -f option for write-protected files.",
+          "quiz": [
+            {
+              "question": "Which option is required to copy a directory with cp?",
+              "choices": [
+                "-f",
+                "-r",
+                "-a",
+                "-n"
+              ],
+              "correctIndex": 1,
+              "explanation": "Without `-r`, cp reports that -r is not specified."
+            },
+            {
+              "question": "What does `rm -f` do with a write-protected file?",
+              "choices": [
+                "Moves it to the trash",
+                "Removes it without asking for confirmation",
+                "Makes it writable again",
+                "Copies it"
+              ],
+              "correctIndex": 1,
+              "explanation": "`-f` stands for force and bypasses the confirmation prompt."
+            },
+            {
+              "question": "Where does the destination go in a cp command with several sources?",
+              "choices": [
+                "First",
+                "Second",
+                "Last",
+                "Anywhere"
+              ],
+              "correctIndex": 2,
+              "explanation": "List the sources separated by spaces, then the destination."
+            }
+          ],
+          "exercise": {
+            "prompt": "In your Kali VM, create a practice directory `lab` on the Desktop with a few dummy files. Copy a file under a new name, copy it to `Downloads`, copy a directory with `cp -r`, then remove the copies with `rm` and `rm -r`. Make one dummy file write-protected and observe the prompt from `rm` before using `rm -f`.",
+            "hint": "Only delete files you created for practice."
+          },
+          "content": "## Introduction\n\nCopying and deleting files and directories are everyday tasks. Linux uses `cp` to copy and `rm` to remove. Both treat directories differently from files, so each needs an extra option when directories are involved.\n\n## Copying files with cp\n\n`cp` stands for **copy**. It needs at least two things: the item to copy and the destination.\n\n### Copying under a new name\n\nTo copy a file within the current directory, give the source and a new name:\n\n```bash\ncp dummy.txt dummy_cp.txt\nls\n```\n\n### Copying to another directory\n\nGive the path of the destination directory. The copy keeps the original name:\n\n```bash\ncp dummy.txt /home/dimalu/Downloads\n```\n\nTo copy and rename at the same time, add the new name after the destination path:\n\n```bash\ncp dummy.txt /home/dimalu/Downloads/dummy_cp.txt\n```\n\n## Copying directories\n\nRunning `cp demo demo12` on a directory fails with an error that **`-r` is not specified**. By default `cp` expects files; to copy a directory and everything inside it, add `-r` (**recursive**):\n\n```bash\ncp -r demo demo12\ncp -r demo /home/dimalu/Downloads\n```\n\n## Copying several items at once\n\nList all the sources separated by spaces, with the destination last. If any source is a directory, include `-r`:\n\n```bash\ncp -r demo12 app.c /home/dimalu/Downloads\n```\n\n## Removing files with rm\n\n`rm` stands for **remove**. Give it the file to delete:\n\n```bash\nrm dummy.txt\n```\n\nRemove several files by listing them, and remove a file elsewhere by giving its path:\n\n```bash\nrm app.c app_cp.txt\nrm /home/dimalu/Downloads/dummy.txt\n```\n\n## Removing directories\n\nLike `cp`, `rm` needs `-r` for directories. Without it, `rm` reports that the target is a directory:\n\n```bash\nrm -r demo\nrm -r /home/dimalu/Downloads/demo\n```\n\n## Write-protected files and -f\n\nA **write-protected** file cannot be modified. The instructor makes one with `chmod` (file permissions, covered elsewhere in his material) and tries to remove it. Plain `rm` then asks for confirmation, for example \"remove write-protected regular empty file 'demo.txt'?\", and you answer `y` or `n`.\n\n```bash\nchmod u-w demo.txt\nrm demo.txt        # prompts for confirmation\n```\n\n`-f` (**force**) skips that prompt and removes the file directly:\n\n```bash\nrm -f demo.txt\n```\n\nFor a write-protected directory, combine the options as `-rf`:\n\n```bash\nrm -rf demo\n```\n\n## Common pitfalls\n\n- Forgetting `-r` when copying or removing directories.\n- Using `rm -rf` carelessly: it deletes without asking, and deleted files are not moved to a trash folder.\n- Putting the destination anywhere but last in a `cp` command.\n\n## Key takeaways\n\n- `cp source destination` copies a file; add a new name to the destination to rename the copy.\n- `cp -r` copies directories; `rm -r` removes directories.\n- `rm` removes files, several at once if you list them.\n- `rm -f` bypasses the confirmation prompt for write-protected files; `rm -rf` does the same for directories.\n",
+          "contentStatus": "full"
+        }
+      ]
+    },
+    {
+      "id": "administration-and-nmap",
+      "title": "Linux administration and Nmap",
+      "lessons": [
+        {
+          "id": "users-root-and-sudo",
+          "title": "Users, the root account and sudo",
+          "startSeconds": 3940,
+          "endSeconds": 5117,
+          "chapters": [
+            {
+              "title": "Types of Users",
+              "startSeconds": 3940
+            },
+            {
+              "title": "Root User",
+              "startSeconds": 4425
+            },
+            {
+              "title": "sudo Command (Administrative Tasks)",
+              "startSeconds": 4506
+            }
+          ],
+          "summary": "The three types of Linux users, why logging in as root is risky, how sudo runs administrative commands safely, and how to check who may use sudo.",
+          "quiz": [
+            {
+              "question": "Which type of account has complete control over a Linux system?",
+              "choices": [
+                "Regular user",
+                "System user",
+                "Root",
+                "Guest"
+              ],
+              "correctIndex": 2,
+              "explanation": "Root is the administrative or superuser account."
+            },
+            {
+              "question": "Why is logging in as root discouraged?",
+              "choices": [
+                "Root cannot install software",
+                "Root runs commands without warnings, so mistakes can damage the system",
+                "Root has no password",
+                "Root cannot use the terminal"
+              ],
+              "correctIndex": 1,
+              "explanation": "Root executes even dangerous commands without asking for confirmation."
+            },
+            {
+              "question": "What does sudo stand for?",
+              "choices": [
+                "Superuser do",
+                "System user domain",
+                "Secure user daemon",
+                "Switch user directory"
+              ],
+              "correctIndex": 0,
+              "explanation": "SU stands for superuser and do means execute."
+            },
+            {
+              "question": "Which account can use sudo by default?",
+              "choices": [
+                "Every regular user",
+                "The account created during installation",
+                "Every account created after installation",
+                "System users only"
+              ],
+              "correctIndex": 1,
+              "explanation": "Accounts added after installation do not get sudo access by default; check with `id username`."
+            }
+          ],
+          "exercise": {
+            "prompt": "In your Kali VM, run `id` for your own user and note whether `sudo` appears in the groups. Try `fdisk -l` without sudo and note the error, then run it with `sudo`. Explain in a sentence why `sudo` is preferred over logging in as root.",
+            "hint": "Look for `sudo` after `groups=` in the output of `id`."
+          },
+          "content": "## Introduction\n\nThe instructor calls Linux user management and administrative tasks one of the most important sections of the course. Before using `sudo`, you need to understand the different types of users and the power of the root account.\n\n## Multi-user systems\n\nA **computer user** is anyone who interacts with a computer and uses its resources, such as files and programs. Linux is a **multi-user** operating system: several user accounts can be logged in and use the system at the same time. Each account has a unique username and password, and each user's files are stored separately. By default, one user cannot access another user's files without proper authorisation. Linux, macOS and Windows are all multi-user systems.\n\n## Three types of users\n\nLinux, like Windows, has three main types of users: **regular users**, the **root user** and **system users**.\n\n### Regular users\n\nRegular users are also called normal, standard or non-admin users. They have limited access: they can browse the internet, store and open their data, play media and create files. They **cannot** perform administrative tasks such as installing or removing applications, changing system settings, editing or deleting configuration files, or managing system directories. This restriction protects the system from accidental or deliberate damage, and the Windows guest account is a similar limited account.\n\n### System users\n\nA **system user** is an account created for the system itself or for an application to carry out specific tasks. System users are created when the operating system or applications are installed, and they usually run in the background, for example running daemons or services, or letting antivirus software scan the system. They do not have a login shell, so you cannot log in as them directly.\n\n### The root user\n\n**Root** is the most important account on a Linux system. Someone has to perform administrative tasks, and that is root's role. Root is the **administrative** or **superuser** account and has complete control: it can install or remove applications and access, modify or delete any system or configuration file. The root account is created automatically when Linux is installed, so every Linux system has one.\n\n## Recognising your user type\n\nThe prompt shows a **`$`** for a regular user and a **`#`** for root. The instructor checks this before trying an administrative task.\n\n## Why not log in as root?\n\nThere are two ways to do administrative work: log in as root, or use `sudo`. Logging in as root is **not recommended**, especially for beginners, because root runs commands **without warnings**, however dangerous they are. You get no chance to review changes, and you could accidentally delete essential system files and leave the system unusable. Even experienced users avoid working as root unless necessary.\n\n## Using sudo\n\n`sudo` stands for **superuser do**. It lets an authorised regular user run a command with root privileges without logging in as root. Put `sudo` before the command:\n\n```bash\napt install vlc        # fails: permission denied, \"are you root?\"\nsudo apt install vlc   # asks for your password, then installs\n```\n\nAs a regular user, `apt install vlc` fails with **permission denied** and a message asking whether you are root. With `sudo`, you type your password, confirm with `y`, and the installation proceeds. Starting `vlc` afterwards confirms it worked.\n\nOther commands that need privileges behave the same way:\n\n```bash\nfdisk -l          # permission denied\nsudo fdisk -l     # lists partitions\nairmon-ng         # says to run it as root\nsudo airmon-ng    # runs successfully\n```\n\nSo when you see **permission denied** or **run it as root**, add `sudo` in front.\n\n## Who can use sudo?\n\nNot every regular user can use `sudo`, only users who have been granted sudo privileges. By default, the account created **during installation** is given sudo access. Accounts created afterwards do not have it.\n\nCheck with the `id` command and look for `sudo` in the list of groups:\n\n```bash\nid dimalu   # groups include sudo: this user can use sudo\nid guest    # sudo is not listed: this user cannot use sudo\n```\n\n## Common pitfalls\n\n- Working as root for convenience and skipping the safety net of `sudo`.\n- Expecting every user account to be able to use `sudo`.\n- Confusing system users, which cannot log in, with regular users.\n\n## Key takeaways\n\n- Linux is multi-user, with regular users, root and system users.\n- Regular users cannot perform administrative tasks; root controls everything.\n- `$` marks a regular user and `#` marks root.\n- `sudo command` runs a command with root privileges; avoid logging in as root.\n- Only users in the `sudo` group, normally the account created at installation, can use `sudo`; check with `id username`.\n",
+          "contentStatus": "full"
+        },
+        {
+          "id": "network-interfaces-and-packages",
+          "title": "Network interfaces and managing packages",
+          "startSeconds": 5117,
+          "endSeconds": 5757,
+          "chapters": [
+            {
+              "title": "ip addr Command",
+              "startSeconds": 5117
+            },
+            {
+              "title": "Install Packages",
+              "startSeconds": 5372
+            },
+            {
+              "title": "Remove Packages",
+              "startSeconds": 5615
+            }
+          ],
+          "summary": "Reading network interfaces and addresses with ip addr, installing packages with apt update and apt install, and removing them with apt remove and apt autoremove.",
+          "quiz": [
+            {
+              "question": "Which interface is the loopback?",
+              "choices": [
+                "eth0",
+                "wlan0",
+                "lo",
+                "usb0"
+              ],
+              "correctIndex": 2,
+              "explanation": "`lo` is the virtual loopback interface, also called localhost."
+            },
+            {
+              "question": "How is a wireless card named in Kali?",
+              "choices": [
+                "eth0",
+                "wlan0",
+                "lo",
+                "wifi"
+              ],
+              "correctIndex": 1,
+              "explanation": "A wireless card appears as wlan0; in a VM this is usually an external adapter."
+            },
+            {
+              "question": "Why run `sudo apt update` before installing?",
+              "choices": [
+                "To remove old packages",
+                "To refresh the local package lists so the latest available version is installed",
+                "To restart the network",
+                "To list installed packages"
+              ],
+              "correctIndex": 1,
+              "explanation": "Updating the repositories lets apt download the latest possible version."
+            },
+            {
+              "question": "What does `sudo apt autoremove` do after `apt remove`?",
+              "choices": [
+                "Reinstalls the package",
+                "Removes dependencies that are no longer needed",
+                "Updates all packages",
+                "Deletes user files"
+              ],
+              "correctIndex": 1,
+              "explanation": "`remove` leaves dependencies behind; `autoremove` clears the ones no longer required."
+            }
+          ],
+          "exercise": {
+            "prompt": "In your Kali VM, run `ip a` and identify `lo` and `eth0` (and `wlan0` if an external adapter is attached). Then run `sudo apt update`, install `htop` with apt, open it and quit with q, and finally remove it with `apt remove` followed by `apt autoremove`.",
+            "hint": "`ip addr show` and `ip a` give the same output."
+          },
+          "content": "## Introduction\n\nBefore scanning networks you need to know your own network settings, and before using security tools you may need to install them. This lesson covers `ip addr`, which shows network interfaces, and `apt`, which installs and removes packages.\n\n## Network interfaces with ip addr\n\n`ip addr` displays information about the network interfaces on your computer, such as the Ethernet or wireless adapter. It shows the IP address of each interface, network masks, the MAC address and other network details.\n\n```bash\nip addr show\n```\n\n### Loopback\n\nThe first interface is **`lo`**, the **loopback**, also called localhost. It is a **virtual** interface that points back to your own system and cannot connect to external networks. The instructor says he will return to it when setting up the Apache web server, which does not happen in this video.\n\n### Ethernet: eth0\n\nThe Ethernet interface appears as **`eth0`** in Kali. Under it you can read:\n\n| Label | Meaning |\n| --- | --- |\n| `inet` | The IPv4 address |\n| `brd` | The broadcast address |\n| `link/ether` | The MAC address, also called the hardware or link address |\n| `inet6` | The IPv6 address |\n\n### Wireless: wlan0\n\nA wireless card appears as **`wlan0`**. In a virtual machine you will not see the built-in wireless card, because the host operating system is already using it. If you connect an **external** wireless card (or USB adapter) and attach it to the VM, it appears as `wlan0`.\n\n### Shorter forms\n\nThe `show` word is optional, and `a` is short for `addr`:\n\n```bash\nip addr\nip a\n```\n\nAll three commands produce the same list of interfaces.\n\n## Installing packages with apt\n\n`apt` is the package manager used to install, remove and update software. Before installing, update the local package lists so apt can fetch the latest available version:\n\n```bash\nsudo apt update\n```\n\nThen install a package by name:\n\n```bash\nsudo apt install vlc\n```\n\nApt lists the **dependencies** it will also install, because VLC needs them to work. It then asks whether you want to continue; type `y` for yes or `n` for no. Downloading and installing takes a few seconds to a minute. Verify by starting the program:\n\n```bash\nvlc\n```\n\nApt can only install a package if it is available in the repositories. The same steps work for any package, for example `htop`, a system monitor that shows running processes and resource use such as RAM and CPU. Press `q` to leave htop.\n\n```bash\nsudo apt install htop\nhtop\n```\n\n## Removing packages\n\nTo uninstall, use `apt remove` with the package name, enter your password and confirm with `y`:\n\n```bash\nsudo apt remove vlc\n```\n\n`remove` takes away the main package but leaves behind dependencies that were installed with it. Run `apt autoremove` to remove dependencies that are no longer needed:\n\n```bash\nsudo apt autoremove\n```\n\nThen check: typing `vlc` should no longer start the program.\n\n## Common pitfalls\n\n- Forgetting `sudo`, which causes a permission error.\n- Expecting to see `wlan0` inside a VM without an external adapter attached.\n- Skipping `apt autoremove` and leaving unused dependencies installed.\n\n## Key takeaways\n\n- `ip addr`, `ip addr show` and `ip a` list network interfaces and their addresses.\n- `lo` is the loopback, `eth0` is Ethernet and `wlan0` is a wireless card.\n- Run `sudo apt update` before installing, then `sudo apt install package`.\n- `sudo apt remove package` uninstalls, and `sudo apt autoremove` clears unused dependencies.\n",
+          "contentStatus": "full"
+        },
+        {
+          "id": "nmap-port-scanning",
+          "title": "Nmap: introduction and port scanning",
+          "startSeconds": 5757,
+          "endSeconds": 6218,
+          "chapters": [
+            {
+              "title": "Introduction to Nmap",
+              "startSeconds": 5757
+            },
+            {
+              "title": "Scan Ports",
+              "startSeconds": 5822
+            }
+          ],
+          "summary": "What Nmap is, checking that a permitted host is up, running a default scan, and reading port states such as open and filtered.",
+          "quiz": [
+            {
+              "question": "What does Nmap scan for by default?",
+              "choices": [
+                "All 65,535 ports",
+                "The 1,000 most popular ports",
+                "Only port 80",
+                "Only open SSH ports"
+              ],
+              "correctIndex": 1,
+              "explanation": "A default scan without options checks the 1,000 most popular ports."
+            },
+            {
+              "question": "What does a filtered port usually mean?",
+              "choices": [
+                "The port is definitely closed",
+                "A firewall is probably blocking it",
+                "The service is encrypted",
+                "The host is down"
+              ],
+              "correctIndex": 1,
+              "explanation": "Filtered means Nmap cannot determine the state, probably because of a firewall."
+            },
+            {
+              "question": "Which practice target does the instructor recommend for learning Nmap?",
+              "choices": [
+                "Any website on the internet",
+                "scanme.nmap.org",
+                "Your neighbour's router",
+                "A random IP address"
+              ],
+              "correctIndex": 1,
+              "explanation": "Nmap provides scanme.nmap.org for learning; scanning other sites without permission is illegal."
+            },
+            {
+              "question": "How does FTP differ from SSH?",
+              "choices": [
+                "FTP is faster and encrypted",
+                "FTP sends data in plain text, while SSH encrypts it",
+                "SSH only works on port 80",
+                "There is no difference"
+              ],
+              "correctIndex": 1,
+              "explanation": "The instructor notes that SSH communication is encrypted, whereas FTP is plain text."
+            }
+          ],
+          "exercise": {
+            "prompt": "From your Kali VM, view `nmap --help`, then check that `scanme.nmap.org` is up with the ping scan and run a default scan against it, or scan a deliberately vulnerable practice VM in your own lab. Record the IP address, and list which ports are open and which are filtered, with their services.",
+            "hint": "Only scan scanme.nmap.org or systems you own or have written permission to test."
+          },
+          "content": "## Introduction\n\n**Nmap** (Network Mapper) is one of the most important tools in cybersecurity. It is useful to network engineers, security analysts and ethical hackers alike, and the instructor says it should be part of every security skill set.\n\n## What is Nmap?\n\nNmap is an information-gathering tool. Before attacking a system, attackers collect information about it and look for openings or access points. Nmap provides that information by scanning for **open ports**, the services running on them, and in more advanced use, vulnerabilities. For defenders, the same scan shows which services a machine exposes.\n\n## Exploring options\n\nWhen learning a new tool, the instructor starts by looking at its help:\n\n```bash\nnmap --help\n```\n\nNmap is advanced and offers many options, so it is worth browsing the list.\n\n## Checking the host is up\n\nBefore scanning, check that the target is running; scanning a host that is down is pointless. `-sn` (a ping scan; the instructor describes S as scan and P as ping) checks whether the host is up:\n\n```bash\nnmap -sn scanme.nmap.org\n```\n\nIf the result says **\"1 host up\"**, you can continue. Note that the captions transcribe the option as \"-SP\"; the ping-scan option in current Nmap is `-sn` (verify which your version accepts).\n\n> **Only scan permitted targets.** The instructor warns that you cannot randomly scan any website on the internet with Nmap, because it is illegal. Nmap provides `scanme.nmap.org` specifically for learning and practice. Otherwise scan your own machines or lab VMs.\n\n## The default scan\n\nA plain scan with no options scans the **1,000 most popular ports**:\n\n```bash\nnmap scanme.nmap.org\n```\n\nIt takes some time, because Nmap checks each of those ports and decides its state. You can give a host name or an IP address.\n\n## Reading the results\n\nNmap prints the target's **IPv4 address** in brackets next to the host name, and you can use that IP directly in later scans. It also summarises how many ports are closed; in the demonstration, 987 ports are closed and the remaining 13 are open or filtered.\n\nThe table of results has three columns:\n\n| Column | Meaning |\n| --- | --- |\n| PORT | The port number and protocol |\n| STATE | The state of the port |\n| SERVICE | The service running on the port |\n\n### Port states\n\n- **Open**: the port is accepting connections. For example, port 22 open with service `ssh` means remote login over SSH is possible for anyone with valid credentials.\n- **Filtered**: Nmap cannot tell whether the port is open, probably because a firewall is blocking it so only authorised users can connect. Port 25 (mail) is filtered in the demonstration.\n\n(Ports that are closed are not accepting connections; Nmap summarises them rather than listing them all.)\n\n### Why open ports matter\n\nFrom a security point of view, an open port is an entry point: if legitimate users can reach a service, attackers can try too, for example by brute-forcing login credentials or exploiting a vulnerable version of the service. An open port is not automatically a vulnerability, but it can be one if it is not properly protected.\n\nThe scan also shows **FTP**, which like SSH allows remote access and file transfer, but unlike SSH sends data in **plain text**, whereas SSH encrypts communication.\n\n## Common pitfalls\n\n- Scanning systems you do not own or have permission to test.\n- Scanning without first checking the host is up.\n- Treating \"filtered\" as \"closed\": filtered means a firewall is probably in the way.\n\n## Key takeaways\n\n- Nmap gathers information by scanning ports and identifying services.\n- `nmap -sn host` checks whether a host is up; plain `nmap host` scans the 1,000 most popular ports.\n- Open ports accept connections; filtered ports are probably protected by a firewall.\n- Practise on `scanme.nmap.org` or your own lab systems only.\n",
+          "contentStatus": "full"
+        }
+      ]
+    },
+    {
+      "id": "wireless-security",
+      "title": "Wireless security",
+      "lessons": [
+        {
+          "id": "wireless-card-and-monitor-mode",
+          "title": "Wireless cards, Aircrack-ng and monitor mode",
+          "startSeconds": 6218,
+          "endSeconds": 7103,
+          "chapters": [
+            {
+              "title": "Wi-Fi Security: System Requirements & Wireless Card",
+              "startSeconds": 6218
+            },
+            {
+              "title": "Introduction to Aircrack-ng",
+              "startSeconds": 6570
+            },
+            {
+              "title": "Monitor Mode vs Managed Mode",
+              "startSeconds": 6675
+            },
+            {
+              "title": "Enable Monitor Mode",
+              "startSeconds": 6797
+            }
+          ],
+          "summary": "Setting up an external wireless adapter in a Kali VM, the tools in the Aircrack-ng suite, the difference between managed and monitor mode, and enabling and disabling monitor mode.",
+          "quiz": [
+            {
+              "question": "Why does a Kali VM usually need an external wireless adapter?",
+              "choices": [
+                "Because Kali cannot use Wi-Fi",
+                "Because the host operating system is already using the built-in wireless card",
+                "Because USB adapters are faster",
+                "Because monitor mode needs Ethernet"
+              ],
+              "correctIndex": 1,
+              "explanation": "The built-in card is used by the host, so an external card is attached to the VM."
+            },
+            {
+              "question": "Which Aircrack-ng tool controls monitor mode?",
+              "choices": [
+                "airodump-ng",
+                "airmon-ng",
+                "aircrack-ng",
+                "aireplay-ng"
+              ],
+              "correctIndex": 1,
+              "explanation": "airmon-ng enables and disables monitor mode; airodump-ng captures packets."
+            },
+            {
+              "question": "What is monitor mode used for?",
+              "choices": [
+                "Connecting to Wi-Fi networks",
+                "Capturing wireless traffic from nearby networks",
+                "Installing drivers",
+                "Browsing the web"
+              ],
+              "correctIndex": 1,
+              "explanation": "Managed mode connects to networks; monitor mode captures traffic within range."
+            },
+            {
+              "question": "Which command returns the network to normal after stopping monitor mode?",
+              "choices": [
+                "sudo apt update",
+                "sudo systemctl restart NetworkManager",
+                "ip a",
+                "iwconfig"
+              ],
+              "correctIndex": 1,
+              "explanation": "Restarting NetworkManager resets the network configuration so the card can connect again."
+            }
+          ],
+          "exercise": {
+            "prompt": "In your Kali VM, attach your own external wireless adapter through Devices, USB and confirm it appears as `wlan0` with `ip a`. Run `sudo airmon-ng`, check for interfering processes, enable monitor mode, and verify with `ip a` and `iwconfig`. Then stop monitor mode and restart NetworkManager.",
+            "hint": "Use the monitor interface name, such as `wlan0mon`, when stopping monitor mode."
+          },
+          "content": "## Introduction\n\nThe wireless security part of the course explains how Wi-Fi networks are attacked and how to detect and protect against those attacks. To build a good defence, you first need to understand how a network is compromised. This lesson sets up the hardware and introduces monitor mode.\n\n> Only test Wi-Fi networks you own or have written permission to test. Capturing or disrupting other people's networks is not allowed.\n\n## System requirements and the wireless card\n\nWi-Fi penetration testing needs an **external wireless card** that supports the features the tools require. The instructor recommends cards that are compatible with and supported by Kali Linux, and uses an **Alfa** card with an **Atheros** chipset. Kali already includes the wireless tools needed.\n\n### Preparing Kali\n\nBefore plugging in the card, update and upgrade the system:\n\n```bash\nsudo apt update\nsudo apt upgrade\n```\n\nIn the captions the second command is spoken as \"sudo upgrade\"; it is `sudo apt upgrade` (verify if your setup differs).\n\n### Attaching the card to the VM\n\nPlug the adapter into a USB port. In the virtual machine, open **Devices**, then **USB**, and select your card (for example the Atheros device). The first time, Kali takes about 15 to 20 seconds to set it up. Check that it is detected:\n\n```bash\nip a\n```\n\nA detected card appears as **`wlan0`**: *w* for wireless, *LAN* for local area network, and *0* as the card number. A second card would be `wlan1`. If the card is not detected, unplug it, plug it back in and select it again under Devices, USB.\n\nOnce detected, you can use the card to join a Wi-Fi network from the network icon and the list of available networks.\n\n### Common error\n\nYou may see **\"Failed to attach USB device\"**. Disconnect and reconnect the card, then check Devices, USB: if the card is already selected, wait a few seconds and check with `ip a`; if not, select it. Recommended Alfa cards are detected automatically without extra drivers.\n\n## The Aircrack-ng suite\n\n**Aircrack-ng** is not a single tool but a **suite** of tools, widely used for testing wireless security. Each tool has a specific job:\n\n| Tool | Purpose |\n| --- | --- |\n| `airodump-ng` | Capturing packets and listing nearby networks |\n| `airmon-ng` | Controlling monitor mode |\n| `aireplay-ng` | Injecting packets, such as deauthentication frames |\n| `aircrack-ng` | Cracking Wi-Fi passwords |\n\nCheck that Aircrack-ng sees the card:\n\n```bash\nsudo airmon-ng\n```\n\nIf the card is listed, it is compatible. Remember to attach the adapter through Devices, USB each time you use it in the VM.\n\n## Managed mode versus monitor mode\n\nA wireless card works in one of two modes:\n\n- **Managed mode** (normal mode) is the default. It is used for everyday tasks such as connecting to Wi-Fi and accessing the internet.\n- **Monitor mode** lets the card capture wireless traffic from networks within its range, without joining them.\n\nMonitor mode is needed because attacking or testing a Wi-Fi network requires certain information, obtained by capturing packets. In particular, the **four-way handshake** can be captured in monitor mode. The same mode is used legitimately by administrators, security professionals and researchers for troubleshooting, testing and research.\n\n## Enabling and disabling monitor mode\n\nFirst confirm the card is present with `ip a`. Then look for processes that might interfere, because some can switch the card back to managed mode, and stop them:\n\n```bash\nsudo airmon-ng check       # lists processes that could cause problems\nsudo airmon-ng check kill  # stops those processes\n```\n\nStart monitor mode on the card:\n\n```bash\nsudo airmon-ng start wlan0\n```\n\nThe output reports that monitor mode is enabled, often under a new interface name such as **`wlan0mon`**. Use that name in later commands. Verify:\n\n```bash\nip a        # shows wlan0mon\niwconfig    # shows Mode:Monitor\n```\n\nIn monitor mode the card cannot be used to connect to Wi-Fi.\n\n### Returning to managed mode\n\nWhen you finish testing, stop monitor mode and restart NetworkManager so the card can connect normally again:\n\n```bash\nsudo airmon-ng stop wlan0mon\nip a\niwconfig    # shows Mode:Managed\nsudo systemctl restart NetworkManager\n```\n\nNote the capital **N** and **M** in `NetworkManager`.\n\n## Common pitfalls\n\n- Trying to use the host's built-in wireless card inside a VM instead of an external adapter.\n- Skipping `airmon-ng check kill`, so another process pushes the card back to managed mode.\n- Using `wlan0` instead of `wlan0mon` after enabling monitor mode.\n- Forgetting to restart NetworkManager after leaving monitor mode.\n\n## Key takeaways\n\n- Wi-Fi testing needs a compatible external wireless adapter, shown as `wlan0`.\n- Aircrack-ng is a suite: airodump-ng captures, airmon-ng controls monitor mode, aircrack-ng cracks passwords.\n- Managed mode connects to networks; monitor mode captures nearby wireless traffic.\n- `sudo airmon-ng start wlan0` enables monitor mode; `stop` plus restarting NetworkManager returns to managed mode.\n",
+          "contentStatus": "full"
+        },
+        {
+          "id": "scanning-wifi-networks",
+          "title": "Scanning Wi-Fi networks, including 5 GHz",
+          "startSeconds": 7103,
+          "endSeconds": 8136,
+          "chapters": [
+            {
+              "title": "Scan Wi-Fi Networks & Capture Traffic",
+              "startSeconds": 7103
+            },
+            {
+              "title": "Scan 5GHz Wi-Fi Networks (Theory)",
+              "startSeconds": 7716
+            },
+            {
+              "title": "Scan 5GHz Wi-Fi Networks (Practical)",
+              "startSeconds": 7868
+            }
+          ],
+          "summary": "Discovering nearby Wi-Fi networks with airodump-ng, reading its columns, saving captures to a .cap file, and scanning the 5 GHz band with --band.",
+          "quiz": [
+            {
+              "question": "What does the BSSID column show?",
+              "choices": [
+                "The network name",
+                "The MAC address of the access point",
+                "The channel",
+                "The encryption type"
+              ],
+              "correctIndex": 1,
+              "explanation": "BSSID refers to the MAC address of the wireless access point or router."
+            },
+            {
+              "question": "Which saved file is opened in Wireshark?",
+              "choices": [
+                "The .csv file",
+                "The .cap file",
+                "The .netxml file",
+                "The .txt file"
+              ],
+              "correctIndex": 1,
+              "explanation": "Airodump-ng writes several files, but the .cap file holds the captured packets for Wireshark."
+            },
+            {
+              "question": "Which option scans only 5 GHz networks?",
+              "choices": [
+                "--band g",
+                "--band a",
+                "--band b",
+                "--band ag"
+              ],
+              "correctIndex": 1,
+              "explanation": "`a` represents the 5 GHz band; `g` is 2.4 GHz and `ag` scans both."
+            },
+            {
+              "question": "What does 'not associated' mean in the client section?",
+              "choices": [
+                "The device is connected to the target network",
+                "The device is not connected to any Wi-Fi network",
+                "The network is hidden",
+                "The device is in monitor mode"
+              ],
+              "correctIndex": 1,
+              "explanation": "A not associated device is still searching for networks to connect to."
+            }
+          ],
+          "exercise": {
+            "prompt": "With your adapter in monitor mode, run `sudo airodump-ng wlan0mon` and identify the BSSID, channel, encryption and name of your own Wi-Fi network. Save a short capture with `--write`, open the `.cap` file in Wireshark, then try `--band a` and `--band ag` and note the channel ranges shown.",
+            "hint": "Only analyse your own network; do not target neighbouring networks that appear in the list."
+          },
+          "content": "## Introduction\n\nWith the wireless card in monitor mode, **airodump-ng** can discover nearby Wi-Fi networks, show details about them and save captured traffic to a file. This lesson explains the scan output and how to scan 5 GHz networks as well as 2.4 GHz ones. Only scan and capture on networks you own or are permitted to test; nearby networks belonging to others will appear in the list, but do not target them.\n\n## Starting a scan\n\nFirst make sure monitor mode is on (`ip a` should show `wlan0mon`). Then run airodump-ng on the monitor interface:\n\n```bash\nsudo airodump-ng wlan0mon\n```\n\nThe display has two halves. The **top** lists the detected Wi-Fi networks (access points). The **bottom** lists client devices and which network each is connected to.\n\n## The access point columns\n\n| Column | Meaning |\n| --- | --- |\n| BSSID | The MAC address of the access point or router |\n| PWR | Signal strength (the captions spell this \"PVR\"; the column is PWR, verify) |\n| Beacons | Number of beacon frames the network has sent |\n| #Data | Number of data packets captured on that network |\n| #/s | Average data packets per second over the last 10 seconds |\n| CH | Channel the network uses |\n| MB | Maximum speed supported |\n| ENC | Encryption protocol |\n| CIPHER | Encryption algorithm in use |\n| AUTH | Authentication method |\n| ESSID | The network name |\n\n### Signal strength\n\nPWR is shown as a negative number in dBm, and values closer to zero mean a stronger signal. According to the instructor, a value around or above 70 means a weak signal, below 60 is average, and below 40 means a strong signal, because you are close or have a powerful card (verify the exact thresholds against the video).\n\n### Beacons\n\nNetworks send **beacon** frames to announce their presence, on average about 10 per second, telling nearby devices that they are available to connect to with the right credentials.\n\n### Encryption and authentication\n\nThe instructor notes that WPA2 is still used by most networks (he says over 95%), even though WPA3 is newer and more secure. **CCMP** is the cipher used with WPA2 and is much stronger than older options such as WEP or TKIP. **PSK** (pre-shared key) means the network uses a shared password that every user must enter.\n\n## The client section\n\nThe lower half shows the **BSSID** of the access point and the **STATION**, the MAC address of a connected device. If a device is not connected to any network, the BSSID column shows **\"not associated\"**: the device is still looking for networks.\n\n## Saving captured traffic\n\nStop the scan with Ctrl + C, then run it again with `--write` and a file name:\n\n```bash\nsudo airodump-ng wlan0mon --write captured_packets\n```\n\nThe files are saved in the current directory unless you give a path. Stop with Ctrl + C and list the files:\n\n```bash\nls\n```\n\nAirodump-ng creates several files (`.cap`, `.csv`, `.kismet.netxml` and others). The relevant one is the **`.cap`** file, which can be opened in Wireshark:\n\n```bash\nwireshark captured_packets-01.cap\n```\n\n## Scanning 5 GHz networks\n\nBy default, airodump-ng scans only the **2.4 GHz** band. Some networks use only 5 GHz, so to find them use the `--band` option. Your wireless card must also **support 5 GHz**.\n\n| Band value | Band |\n| --- | --- |\n| `a` | 5 GHz |\n| `b` | 2.4 GHz using the older 802.11b standard |\n| `g` | 2.4 GHz using 802.11g (the default) |\n| `ag` | Both 5 GHz and 2.4 GHz |\n\n```bash\nsudo airodump-ng --band a wlan0mon    # 5 GHz only\nsudo airodump-ng --band g wlan0mon    # 2.4 GHz only\nsudo airodump-ng --band ag wlan0mon   # both bands\n```\n\nTo confirm which band is being scanned, look at the **CH** area: 2.4 GHz channels run from **1 to 14**, and 5 GHz channels from **36 to 165**. With `--band ag` you will see both ranges. Scanning several bands increases the load on the system and can slow scanning.\n\n## Common pitfalls\n\n- Running airodump-ng while the card is still in managed mode.\n- Expecting 5 GHz networks in a default scan.\n- Using a card that does not support 5 GHz.\n- Opening the `.csv` or `.netxml` file instead of the `.cap` file.\n\n## Key takeaways\n\n- `sudo airodump-ng wlan0mon` lists nearby networks and connected clients.\n- BSSID is the access point MAC, CH the channel, and ESSID the network name.\n- `--write name` saves captures; the `.cap` file opens in Wireshark.\n- `--band a` scans 5 GHz, `--band g` 2.4 GHz, and `--band ag` both.\n",
+          "contentStatus": "full"
+        },
+        {
+          "id": "handshake-and-deauthentication",
+          "title": "The four-way handshake and deauthentication attacks",
+          "startSeconds": 8136,
+          "endSeconds": 9580,
+          "chapters": [
+            {
+              "title": "What is a 4-Way Handshake",
+              "startSeconds": 8136
+            },
+            {
+              "title": "Capture a 4-Way Handshake",
+              "startSeconds": 8402
+            },
+            {
+              "title": "What is a De-authentication Attack",
+              "startSeconds": 8877
+            },
+            {
+              "title": "Capture 4-Way Handshake Using De-authentication Attack",
+              "startSeconds": 9055
+            }
+          ],
+          "summary": "What the WPA four-way handshake is, how to capture and verify it with airodump-ng and Wireshark, and how a deauthentication attack forces clients to reconnect.",
+          "quiz": [
+            {
+              "question": "What is the purpose of the four-way handshake?",
+              "choices": [
+                "To assign an IP address",
+                "To generate the encryption (session) keys for the connection",
+                "To change the Wi-Fi channel",
+                "To list nearby networks"
+              ],
+              "correctIndex": 1,
+              "explanation": "The handshake exchanges four packets that establish the session keys encrypting the traffic."
+            },
+            {
+              "question": "Which Wireshark filter shows the handshake packets?",
+              "choices": [
+                "http",
+                "eapol",
+                "dns",
+                "tls"
+              ],
+              "correctIndex": 1,
+              "explanation": "EAPOL is the protocol used for the authentication exchange; four EAPOL packets indicate a valid handshake."
+            },
+            {
+              "question": "How does a deauthentication attack help capture a handshake?",
+              "choices": [
+                "It cracks the password directly",
+                "It disconnects clients, which then reconnect and perform a new handshake",
+                "It turns off encryption",
+                "It changes the router password"
+              ],
+              "correctIndex": 1,
+              "explanation": "When disconnected devices reconnect, airodump-ng can capture the handshake."
+            },
+            {
+              "question": "What does a count of 0 mean in `aireplay-ng -0 0`?",
+              "choices": [
+                "Send no frames",
+                "Send deauthentication frames until stopped manually",
+                "Send one frame",
+                "Switch to channel 0"
+              ],
+              "correctIndex": 1,
+              "explanation": "With 0, aireplay-ng keeps sending until you press Ctrl + C."
+            }
+          ],
+          "exercise": {
+            "prompt": "On your own Wi-Fi network only, note its BSSID and channel with airodump-ng, then capture on that network with `--bssid`, `-c` and `--write`. Reconnect one of your own devices and look for the WPA handshake message. Open the `.cap` in Wireshark, filter with `eapol`, and count the packets. Optionally, repeat using a short deauthentication burst from aireplay-ng against your own network.",
+            "hint": "If you see a channel mismatch error, set the card's channel with `sudo iwconfig wlan0mon channel N`."
+          },
+          "content": "## Introduction\n\nWi-Fi data travels through the air as radio waves, so it can be intercepted. To test how well a WPA2 network resists password attacks, the key piece of data to capture is the **four-way handshake**. This lesson explains what the handshake is, how to capture it passively, and how a deauthentication attack forces a new handshake. Practise only on a Wi-Fi network you own, as the instructor does with his own network.\n\n## What is a four-way handshake?\n\nThe four-way handshake is the exchange of **four packets** between a client device (such as a laptop or phone) and the wireless access point when the client connects. Its purpose is to generate the **encryption keys**, also called **session keys**, that protect the data sent during the session. After a successful handshake, the client and access point communicate over an encrypted channel, so anyone intercepting the traffic sees only scrambled data.\n\nThe session keys are derived from several elements, including the Wi-Fi password, the network name (SSID; the captions say \"SSD\", verify), the MAC addresses of the access point and the client, and random nonce values. These go through a cryptographic process in four steps. The instructor notes that you do not need the cryptographic details to follow the process.\n\nThe handshake matters for password testing because it contains the information needed to start checking password guesses offline.\n\n## Capturing a handshake passively\n\n### 1. Find the target's details\n\nScan for networks and note the **MAC address (BSSID)** and **channel** of your own network:\n\n```bash\nsudo airodump-ng wlan0mon\n```\n\nThe instructor writes these details into a note file with nano.\n\n### 2. Capture on that network only\n\nLock airodump-ng onto the target using its BSSID and channel, and save to a file:\n\n```bash\nsudo airodump-ng --bssid <target-mac> -c 9 --write handshake wlan0mon\n```\n\nThe channel shown at the top is now fixed (9 in the example), and only traffic from that network is captured and saved as `handshake`.\n\n### 3. Wait for a device to connect\n\nA handshake happens when a device connects or reconnects. The instructor disconnects his own device from the network and reconnects it; airodump-ng then shows **\"WPA handshake\"** in the top-right corner. Stop the capture with Ctrl + C and list the files. The file you need is `handshake-01.cap`.\n\n### 4. Verify in Wireshark\n\n```bash\nwireshark handshake-01.cap\n```\n\nIn the filter bar, type **`eapol`**. EAPOL stands for **Extensible Authentication Protocol over LAN**, the protocol used for this authentication exchange. If you see exactly **four EAPOL packets** exchanged between the device and the access point, the handshake is valid. Keep the `.cap` file safe for the password-checking step.\n\nThe drawback is that you must wait for a device to connect or reconnect, which can take a long time.\n\n## What is a deauthentication attack?\n\nA **deauthentication attack** disconnects devices that are already connected by sending **deauthentication frames**. Most devices then reconnect automatically, and when they do, airodump-ng captures the new handshake.\n\nThe attacker impersonates the access point by **spoofing** its MAC address (and network name) and sends deauthentication frames to the clients as if they came from the router. Clients have no built-in way to check whether such frames really came from the router. The instructor says only the latest \"802.11x\" standard protects against these frames by default; this most likely refers to **802.11w** protected management frames (verify). Deauthentication is also used in attacks such as **evil twin** attacks, and it can disrupt network service.\n\n## Capturing with deauthentication\n\n1. Confirm monitor mode is on.\n2. Find your network's BSSID and channel with `sudo airodump-ng wlan0mon`.\n3. Start capturing that network in one terminal:\n\n```bash\nsudo airodump-ng --bssid <target-mac> -c 5 --write four_way_handshake wlan0mon\n```\n\n4. In a second terminal, set the card to the target's channel, which fixes the error \"wlan0mon is on channel N and AP uses another channel\":\n\n```bash\nsudo iwconfig wlan0mon channel 5\n```\n\n5. Send deauthentication frames with aireplay-ng (the captions say \"airplay-ng\"):\n\n```bash\nsudo aireplay-ng --deauth 100 -a <target-mac> wlan0mon\n```\n\nThe number after `--deauth` is how many frames to send. `-a` gives the access point's MAC address.\n\nWhile the attack is running, devices are disconnected and cannot reconnect. Once the frames stop, the device reconnects and airodump-ng shows the handshake captured.\n\n### Variants\n\n`-0` is short for `--deauth`. A count of **0** sends frames continuously until you stop with Ctrl + C; a specific number sends that many:\n\n```bash\nsudo aireplay-ng -0 0 -a <target-mac> wlan0mon    # unlimited until Ctrl + C\nsudo aireplay-ng -0 6 -a <target-mac> wlan0mon    # six frames\n```\n\nAfterwards, keep the `.cap` file containing the handshake, for example by copying it to the Desktop.\n\n## Common pitfalls\n\n- Capturing without fixing the channel, so the card hops away from the target.\n- Trying to verify the handshake without the `eapol` filter.\n- Expecting devices to reconnect while deauthentication frames are still being sent.\n- Using these techniques on networks you do not own.\n\n## Key takeaways\n\n- The four-way handshake creates the session keys that encrypt Wi-Fi traffic.\n- Capture it with airodump-ng locked to the target BSSID and channel, saving with `--write`.\n- A valid handshake shows four EAPOL packets in Wireshark.\n- Deauthentication forces clients to reconnect, producing a new handshake; use it only on your own network.\n",
+          "contentStatus": "full"
+        },
+        {
+          "id": "wordlists-cracking-and-detection",
+          "title": "Wordlists, password recovery and detecting deauthentication",
+          "startSeconds": 9580,
+          "endSeconds": 10887,
+          "chapters": [
+            {
+              "title": "Wordlists & Dictionary Attacks",
+              "startSeconds": 9580
+            },
+            {
+              "title": "Crack / Recover Wi-Fi Password",
+              "startSeconds": 9940
+            },
+            {
+              "title": "Detect De-authentication Attacks /Threats",
+              "startSeconds": 10405
+            }
+          ],
+          "summary": "Wordlists and dictionary versus brute-force attacks, testing your own Wi-Fi password with aircrack-ng and rockyou.txt, and detecting deauthentication attacks in Wireshark.",
+          "quiz": [
+            {
+              "question": "When does a dictionary attack succeed?",
+              "choices": [
+                "Always, given enough time",
+                "Only if the password is in the wordlist",
+                "Only for numeric passwords",
+                "Only if the handshake is invalid"
+              ],
+              "correctIndex": 1,
+              "explanation": "A dictionary attack tries the entries in the wordlist, so a missing password cannot be found."
+            },
+            {
+              "question": "Where does Kali store rockyou.txt?",
+              "choices": [
+                "/etc/passwd",
+                "/usr/share/wordlists",
+                "/home/kali",
+                "/var/log"
+              ],
+              "correctIndex": 1,
+              "explanation": "Wordlists are kept in /usr/share/wordlists; rockyou is shipped as rockyou.txt.gz."
+            },
+            {
+              "question": "Which aircrack-ng option specifies the wordlist?",
+              "choices": [
+                "-c",
+                "-w",
+                "-a",
+                "-b"
+              ],
+              "correctIndex": 1,
+              "explanation": "`-w` stands for wordlist."
+            },
+            {
+              "question": "Which Wireshark filter shows deauthentication frames?",
+              "choices": [
+                "eapol",
+                "wlan.fc.type_subtype == 12",
+                "wlan.fc.type_subtype == 11",
+                "tcp.port == 80"
+              ],
+              "correctIndex": 1,
+              "explanation": "Subtype 12 is deauthentication; subtype 11 is authentication."
+            }
+          ],
+          "exercise": {
+            "prompt": "Using the handshake `.cap` file you captured from your own Wi-Fi network, unzip rockyou.txt if needed, count its lines, and run aircrack-ng with `-w` against your capture. Note whether the key is found and what that says about your password's strength. Then capture traffic on your monitor interface in Wireshark while sending a short deauthentication burst to your own network, and apply `wlan.fc.type_subtype == 12`.",
+            "hint": "Use `sudo gunzip rockyou.txt.gz` in /usr/share/wordlists, and test only your own network."
+          },
+          "content": "## Introduction\n\nOnce a valid four-way handshake has been captured from your own network, you can test how strong its password is. This lesson explains wordlists and the difference between dictionary and brute-force attacks, shows how to recover a weak password with aircrack-ng, and then turns to defence: detecting deauthentication attacks with Wireshark.\n\n## Wordlists\n\nA **wordlist** is a text file containing thousands or millions of candidate passwords. A well-known example is **`rockyou.txt`**, which contains millions of real-world passwords gathered from commonly used and weak passwords and from passwords leaked in data breaches. Other wordlists are built in the same way.\n\n## Dictionary versus brute-force attacks\n\n- A **dictionary attack** tries each password in a wordlist. It can only succeed if the real password is **in the list**.\n- A **brute-force attack** tries every possible combination of characters. For an eight-character password it would test every possible eight-character combination until it finds the right one.\n\nAircrack-ng can perform both. In a dictionary attack it reads each candidate, processes it with the same algorithm WPA2 uses, and compares the result with the captured handshake. If one matches, the password is found. The instructor keeps the cryptographic detail brief, since it would need a separate lesson.\n\n## Recovering the password with aircrack-ng\n\nYou need a valid handshake `.cap` file. Go to the directory where it is saved, for example the Desktop:\n\n```bash\ncd Desktop\nls\n```\n\n### Preparing rockyou.txt\n\nKali stores wordlists in `/usr/share/wordlists`. `rockyou.txt` is shipped compressed as `rockyou.txt.gz`, so unzip it first:\n\n```bash\ncd /usr/share/wordlists\nls\nsudo gunzip rockyou.txt.gz\nls\n```\n\nCount the passwords (lines) by piping into `wc -l`, and preview the first entries with `head`:\n\n```bash\ncat rockyou.txt | wc -l     # over 14 million passwords\ncat rockyou.txt | head -n 100\n```\n\nThe instructor avoids opening the whole file in the terminal because it is so large.\n\n### Running the attack\n\nAircrack-ng needs the handshake file and, with `-w`, the wordlist:\n\n```bash\nsudo aircrack-ng four_way_handshake-01.cap -w /usr/share/wordlists/rockyou.txt\n```\n\nIt shows the testing speed, which depends on your computer (around 6,000 passwords per second in the video; the spoken figure is unclear, verify). When it succeeds it prints **\"KEY FOUND!\"** followed by the password.\n\n### Password strength\n\nThe success of a dictionary attack depends on whether the password is in the wordlist. Passwords made only of numbers are the easiest to crack and can fall within minutes. Long passwords that mix upper- and lowercase letters, numbers and special characters are very hard, often impractical, to crack. Passwords based on common words can still be vulnerable but take much longer.\n\n## Detecting deauthentication attacks\n\nDeauthentication is central to dictionary-based handshake capture and to evil twin attacks, so detecting it makes a network easier to defend. The instructor runs a deauthentication attack against **his own network** and captures the traffic in Wireshark.\n\n### 1. Collect details and start the attack\n\nFind your network's BSSID and channel with `airodump-ng`. The instructor uses **mdk4**, which needs only the monitor interface and channel:\n\n```bash\nsudo mdk4 wlan0mon d -c 11\n```\n\nHere `d` selects the deauthentication mode and `-c` the channel.\n\n### 2. Capture in Wireshark\n\nOpen Wireshark and double-click the monitor interface `wlan0mon` to start capturing, then launch the attack. Thousands of packets arrive within seconds, so the attack frames are hidden among them. Stop the capture and the attack.\n\n### 3. Filter for deauthentication frames\n\n```text\nwlan.fc.type_subtype == 12\n```\n\nIn 802.11 management frames, subtype **12** is deauthentication and subtype **11** is authentication. After filtering, the Info column shows only deauthentication frames.\n\n### 4. Interpret the result\n\nA router occasionally sends deauthentication frames for maintenance, perhaps around 50. A count far above that, such as thousands, strongly indicates an attack. Selecting a frame and expanding the 802.11 deauthentication details shows the subtype as `0x000c`, which is 12 in decimal, and the **transmitter address**. That address is the router's MAC, but the router did not send the frames: the attacker spoofed it.\n\n### Limitations\n\nCapturing in monitor mode records all traffic, and Wireshark can eventually crash if it captures for a long time. The instructor mentions a more efficient detection method for a later video, but this video moves on to a general Wireshark tutorial instead.\n\n## Common pitfalls\n\n- Running aircrack-ng without a valid handshake.\n- Using `rockyou.txt.gz` without unzipping it.\n- Assuming a failed dictionary attack means the password is strong; it may simply not be in that list.\n- Forgetting to filter in Wireshark and trying to spot attack frames by eye.\n\n## Key takeaways\n\n- A wordlist is a file of candidate passwords; `rockyou.txt` has over 14 million.\n- Dictionary attacks need the password to be in the list; brute force tries every combination.\n- `sudo aircrack-ng handshake.cap -w /usr/share/wordlists/rockyou.txt` tests the password; \"KEY FOUND!\" means it was recovered.\n- Strong, mixed passwords resist these attacks.\n- The Wireshark filter `wlan.fc.type_subtype == 12` reveals deauthentication frames.\n",
+          "contentStatus": "full"
+        }
+      ]
+    },
+    {
+      "id": "wireshark",
+      "title": "Wireshark",
+      "lessons": [
+        {
+          "id": "wireshark-tutorial",
+          "title": "Wireshark tutorial",
+          "startSeconds": 10887,
+          "endSeconds": 12945,
+          "chapters": [
+            {
+              "title": "Wireshark Tutorial",
+              "startSeconds": 10887
+            }
+          ],
+          "summary": "A beginner's tour of Wireshark: capturing on an interface, the main panes and columns, toolbar functions, and display and capture filters.",
+          "quiz": [
+            {
+              "question": "Which display filter shows encrypted HTTPS traffic?",
+              "choices": [
+                "https",
+                "tls",
+                "http",
+                "ssl.port"
+              ],
+              "correctIndex": 1,
+              "explanation": "`https` is not a valid filter; HTTPS is HTTP carried over TLS."
+            },
+            {
+              "question": "What does a green filter bar mean?",
+              "choices": [
+                "The filter is invalid",
+                "The filter is valid",
+                "The capture has stopped",
+                "Packets were dropped"
+              ],
+              "correctIndex": 1,
+              "explanation": "Green means valid; a pink or red background means Wireshark does not recognise the filter."
+            },
+            {
+              "question": "How do capture filters differ from display filters?",
+              "choices": [
+                "They are applied after capturing",
+                "They are set before capturing and limit what is recorded",
+                "They only change colours",
+                "They delete packets"
+              ],
+              "correctIndex": 1,
+              "explanation": "Display filters hide packets already captured; capture filters decide what gets captured."
+            },
+            {
+              "question": "Which capture filter records HTTP traffic?",
+              "choices": [
+                "http",
+                "port 80",
+                "tcp.port == 80",
+                "tls"
+              ],
+              "correctIndex": 1,
+              "explanation": "Capture filters use syntax such as `port 80`; `http` is not valid as a capture filter."
+            }
+          ],
+          "exercise": {
+            "prompt": "On your own computer, start a Wireshark capture on the interface you use to connect, browse a few sites, then stop and save the capture. Apply the display filters `dns`, `tls`, `tcp`, `not tcp` and `ip.addr == <your IP>`, and note the bar colour for an invalid filter. Then start a new capture with the capture filter `port 80` and compare what is recorded.",
+            "hint": "Capture options and the capture filter box are only available when no capture is running."
+          },
+          "content": "## Introduction\n\nThe course ends with a beginner tutorial on **Wireshark**, the tool used earlier to inspect captured handshakes and deauthentication frames. Wireshark is a free and open-source **network protocol analyser**: it captures the traffic a computer sends and receives and lets you inspect it packet by packet.\n\n## What Wireshark is used for\n\n- **Security analysis**: detecting and analysing threats such as hacking attempts, unauthorised access and suspicious traffic.\n- **Troubleshooting**: finding network problems such as slow performance, dropped packets and connectivity issues.\n- **Development**: understanding how protocols work and debugging their implementation.\n\n## Installing and starting\n\nDownload Wireshark from wireshark.org for Linux, macOS or Windows. Version 4.0 and later do not support 32-bit systems; for those, the instructor points to version 3.6.11. It is pre-installed in Kali. Only capture traffic on networks you own or are authorised to monitor.\n\nThe welcome window lists the network interfaces. Built-in interfaces are **Ethernet** and **Wi-Fi** on Windows, and usually `eth0` and `wlan0` on Linux. Extra virtual adapters may come from virtual machines. The loopback adapter only sees traffic inside your own system. Choose the interface that matches how you are connected, then **double-click** it to start capturing. Activity spikes next to an interface show traffic.\n\n## The main areas\n\nThe **View** menu controls which parts are shown:\n\n| Area | Purpose |\n| --- | --- |\n| Main toolbar | Frequently used actions |\n| Filter toolbar | Where you type display filters |\n| Packet list | Every captured packet, one per row |\n| Packet details | Detailed, layered information about the selected packet |\n| Packet bytes | The raw bytes, in hexadecimal or binary (right-click, \"as bits\"), plus plain text if present |\n| Status bar | Summary of captured or lost packets |\n\n### Columns\n\n- **No.**: the packet number, starting at 1.\n- **Time**: when the packet was captured. Change it under View, Time Display Format, for example to time of day with seconds.\n- **Source** and **Destination**: sender and receiver addresses.\n- **Protocol**: the protocol, such as TCP, UDP or ICMP.\n- **Length**: packet size in bytes.\n- **Info**: a short summary of the packet.\n\n## Toolbar functions\n\n- The **red square** stops the capture; the first button starts a new one and asks whether to save.\n- **Restart** begins a new capture, with the option to save or discard.\n- **Capture options** is available only when no capture is running and gives more control, including promiscuous and monitor mode.\n- **Open** loads a saved capture file; **Save** saves the current one (also File, Save As). Wireshark saves as `.pcapng` by default, or `.pcap`.\n- **Close** returns to the welcome window.\n- **Find** searches packets by string, hexadecimal value, or display filter.\n- Arrows move to the previous or next packet; **Go to packet** jumps to a number; other buttons jump to the first or last packet.\n- **Auto-scroll** follows the latest packet during a live capture; keeping it on is recommended.\n- **Colouring** marks protocols with colours; see or change them under View, Coloring Rules.\n- Zoom buttons change the font size, and a reset button restores default column widths.\n\n## Display filters\n\nFilters hide traffic you do not need. **Display filters** apply to traffic that has already been captured. A **green** filter bar means the filter is valid; **pink** (red) means invalid. Apply with Enter or the arrow button, and clear with the cross.\n\n| Filter | Shows |\n| --- | --- |\n| `http` | HTTP traffic |\n| `dns` | DNS traffic |\n| `tcp`, `udp`, `arp` | That protocol's traffic |\n| `tls` | Encrypted HTTPS traffic (`https` is not valid) |\n| `dns or arp` or `dns \\|\\| arp` | DNS or ARP packets |\n| `not tcp` or `!tcp` | Everything except TCP |\n| `tcp.port == 80` or `tcp.port eq 80` | Traffic on TCP port 80 |\n| `ip.addr == 192.168.1.10` | Packets sent or received by that IP |\n| `not ip.addr == 192.168.1.10` | Packets not involving that IP |\n| `dns contains \"youtube\"` | DNS packets containing that text |\n\nHTTPS is filtered with `tls` because HTTPS is HTTP carried over TLS. Combine filters with `or` to show several kinds of traffic, and filter by port with `==`. The `contains` filter searches packet contents; in the demonstration, DNS queries for youtube.com appear.\n\n## Capture filters\n\n**Capture filters** are set **before** a capture starts and limit what Wireshark records. Their syntax differs from display filters. Type them in the box on the welcome window after selecting an interface, or in Capture options.\n\n| Capture filter | Captures |\n| --- | --- |\n| `port 80` | HTTP traffic |\n| `port 21` | FTP traffic |\n| `port 21 or port 22` | FTP and SSH traffic |\n| `tcp` or `udp` | TCP or UDP traffic (same in display filters) |\n| `host 192.168.1.10` | Traffic to or from that IP |\n\nTyping `http` as a capture filter is invalid; use `port 80`. With `port 80`, visiting an HTTP site produces packets, while visiting an HTTPS site does not, and a `tls` display filter finds nothing.\n\n## Common pitfalls\n\n- Choosing the wrong interface, so the traffic you want is not captured.\n- Using `https` as a display filter instead of `tls`.\n- Forgetting `==` in port filters.\n- Using display filter syntax in a capture filter.\n\n## Key takeaways\n\n- Wireshark captures and inspects network traffic for security, troubleshooting and development.\n- The packet list, packet details and packet bytes panes show packets at increasing levels of detail.\n- Display filters such as `dns`, `tls`, `tcp.port == 80` and `ip.addr == ...` narrow captured traffic.\n- Capture filters such as `port 80` and `host ...` limit what is recorded in the first place.\n",
+          "contentStatus": "full"
+        }
+      ]
+    }
+  ]
+}
