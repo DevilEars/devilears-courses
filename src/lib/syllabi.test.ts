@@ -101,6 +101,17 @@ describe("groupLanding", () => {
     expect(out.map((g) => g.topic.id)).toEqual(["programming"]);
   });
 
+  it("puts the Security category under Security", () => {
+    const out = groupLanding([fakeCourse("sec", "Security")], []);
+    expect(out.map((g) => g.topic.id)).toEqual(["security"]);
+  });
+
+  it("places the Security topic after Leadership and before Mathematics", () => {
+    const ids = TOPICS.map((t) => t.id);
+    expect(ids.indexOf("security")).toBe(ids.indexOf("leadership") + 1);
+    expect(ids.indexOf("mathematics")).toBe(ids.indexOf("security") + 1);
+  });
+
   it("puts the Python category under Programming", () => {
     const out = groupLanding([fakeCourse("py", "Python")], []);
     expect(out.map((g) => g.topic.id)).toEqual(["programming"]);
