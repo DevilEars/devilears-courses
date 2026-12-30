@@ -58,7 +58,8 @@
       "instructor": "Prof. F. Thomson Leighton",
       "status": "in-progress",
       "units": [
-        { "courseId": "mit-6-042-unit-1-proofs", "label": "Unit 1: Proofs" }
+        { "courseId": "mit-6-042-unit-1-proofs", "label": "Unit 1: Proofs" },
+        { "courseId": "mit-6-042-unit-2-structures", "label": "Unit 2: Structures" }
       ]
     },
     {

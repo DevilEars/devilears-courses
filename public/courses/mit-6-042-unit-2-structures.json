@@ -1,0 +1,905 @@
+{
+  "id": "mit-6-042-unit-2-structures",
+  "title": "Mathematics for Computer Science, Unit 2: Structures (MIT 6.042J)",
+  "description": "Unit 2 of MIT’s mathematics for computer science course: graph theory and colouring, matching problems, minimum spanning trees, communication networks, graph theory continued, and relations, partial orders and scheduling. Six written lessons, one per lecture from MIT OpenCourseWare’s 6.042J Mathematics for Computer Science video lectures (Fall 2010); lectures 9 and 11 are given by Dr. Marten van Dijk. Each lesson has notes, a quiz and an exercise, so you can learn without watching the video.",
+  "level": "Intermediate",
+  "category": "Mathematics",
+  "source": {
+    "name": "MIT OpenCourseWare",
+    "channelUrl": "https://www.youtube.com/@mitocw",
+    "creator": "Prof. Tom Leighton",
+    "videoTitle": "MIT 6.042J Mathematics for Computer Science (Fall 2010), video lectures by Prof. Tom Leighton and Dr. Marten van Dijk, lectures 6–11",
+    "videoId": "h9wxtqoa1jY",
+    "videoUrl": "https://www.youtube.com/watch?v=h9wxtqoa1jY",
+    "duration": "7:58:46",
+    "durationSeconds": 28726,
+    "kind": "ocw",
+    "courseUrl": "https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-fall-2010/",
+    "license": {
+      "name": "CC BY-NC-SA 4.0",
+      "url": "https://creativecommons.org/licenses/by-nc-sa/4.0/"
+    }
+  },
+  "thumbnailUrl": "https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-fall-2010/42ba5c4fb2e9df43aa8b2bc0566b459f_6-042jf10.jpg",
+  "modules": [
+    {
+      "id": "part-a-graphs",
+      "title": "Part A: Graphs, colouring and matchings",
+      "lessons": [
+        {
+          "id": "lecture-6-graph-theory-and-coloring",
+          "title": "Lecture 6: Graph Theory and Coloring",
+          "startSeconds": 0,
+          "endSeconds": 4968,
+          "chapters": [
+            {
+              "title": "A question about averages",
+              "startSeconds": 0
+            },
+            {
+              "title": "What is a graph?",
+              "startSeconds": 480
+            },
+            {
+              "title": "Vertices, edges, adjacency, incidence and degree",
+              "startSeconds": 600
+            },
+            {
+              "title": "Simple graphs",
+              "startSeconds": 900
+            },
+            {
+              "title": "Modelling opposite-gender partners as a bipartite graph",
+              "startSeconds": 960
+            },
+            {
+              "title": "The ratio of the averages is the ratio of the group sizes",
+              "startSeconds": 1200
+            },
+            {
+              "title": "A similar study-habits story",
+              "startSeconds": 1560
+            },
+            {
+              "title": "Exam scheduling as graph colouring",
+              "startSeconds": 1680
+            },
+            {
+              "title": "Chromatic number of the exam graph",
+              "startSeconds": 1920
+            },
+            {
+              "title": "Colouring is NP-complete",
+              "startSeconds": 2160
+            },
+            {
+              "title": "The basic (greedy) colouring algorithm",
+              "startSeconds": 2520
+            },
+            {
+              "title": "Orderings matter; Leighton's thesis",
+              "startSeconds": 2760
+            },
+            {
+              "title": "Theorem: at most d + 1 colours",
+              "startSeconds": 2940
+            },
+            {
+              "title": "Induct on the number of nodes, not on d",
+              "startSeconds": 3060
+            },
+            {
+              "title": "The induction proof",
+              "startSeconds": 3300
+            },
+            {
+              "title": "The bound is tight: complete graphs",
+              "startSeconds": 3840
+            },
+            {
+              "title": "Where the bound is loose: bipartite graphs and stars",
+              "startSeconds": 4020
+            },
+            {
+              "title": "A bad ordering for the basic algorithm",
+              "startSeconds": 4320
+            },
+            {
+              "title": "Bipartite graphs",
+              "startSeconds": 4560
+            },
+            {
+              "title": "Applications: server updates, registers, maps, radio frequencies",
+              "startSeconds": 4680
+            }
+          ],
+          "summary": "Leighton introduces graphs, vertices, edges, adjacency and degree, and uses a bipartite graph to show that the ratio of men's to women's average number of opposite-gender partners is just the ratio of the number of women to men, about 1.03. He then models exam scheduling as graph colouring, defines the chromatic number, describes the basic greedy colouring algorithm, and proves by induction on the number of nodes that it uses at most d + 1 colours when every degree is at most d.",
+          "quiz": [
+            {
+              "question": "In the bipartite graph of men and women with edges for opposite-gender partnerships, what is the average number of partners for men divided by the average for women?",
+              "choices": [
+                "The number of women divided by the number of men",
+                "The number of edges",
+                "Always 1"
+              ],
+              "correctIndex": 0,
+              "explanation": "The sum of degrees on each side equals the number of edges, so the averages are |E|/|V_m| and |E|/|V_w|, and their ratio is |V_w|/|V_m| ≈ 1.03 in the US."
+            },
+            {
+              "question": "What is the chromatic number of a graph?",
+              "choices": [
+                "The largest degree",
+                "The smallest number of colours needed to colour the vertices so that adjacent vertices get different colours",
+                "The number of vertices"
+              ],
+              "correctIndex": 1,
+              "explanation": "A colouring gives adjacent vertices different colours; the chromatic number χ(G) is the minimum number of colours for which this is possible."
+            },
+            {
+              "question": "If every vertex of G has degree at most d, what does the lecture prove about the basic colouring algorithm?",
+              "choices": [
+                "It always uses exactly d colours",
+                "It uses at most d + 1 colours only for some orderings",
+                "It uses at most d + 1 colours, whatever the vertex ordering"
+              ],
+              "correctIndex": 2,
+              "explanation": "When a vertex is coloured it has at most d already-coloured neighbours, which rule out at most d colours, so one of the first d + 1 colours is free."
+            },
+            {
+              "question": "For induction on graphs, what does Leighton recommend inducting on first?",
+              "choices": [
+                "The number of vertices n (or sometimes the number of edges)",
+                "The maximum degree d",
+                "The chromatic number"
+              ],
+              "correctIndex": 0,
+              "explanation": "Inducting on d led to a messy argument on an old exam. Removing one vertex gives a smaller graph whose maximum degree has not increased, which suits induction on n."
+            }
+          ],
+          "exercise": {
+            "prompt": "(a) Define adjacency, incidence and degree. (b) In a population with 40 men and 50 women, what is the ratio of the men's average number of opposite-gender partners to the women's? (c) Run the basic colouring algorithm on a cycle of 5 vertices in order around the cycle, and say how many colours it uses. (d) Give a graph with maximum degree d whose chromatic number is 2 but d is large, and explain.",
+            "hint": "(b) 50/40 = 1.25. (c) Colours alternate 1, 2, 1, 2 around the cycle, and the last vertex is adjacent to the first (colour 1) and the fourth (colour 2), so it needs colour 3: three colours. (d) A star: the centre has degree n − 1, but two colours suffice (centre one colour, leaves the other)."
+          },
+          "content": "## Introduction: a question about averages\n\nThe lecture starts with survey claims about the average number of opposite-gender partners. A University of Chicago study put the ratio of the men's average to the women's average at about 1.74, and an ABC News report implied about 3.33. Leighton shows that graph theory settles the question without any survey.\n\n## What is a graph?\n\nInformally, a graph is a collection of dots (nodes) joined by lines (edges).\n\n> A **graph** G is a pair of sets (V, E). V is a non-empty set of **vertices** (or **nodes**). E is a set of two-element subsets of V, called **edges**.\n\n- In this course the empty graph (no vertices) is not allowed, so that theorems hold without special cases. A graph may have vertices but no edges.\n- An edge {x₁, x₂} can also be written x₁—x₂. Order does not matter; directed graphs, where it does, come later.\n- Vertices xᵢ and xⱼ are **adjacent** if {xᵢ, xⱼ} is an edge.\n- An edge is **incident** to its two endpoints.\n- The **degree** of a vertex is the number of edges incident to it.\n- A graph is **simple** if it has no **loops** (edges joining a vertex to itself) and no **multiple edges** between the same pair. The course works with simple graphs for now.\n\n## The partners question as a bipartite graph\n\nModel people as vertices, with men on the left and women on the right, and draw an edge for each opposite-gender partnership. A graph whose vertices split into two sets with every edge going between the sets is **bipartite**.\n\nLet A_m and A_w be the average number of partners for men and women. The average degree of the men is the sum of their degrees divided by the number of men. In a bipartite graph, summing the degrees on one side counts every edge exactly once, so\n\n| Quantity | Formula |\n|---|---|\n| A_m | |E| / |V_m| |\n| A_w | |E| / |V_w| |\n| A_m / A_w | |V_w| / |V_m| |\n\nThe unknown number of edges cancels. In the US there are about 152.4 million women and 147.6 million men, so the ratio is about **1.0325**: men average about 3.25% more opposite-gender partners, simply because there are slightly more women. The survey figures cannot be right. The same reasoning explains a newspaper story that minority students studied with non-minority students more than the reverse: there are fewer minority students, so the same cross-group study partnerships are a larger average for them.\n\n## Graph colouring\n\nSometimes an edge means the opposite: two vertices that *cannot* be together. For exam scheduling, make each course a vertex and join two courses that share students. Assign each course an exam slot so that adjacent courses get different slots, using as few slots as possible.\n\n> A **colouring** of G with k colours assigns a colour to each vertex so that adjacent vertices get different colours. The smallest such k is the **chromatic number** χ(G).\n\nIn the lecture's five-course example, a greedy attempt used four colours, but rearranging gives three. Two colours are impossible because three of the courses form a **triangle**: each pair is adjacent, so all three need different colours. So χ(G) = 3.\n\nFinding the chromatic number is hard. Checking a proposed colouring is easy, but no fast method is known for finding the best one. Even deciding whether a graph is 3-colourable is **NP-complete**: one of thousands of problems that are easy to check but, as far as anyone knows, hard to solve, and solving any one of them quickly would solve all of them.\n\n### The basic colouring algorithm\n\n1. Order the vertices v₁, …, vₙ in any order.\n2. Number the colours 1, 2, 3, …\n3. Colour each vertex in turn with the **lowest-numbered legal colour**, meaning one not already used by an adjacent vertex that has been coloured.\n\nThis is a **greedy algorithm**: it makes the best choice at each step and never goes back. Different orderings can give different numbers of colours; in the exam example one ordering used four colours and another three. Ordering high-degree vertices first tends to do better. Leighton describes his undergraduate thesis on better orderings, which showed that Princeton's exams could fit before the winter holidays.\n\n### Theorem: at most d + 1 colours\n\n**Theorem.** If every vertex of G has degree at most d, then the basic algorithm uses at most d + 1 colours, whatever the ordering.\n\nIn the exam graph d = 3, so at most four colours are used. A graph with thousands of vertices but small maximum degree still needs only a few colours.\n\n**Choosing the induction variable.** The natural choice, inducting on d, leads to trouble: removing the vertices of degree d + 1 can remove many vertices, and putting them back is messy. For graphs, **induct on the number of vertices n**. Let P(n) be: every n-vertex graph with maximum degree at most d is coloured by the basic algorithm with at most d + 1 colours.\n\n- **Base case** n = 1: no loops, so d = 0, and one colour is d + 1.\n- **Inductive step**: take an (n + 1)-vertex graph G with maximum degree d, and remove the last vertex vₙ₊₁ in the ordering, together with its edges. The remaining graph G′ has n vertices and maximum degree at most d, since removing a vertex cannot raise any degree. By P(n), the basic algorithm colours v₁, …, vₙ with at most d + 1 colours, and it colours them exactly as it would in G. The vertex vₙ₊₁ has at most d neighbours, which rule out at most d colours, so one of the first d + 1 colours is free for it.\n\n### How tight is the bound?\n\n- **Complete graph** Kₙ: every pair of vertices is joined. Its maximum degree is n − 1 and it needs n colours, so d + 1 is sometimes exactly right. This shows the bound cannot be improved in general, but it is an example, not a proof of the theorem.\n- **Complete bipartite graph** with n/2 vertices on each side: maximum degree n/2, but only 2 colours are needed.\n- **Star**: one centre joined to n − 1 leaves. Maximum degree n − 1, but 2 colours suffice, and the basic algorithm uses 2 in any order.\n\nSo the theorem gives an upper bound that can be far from the truth.\n\n### A bad ordering\n\nTake a bipartite graph with n/2 vertices on each side and every edge present except the \"straight across\" edges between paired vertices. With a good ordering (all of the left side, then the right) the basic algorithm uses 2 colours. With an ordering that alternates between paired vertices it uses n/2 colours. The ordering can matter a great deal.\n\n## Applications of colouring\n\n| Problem | Vertices | Edge means | Colour means |\n|---|---|---|---|\n| Exam scheduling | Courses | Shared students | Time slot |\n| Software rollout on servers | Servers | Cannot be down together | Wave of updates |\n| Register allocation | Variables | Active at the same time | Register |\n| Map colouring | Countries | Share a border | Colour |\n| Radio frequencies | Towers | Coverage areas overlap | Frequency |\n\nAt Akamai, updating about 75,000 servers became a colouring problem that needed eight colours, so eight waves of updates.\n\n## Common pitfalls\n\n- Inducting on the maximum degree d instead of the number of vertices.\n- Thinking the bound d + 1 is the chromatic number; it is only an upper bound.\n- Assuming the greedy algorithm finds the best colouring; a bad ordering can be much worse.\n- Believing survey claims about averages that contradict a simple counting argument.\n\n## Key takeaways\n\n- A graph is a set of vertices and a set of edges between them; degree counts incident edges.\n- In a bipartite graph, the ratio of average degrees on the two sides is the inverse ratio of the side sizes.\n- Graph colouring models scheduling and assignment problems; χ(G) is the minimum number of colours.\n- The basic greedy algorithm colours vertices in order with the lowest legal colour.\n- If all degrees are at most d, it uses at most d + 1 colours, proved by induction on the number of vertices.\n",
+          "contentStatus": "full",
+          "videoId": "h9wxtqoa1jY",
+          "sourceUrl": "https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-fall-2010/resources/lecture-6-graph-theory-and-coloring/",
+          "speaker": "Prof. Tom Leighton"
+        },
+        {
+          "id": "lecture-7-matching-problems",
+          "title": "Lecture 7: Matching Problems",
+          "startSeconds": 0,
+          "endSeconds": 4955,
+          "chapters": [
+            {
+              "title": "Matching problems and applications",
+              "startSeconds": 0
+            },
+            {
+              "title": "Definition of a matching",
+              "startSeconds": 60
+            },
+            {
+              "title": "Maximum and perfect matchings",
+              "startSeconds": 180
+            },
+            {
+              "title": "Weighted matchings",
+              "startSeconds": 360
+            },
+            {
+              "title": "Preferences instead of weights",
+              "startSeconds": 660
+            },
+            {
+              "title": "Rogue couples and stable matchings",
+              "startSeconds": 780
+            },
+            {
+              "title": "A case with no stable matching",
+              "startSeconds": 1080
+            },
+            {
+              "title": "The stable marriage problem",
+              "startSeconds": 1440
+            },
+            {
+              "title": "Trying greedy approaches",
+              "startSeconds": 1800
+            },
+            {
+              "title": "The Mating Algorithm (TMA)",
+              "startSeconds": 2040
+            },
+            {
+              "title": "Running TMA on an example",
+              "startSeconds": 2220
+            },
+            {
+              "title": "What to prove about TMA",
+              "startSeconds": 2700
+            },
+            {
+              "title": "TMA terminates within N² + 1 days",
+              "startSeconds": 2880
+            },
+            {
+              "title": "Invariant: rejected girls keep someone better",
+              "startSeconds": 3120
+            },
+            {
+              "title": "Everyone gets married",
+              "startSeconds": 3540
+            },
+            {
+              "title": "TMA produces a stable matching",
+              "startSeconds": 3780
+            },
+            {
+              "title": "Fairness: who benefits?",
+              "startSeconds": 4140
+            },
+            {
+              "title": "Realm of possibility, optimal and pessimal mates",
+              "startSeconds": 4260
+            },
+            {
+              "title": "Boys get optimal mates, girls get pessimal mates",
+              "startSeconds": 4560
+            },
+            {
+              "title": "Applications: medical match, dating, load balancing",
+              "startSeconds": 4860
+            }
+          ],
+          "summary": "The lecture defines matchings, perfect matchings and minimum-weight perfect matchings, then turns to the stable marriage problem, where N boys and N girls each rank the other group and the goal is a perfect matching with no rogue couple. It presents the Mating Algorithm (TMA), proves that it terminates within N² + 1 days, marries everyone and produces a stable matching, and shows that it gives every boy his best possible stable partner and every girl her worst.",
+          "quiz": [
+            {
+              "question": "What is a perfect matching?",
+              "choices": [
+                "Any set of edges",
+                "A matching that includes every vertex, so it has |V|/2 edges",
+                "A matching with the smallest weight"
+              ],
+              "correctIndex": 1,
+              "explanation": "A matching pairs vertices so each has degree 1 in the matching. It is perfect when every vertex is paired."
+            },
+            {
+              "question": "When is a boy and a girl a rogue couple in a matching M?",
+              "choices": [
+                "When they are married to each other",
+                "When they have the same preference list",
+                "When they are not married to each other but each prefers the other to their own partner in M"
+              ],
+              "correctIndex": 2,
+              "explanation": "A matching is stable if it has no rogue couple."
+            },
+            {
+              "question": "Why does the Mating Algorithm terminate within N² + 1 days?",
+              "choices": [
+                "On every day it has not terminated, at least one boy crosses a girl off his list, and there are only N² list entries",
+                "Each day exactly one couple marries",
+                "The girls' lists get shorter"
+              ],
+              "correctIndex": 0,
+              "explanation": "If it ran longer, more than N² crossings would be needed, but the N boys' lists have N names each."
+            },
+            {
+              "question": "Who does TMA favour?",
+              "choices": [
+                "Neither; it is symmetric",
+                "The boys: each boy gets his optimal mate and each girl her pessimal mate",
+                "The girls"
+              ],
+              "correctIndex": 1,
+              "explanation": "Although girls choose among suitors, the proposing side gets the best stable partner possible, and the accepting side the worst."
+            }
+          ],
+          "exercise": {
+            "prompt": "(a) Define a matching and a perfect matching. (b) Two boys, 1 and 2, and two girls, A and B, have preferences: boy 1 prefers A to B, boy 2 prefers B to A, girl A prefers 2 to 1, girl B prefers 1 to 2. Run TMA and give the resulting matching. Is the other perfect matching stable? (c) Explain why TMA marries everyone. (d) Give an example of preferences (allowing any pairing) where no stable matching exists, as in the lecture.",
+            "hint": "(b) Day 1: boy 1 serenades A, boy 2 serenades B; each girl has one suitor, so they marry. The matching {1–A, 2–B} is stable. The other matching {1–B, 2–A} has rogue couple 1 and A? Boy 1 prefers A, and A prefers 2 to 1, so A does not prefer 1; check 2 and B: boy 2 prefers B and B prefers 1 to 2, so not rogue either. In fact both matchings are stable here. (c) If a boy were unmarried he was rejected by every girl, so every girl has a better partner, meaning all girls and hence all boys are married, a contradiction. (d) Three people in a cycle of preferences, each preferring the next, plus a fourth person everyone ranks last."
+          },
+          "content": "## Introduction: matching problems\n\nAfter graph colouring, the lecture turns to **matching**. Matching algorithms are used by dating sites, to assign medical interns to hospitals, and to allocate resources such as internet traffic. In the simplest form, edges represent compatibility, and the goal is to make as many compatible pairs as possible.\n\n## Matchings\n\n> A **matching** in a graph G = (V, E) is a set of edges with no two sharing a vertex; equivalently, a subgraph in which every included vertex has degree 1.\n\n- The **size** of a matching is its number of edges.\n- A matching is **perfect** if it has |V|/2 edges, so every vertex is paired.\n\nIn the lecture's 8-vertex example, a matching of size 3 exists, but not of size 4: a size-4 matching would use all 8 vertices, yet two vertices (x₇ and x₈) can only be paired with x₁. A bipartite example with four boys and four girls does have a perfect matching.\n\n### Weighted matchings\n\nIf edges have **weights**, where lower usually means more desirable, the weight of a matching is the sum of its edge weights. A **minimum-weight matching** is a perfect matching of minimum weight. Perfect matchings are required, otherwise matching nobody would give weight zero; impossible pairs can be given a very large weight.\n\nExample: Brad–Jennifer 10, Billy Bob–Angelina 10, Brad–Angelina 5, Jennifer–Billy Bob 16. Pairing Brad with Angelina gives 5 + 16 = 21, but pairing Brad with Jennifer and Billy Bob with Angelina gives 10 + 10 = **20**, the minimum.\n\nFinding a maximum matching or a minimum-weight perfect matching can be done in polynomial time (roughly quadratic to cubic), so these are tractable, though the algorithms are complicated and not covered.\n\n## Stable matchings\n\nIn the version studied here, each person has a **preference list** ranking the possible partners. Preferences need not be symmetric.\n\n- Given a matching M, a boy and a girl form a **rogue couple** if they are not paired in M but each prefers the other to their partner in M.\n- A matching is **stable** if it has no rogue couple.\n- Preferences are fixed and do not change over time.\n\nExample: Brad and Angelina rank each other first. Pairing Brad with Jennifer and Billy Bob with Angelina makes Brad and Angelina a rogue couple. Pairing Brad with Angelina and Billy Bob with Jennifer is stable, even though Billy Bob and Jennifer each get their second choice.\n\n### When no stable matching exists\n\nIf anyone may be paired with anyone, stability can be impossible. In the lecture's example, Alex prefers Bobby Joe, Bobby Joe prefers Robin, and Robin prefers Alex, while everyone ranks \"Mergatoid\" last. Suppose a stable matching existed. Mergatoid is paired with someone, say Alex (by symmetry, \"without loss of generality\"). Then Robin, who is paired with Bobby Joe, and Alex form a rogue couple: Robin likes Alex best, and Alex prefers Robin to Mergatoid. Contradiction. **\"Without loss of generality\"** is legitimate only when the other cases really are the same by symmetry.\n\n## The stable marriage problem\n\nThere are **N boys and N girls**. Each boy ranks all the girls, and each girl ranks all the boys, with complete lists and no ties. The goal is a **perfect, stable matching**.\n\n### The Mating Algorithm (TMA)\n\nThe algorithm proceeds in days, each with a morning, afternoon and evening:\n\n1. **Morning:** each boy serenades the girl he ranks highest among those still on his list. A boy whose list is empty stays home.\n2. **Afternoon:** each girl with suitors tells her favourite \"maybe, come back tomorrow\" and tells the others \"I will never marry you\".\n3. **Evening:** each rejected boy crosses that girl off his list.\n\nThe algorithm stops on a day when every girl has **at most one** suitor; then each girl with a suitor marries him.\n\nIn the lecture's example with five boys and five girls, the algorithm ends after four days and the resulting matching is checked to be stable.\n\n### Theorem: TMA terminates within N² + 1 days\n\nProof by contradiction. If the algorithm has not terminated on a day, some girl has two or more suitors and rejects at least one, so at least one boy crosses a girl off his list that evening. If it had not terminated after N² + 1 days, there would be at least N² + 1 crossings. But there are N boys' lists with N names each, so at most N² crossings are possible. Contradiction.\n\nThis is a common technique: show that each step makes measurable progress, and that progress is bounded.\n\n### Lemma: rejected girls keep someone better\n\n**Invariant P:** if a girl G ever rejected a boy B, then G has a suitor (or, at the end, a husband) whom she prefers to B.\n\nProof by induction on the day.\n\n- **Base case**, day 0: no one has been rejected, so the statement is **vacuously true**.\n- **Inductive step**: if G rejects B on day d + 1, she does so because she keeps a better suitor. If she rejected B earlier, then at the end of day d she had a better suitor, and on day d + 1 her suitor is the same or better.\n\n### Theorem: everyone gets married\n\nAssume some boy B is unmarried at the end. Then B was rejected by every girl, because otherwise he would still be serenading someone and would marry her. By the invariant, every girl has a husband she prefers to B, so every girl is married. With equally many boys and girls, every boy is married, including B. Contradiction.\n\n### Theorem: TMA produces a stable matching\n\nLet Bob and Gail be any boy and girl not married to each other.\n\n- **Case 1: Gail rejected Bob.** By the invariant, Gail married someone she prefers to Bob, so she would not leave her husband for Bob.\n- **Case 2: Gail never rejected Bob.** Then Bob never serenaded Gail, because if he had and was never rejected, they would have married. So Bob reached his wife before reaching Gail on his list, and prefers his wife to Gail.\n\nIn both cases they are not a rogue couple, so the matching is stable.\n\nTMA is deterministic, but a problem can have several different stable matchings.\n\n## Fairness\n\nLet S be the set of all stable matchings; it is non-empty because TMA produces one. A person's **realm of possibility** is the set of partners they have in at least one stable matching. Their **optimal mate** is their favourite in that realm, and their **pessimal mate** is their least favourite.\n\n- **Theorem 4.** TMA marries every boy to his optimal mate.\n- **Theorem 5.** TMA marries every girl to her pessimal mate.\n\nThe lecture proves Theorem 5 assuming Theorem 4. Suppose a stable matching M gave some girl a worse partner than TMA did. Let B be a boy married in TMA to a girl G, where in M, B is married to G′. Since B prefers G to G′ (G is his optimal mate, and G′ is in his realm), and G prefers B to her partner in M (she does worse in M), B and G are a rogue couple in M, so M is not stable. Contradiction. So the proposing side has the advantage.\n\n## Applications\n\n- **Medical residency match:** hospitals play the role of the boys (proposers), and applicants the girls.\n- **Online dating.**\n- **Load balancing at Akamai:** servers and requests are matched, trading off performance and cost depending on which side proposes.\n\n## Common pitfalls\n\n- Forgetting that minimum-weight matchings must be perfect.\n- Using \"without loss of generality\" when the cases are not symmetric.\n- Assuming a stable matching always exists when any pairing is allowed.\n- Thinking the side that chooses among suitors has the advantage; the proposing side does.\n\n## Key takeaways\n\n- A matching is a set of edges with no shared vertices; it is perfect if it covers every vertex.\n- A stable matching is a perfect matching with no rogue couple.\n- In the stable marriage problem, TMA finds a stable matching, terminates within N² + 1 days, and marries everyone.\n- The key invariant: once a girl rejects a boy, she always has someone better.\n- TMA gives every boy his optimal stable mate and every girl her pessimal one.\n",
+          "contentStatus": "full",
+          "videoId": "5RSMLgy06Ew",
+          "sourceUrl": "https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-fall-2010/resources/lecture-7-matching-problems/",
+          "speaker": "Prof. Tom Leighton"
+        }
+      ]
+    },
+    {
+      "id": "part-b-trees-and-networks",
+      "title": "Part B: Spanning trees, networks and more graph theory",
+      "lessons": [
+        {
+          "id": "lecture-8-graph-theory-ii-minimum-spanning-trees",
+          "title": "Lecture 8: Graph Theory II: Minimum Spanning Trees",
+          "startSeconds": 0,
+          "endSeconds": 5003,
+          "chapters": [
+            {
+              "title": "Walks and paths",
+              "startSeconds": 60
+            },
+            {
+              "title": "A walk contains a path: shortest-walk argument",
+              "startSeconds": 300
+            },
+            {
+              "title": "Connectivity",
+              "startSeconds": 720
+            },
+            {
+              "title": "Closed walks and cycles",
+              "startSeconds": 900
+            },
+            {
+              "title": "Trees and leaves",
+              "startSeconds": 1020
+            },
+            {
+              "title": "A connected subgraph of a tree is a tree",
+              "startSeconds": 1140
+            },
+            {
+              "title": "A tree with n vertices has n − 1 edges",
+              "startSeconds": 1380
+            },
+            {
+              "title": "Spanning trees",
+              "startSeconds": 1800
+            },
+            {
+              "title": "Every connected graph has a spanning tree",
+              "startSeconds": 1980
+            },
+            {
+              "title": "Weighted graphs and minimum spanning trees",
+              "startSeconds": 2640
+            },
+            {
+              "title": "The greedy algorithm",
+              "startSeconds": 3000
+            },
+            {
+              "title": "Running the greedy algorithm",
+              "startSeconds": 3120
+            },
+            {
+              "title": "Lemma: the chosen edges extend to a minimum spanning tree",
+              "startSeconds": 3300
+            },
+            {
+              "title": "From the lemma to correctness",
+              "startSeconds": 3480
+            },
+            {
+              "title": "Proving the lemma by induction",
+              "startSeconds": 3780
+            },
+            {
+              "title": "The exchange argument",
+              "startSeconds": 4140
+            }
+          ],
+          "summary": "The lecture builds up walks, paths, connectivity, cycles and trees, proves that a tree with n vertices has n − 1 edges, and shows that every connected graph has a spanning tree. It then defines minimum-weight spanning trees of edge-weighted graphs and proves that a greedy algorithm, which repeatedly adds a lightest edge that does not create a cycle, produces one, using an invariant that the edges chosen so far are contained in some minimum spanning tree.",
+          "quiz": [
+            {
+              "question": "What is a tree?",
+              "choices": [
+                "A graph with no edges",
+                "A graph in which every vertex has degree 2",
+                "A connected graph with no cycles"
+              ],
+              "correctIndex": 2,
+              "explanation": "A tree is connected and acyclic. Its degree-1 vertices are called leaves."
+            },
+            {
+              "question": "How many edges does a tree with n vertices have?",
+              "choices": [
+                "n − 1",
+                "n",
+                "2n"
+              ],
+              "correctIndex": 0,
+              "explanation": "Proved by induction: remove a leaf, apply the hypothesis to the remaining tree with n − 1 vertices, and add the leaf's edge back."
+            },
+            {
+              "question": "What is a spanning tree of a connected graph G?",
+              "choices": [
+                "A cycle through all vertices",
+                "A subgraph that is a tree and includes every vertex of G",
+                "Any subgraph of G"
+              ],
+              "correctIndex": 1,
+              "explanation": "A spanning tree connects all vertices of G without cycles."
+            },
+            {
+              "question": "What does the greedy minimum spanning tree algorithm do at each step?",
+              "choices": [
+                "Adds any edge",
+                "Removes the heaviest edge",
+                "Adds a minimum-weight edge that keeps the chosen edges acyclic"
+              ],
+              "correctIndex": 2,
+              "explanation": "It grows a subgraph one edge at a time, always choosing a lightest edge that does not create a cycle."
+            }
+          ],
+          "exercise": {
+            "prompt": "(a) Define walk, path, cycle and tree. (b) Prove that a tree with n vertices has n − 1 edges. (c) A connected weighted graph has vertices a, b, c, d and edges ab = 1, bc = 2, cd = 3, da = 4, ac = 5. Run the greedy algorithm and give the minimum spanning tree and its weight. (d) Explain why removing an edge from a cycle of a connected graph leaves it connected.",
+            "hint": "(b) Induction on n; remove a leaf. (c) Add ab (1), bc (2), cd (3). The edges da, ac would close cycles, so the tree is ab, bc, cd with weight 6. (d) If a path between two vertices used the removed edge, go around the rest of the cycle instead."
+          },
+          "content": "## Introduction: walks, paths and trees\n\nThis lecture studies special structures inside graphs, leading to **spanning trees** and **minimum spanning trees**.\n\n## Walks and paths\n\n- A **walk** is a sequence of vertices v₀, v₁, …, v_k in which each consecutive pair is joined by an edge. v₀ is the start, v_k the end, and the **length** is k, the number of edges.\n- A **path** is a walk in which all the vertices are different.\n\n**Lemma 1.** If there is a walk from u to v, then there is a path from u to v.\n\nProof: by the well-ordering principle there is a walk from u to v of **minimum length**. If it were not a path, two of its vertices would be the same, say vᵢ = vⱼ with i < j. Cutting out the part between them gives a shorter walk from u to v, contradicting minimality. So the shortest walk is a path. (Walks of length 0 or 1 are paths already.)\n\n## Connectivity, closed walks and cycles\n\n- Vertices u and v are **connected** if there is a path from u to v.\n- A graph is **connected** if every pair of vertices is connected.\n- A **closed walk** is a walk whose start and end vertex are the same.\n- A **cycle** is a closed walk of length at least 3 in which v₀, …, v_(k−1) are all different.\n\n## Trees\n\n> A **tree** is a connected graph with no cycles (an **acyclic** graph).\n\nA **leaf** is a vertex of degree 1 in a tree. Leaves are useful in proofs, because removing a leaf and its edge leaves a tree.\n\n**Lemma 2.** Every connected subgraph of a tree is a tree. If the subgraph were not a tree, being connected it would contain a cycle, and that cycle would also be in the tree, which is impossible.\n\n**Lemma 3.** A tree with n vertices has **n − 1 edges**.\n\nProof by induction on n. Let P(n) be the statement.\n\n- **Base case** n = 1: a single vertex has 0 edges.\n- **Inductive step**: take a tree T with n + 1 vertices. It has a leaf v (*the lecture uses this; a tree with at least two vertices always has a leaf*). Remove v and its edge. What remains is a connected subgraph of T, hence a tree by Lemma 2, with n vertices, so it has n − 1 edges by P(n). Putting v back adds one edge, so T has n edges.\n\n## Spanning trees\n\n> A **spanning tree** of a connected graph G is a subgraph that is a tree and contains all the vertices of G.\n\n**Theorem.** Every connected graph has a spanning tree.\n\nProof by contradiction, using a minimality idea. Suppose G is connected but has no spanning tree. Let T be a connected subgraph of G that contains all vertices of G and has the **smallest possible number of edges**. T is not a spanning tree, so T is not a tree, so T has a cycle. Remove an edge e of that cycle. T without e still contains all vertices, and it is still connected: for any two vertices, if their path did not use e it survives, and if it used e, the rest of the cycle provides an alternative route. So we have a connected spanning subgraph with fewer edges than T, contradicting minimality. Hence G has a spanning tree.\n\n## Minimum spanning trees\n\nNow each edge has a **weight**. The weight of a spanning tree is the sum of its edge weights. A **minimum spanning tree** (MST) is a spanning tree with the smallest possible total weight. In the lecture's example one spanning tree has weight 19; swapping a weight-3 edge for a weight-1 edge gives 17, which is minimum, and several different spanning trees achieve 17.\n\n### The greedy algorithm\n\nGrow a subgraph one edge at a time: at each step add a **minimum-weight edge that keeps the chosen edges acyclic**.\n\nIn the example the algorithm picks weight-1 edges first, skips a weight-1 edge that would close a cycle, then adds weight-2 and heavier edges until it has a spanning tree.\n\n### Correctness\n\n**Theorem.** For any connected weighted graph G, the greedy algorithm produces a minimum spanning tree.\n\n**Lemma.** Let S be the set of the first m edges chosen by the algorithm. Then there is a minimum spanning tree of G whose edge set contains S.\n\nIf the lemma holds, the algorithm never gets stuck before choosing n − 1 edges: while |S| < n − 1, the MST containing S has n − 1 edges, so it has an edge not in S, and adding that edge to S cannot create a cycle because both are inside a tree. When n − 1 edges have been chosen, S is contained in an MST that also has n − 1 edges, so S equals that MST.\n\n### Proof of the lemma by induction on m\n\n- **Base case** m = 0: S is empty, and every connected graph has a spanning tree, hence a minimum spanning tree.\n- **Inductive step**: let S be the first m edges, contained in some MST T* by P(m), and let e be the (m + 1)st edge chosen. If e is in T*, we are done. Otherwise, adding e to T* creates a cycle. That cycle contains an edge e′ that is in T* but not in S ∪ {e}: otherwise the cycle would lie entirely in S ∪ {e}, which the algorithm keeps acyclic. Also, e′ cannot be lighter than e: the algorithm could have chosen e′ instead of e, since S ∪ {e′} is part of the tree T* and so acyclic, and it always picks a lightest eligible edge. Remove e′ and add e to get T**. It is acyclic and connected, spans all vertices, and its weight is at most that of T*, so it is an MST containing S ∪ {e}.\n\n## Common pitfalls\n\n- Confusing walks (vertices may repeat) with paths (vertices distinct).\n- Removing a vertex that is not a leaf in the n − 1 edges proof; the rest may fall apart.\n- In the greedy algorithm, adding an edge that closes a cycle.\n- Forgetting that a minimum spanning tree need not be unique.\n\n## Key takeaways\n\n- A shortest walk between two vertices is a path.\n- A tree is connected and acyclic; an n-vertex tree has n − 1 edges.\n- Every connected graph has a spanning tree, found by removing cycle edges from a minimal connected spanning subgraph.\n- The greedy algorithm that repeatedly adds a lightest edge not creating a cycle finds a minimum spanning tree.\n- Its correctness rests on the invariant that the chosen edges are part of some minimum spanning tree.\n",
+          "contentStatus": "full",
+          "videoId": "GJpt_3ie4WU",
+          "sourceUrl": "https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-fall-2010/resources/lecture-8-graph-theory-ii-minimum-spanning-trees/",
+          "speaker": "Prof. Tom Leighton"
+        },
+        {
+          "id": "lecture-9-communication-networks",
+          "title": "Lecture 9: Communication Networks",
+          "startSeconds": 0,
+          "endSeconds": 5000,
+          "chapters": [
+            {
+              "title": "Communication networks and routing",
+              "startSeconds": 0
+            },
+            {
+              "title": "The complete binary tree network",
+              "startSeconds": 60
+            },
+            {
+              "title": "Performance measures: latency and diameter",
+              "startSeconds": 360
+            },
+            {
+              "title": "Diameter of the binary tree",
+              "startSeconds": 540
+            },
+            {
+              "title": "Switch size",
+              "startSeconds": 660
+            },
+            {
+              "title": "The monster switch",
+              "startSeconds": 780
+            },
+            {
+              "title": "Switch count",
+              "startSeconds": 900
+            },
+            {
+              "title": "Congestion and the root bottleneck",
+              "startSeconds": 960
+            },
+            {
+              "title": "Permutations and the permutation routing problem",
+              "startSeconds": 1020
+            },
+            {
+              "title": "Defining congestion",
+              "startSeconds": 1320
+            },
+            {
+              "title": "Maximum congestion of the binary tree",
+              "startSeconds": 1440
+            },
+            {
+              "title": "The two-dimensional array",
+              "startSeconds": 1620
+            },
+            {
+              "title": "Diameter, switch size and switch count of the array",
+              "startSeconds": 1680
+            },
+            {
+              "title": "Theorem: the array has congestion 2",
+              "startSeconds": 1800
+            },
+            {
+              "title": "Proof for the array",
+              "startSeconds": 1920
+            },
+            {
+              "title": "The butterfly network",
+              "startSeconds": 2220
+            },
+            {
+              "title": "Labelling butterfly switches and routing by bits",
+              "startSeconds": 2580
+            },
+            {
+              "title": "Butterfly parameters and congestion",
+              "startSeconds": 3060
+            },
+            {
+              "title": "The Benes network",
+              "startSeconds": 3180
+            },
+            {
+              "title": "Recursive structure and the congestion theorem",
+              "startSeconds": 3420
+            },
+            {
+              "title": "Base case of the induction",
+              "startSeconds": 3720
+            },
+            {
+              "title": "Inductive step and the constraint graph",
+              "startSeconds": 3900
+            },
+            {
+              "title": "Two-colouring the constraint graph",
+              "startSeconds": 4560
+            },
+            {
+              "title": "Routing from the colouring",
+              "startSeconds": 4680
+            }
+          ],
+          "summary": "This lecture uses graph theory to compare communication networks that route packets from n inputs to n outputs: the complete binary tree, the two-dimensional array, the butterfly and the Benes network. It measures each by diameter, switch size, switch count and congestion, and proves that the array has congestion 2 and, by induction using a two-colouring of a constraint graph, that the Benes network has congestion 1.",
+          "quiz": [
+            {
+              "question": "What does the diameter of a network measure in this lecture?",
+              "choices": [
+                "The length of the shortest path between the input and output that are furthest apart",
+                "The number of switches",
+                "The largest number of paths through one switch"
+              ],
+              "correctIndex": 0,
+              "explanation": "Diameter measures latency: the worst-case number of wires a packet must cross."
+            },
+            {
+              "question": "What is the congestion of a set of routing paths?",
+              "choices": [
+                "The number of outputs",
+                "The largest number of those paths that pass through a single switch",
+                "The longest path"
+              ],
+              "correctIndex": 1,
+              "explanation": "Congestion counts how many packets share the busiest switch."
+            },
+            {
+              "question": "What is the congestion of the n-input two-dimensional array?",
+              "choices": [
+                "n",
+                "1",
+                "2"
+              ],
+              "correctIndex": 2,
+              "explanation": "Routing each packet rightward along its input row to the destination column, then down, means each switch sees at most two packets, and some permutation forces two."
+            },
+            {
+              "question": "What is the congestion of the n-input Benes network?",
+              "choices": [
+                "1",
+                "2",
+                "The square root of n"
+              ],
+              "correctIndex": 0,
+              "explanation": "The Benes network places two butterfly networks back to back and can route any permutation with congestion 1."
+            }
+          ],
+          "exercise": {
+            "prompt": "(a) List the four performance measures used in the lecture. (b) For an n-input complete binary tree, give the diameter, the switch count and the maximum congestion. (c) Explain the routing rule that shows the two-dimensional array has congestion at most 2. (d) In the Benes proof, what does an edge of the constraint graph mean, and how is a two-colouring used?",
+            "hint": "(b) Diameter 2(1 + log n), 2n − 1 switches, congestion n. (c) Packet i travels along row i to column pi(i), then down that column. (d) An edge joins two packets that must use different subnetworks; each colour class is sent to one subnetwork."
+          },
+          "content": "## Introduction: routing packets through networks\n\nThis lecture, given by Dr. Marten van Dijk, studies **communication networks** as an application of graph theory. The question is how to route fixed-size **packets** of data from **terminals** (sources and destinations, such as computers) through **switches** joined by wires. The internet is unstructured; the lecture looks at highly structured networks of the kind used inside parallel computers and telephone switches. Throughout, an **n × n network** has n inputs and n outputs, and n is a power of 2. Logarithms are base 2.\n\nFour networks are compared: the complete binary tree, the two-dimensional array, the butterfly and the **Benes network**.\n\n## Performance measures\n\n- **Latency / diameter.** Latency is the time for a packet to travel from an input to an output, measured by the number of wires crossed. The **diameter** is the length of the shortest path between the input and output that are furthest apart, so it captures worst-case latency.\n- **Switch size.** The number of inputs and outputs of a switch, such as 2 × 2 or 3 × 3. Small switches are cheaper to build.\n- **Switch count.** The number of switches, which reflects the hardware cost.\n- **Congestion.** How many packets must share the busiest switch.\n\nA single \"monster\" n × n switch has diameter 1, but it hides the problem: the goal is to build networks from small switches.\n\n## The complete binary tree\n\nInputs enter on one side and outputs leave on the other, through a tree of switches. Edges can be used in both directions, so a packet goes up to a common ancestor and back down.\n\n| Measure | Complete binary tree |\n| --- | --- |\n| Diameter | 2(1 + log n) |\n| Switch size | 2 × 2 at the leaves, 3 × 3 inside |\n| Switch count | 2n − 1 |\n| Maximum congestion | n |\n\nThe switch count is 1 + 2 + 4 + … + n = 2n − 1. The diameter and switch count look good, but the root is a bottleneck: if it fails, the two halves cannot communicate.\n\n### Permutations and congestion\n\nA **permutation** π maps {0, …, n − 1} to itself so that π(i) = π(j) only when i = j. Examples are the identity π(i) = i and the reversal π(i) = n − 1 − i.\n\nIn the **permutation routing problem**, the packet at input i must reach output π(i), for every i. The path taken by packet i is written P(i, π(i)). The **congestion** of a set of such paths is the largest number of them that pass through a single switch.\n\nFor the identity, packets in the tree can be routed with congestion 1. For the reversal, every packet passes through the root, so the congestion is n. The **maximum congestion** of a network is the worst case over all permutations, minimised over the choice of paths. For the binary tree it is n.\n\n## The two-dimensional array\n\nInputs sit on the left of a grid of switches and outputs along the bottom.\n\n| Measure | Two-dimensional array |\n| --- | --- |\n| Diameter | 2n |\n| Switch size | 2 × 2 |\n| Switch count | n² |\n| Congestion | 2 |\n\n**Theorem.** The congestion of an n-input array is 2.\n\nProof. Take any permutation. Route packet i **rightward along row i to column π(i), then downward** to output π(i). A switch in row i and column π(i) can receive a packet only from the left or from above, so at most two packets pass through it. Hence the congestion is at most 2 for every permutation. For equality, the permutation with π(0) = 0 and π(n − 1) = n − 1 sends both the packet from input 0 and the packet from input n − 1 through the lower-left corner switch, giving congestion 2.\n\nThe array has low congestion but a large diameter and many switches. The butterfly tries to combine the strengths of the tree and the array.\n\n## The butterfly network\n\nThe butterfly is built recursively. Rows run from 0 to n − 1 and columns (levels) from 0 to log n. Each switch can send a packet **straight** to the same row at the next level, or **cross** it to another row.\n\nLabel a switch by the binary row b₁…b_(log n) and the level l. From level l it can go to the next level either keeping its row, or flipping bit b_(l+1) and keeping the other bits.\n\nTo route from input row x to output row y, fix the bits one at a time: at each level, if the next bit of the current row differs from the corresponding bit of y, cross; otherwise go straight. After log n steps the packet is in row y.\n\n| Measure | Butterfly |\n| --- | --- |\n| Diameter | 2 + log n |\n| Switch size | 2 × 2 |\n| Switch count | n(1 + log n) |\n| Congestion | √n, or √n / 2 depending on whether n is an even or odd power of 2 |\n\nThe congestion of the butterfly is stated but left for a problem set.\n\n## The Benes network\n\nIn the 1960s, Benes of Bell Labs put a butterfly **back to back** with a second butterfly, so the outputs of the first are mixed again. The result is recursive: the middle of a Benes network consists of two smaller Benes networks, one for the top half and one for the bottom half.\n\nCompared with the butterfly, the diameter roughly doubles and the number of switches roughly doubles, while the switch size stays 2 × 2. The congestion drops to 1.\n\n**Theorem.** The congestion of the n-input Benes network is 1, for n a power of 2.\n\nThe proof is by induction on the exponent, using the recursive structure.\n\n- **Base case** n = 2. The network is a single small butterfly. There are two permutations. For the identity, both packets go straight. For the swap, both packets cross. In each case every switch sees one packet.\n- **Inductive step.** Assume the two smaller Benes subnetworks in the middle can route any permutation with congestion 1. Each input packet must be sent to one of the two subnetworks. Build a **constraint graph** whose vertices are the packets, with an edge between two packets that must use **different** subnetworks. On the input side, the two inputs that share a first-level switch must not both be sent to the same subnetwork. On the output side, two packets that must leave through the same last-level switch must not both arrive from the same subnetwork.\n\nIn the lecture's example the constraint graph is a collection of even cycles, so it can be **two-coloured**. Send packets of one colour to one subnetwork and packets of the other colour to the other. The constraints then guarantee congestion 1 in the first and last levels. By the inductive hypothesis, each subnetwork routes its packets internally with congestion 1.\n\nThe lecture works through this example and says the fully formal proof is postponed to recitation, so the general claim that the constraint graph is always two-colourable is not proved in the video (verify).\n\n## Common pitfalls\n\n- Measuring latency by an average path instead of the diameter, which is a worst case.\n- Defining congestion for one convenient permutation instead of the worst permutation.\n- In the array, letting packets wander instead of using the row-then-column rule, which is what keeps congestion at 2.\n- Forgetting that n is assumed to be a power of 2.\n- Treating the Benes example as the whole proof; the lecture leaves the formal argument to recitation.\n\n## Key takeaways\n\n- Networks are judged by diameter, switch size, switch count and congestion.\n- The binary tree has small diameter and few switches but congestion n.\n- The array has congestion 2 but diameter 2n and n² switches.\n- The butterfly has logarithmic diameter and about n log n switches, with congestion on the order of √n.\n- The Benes network achieves congestion 1 by joining two butterflies and routing via a two-colouring of a constraint graph.\n",
+          "contentStatus": "full",
+          "videoId": "bTyxpoi2dmM",
+          "sourceUrl": "https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-fall-2010/resources/lecture-9-communication-networks/",
+          "speaker": "Dr. Marten van Dijk"
+        },
+        {
+          "id": "lecture-10-graph-theory-iii",
+          "title": "Lecture 10: Graph Theory III",
+          "startSeconds": 0,
+          "endSeconds": 4965,
+          "chapters": [
+            {
+              "title": "Graph theory continued: Euler tours",
+              "startSeconds": 0
+            },
+            {
+              "title": "The Konigsberg bridges and the definition of an Euler tour",
+              "startSeconds": 60
+            },
+            {
+              "title": "Theorem: Euler tours and even degrees",
+              "startSeconds": 180
+            },
+            {
+              "title": "If there is an Euler tour, every degree is even",
+              "startSeconds": 240
+            },
+            {
+              "title": "Converse: a longest walk with no repeated edge",
+              "startSeconds": 600
+            },
+            {
+              "title": "The walk uses every edge at its end vertex",
+              "startSeconds": 780
+            },
+            {
+              "title": "The longest walk is closed",
+              "startSeconds": 900
+            },
+            {
+              "title": "The closed walk uses every edge",
+              "startSeconds": 1140
+            },
+            {
+              "title": "Directed graphs: heads, tails and degrees",
+              "startSeconds": 1380
+            },
+            {
+              "title": "Adjacency matrices",
+              "startSeconds": 1560
+            },
+            {
+              "title": "Powers of the adjacency matrix count walks",
+              "startSeconds": 1680
+            },
+            {
+              "title": "Proof by induction",
+              "startSeconds": 1920
+            },
+            {
+              "title": "Strong connectivity",
+              "startSeconds": 2400
+            },
+            {
+              "title": "Directed acyclic graphs",
+              "startSeconds": 2520
+            },
+            {
+              "title": "Tournament graphs",
+              "startSeconds": 2700
+            },
+            {
+              "title": "Directed Hamiltonian paths",
+              "startSeconds": 2940
+            },
+            {
+              "title": "Every tournament has a directed Hamiltonian path",
+              "startSeconds": 3120
+            },
+            {
+              "title": "Inserting the removed vertex",
+              "startSeconds": 3600
+            },
+            {
+              "title": "Choosing the smallest index",
+              "startSeconds": 3840
+            },
+            {
+              "title": "Chicken tournaments and virtual pecking",
+              "startSeconds": 4080
+            },
+            {
+              "title": "Kings",
+              "startSeconds": 4260
+            },
+            {
+              "title": "A highest-outdegree chicken is a king",
+              "startSeconds": 4500
+            },
+            {
+              "title": "Proof by contradiction",
+              "startSeconds": 4620
+            }
+          ],
+          "summary": "The lecture characterises Euler tours: a connected undirected graph has a closed walk through every edge exactly once precisely when every vertex has even degree. It then introduces directed graphs, shows that powers of the adjacency matrix count directed walks, and defines strong connectivity and directed acyclic graphs. It finishes with tournament graphs, proving that every tournament has a directed Hamiltonian path and that a chicken of highest outdegree is a king.",
+          "quiz": [
+            {
+              "question": "When does a connected undirected graph have an Euler tour?",
+              "choices": [
+                "If and only if every vertex has odd degree",
+                "If and only if every vertex has even degree",
+                "If and only if it is a tree"
+              ],
+              "correctIndex": 1,
+              "explanation": "The lecture proves both directions: an Euler tour forces even degrees, and even degrees plus connectivity give an Euler tour."
+            },
+            {
+              "question": "What does the entry in row i, column j of the k-th power of the adjacency matrix count?",
+              "choices": [
+                "The edges incident to vertex i",
+                "The cycles of length k",
+                "The directed walks of length k from vertex i to vertex j"
+              ],
+              "correctIndex": 2,
+              "explanation": "This is proved by induction on k using the definition of matrix multiplication."
+            },
+            {
+              "question": "What is a directed Hamiltonian path?",
+              "choices": [
+                "A directed walk that visits every vertex exactly once",
+                "A directed walk that uses every edge exactly once",
+                "A closed walk"
+              ],
+              "correctIndex": 0,
+              "explanation": "Unlike an Euler tour, a Hamiltonian path is about visiting vertices, not edges."
+            },
+            {
+              "question": "In a chicken tournament, what is a king?",
+              "choices": [
+                "The only chicken with no outgoing edges",
+                "A chicken that virtually pecks every other chicken",
+                "A chicken that loses to every other chicken"
+              ],
+              "correctIndex": 1,
+              "explanation": "U virtually pecks V if U pecks V, or some W is pecked by U and pecks V. A chicken of highest outdegree is always a king."
+            }
+          ],
+          "exercise": {
+            "prompt": "(a) Decide whether a connected graph whose vertices all have degree 2 has an Euler tour, and explain. (b) Explain why, in the converse proof, a longest walk that repeats no edge must be closed when all degrees are even. (c) Define a tournament graph and state the Hamiltonian-path theorem. (d) Define virtual pecking and state the king theorem.",
+            "hint": "(a) Yes: a cycle has an Euler tour, and the theorem applies to any such graph. (b) If the end differed from the start, the end vertex would have odd degree in the walk, and all its incident edges are used, so its degree in the graph would be odd. (c) Between every pair of distinct vertices there is exactly one directed edge. (d) See the lesson."
+          },
+          "content": "## Introduction\n\nThis lecture continues graph theory with a mixture of topics: **Euler tours**, **directed graphs**, adjacency matrices, **directed acyclic graphs**, and **tournament graphs**.\n\n## Euler tours\n\nEuler asked whether one can walk through the seven bridges of Konigsberg crossing each bridge exactly once. The problem is often called the birth of graph theory.\n\n> An **Euler tour** is a walk that traverses every edge exactly once and starts and finishes at the same vertex.\n\n**Theorem.** A connected undirected graph has an Euler tour if and only if every vertex has even degree.\n\n### If there is an Euler tour, every degree is even\n\nFollow the tour. Each time it passes through a vertex u, it uses one edge to enter and one edge to leave. All edges are distinct and every edge is used, so the degree of u is twice the number of times the tour visits u (not counting the final return separately in a way that double-counts). Hence the degree is even.\n\n### If every degree is even, there is an Euler tour\n\nAssume the graph is connected and every degree is even. Let W be a **longest walk that traverses no edge more than once**, from v₀ to v_k.\n\n1. **Every edge incident to the end vertex v_k is used by W.** If some edge from v_k to a vertex u were unused, W could be extended by that edge, contradicting that W is longest.\n2. **W is closed: v_k = v₀.** Suppose not. Each time v_k appears in the middle of W it contributes an incoming and an outgoing edge, and the final arrival contributes one more, so v_k is incident to an odd number of edges of W. By step 1 those are all the edges incident to v_k, so v_k has odd degree in the graph, contradicting the assumption. Hence v_k = v₀.\n3. **W uses every edge.** Suppose not. Because the graph is connected, some unused edge u–vᵢ is incident to a vertex vᵢ that W visits. Since W is closed, start at u, cross that edge to vᵢ, and then follow W all the way around and back to vᵢ. This is a longer walk with no repeated edge, a contradiction.\n\nSo W is an Euler tour.\n\n## Directed graphs\n\nA **directed graph** (digraph) has edges with a direction. If an edge points from v₂ to v₃, v₂ is the **tail** and v₃ is the **head**. The **indegree** of a vertex is the number of incoming edges, and the **outdegree** is the number of outgoing edges.\n\n### Adjacency matrices\n\nThe **adjacency matrix** A of a directed graph has aᵢⱼ = 1 if there is an edge from vᵢ to vⱼ, and aᵢⱼ = 0 otherwise.\n\n**Theorem.** The entry in row i, column j of A^k is the number of directed walks of length k from vᵢ to vⱼ.\n\nProof by induction on k. For k = 1, walks of length 1 are edges, which is exactly what A records. For the inductive step, a walk of length k + 1 from vᵢ to vⱼ consists of a walk of length k from vᵢ to some v_h, followed by an edge from v_h to vⱼ. Summing over h, the inductive hypothesis and the definition of matrix multiplication show that the count is the (i, j) entry of A^(k+1).\n\n### Strong connectivity and DAGs\n\nIn a digraph, ordinary connectivity is ambiguous because edges have directions. A digraph is **strongly connected** if for every pair of vertices u and v there is a directed path from u to v.\n\nA directed graph is a **directed acyclic graph**, or **DAG**, if it contains no directed cycle. DAGs need not look like trees. They are used in scheduling and optimisation, and the next lecture uses them for partial orders: the vertices of a DAG can be arranged so that every edge points forward.\n\n## Tournament graphs\n\nA **tournament graph** represents a tournament. Each vertex is a team, and for every pair of distinct teams exactly one directed edge records which team beat the other: either u beats v, or v beats u.\n\nA single best player is not always clear, because results can cycle: C may beat A even if A beat several others.\n\n> A **directed Hamiltonian path** is a directed walk that visits every vertex exactly once.\n\n**Theorem.** Every tournament graph contains a directed Hamiltonian path.\n\nProof by induction on the number n of vertices. For n = 1 the single vertex is such a path. For the inductive step, remove one vertex v from a tournament on n + 1 vertices. The rest is still a tournament, so it has a directed Hamiltonian path v₁, v₂, …, v_n.\n\n- If v beats v₁, put v at the front.\n- Otherwise v₁ beats v. Let i be the **smallest** index such that v beats vᵢ, if such an index exists. Then i > 1. Because i is smallest, v does not beat v_(i−1), so v_(i−1) beats v. Insert v between v_(i−1) and vᵢ.\n- If v beats no vᵢ, then v_n beats v, and v can be placed at the end.\n\nThe lecture also notes a symmetric argument using the largest index i such that vᵢ beats v, and inserting v just after vᵢ.\n\n## Chicken tournaments and kings\n\nIn a **chicken tournament**, chickens peck one another, and the pecking relation is a tournament.\n\n> Chicken u **virtually pecks** chicken v if u pecks v, or there is another chicken w such that u pecks w and w pecks v.\n\nA chicken that virtually pecks every other chicken is a **king**. A tournament can have several kings.\n\n**Theorem.** A chicken with the highest outdegree is a king.\n\nProof by contradiction. Let u have highest outdegree, and suppose u is not a king. Then some v is not virtually pecked by u. So u does not peck v, which means v pecks u, and there is no w that u pecks and that pecks v. Negating that second condition: for every w, if u pecks w then v pecks w. So every outgoing edge from u corresponds to an outgoing edge from v, and v also pecks u. Hence the outdegree of v is at least one more than the outdegree of u, contradicting that u has highest outdegree. Therefore u is a king.\n\n## Common pitfalls\n\n- Confusing an Euler tour (every edge once) with a Hamiltonian path (every vertex once).\n- Forgetting that the Euler-tour theorem requires the graph to be connected.\n- In the longest-walk argument, allowing the walk to repeat an edge.\n- Assuming a tournament has one obvious winner.\n- Thinking virtual pecking allows any number of intermediate chickens; the definition uses at most one intermediate chicken.\n\n## Key takeaways\n\n- A connected graph has an Euler tour exactly when every vertex has even degree.\n- The converse uses a longest walk with no repeated edge and shows it is closed and covers every edge.\n- The k-th power of the adjacency matrix counts directed walks of length k.\n- A DAG has no directed cycle.\n- Every tournament has a directed Hamiltonian path.\n- In a tournament, a vertex of highest outdegree is a king.\n",
+          "contentStatus": "full",
+          "videoId": "DOIp5D7VMS4",
+          "sourceUrl": "https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-fall-2010/resources/lecture-10-graph-theory-iii/",
+          "speaker": "Prof. Tom Leighton"
+        }
+      ]
+    },
+    {
+      "id": "part-c-relations",
+      "title": "Part C: Relations and partial orders",
+      "lessons": [
+        {
+          "id": "lecture-11-relations-partial-orders-and-scheduling",
+          "title": "Lecture 11: Relations, Partial Orders, and Parallel Task Scheduling",
+          "startSeconds": 0,
+          "endSeconds": 3835,
+          "chapters": [
+            {
+              "title": "Relations",
+              "startSeconds": 0
+            },
+            {
+              "title": "Relations as sets of pairs",
+              "startSeconds": 60
+            },
+            {
+              "title": "Relations as directed graphs",
+              "startSeconds": 360
+            },
+            {
+              "title": "Reflexive, symmetric, antisymmetric and transitive",
+              "startSeconds": 480
+            },
+            {
+              "title": "Examples: congruence, divisibility and ≤",
+              "startSeconds": 660
+            },
+            {
+              "title": "Equivalence relations",
+              "startSeconds": 1020
+            },
+            {
+              "title": "Equivalence classes",
+              "startSeconds": 1080
+            },
+            {
+              "title": "Partitions",
+              "startSeconds": 1260
+            },
+            {
+              "title": "Equivalence classes form a partition",
+              "startSeconds": 1380
+            },
+            {
+              "title": "Partial orders",
+              "startSeconds": 1500
+            },
+            {
+              "title": "Partially ordered sets",
+              "startSeconds": 1740
+            },
+            {
+              "title": "Getting dressed: a scheduling example",
+              "startSeconds": 1860
+            },
+            {
+              "title": "Hasse diagrams",
+              "startSeconds": 2220
+            },
+            {
+              "title": "A poset has no directed cycles except self-loops",
+              "startSeconds": 2400
+            },
+            {
+              "title": "Proof by contradiction",
+              "startSeconds": 2520
+            },
+            {
+              "title": "Incomparable elements",
+              "startSeconds": 2880
+            },
+            {
+              "title": "Total orders",
+              "startSeconds": 2940
+            },
+            {
+              "title": "Topological sorts",
+              "startSeconds": 3120
+            },
+            {
+              "title": "Every finite poset has a topological sort",
+              "startSeconds": 3300
+            },
+            {
+              "title": "Minimal elements",
+              "startSeconds": 3360
+            },
+            {
+              "title": "Chains",
+              "startSeconds": 3540
+            },
+            {
+              "title": "A finite poset has a minimal element",
+              "startSeconds": 3600
+            }
+          ],
+          "summary": "This lecture defines relations as sets of pairs and as directed graphs, and studies the properties reflexive, symmetric, antisymmetric and transitive. Equivalence relations, which are reflexive, symmetric and transitive, split a set into equivalence classes that form a partition. Partial orders, which are reflexive, antisymmetric and transitive, are drawn as Hasse diagrams, have no directed cycles other than self-loops, and, when finite, have minimal elements, the key step toward topological sorting.",
+          "quiz": [
+            {
+              "question": "Which properties define an equivalence relation?",
+              "choices": [
+                "Reflexive, antisymmetric and transitive",
+                "Symmetric and antisymmetric",
+                "Reflexive, symmetric and transitive"
+              ],
+              "correctIndex": 2,
+              "explanation": "Partial orders replace symmetry by antisymmetry."
+            },
+            {
+              "question": "What is a Hasse diagram?",
+              "choices": [
+                "The directed graph of a poset with self-loops and edges implied by transitivity removed",
+                "The adjacency matrix of a graph",
+                "A graph of an equivalence relation"
+              ],
+              "correctIndex": 0,
+              "explanation": "Removing those edges leaves a cleaner picture of the order."
+            },
+            {
+              "question": "Which cycles can a poset contain?",
+              "choices": [
+                "Only cycles of length 2",
+                "Only self-loops",
+                "Any directed cycle"
+              ],
+              "correctIndex": 1,
+              "explanation": "A longer directed cycle would give two distinct elements each related to the other, contradicting antisymmetry."
+            },
+            {
+              "question": "What is a topological sort of a poset?",
+              "choices": [
+                "An equivalence relation",
+                "A minimal element",
+                "A total order on the same set that contains the partial order"
+              ],
+              "correctIndex": 2,
+              "explanation": "It extends the partial order to a total order, so every pair becomes comparable while respecting the original order."
+            }
+          ],
+          "exercise": {
+            "prompt": "(a) For the relation 'x is congruent to y modulo 5' on the integers, say which of reflexive, symmetric, antisymmetric and transitive hold, and list the equivalence classes. (b) Define a weak partial order. (c) Explain why a poset has no directed cycle of length at least 2. (d) The lecture proves that every finite poset has a minimal element. Explain the role of a maximum-length chain in that proof, and note what the lecture does not finish.",
+            "hint": "(a) Reflexive, symmetric and transitive, not antisymmetric; the classes are the five residue classes. (c) Transitivity gives a₁ related to aₙ, and the cycle gives aₙ related to a₁, so antisymmetry forces them equal. (d) The first element of a longest chain is minimal. The lecture states that every finite poset has a topological sort but ends after the minimal-element lemma."
+          },
+          "content": "## Introduction: relations\n\nThis lecture, given by Dr. Marten van Dijk, covers **relations**, **equivalence relations**, **partial orders**, and the idea of scheduling tasks that must respect ordering constraints. The title mentions parallel task scheduling; the scheduling example in the video is the order in which clothes can be put on.\n\n## Relations\n\n> A **relation from A to B** is a subset R of the Cartesian product A × B. A **relation on a set A** is a subset of A × A.\n\nA relation is a set of pairs. A relation R on A can be drawn as a **directed graph**: the vertices are the elements of A, and there is an edge from x to y when (x, y) is in R. The lecture illustrates this with people liking one another.\n\n### Properties\n\nFor a relation R on A:\n\n- **Reflexive:** x is related to x, for every x in A.\n- **Symmetric:** if x is related to y, then y is related to x.\n- **Antisymmetric:** if x is related to y and y is related to x, then x = y. This is not the opposite of symmetric in the everyday sense; a relation can be neither, or both in limited ways.\n- **Transitive:** if x is related to y and y is related to z, then x is related to z.\n\n| Relation | Reflexive | Symmetric | Antisymmetric | Transitive |\n| --- | --- | --- | --- | --- |\n| x ≡ y (mod 5) | yes | yes | no | yes |\n| x divides y | yes | no | yes | yes |\n| x ≤ y | yes | no | yes | yes |\n\nCongruence modulo 5 is not antisymmetric: 7 ≡ 2 (mod 5) and 2 ≡ 7 (mod 5), but 7 ≠ 2. Divisibility is not symmetric: 3 divides 9, but 9 does not divide 3. It is antisymmetric on the positive integers.\n\n## Equivalence relations\n\n> An **equivalence relation** is a relation that is reflexive, symmetric and transitive.\n\nEquality is an equivalence relation, and so is congruence modulo n for a fixed n.\n\nThe **equivalence class** of x is the set of all y in A that are related to x, written with brackets around x. For congruence modulo 5, the class of 7 is {…, −3, 2, 7, 12, 17, …}, and it equals the class of 12.\n\n> A **partition** of A is a collection of disjoint nonempty subsets of A whose union is A.\n\nFor congruence modulo 5 the equivalence classes are the five residue classes: multiples of 5, numbers congruent to 1, to 2, to 3, and to 4.\n\n**Theorem.** The equivalence classes of an equivalence relation on A form a partition of A.\n\nThe lecture states this and leaves the proof as an exercise.\n\n## Partial orders\n\n> A **partial order** (in the lecture, a weak partial order) is a relation that is reflexive, antisymmetric and transitive.\n\nThe book also defines a strong partial order using irreflexivity; the lecture says the theorems carry over, but does not develop that version. Divisibility and ≤ are partial orders.\n\nA partial order is usually written with an order symbol rather than R. The pair of a set A and a partial order on it is a **partially ordered set**, or **poset**.\n\n### Getting dressed\n\nThe example is the order in which clothes must be put on. Underwear must go on before pants, pants before a belt, pants before shoes, a right sock before the right shoe, and a shirt before a tie. Some pairs have no required order: socks and underwear can go on in either order. The relation \"must be put on before, or is the same item\" is a partial order: it is reflexive, antisymmetric and transitive.\n\n### Hasse diagrams\n\nThe full directed graph of a poset includes self-loops and every edge implied by transitivity, which is cluttered. A **Hasse diagram** uses the same vertices but removes all self-loops and all edges implied by transitivity. The remaining picture shows the order clearly.\n\n## Posets have no directed cycles\n\n**Theorem.** A poset has no directed cycles other than self-loops.\n\nProof by contradiction. Suppose a₁, …, aₙ, with n ≥ 2, are distinct and form a directed cycle, so a₁ is related to a₂, and so on, and aₙ is related to a₁. By transitivity, applied repeatedly (formally by induction), a₁ is related to aₙ. But aₙ is related to a₁, so antisymmetry gives a₁ = aₙ, contradicting distinctness.\n\nSo after deleting self-loops, a poset is a **directed acyclic graph**. That is why the relation can be read as a ranking.\n\n## Comparable elements and total orders\n\nElements a and b are **incomparable** if neither is related to the other. They are **comparable** if one is related to the other. In the dressing example, the right sock and the underwear are incomparable.\n\n> A **total order** is a partial order in which every pair of elements is comparable.\n\nThe Hasse diagram of a total order is a straight line. The integers under ≤ are a total order.\n\n## Topological sorts\n\nA **topological sort** of a poset is a total order on the same set that is consistent with the partial order: if x is related to y in the partial order, then x is related to y in the total order. In set notation, the partial order is a subset of the total order.\n\n**Theorem.** Every finite poset has a topological sort.\n\nThe planned proof takes a **minimal element**, removes it, topologically sorts the smaller poset by induction, and puts the minimal element first.\n\n> An element x is **minimal** if there is no y different from x with y related to x and y \"smaller\" than x. A **maximal** element is defined with the relation reversed.\n\nNot every poset has a minimal element: the integers under ≤ have none, because there is always a smaller integer.\n\n**Lemma.** Every finite poset has a minimal element.\n\nA **chain** is a sequence of distinct elements a₁, a₂, …, a_t in which each is related to the next and strictly smaller. Its length is t. Let a₁, …, aₙ be a chain of maximum length. Such a chain exists because the poset is finite; the lecture notes that this can be justified with the well-ordering principle, but does not do so.\n\nThen a₁ is minimal. Take any other element a.\n\n- If a is not on the chain and a is smaller than a₁, then a can be placed in front, giving a longer chain.\n- If a is on the chain and a is smaller than a₁, then a₁ is related to a along the chain and a is related to a₁, giving a cycle, which a poset cannot have.\n\nSo no element is smaller than a₁, and a₁ is minimal.\n\nThe lecture ends after this lemma. It states the topological-sort theorem and sketches the recursive idea, but the inductive construction is not carried out in the video (verify).\n\n## Common pitfalls\n\n- Treating antisymmetric as simply \"not symmetric\". Congruence is symmetric and not antisymmetric; a relation can fail both.\n- Drawing every transitive edge and every self-loop when a Hasse diagram is wanted.\n- Assuming every poset has a minimal element. Only finite nonempty posets are guaranteed to.\n- Confusing a partial order, where some pairs may be incomparable, with a total order.\n\n## Key takeaways\n\n- A relation on A is a subset of A × A and can be drawn as a directed graph.\n- Equivalence relations are reflexive, symmetric and transitive; their classes partition the set.\n- Partial orders are reflexive, antisymmetric and transitive.\n- Hasse diagrams omit self-loops and transitive edges.\n- A poset has no directed cycle other than self-loops, so removing self-loops gives a DAG.\n- Every finite poset has a minimal element, found as the start of a longest chain.\n",
+          "contentStatus": "full",
+          "videoId": "1nScXLQAQ9A",
+          "sourceUrl": "https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-fall-2010/resources/lecture-11-relations-partial-orders-and-scheduling/",
+          "speaker": "Dr. Marten van Dijk"
+        }
+      ]
+    }
+  ],
+  "summarySource": "transcript"
+}
