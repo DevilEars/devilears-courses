@@ -33,6 +33,7 @@ This repository has two licences.
    - public/courses/mit-6-042-unit-2-structures.json
    - public/courses/mit-6-042-unit-3-counting.json
    - public/courses/mit-6-042-unit-4-probability.json
+   - public/courses/mit-6-041-unit-1-probability-models-and-discrete-random-variables.json
 
    Any future course file whose `source.kind` is "ocw" is covered the same
    way, and must be added to this list.
@@ -72,6 +73,8 @@ Attribution for the MIT OpenCourseWare-derived content
   Related: https://ocw.mit.edu/courses/18-03sc-differential-equations-fall-2011/
 - Original work: "6.042J Mathematics for Computer Science", Fall 2010 (video lectures 1 to 5 for Unit 1, lectures 6 to 11 for Unit 2, lectures 12 to 17 for Unit 3, lectures 18 to 25 for Unit 4; video lectures by Prof. Tom Leighton and Dr. Marten van Dijk; units follow the four parts of the course notes listed on OCW's Readings page: Proofs, Structures, Counting, Probability), MIT OpenCourseWare, Massachusetts Institute of Technology.
   https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-fall-2010/
+- Original work: "6.041 Probabilistic Systems Analysis and Applied Probability", Fall 2010 (video lectures 1 to 7 for Unit 1; video lectures by Prof. John Tsitsiklis; units follow the textbook chapters on OCW's Readings page and the quiz coverage on its Calendar: lectures 1 to 7, 8 to 12, 13 to 18, 19 to 25), MIT OpenCourseWare, Massachusetts Institute of Technology.
+  https://ocw.mit.edu/courses/6-041-probabilistic-systems-analysis-and-applied-probability-fall-2010/
 - Licence: CC BY-NC-SA 4.0, https://creativecommons.org/licenses/by-nc-sa/4.0/
 - Changes made: the written lessons, summaries, quiz questions, exercises and
   timestamps are new text written for this site, adapted from the lecture
