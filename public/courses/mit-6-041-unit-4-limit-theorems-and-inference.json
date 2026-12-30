@@ -1,0 +1,821 @@
+{
+  "id": "mit-6-041-unit-4-limit-theorems-and-inference",
+  "title": "Probabilistic Systems Analysis and Applied Probability, Unit 4: Limit Theorems and Statistical Inference (MIT 6.041)",
+  "description": "Unit 4 of MIT’s probability course: the weak law of large numbers, the central limit theorem, Bayesian statistical inference, classical statistical inference, and a course overview. Seven written lessons, one per lecture from MIT OpenCourseWare’s 6.041 Probabilistic Systems Analysis and Applied Probability video lectures by Prof. John Tsitsiklis (Fall 2010). Each lesson has notes, a quiz and an exercise, so you can learn without watching the video.",
+  "level": "Intermediate",
+  "category": "Mathematics",
+  "source": {
+    "name": "MIT OpenCourseWare",
+    "channelUrl": "https://www.youtube.com/@mitocw",
+    "creator": "Prof. John Tsitsiklis",
+    "videoTitle": "MIT 6.041 Probabilistic Systems Analysis and Applied Probability (Fall 2010), video lectures by Prof. John Tsitsiklis, lectures 19–25",
+    "videoId": "3eiio3Tw7UQ",
+    "videoUrl": "https://www.youtube.com/watch?v=3eiio3Tw7UQ",
+    "duration": "5:55:15",
+    "durationSeconds": 21315,
+    "kind": "ocw",
+    "courseUrl": "https://ocw.mit.edu/courses/6-041-probabilistic-systems-analysis-and-applied-probability-fall-2010/",
+    "license": {
+      "name": "CC BY-NC-SA 4.0",
+      "url": "https://creativecommons.org/licenses/by-nc-sa/4.0/"
+    }
+  },
+  "thumbnailUrl": "https://ocw.mit.edu/courses/6-041-probabilistic-systems-analysis-and-applied-probability-fall-2010/cfc114d5c85a0a7c7be2f638d18851ca_6-041f10.jpg",
+  "modules": [
+    {
+      "id": "part-a-limit-theorems",
+      "title": "Part A: Limit theorems",
+      "lessons": [
+        {
+          "id": "lecture-19-weak-law-of-large-numbers",
+          "title": "Lecture 19: Weak Law of Large Numbers",
+          "startSeconds": 0,
+          "endSeconds": 3011,
+          "chapters": [
+            {
+              "title": "Estimating a population mean from a sample",
+              "startSeconds": 0
+            },
+            {
+              "title": "Why limits help",
+              "startSeconds": 180
+            },
+            {
+              "title": "The Markov inequality",
+              "startSeconds": 300
+            },
+            {
+              "title": "The Chebyshev inequality",
+              "startSeconds": 480
+            },
+            {
+              "title": "Convergence of a sequence of numbers",
+              "startSeconds": 840
+            },
+            {
+              "title": "Convergence in probability",
+              "startSeconds": 1020
+            },
+            {
+              "title": "An example where the mean does not converge",
+              "startSeconds": 1320
+            },
+            {
+              "title": "The sample mean",
+              "startSeconds": 1440
+            },
+            {
+              "title": "Proof of the weak law of large numbers",
+              "startSeconds": 1680
+            },
+            {
+              "title": "Polling: how large a sample?",
+              "startSeconds": 1800
+            },
+            {
+              "title": "Limits of the Chebyshev bound",
+              "startSeconds": 2280
+            },
+            {
+              "title": "Preview of the central limit theorem",
+              "startSeconds": 2400
+            }
+          ],
+          "summary": "This lecture introduces the Markov and Chebyshev inequalities and the notion of convergence in probability, and uses them to prove the weak law of large numbers: the sample mean of i.i.d. random variables converges in probability to the true mean. A polling example shows how Chebyshev's inequality bounds the required sample size.",
+          "quiz": [
+            {
+              "question": "What does the Markov inequality say for a nonnegative random variable X and a > 0?",
+              "choices": [
+                "P(X ≥ a) = E[X] / a",
+                "P(X ≥ a) ≤ E[X] / a",
+                "P(X ≥ a) ≤ a / E[X]"
+              ],
+              "correctIndex": 1,
+              "explanation": "If the mean is small, the probability of a large value is small."
+            },
+            {
+              "question": "What does the Chebyshev inequality bound?",
+              "choices": [
+                "P(|X − μ| ≥ c) ≤ c^2 / var(X)",
+                "P(X ≥ c) ≤ var(X) / c",
+                "P(|X − μ| ≥ c) ≤ var(X) / c^2"
+              ],
+              "correctIndex": 2,
+              "explanation": "It follows by applying Markov's inequality to (X − μ)^2."
+            },
+            {
+              "question": "What does the weak law of large numbers state?",
+              "choices": [
+                "The sample mean of i.i.d. random variables converges in probability to the true mean",
+                "The sample mean always equals the true mean",
+                "The sum of i.i.d. random variables converges to a normal"
+              ],
+              "correctIndex": 0,
+              "explanation": "For every ε > 0, the probability that the sample mean differs from μ by more than ε goes to 0 as n grows."
+            },
+            {
+              "question": "If X1, ..., Xn are i.i.d. with variance σ^2, what is the variance of the sample mean Mn?",
+              "choices": [
+                "σ^2",
+                "σ^2 / n",
+                "n σ^2"
+              ],
+              "correctIndex": 1,
+              "explanation": "The variance of the sum is n σ^2, and dividing by n divides the variance by n^2."
+            }
+          ],
+          "exercise": {
+            "prompt": "(a) A nonnegative random variable has mean 5. Use Markov's inequality to bound P(X ≥ 20). (b) X has mean 10 and variance 4. Use Chebyshev's inequality to bound P(|X − 10| ≥ 6). (c) A poll estimates a fraction f. Using Chebyshev and the fact that f(1 − f) ≤ 1/4, find a sample size n that guarantees P(|Mn − f| ≥ 0.01) ≤ 0.05.",
+            "hints": [
+              "For (a), E[X]/a = 5/20.",
+              "For (b), var(X)/c^2 = 4/36.",
+              "For (c), the bound is (1/4) / (n × 0.01^2) ≤ 0.05."
+            ]
+          },
+          "content": "## Introduction\n\nThis lecture starts a new unit on **limit theorems**. Suppose you want the average height of all penguins, but you can only measure a sample. The **expected value** is the mean over the whole population; the **sample mean** is the average over the penguins measured. Does the sample mean get close to the true mean?\n\nExact calculations with many random variables can be intractable, but taking limits as the number of variables grows leads to simple and powerful results.\n\n## The Markov inequality\n\nFor a **nonnegative** random variable X and a > 0,\n\n```text\nP(X ≥ a) ≤ E[X] / a\n```\n\nIdea: E[X] = Σ x pX(x). Dropping the terms with x < a and replacing the remaining x by a gives E[X] ≥ a P(X ≥ a). So if the mean is small, large values are unlikely.\n\n## The Chebyshev inequality\n\nApply Markov's inequality to the nonnegative random variable (X − μ)^2, where μ = E[X], with threshold c^2:\n\n```text\nP(|X − μ| ≥ c) ≤ var(X) / c^2\n```\n\nThe further away from the mean (larger c), the smaller the bound. For example, the probability of being 3 standard deviations or more away from the mean is at most 1/9. The bound holds for any distribution with finite variance.\n\n## Convergence\n\n### Sequences of numbers\n\nA sequence an converges to a if, for every band around a, the sequence eventually enters the band and stays there. A narrower band may require waiting longer.\n\n### Convergence in probability\n\nA sequence of random variables Yn **converges in probability** to a number a if, for every ε > 0,\n\n```text\nP(|Yn − a| ≥ ε) → 0   as n → ∞\n```\n\nThe distribution of Yn becomes concentrated in arbitrarily narrow bands around a.\n\n### A cautionary example\n\nA random variable can converge in probability to 0 while its expectation does not go to 0. For instance, Yn = 0 with probability 1 − 1/n and Yn = n^2 with probability 1/n: the probability of being away from 0 goes to 0, but E[Yn] = n does not. Convergence in probability does not control how far the rare tail reaches.\n\n## The sample mean\n\nLet X1, ..., Xn be i.i.d. with mean μ and variance σ^2. The **sample mean** is\n\n```text\nMn = (X1 + ... + Xn) / n\n```\n\n- E[Mn] = μ.\n- var(Mn) = σ^2 / n.\n\nThe expectation is a number; the sample mean is a random variable. Its exact distribution could be found by convolution, but that is hard.\n\n## The weak law of large numbers\n\nBy Chebyshev's inequality,\n\n```text\nP(|Mn − μ| ≥ ε) ≤ var(Mn) / ε^2 = σ^2 / (n ε^2) → 0\n```\n\nSo Mn converges in probability to μ. With many measurements, the sample mean is a good estimate of the true mean.\n\n## Polling: how large a sample?\n\nA fraction f of a population prefers one option. Poll n people and let Mn be the fraction in the sample who do. The boss wants an answer within 1 percentage point, but there is no guarantee: an unlucky sample is possible. So we ask for the error probability to be at most 5%.\n\nEach answer is Bernoulli with variance f(1 − f), so\n\n```text\nP(|Mn − f| ≥ 0.01) ≤ f(1 − f) / (n × 0.01^2)\n```\n\nf is unknown, but f(1 − f) ≤ 1/4. Setting (1/4)/(n × 0.0001) ≤ 0.05 gives **n = 50,000**, a large sample. Relaxing the accuracy to 3 percentage points reduces the required sample by a factor of about 10, because the accuracy enters squared.\n\nChebyshev's inequality is only a bound and can be conservative. The central limit theorem gives sharper estimates.\n\n## Preview of the central limit theorem\n\nThe weak law says that Mn concentrates around μ. The sum Sn = X1 + ... + Xn has mean nμ and standard deviation σ√n. If we look at the sum on the scale of its standard deviation, by **standardising**,\n\n```text\nZn = (Sn − n μ) / (σ √n)\n```\n\nthe distribution of Zn approaches the standard normal. The next lecture develops this.\n\n## Common pitfalls\n\n- **Applying Markov's inequality to variables that can be negative.** It requires a nonnegative random variable.\n- **Treating convergence in probability as convergence of every outcome.** It is a statement about probabilities.\n- **Assuming expectations converge when random variables converge in probability.** Rare large values can keep the mean large.\n- **Confusing the sample mean with the expectation.** The sample mean is random.\n- **Treating the Chebyshev bound as exact.** It can greatly overestimate the required sample size.\n\n## Key takeaways\n\n- Markov: P(X ≥ a) ≤ E[X]/a for X ≥ 0.\n- Chebyshev: P(|X − μ| ≥ c) ≤ var(X)/c^2.\n- Convergence in probability means the probability of being outside any band around the limit goes to 0.\n- The sample mean has mean μ and variance σ^2/n.\n- The weak law of large numbers: Mn converges in probability to μ.\n",
+          "contentStatus": "full",
+          "videoId": "3eiio3Tw7UQ",
+          "sourceUrl": "https://ocw.mit.edu/courses/6-041-probabilistic-systems-analysis-and-applied-probability-fall-2010/resources/lecture-19-weak-law-of-large-numbers/",
+          "speaker": "Prof. John Tsitsiklis"
+        },
+        {
+          "id": "lecture-20-the-central-limit-theorem",
+          "title": "Lecture 20: The Central Limit Theorem",
+          "startSeconds": 0,
+          "endSeconds": 3080,
+          "chapters": [
+            {
+              "title": "Statement of the central limit theorem",
+              "startSeconds": 0
+            },
+            {
+              "title": "Why normal distributions appear",
+              "startSeconds": 240
+            },
+            {
+              "title": "The CLT is about CDFs",
+              "startSeconds": 420
+            },
+            {
+              "title": "How large must n be?",
+              "startSeconds": 660
+            },
+            {
+              "title": "Polling revisited",
+              "startSeconds": 900
+            },
+            {
+              "title": "Choosing the sample size",
+              "startSeconds": 1320
+            },
+            {
+              "title": "Normal approximation of the binomial",
+              "startSeconds": 1620
+            },
+            {
+              "title": "The continuity correction",
+              "startSeconds": 1980
+            },
+            {
+              "title": "Approximating individual probabilities",
+              "startSeconds": 2220
+            },
+            {
+              "title": "Poisson random variables with large mean",
+              "startSeconds": 2520
+            },
+            {
+              "title": "Normal versus Poisson approximations",
+              "startSeconds": 2820
+            }
+          ],
+          "summary": "This lecture states the central limit theorem and shows how it improves polling sample-size calculations. It applies the normal approximation to binomial random variables, introduces the continuity correction, and compares the normal and Poisson approximations to the binomial.",
+          "quiz": [
+            {
+              "question": "What does the central limit theorem say about Zn = (Sn − n μ)/(σ √n)?",
+              "choices": [
+                "Zn converges in probability to 0",
+                "The PMF of Zn approaches the normal density",
+                "P(Zn ≤ c) approaches the standard normal CDF Φ(c) for every c"
+              ],
+              "correctIndex": 2,
+              "explanation": "The theorem is a statement about cumulative distribution functions."
+            },
+            {
+              "question": "Which assumptions does the central limit theorem need?",
+              "choices": [
+                "The Xi are i.i.d. with finite mean and finite variance",
+                "The Xi are normal",
+                "The Xi are discrete"
+              ],
+              "correctIndex": 0,
+              "explanation": "The distribution of the Xi can be anything with finite mean and variance."
+            },
+            {
+              "question": "Sn is binomial with mean 18 and is integer-valued. Using the continuity correction, P(Sn ≤ 21) is approximated by the normal probability of which event?",
+              "choices": [
+                "Sn ≤ 20.5",
+                "Sn ≤ 21.5",
+                "Sn ≤ 21"
+              ],
+              "correctIndex": 1,
+              "explanation": "The events Sn ≤ 21 and Sn < 22 are the same, and 21.5 lies halfway between 21 and 22."
+            },
+            {
+              "question": "For a binomial with large n and small p such that n p is moderate, which approximation is preferred?",
+              "choices": [
+                "The normal approximation",
+                "Neither",
+                "The Poisson approximation"
+              ],
+              "correctIndex": 2,
+              "explanation": "The Poisson limit applies when n is large and p is small with n p fixed."
+            }
+          ],
+          "exercise": {
+            "prompt": "(a) Sn is binomial with n = 36 and p = 1/2. Find its mean and standard deviation, and use the central limit theorem with the continuity correction to approximate P(Sn ≤ 21). (b) A poll uses n = 10,000. Using the CLT and σ ≤ 1/2, approximate the probability that the sample fraction differs from f by at least 0.01. (c) Explain why a Poisson random variable with large parameter λ is approximately normal.",
+            "hints": [
+              "For (a), the mean is 18 and the variance is 36 × 0.5 × 0.5 = 9.",
+              "For (b), the standardised threshold is 0.01 √n / σ ≥ 2.",
+              "For (c), a Poisson random variable with integer parameter is a sum of independent Poisson random variables with parameter 1."
+            ]
+          },
+          "content": "## Introduction\n\nThis lecture finishes the limit theorems. The central limit theorem says that sums of many independent random variables are approximately normal, and it gives sharper answers than Chebyshev's inequality.\n\n## Statement\n\nLet X1, X2, ... be i.i.d. with mean μ and variance σ^2, and let Sn = X1 + ... + Xn. The sum has mean nμ and standard deviation σ√n. Saying \"Sn is approximately normal\" is not quite right formally, because the distribution of Sn spreads out and moves as n grows. Instead, **standardise**:\n\n```text\nZn = (Sn − n μ) / (σ √n)\n```\n\nZn has mean 0 and variance 1. The **central limit theorem** says that for every c,\n\n```text\nP(Zn ≤ c) → Φ(c)   as n → ∞\n```\n\nwhere Φ is the standard normal CDF. The distribution of the Xi can be anything, as long as the mean and variance are finite. Only the mean and variance are needed to apply it.\n\nIn practice, for large n we pretend that Zn is standard normal, or equivalently that Sn is normal with mean nμ and variance nσ^2.\n\n## Why normal distributions appear\n\nWhen noise is the sum of many small independent random contributions, the total is approximately normal. Examples include the displacement of a particle hit by many molecules, and possibly stock prices, as a starting model.\n\n## The CLT is about CDFs\n\nThe theorem concerns CDFs, not PMFs or PDFs. The lecture shows two different discrete distributions with the same mean and variance: after adding 8 or 16 copies, the CDFs of the standardised sums are both very close to the normal CDF.\n\n## How large must n be?\n\nThere is no theorem giving hard guarantees for small n, such as 15. The quality of the approximation depends on the distribution of the Xi. If the Xi already look somewhat normal, small n suffices. Sums of uniform random variables quickly look bell-shaped, while skewed distributions need larger n. As a rule of thumb, n around 20 to 30 usually gives a good approximation.\n\n## Polling revisited\n\nPoll n people to estimate a fraction f. Let Mn be the sample fraction. We want P(|Mn − f| ≥ 0.01). Rewriting in terms of Zn and using the CLT,\n\n```text\nP(|Mn − f| ≥ 0.01) ≈ P(|Z| ≥ 0.01 √n / σ)\n```\n\nwhere σ^2 = f(1 − f) ≤ 1/4, so σ ≤ 1/2. With n = 10,000, the threshold is at least 2, and P(|Z| ≥ 2) = 2(1 − Φ(2)) ≈ 0.0456.\n\nTo achieve error probability 0.05, each tail should have probability 0.025, which corresponds to about 1.96 standard deviations. Solving gives a sample size of about **9,600**, far smaller than the 50,000 from Chebyshev's inequality.\n\n## Normal approximation of the binomial\n\nA binomial random variable Sn is the sum of n independent Bernoulli random variables. For n = 36 and p = 1/2, the mean is 18 and the standard deviation is 3. For example, P(Sn ≤ 21) = P(Zn ≤ 1), approximately Φ(1).\n\n### The continuity correction\n\nSn is integer-valued, so Sn ≤ 21, Sn < 22 and Sn ≤ 21.5 describe the same event. A normal curve centred at 21 spreads half its mass on each side. Using the midpoint **21.5** gives a better approximation: P(Sn ≤ 21) ≈ P(Z ≤ (21.5 − 18)/3) = Φ(1.17).\n\nThe same idea approximates individual probabilities: P(Sn = 19) is approximated by the normal probability of the interval from 18.5 to 19.5. Historically, the central limit theorem was first proved for the binomial with p = 1/2 in this way.\n\n## Poisson random variables with large mean\n\nA Poisson process with rate 1 on an interval of length 1 has a Poisson number of arrivals X with parameter 1. Split the interval into n pieces; X is the sum of the counts in the pieces, which are independent. One might conclude that X is normal, but this is wrong: as n grows, the distribution of the piece counts changes, while the CLT assumes a fixed distribution.\n\nHowever, a Poisson random variable with a large integer parameter λ is the sum of λ independent Poisson random variables with parameter 1, so it is approximately normal with mean λ and variance λ.\n\n## Normal versus Poisson approximations\n\nA binomial random variable is a sum of n Bernoulli random variables. Two approximations apply in different regimes:\n\n- **Normal approximation:** n large, p fixed.\n- **Poisson approximation:** n large, p small, with λ = n p moderate.\n\n## Common pitfalls\n\n- **Saying Sn itself converges to a normal.** The CLT applies to the standardised sum.\n- **Ignoring that the CLT is about CDFs.** PMFs need the continuity correction or interval probabilities.\n- **Using the normal approximation for small n with skewed distributions.** The approximation may be poor.\n- **Applying the CLT when the distribution of the terms changes with n.** The Poisson example shows the pitfall.\n- **Using the normal approximation for binomials with small n p.** The Poisson approximation fits better.\n\n## Key takeaways\n\n- The standardised sum Zn has a CDF that approaches the standard normal CDF.\n- The CLT needs only i.i.d. terms with finite mean and variance.\n- The CLT gives much smaller polling sample sizes than Chebyshev's inequality.\n- The continuity correction improves normal approximations for integer-valued random variables.\n- Binomials are approximately normal when n is large and p fixed, and approximately Poisson when n p is moderate.\n",
+          "contentStatus": "full",
+          "videoId": "Tx7zzD4aeiA",
+          "sourceUrl": "https://ocw.mit.edu/courses/6-041-probabilistic-systems-analysis-and-applied-probability-fall-2010/resources/lecture-20-the-central-limit-theorem/",
+          "speaker": "Prof. John Tsitsiklis"
+        }
+      ]
+    },
+    {
+      "id": "part-b-bayesian-inference",
+      "title": "Part B: Bayesian statistical inference",
+      "lessons": [
+        {
+          "id": "lecture-21-bayesian-statistical-inference-i",
+          "title": "Lecture 21: Bayesian Statistical Inference I",
+          "startSeconds": 0,
+          "endSeconds": 2928,
+          "chapters": [
+            {
+              "title": "From probability to inference",
+              "startSeconds": 0
+            },
+            {
+              "title": "Inference problems in different forms",
+              "startSeconds": 540
+            },
+            {
+              "title": "Classical and Bayesian views",
+              "startSeconds": 840
+            },
+            {
+              "title": "Hypothesis testing and estimation",
+              "startSeconds": 1140
+            },
+            {
+              "title": "The posterior distribution",
+              "startSeconds": 1260
+            },
+            {
+              "title": "Estimating the bias of a coin",
+              "startSeconds": 1500
+            },
+            {
+              "title": "MAP estimation",
+              "startSeconds": 1740
+            },
+            {
+              "title": "Least mean squares estimation",
+              "startSeconds": 2040
+            },
+            {
+              "title": "The conditional expectation is optimal",
+              "startSeconds": 2280
+            },
+            {
+              "title": "Practical issues",
+              "startSeconds": 2700
+            }
+          ],
+          "summary": "This lecture introduces statistical inference and contrasts the classical and Bayesian views. In the Bayesian approach the unknown is a random variable, and the posterior distribution is the complete answer; the MAP estimate and the conditional expectation, which minimises mean squared error, are ways to report a single value.",
+          "quiz": [
+            {
+              "question": "How does the Bayesian approach treat an unknown parameter Θ?",
+              "choices": [
+                "As a random variable with a prior distribution",
+                "As a fixed unknown constant with no distribution",
+                "As a known number"
+              ],
+              "correctIndex": 0,
+              "explanation": "The classical approach treats Θ as an unknown constant; the Bayesian approach models it as random."
+            },
+            {
+              "question": "What is the complete answer to a Bayesian inference problem?",
+              "choices": [
+                "The prior distribution",
+                "The posterior distribution of Θ given the data X",
+                "A single number"
+              ],
+              "correctIndex": 1,
+              "explanation": "The posterior describes how likely each value of Θ is given the observed data."
+            },
+            {
+              "question": "What is the maximum a posteriori probability (MAP) estimate?",
+              "choices": [
+                "The mean of the prior",
+                "The value of Θ that maximises the prior",
+                "The value of Θ with the largest posterior probability or density"
+              ],
+              "correctIndex": 2,
+              "explanation": "It picks the most likely value of Θ given the data."
+            },
+            {
+              "question": "Which estimator minimises the mean squared error E[(Θ − estimate)^2]?",
+              "choices": [
+                "The conditional expectation E[Θ | X]",
+                "The MAP estimate",
+                "The sample maximum"
+              ],
+              "correctIndex": 0,
+              "explanation": "The conditional expectation is the least mean squares estimator."
+            }
+          ],
+          "exercise": {
+            "prompt": "(a) Before seeing data, Θ takes values 2, 4 and 6 with probabilities 0.2, 0.5 and 0.3. Find the estimate of Θ that minimises the mean squared error, and the minimal mean squared error. (b) Given data X = x, the posterior probabilities of Θ = 0, 1, 2 are 0.2, 0.3 and 0.5. Find the MAP estimate and the LMS estimate. (c) Explain why the MAP rule is less compelling when Θ is continuous.",
+            "hints": [
+              "For (a), the best constant estimate is E[Θ], and the error is var(Θ).",
+              "For (b), MAP picks the largest posterior probability; LMS is the posterior mean.",
+              "For (c), a single value of a continuous Θ has probability zero."
+            ]
+          },
+          "content": "## Introduction\n\nSo far the course has worked with given probability models. **Inference** goes the other way: observe data from a real phenomenon and use them to learn about the model, for example whether an arrival process is Poisson. Applications include polling, predicting movie ratings from partial ratings, analysing financial data, and fitting curves such as planetary orbits to noisy observations.\n\nMathematically, inference uses the probability tools already developed. But statistics differs from probability: different methods can each claim desirable properties, so it is important to understand their assumptions and guarantees rather than just applying a test.\n\n## Types of inference problems\n\n- **Model building or system identification:** design a signal, observe the output, and learn about the medium.\n- **Hypothesis testing:** the unknown takes one of a few discrete values, such as plane or no plane in the radar problem. Quality is measured by the probability of error.\n- **Estimation:** the unknown takes values in a continuous range.\n\n## Classical and Bayesian views\n\n- **Classical:** the unknown Θ is a fixed constant. It is unknown, but it is a number, not a random variable.\n- **Bayesian:** anything unknown is modelled as a random variable. Θ has a **prior** distribution expressing initial beliefs. After observing data X, compute the **posterior** distribution of Θ given X.\n\nEven in the classical view the data are random, and the output of data processing, the estimate, is written with a hat, such as Θ̂.\n\n## Hypothesis testing and estimation, Bayesian version\n\nIn **hypothesis testing**, Θ is discrete, with prior probabilities. The model gives the distribution of X given each value of Θ. Bayes' rule gives the posterior:\n\n```text\npΘ|X(θ | x) = pΘ(θ) pX|Θ(x | θ) / pX(x)\n```\n\nFor continuous X, densities replace PMFs. In **estimation**, Θ is continuous, and the posterior is a density.\n\nΘ and X may be vectors, for example the parameters of a parabola fitted to observations of a trajectory, and X may stand for a whole sequence of observations.\n\n### Estimating the bias of a coin\n\nA coin has unknown bias Θ, the probability of heads. A classical statistician might estimate it by the fraction of heads and then study the properties of that estimate. A Bayesian starts with a prior, for example uniform on [0, 1] if nothing is known, or a distribution concentrated near 1/2 if the coin is believed to be roughly fair, and computes the posterior.\n\n## The posterior and point estimates\n\nThe output of Bayesian inference is the posterior: for each possible value of Θ, how likely it is given the data. Often a single answer is needed.\n\n### MAP estimation\n\nThe **maximum a posteriori probability (MAP)** estimate is the value of Θ with the largest posterior probability. For discrete Θ, choosing it maximises the probability of being correct.\n\nFor continuous Θ, the MAP estimate maximises the posterior density. But single values have probability zero, so the rationale is less compelling.\n\n### Least mean squares estimation\n\nAnother choice minimises the **mean squared error**. Without data, choose a constant c to minimise E[(Θ − c)^2]. Expanding gives E[Θ^2] − 2c E[Θ] + c^2, which is minimised at **c = E[Θ]**, with minimal error var(Θ).\n\nWith data, the same argument applies in the conditional model given X = x: the best estimate is the **conditional expectation** E[Θ | X = x]. As a rule, the **LMS estimator** is\n\n```text\nΘ̂ = E[Θ | X]\n```\n\nThis is optimal not only for each fixed observation but also on average over all possible data: any other estimator g(X) has mean squared error at least as large.\n\nMAP and LMS estimates can differ, and neither is always preferable unless the objective is specified. Often it is worth reporting the whole posterior.\n\n## Practical issues\n\n- Choosing a prior is a judgement call.\n- Computing posteriors with several random variables can require multidimensional integrals, so simpler estimators are useful.\n- The probabilistic work is computing posterior distributions and conditional expectations.\n\n## Common pitfalls\n\n- **Confusing the classical and Bayesian interpretations.** Only the Bayesian approach assigns a distribution to Θ.\n- **Reporting a point estimate without saying which criterion it optimises.** MAP and LMS can differ.\n- **Treating the MAP estimate for continuous Θ as the most probable value.** Single values have probability zero.\n- **Using the prior mean after seeing data.** With data, use the conditional expectation.\n- **Forgetting that the choice of prior affects the posterior.**\n\n## Key takeaways\n\n- Inference uses data to learn about unknown models or parameters.\n- The Bayesian approach treats the unknown as a random variable with a prior and computes the posterior given the data.\n- The posterior distribution is the complete answer to a Bayesian inference problem.\n- The MAP estimate maximises the posterior.\n- The conditional expectation E[Θ | X] minimises the mean squared error.\n",
+          "contentStatus": "full",
+          "videoId": "1jDBM9UM9xk",
+          "sourceUrl": "https://ocw.mit.edu/courses/6-041-probabilistic-systems-analysis-and-applied-probability-fall-2010/resources/lecture-21-bayesian-statistical-inference-i/",
+          "speaker": "Prof. John Tsitsiklis"
+        },
+        {
+          "id": "lecture-22-bayesian-statistical-inference-ii",
+          "title": "Lecture 22: Bayesian Statistical Inference II",
+          "startSeconds": 0,
+          "endSeconds": 3133,
+          "chapters": [
+            {
+              "title": "Review of Bayesian inference",
+              "startSeconds": 0
+            },
+            {
+              "title": "Example: uniform parameter with uniform noise",
+              "startSeconds": 360
+            },
+            {
+              "title": "The LMS estimator in the example",
+              "startSeconds": 540
+            },
+            {
+              "title": "Conditional mean squared error",
+              "startSeconds": 720
+            },
+            {
+              "title": "Properties of the estimation error",
+              "startSeconds": 1020
+            },
+            {
+              "title": "The error is uncorrelated with the estimate",
+              "startSeconds": 1320
+            },
+            {
+              "title": "Linear least mean squares estimation",
+              "startSeconds": 1800
+            },
+            {
+              "title": "The optimal linear estimator",
+              "startSeconds": 1980
+            },
+            {
+              "title": "Interpretation through covariance",
+              "startSeconds": 2100
+            },
+            {
+              "title": "Linear estimation with multiple observations",
+              "startSeconds": 2400
+            },
+            {
+              "title": "Repeated noisy measurements",
+              "startSeconds": 2700
+            },
+            {
+              "title": "Linear versus nonlinear functions of the data",
+              "startSeconds": 2940
+            }
+          ],
+          "summary": "This lecture works through a Bayesian estimation example and studies properties of the LMS estimation error, including that it has mean zero and is uncorrelated with the estimate. It then develops linear least mean squares estimation, which needs only means, variances and covariances.",
+          "quiz": [
+            {
+              "question": "For the LMS estimator Θ̂ = E[Θ | X], what is the conditional expected error E[Θ − Θ̂ | X]?",
+              "choices": [
+                "var(Θ)",
+                "0",
+                "E[Θ]"
+              ],
+              "correctIndex": 1,
+              "explanation": "The estimator is unbiased in the conditional sense: the error has conditional mean zero for every observation."
+            },
+            {
+              "question": "What is true of the LMS estimation error Θ − Θ̂ and the estimate Θ̂?",
+              "choices": [
+                "They are always equal",
+                "They have correlation 1",
+                "They are uncorrelated"
+              ],
+              "correctIndex": 2,
+              "explanation": "If the error were correlated with the estimate, the estimate could be improved."
+            },
+            {
+              "question": "What information is needed to compute the optimal linear estimator of Θ from X?",
+              "choices": [
+                "The means, variances and covariance of Θ and X",
+                "The full joint distribution of Θ and X",
+                "Only the prior mean of Θ"
+              ],
+              "correctIndex": 0,
+              "explanation": "Linear estimators depend only on first and second moments."
+            },
+            {
+              "question": "If X and Θ are uncorrelated, what is the best linear estimator of Θ?",
+              "choices": [
+                "0",
+                "The prior mean E[Θ]",
+                "X"
+              ],
+              "correctIndex": 1,
+              "explanation": "With zero covariance, X gives no linear guide for adjusting the estimate."
+            }
+          ],
+          "exercise": {
+            "prompt": "(a) Θ is uniform on [0, 4]. Find the estimate of Θ that minimises mean squared error before any data, and the minimal mean squared error. (b) Θ and X have E[Θ] = 1, var(Θ) = 2, E[X] = 1, var(X) = 4 and cov(Θ, X) = 2. Find the optimal linear estimator â X + b̂. (c) For (b), compute the mean squared error var(Θ)(1 − ρ^2).",
+            "hints": [
+              "For (a), use the midpoint and (length)^2 / 12.",
+              "For (b), â = cov(Θ, X)/var(X) and b̂ = E[Θ] − â E[X].",
+              "For (c), first compute ρ^2 = cov(Θ, X)^2 / (var(Θ) var(X))."
+            ]
+          },
+          "content": "## Introduction\n\nThis lecture finishes Bayesian inference. It reviews the posterior, the MAP estimate and the LMS estimator, works an example, studies properties of the estimation error, and develops **linear** least mean squares estimation.\n\n## Review\n\nIn Bayesian inference, Θ has a prior, data X are observed, and the posterior of Θ given X is the complete answer. The MAP estimate maximises the posterior. The conditional expectation E[Θ | X] minimises the mean squared error, both for each observation and on average over the data.\n\n## Example: uniform parameter with uniform noise\n\nΘ is uniform on [0, 2], and the observation is X = Θ + W, where W is uniform on [−1, 1] and independent of Θ. Given Θ = θ, X is uniform on [θ − 1, θ + 1]. The joint density is constant on a parallelogram-shaped region.\n\nAn **estimator** is a function that maps the observed x to an estimate of Θ. For a fixed x, the posterior of Θ is uniform over the range of θ compatible with x, so the LMS estimate E[Θ | X = x] is the **midpoint** of that range. Plotting the estimator against x gives a piecewise linear curve.\n\n### Conditional mean squared error\n\nGiven X = x, the mean squared error is the **conditional variance** of Θ. For a uniform posterior, the variance is (length of the interval)^2 / 12. In the middle range, the interval has length 2 and the error variance is 1/3. Near the edges the interval is shorter and the error smaller. If X = 3 is observed, Θ must be 2, with zero error. So the mean squared error depends on the observation.\n\n## Properties of the estimation error\n\nLet Θ̂ = E[Θ | X] and let the error be Θ̃ = Θ − Θ̂.\n\n- **Conditional mean zero:** E[Θ̃ | X] = E[Θ | X] − Θ̂ = 0. On average, given any observation, the error is zero; it is as likely to be positive as negative. The estimate has no systematic tendency to be too high or too low.\n- **Uncorrelated with the estimate:** the error is uncorrelated with Θ̂, and with any function of the data X. If a large estimate suggested that the error tends to be negative, the estimate could be improved, but it is already optimal.\n- **Decomposition:** Θ = Θ̂ + Θ̃, and since the two terms are uncorrelated, var(Θ) = var(Θ̂) + var(Θ̃). The variance of the estimate measures how much uncertainty about Θ the data removed.\n\n## Linear least mean squares estimation\n\nThe LMS estimator can be a complicated nonlinear function of X. A simpler alternative restricts the estimator to be **linear**: Θ̂ = a X + b.\n\nChoose a and b to minimise E[(Θ − aX − b)^2]. Expanding and setting derivatives to zero gives\n\n```text\nâ = cov(Θ, X) / var(X),    b̂ = E[Θ] − â E[X]\n```\n\nEquivalently,\n\n```text\nΘ̂ = E[Θ] + (cov(Θ, X) / var(X)) (X − E[X])\n```\n\n### Interpretation\n\nWithout data, the best estimate is E[Θ]. The difference X − E[X] is the news in X. If X and Θ are positively correlated, an X above its mean suggests Θ is above its mean. If the covariance is zero, X gives no guide. The minimal mean squared error is\n\n```text\nvar(Θ) (1 − ρ^2)\n```\n\nwhere ρ is the correlation coefficient. Stronger correlation removes more uncertainty; |ρ| = 1 gives zero error.\n\n## Multiple observations\n\nWith several observations X1, ..., Xn, a linear estimator has the form a1 X1 + ... + an Xn + b. Minimising the mean squared error gives a linear system for the coefficients. Only the means, variances and covariances are needed, not the full joint distribution.\n\n### Repeated noisy measurements\n\nSuppose Xi = Θ + Wi, with independent zero-mean noises of known variances, and Θ has prior mean and variance. The optimal linear estimator is a **weighted average** of the prior mean and the measurements, with weights depending on the variances. The prior mean acts like an additional observation. If all variables are normal, the optimal linear estimator is also the conditional expectation E[Θ | X].\n\n## Linear versus nonlinear functions of the data\n\nKnowing X is the same as knowing X^3, so the unrestricted LMS estimator can use either. But a linear function of X is not the same as a linear function of X^3. Linear estimation can be extended by treating X, X^2, X^3, ... as separate data, giving polynomial estimators.\n\n## Common pitfalls\n\n- **Expecting the error to be zero.** The LMS error has mean zero but is usually not zero.\n- **Trying to correct an LMS estimate based on its size.** The error is uncorrelated with the estimate.\n- **Assuming the linear estimator is always the LMS estimator.** It is optimal only among linear estimators, except in special cases such as jointly normal variables.\n- **Forgetting that the conditional mean squared error depends on the data.**\n- **Confusing linear in X with linear in a transformed X.**\n\n## Key takeaways\n\n- The LMS estimator is E[Θ | X]; its conditional mean squared error is the conditional variance of Θ.\n- The LMS error has conditional mean zero and is uncorrelated with the estimate and with functions of the data.\n- var(Θ) = var(Θ̂) + var(Θ̃).\n- The best linear estimator is E[Θ] + cov(Θ, X)/var(X) × (X − E[X]), with error var(Θ)(1 − ρ^2).\n- Linear estimators need only means, variances and covariances.\n",
+          "contentStatus": "full",
+          "videoId": "XtNXQJkgkhI",
+          "sourceUrl": "https://ocw.mit.edu/courses/6-041-probabilistic-systems-analysis-and-applied-probability-fall-2010/resources/lecture-22-bayesian-statistical-inference-ii/",
+          "speaker": "Prof. John Tsitsiklis"
+        }
+      ]
+    },
+    {
+      "id": "part-c-classical-inference",
+      "title": "Part C: Classical statistical inference",
+      "lessons": [
+        {
+          "id": "lecture-23-classical-statistical-inference-i",
+          "title": "Lecture 23: Classical Statistical Inference I",
+          "startSeconds": 0,
+          "endSeconds": 2970,
+          "chapters": [
+            {
+              "title": "Classical statistics without priors",
+              "startSeconds": 0
+            },
+            {
+              "title": "Maximum likelihood estimation",
+              "startSeconds": 300
+            },
+            {
+              "title": "Relation to MAP estimation",
+              "startSeconds": 480
+            },
+            {
+              "title": "Example: maximum likelihood for an exponential parameter",
+              "startSeconds": 600
+            },
+            {
+              "title": "Estimators as random variables",
+              "startSeconds": 780
+            },
+            {
+              "title": "Bias",
+              "startSeconds": 960
+            },
+            {
+              "title": "Consistency",
+              "startSeconds": 1080
+            },
+            {
+              "title": "Mean squared error, bias and variance",
+              "startSeconds": 1260
+            },
+            {
+              "title": "Estimating a mean by the sample mean",
+              "startSeconds": 1620
+            },
+            {
+              "title": "Confidence intervals",
+              "startSeconds": 1860
+            },
+            {
+              "title": "Interpreting a 95% confidence interval",
+              "startSeconds": 2100
+            },
+            {
+              "title": "Confidence intervals from the central limit theorem",
+              "startSeconds": 2280
+            },
+            {
+              "title": "Estimating the variance",
+              "startSeconds": 2580
+            }
+          ],
+          "summary": "This lecture introduces classical statistics, where the unknown parameter is a fixed constant. It covers maximum likelihood estimation, bias, consistency and mean squared error, and explains confidence intervals and their interpretation, including intervals based on the central limit theorem.",
+          "quiz": [
+            {
+              "question": "What is the maximum likelihood estimate of θ?",
+              "choices": [
+                "The value of θ that maximises the prior",
+                "The sample variance",
+                "The value of θ that maximises the probability or density of the observed data"
+              ],
+              "correctIndex": 2,
+              "explanation": "It chooses the parameter under which the observed data are most likely."
+            },
+            {
+              "question": "When is an estimator Θ̂ unbiased?",
+              "choices": [
+                "When E[Θ̂] = θ for every value of the true θ",
+                "When Θ̂ always equals θ",
+                "When its variance is zero"
+              ],
+              "correctIndex": 0,
+              "explanation": "On average, the estimator neither overestimates nor underestimates."
+            },
+            {
+              "question": "What does it mean that an interval is a 95% confidence interval?",
+              "choices": [
+                "95% of the data lie in the interval",
+                "The procedure produces an interval containing the true θ in 95% of repetitions",
+                "The true θ is random and lies in the interval with probability 95%"
+              ],
+              "correctIndex": 1,
+              "explanation": "In the classical view θ is fixed; the randomness is in the interval, which depends on the data."
+            },
+            {
+              "question": "For i.i.d. data with unknown mean θ and known standard deviation σ, which is an approximate 95% confidence interval based on the CLT?",
+              "choices": [
+                "Sample mean ± 1.96 σ",
+                "Sample mean ± σ/n",
+                "Sample mean ± 1.96 σ/√n"
+              ],
+              "correctIndex": 2,
+              "explanation": "The sample mean is approximately normal with standard deviation σ/√n, and 1.96 corresponds to 95%."
+            }
+          ],
+          "exercise": {
+            "prompt": "(a) X1, ..., Xn are independent and exponential with unknown parameter θ, with density θ e^(−θ x). Derive the maximum likelihood estimate. (b) n = 100 measurements have sample mean 5 and known σ = 2. Give an approximate 95% confidence interval for the mean. (c) Explain why reporting a constant estimate, ignoring the data, has zero variance but can have large bias.",
+            "hints": [
+              "For (a), the log-likelihood is n ln θ − θ Σ xi; set its derivative to zero.",
+              "For (b), 1.96 × 2/10 = 0.392.",
+              "For (c), split the mean squared error into variance plus squared bias."
+            ]
+          },
+          "content": "## Introduction\n\nThe last three lectures cover **classical statistics**, which does not assume a prior distribution on the unknown parameter θ. This lecture introduces **maximum likelihood estimation**, properties of estimators, estimation of a mean, and **confidence intervals**.\n\n## Setting\n\nThe data X have a distribution that depends on an unknown parameter θ. In the classical view, θ is an unknown constant, not a random variable. An **estimator** is a data-processing rule that takes the measurements and produces an estimate θ̂. Sometimes the choice is between a small number of models, such as whether a coin is fair; more generally θ ranges over many values.\n\n## Maximum likelihood estimation\n\nThe **maximum likelihood (ML)** estimate is the value of θ under which the observed data were most likely:\n\n```text\nθ̂ ML = argmax over θ of pX|θ(x)    (or fX|θ(x) for continuous data)\n```\n\nCompare with the Bayesian posterior, which is proportional to the prior times pX|Θ(x | θ). If the prior were constant, the MAP estimate would coincide with the ML estimate. The interpretations are different, even when the formulas agree.\n\n### Example\n\nSuppose X1, ..., Xn are independent with density f(x) = θ e^(−θ x) for x ≥ 0. The likelihood is θ^n exp(−θ Σ xi). Maximising the log-likelihood n ln θ − θ Σ xi gives\n\n```text\nθ̂ ML = n / (X1 + ... + Xn)\n```\n\nThe estimator is a function of the random data, so it is itself a random variable whose distribution depends on the true θ.\n\n## Properties of estimators\n\n### Bias\n\nAn estimator is **unbiased** if, for every θ,\n\n```text\nE θ[Θ̂] = θ\n```\n\nThe subscript indicates that the expectation uses the distribution corresponding to the true θ. For n = 1 in the exponential example, the estimator is 1/X1, which is biased upwards.\n\n### Consistency\n\nAn estimator is **consistent** if it converges in probability to the true θ as the number of data grows. Maximum likelihood estimators based on independent data are consistent under mild conditions.\n\n### Mean squared error\n\nThe mean squared error splits into variance and squared bias:\n\n```text\nE θ[(Θ̂ − θ)^2] = var θ(Θ̂) + (E θ[Θ̂] − θ)^2\n```\n\nAn estimator that always reports a constant has zero variance but can have large bias. Reducing variance can increase bias.\n\n## Estimating a mean\n\nSuppose Xi = θ + Wi, where the noise has mean zero. Averaging reduces the noise: the **sample mean**\n\n```text\nΘ̂ = (X1 + ... + Xn) / n\n```\n\nis unbiased, since its expectation is θ. If the data are normal, the ML estimate of the mean is also the sample mean.\n\n## Confidence intervals\n\nA point estimate is almost never exactly correct. A **confidence interval** reports a range [Θ̂ −, Θ̂ +], computed from the data, that is likely to contain θ. The endpoints are random variables.\n\nFor a confidence level 1 − α, the requirement is\n\n```text\nP θ(Θ̂ − ≤ θ ≤ Θ̂ +) ≥ 1 − α,   for every θ\n```\n\n### Interpretation\n\nA 95% confidence interval does **not** mean that θ has a 95% probability of lying in the reported interval. Once computed, the interval, such as [1.97, 2.56], is fixed, and θ is fixed. The correct interpretation: if the procedure is repeated many times, about 95% of the intervals produced will contain the true θ.\n\n## Confidence intervals from the central limit theorem\n\nFor large n, the sample mean is approximately normal with mean θ and standard deviation σ/√n. Since P(|Z| ≤ 1.96) ≈ 0.95,\n\n```text\nΘ̂ ± 1.96 σ / √n\n```\n\nis an approximate 95% confidence interval. Because the normal approximation is not exact, the true coverage may be slightly different, such as 95.5%.\n\nIf σ is unknown, an upper bound on σ can be used; for Bernoulli data, σ ≤ 1/2. Alternatively, σ can be estimated from the data. The sample variance (1/n) Σ (Xi − Θ̂)^2 is consistent, and dividing by n − 1 instead gives an unbiased estimate.\n\nThe lecturer notes that the material after this point in the lecture is not on the final exam.\n\n## Common pitfalls\n\n- **Treating θ as random in classical statistics.** It is an unknown constant.\n- **Interpreting a confidence interval as a probability statement about θ.** The randomness is in the interval.\n- **Assuming ML estimators are always unbiased.** 1/X1 for an exponential parameter is biased.\n- **Ignoring bias when variance is small.** Mean squared error includes both.\n- **Using σ/n instead of σ/√n** for the standard deviation of the sample mean.\n\n## Key takeaways\n\n- Classical statistics treats the unknown parameter as a fixed constant.\n- The ML estimate maximises the likelihood of the observed data.\n- Estimators can be judged by bias, consistency and mean squared error.\n- The sample mean is an unbiased estimator of the mean.\n- A 95% confidence interval contains the true parameter in 95% of repetitions of the procedure.\n",
+          "contentStatus": "full",
+          "videoId": "4UJc0S8APm4",
+          "sourceUrl": "https://ocw.mit.edu/courses/6-041-probabilistic-systems-analysis-and-applied-probability-fall-2010/resources/lecture-23-classical-statistical-inference-i/",
+          "speaker": "Prof. John Tsitsiklis"
+        },
+        {
+          "id": "lecture-24-classical-inference-ii",
+          "title": "Lecture 24: Classical Inference II",
+          "startSeconds": 0,
+          "endSeconds": 3068,
+          "chapters": [
+            {
+              "title": "Review of classical estimation",
+              "startSeconds": 0
+            },
+            {
+              "title": "Confidence intervals revisited",
+              "startSeconds": 300
+            },
+            {
+              "title": "Linear regression",
+              "startSeconds": 540
+            },
+            {
+              "title": "Least squares",
+              "startSeconds": 660
+            },
+            {
+              "title": "Regression as maximum likelihood",
+              "startSeconds": 780
+            },
+            {
+              "title": "Formulas for the regression coefficients",
+              "startSeconds": 1080
+            },
+            {
+              "title": "Multiple explanatory variables",
+              "startSeconds": 1500
+            },
+            {
+              "title": "Nonlinear models and overfitting",
+              "startSeconds": 1680
+            },
+            {
+              "title": "Standard error and R squared",
+              "startSeconds": 1980
+            },
+            {
+              "title": "Pitfalls: unequal noise and redundant variables",
+              "startSeconds": 2220
+            },
+            {
+              "title": "Correlation is not causation",
+              "startSeconds": 2460
+            },
+            {
+              "title": "Hypothesis testing: rejection regions and errors",
+              "startSeconds": 2520
+            },
+            {
+              "title": "Likelihood ratio tests",
+              "startSeconds": 2820
+            }
+          ],
+          "summary": "This lecture reviews classical estimation and confidence intervals, then introduces linear regression by least squares and shows that it corresponds to maximum likelihood with normal noise. It discusses pitfalls of regression and begins classical hypothesis testing with rejection regions, error probabilities and likelihood ratio tests.",
+          "quiz": [
+            {
+              "question": "What does the least squares method minimise in linear regression?",
+              "choices": [
+                "The sum of squared differences between the observed yi and the line's predictions",
+                "The sum of the yi",
+                "The number of data points"
+              ],
+              "correctIndex": 0,
+              "explanation": "The best line minimises Σ (yi − θ0 − θ1 xi)^2."
+            },
+            {
+              "question": "Under which assumption does least squares regression coincide with maximum likelihood?",
+              "choices": [
+                "There is no noise",
+                "The noise terms are independent normal random variables with mean zero and constant variance",
+                "The noise is uniform"
+              ],
+              "correctIndex": 1,
+              "explanation": "Maximising the normal likelihood is equivalent to minimising the sum of squared errors."
+            },
+            {
+              "question": "Why can a model with many parameters be misleading?",
+              "choices": [
+                "It always has larger errors on the observed data",
+                "It cannot be computed",
+                "It can fit the observed data perfectly without predicting new data well"
+              ],
+              "correctIndex": 2,
+              "explanation": "With as many parameters as data points, the fit can be perfect but unreliable. This is overfitting."
+            },
+            {
+              "question": "In hypothesis testing, what is a false rejection?",
+              "choices": [
+                "Rejecting H0 when H0 is true",
+                "Accepting H0 when H1 is true",
+                "Rejecting H1 when H1 is false"
+              ],
+              "correctIndex": 0,
+              "explanation": "Its probability is denoted α. The other error, accepting H0 when H1 is true, has probability β."
+            }
+          ],
+          "exercise": {
+            "prompt": "(a) Data points are (1, 2), (2, 3) and (3, 5). Compute the least squares slope estimate θ̂1 = Σ (xi − x̄)(yi − ȳ) / Σ (xi − x̄)^2 and the intercept θ̂0 = ȳ − θ̂1 x̄. (b) Explain why a good linear fit between two variables does not show that one causes the other. (c) A test rejects H0 when X > ξ. Describe how changing ξ affects the two error probabilities α and β.",
+            "hints": [
+              "For (a), first compute the means x̄ = 2 and ȳ = 10/3.",
+              "For (b), think of a third factor that affects both.",
+              "For (c), raising ξ makes false rejections less likely but makes missing H1 more likely."
+            ]
+          },
+          "content": "## Introduction\n\nThis lecture continues classical statistics with **linear regression** and begins **hypothesis testing**.\n\n## Review\n\nClassical statistics considers a family of models indexed by an unknown parameter θ, which is not treated as random. Maximum likelihood chooses the θ under which the observed data are most likely. For estimating a mean, the sample mean converges to the true mean by the weak law of large numbers.\n\nA 95% confidence interval does not mean that the unknown value has a 95% probability of lying in the computed interval. The probability refers to the random interval: in 95% of repetitions, the interval produced contains the true θ. For large n, the CLT gives the approximate interval sample mean ± 1.96 σ/√n.\n\n## Linear regression\n\nMany data sets consist of pairs (xi, yi), such as SAT scores and college GPAs. Plotting them suggests a relationship. Assume a linear model\n\n```text\ny ≈ θ0 + θ1 x\n```\n\nFor data point i, the error is yi − θ0 − θ1 xi. The **least squares** method chooses θ0 and θ1 to minimise the sum of squared errors.\n\n### Regression as maximum likelihood\n\nSuppose yi = θ0 + θ1 xi + wi, where the xi are treated as fixed and the wi are independent normal random variables with mean zero and variance σ^2. The likelihood of the data is a product of normal densities. Maximising the log-likelihood is equivalent to minimising the sum of squared errors. So least squares implicitly assumes normal noise.\n\n### Formulas\n\nThe sum of squared errors is quadratic in θ0 and θ1, so setting derivatives to zero gives linear equations. The solution is\n\n```text\nθ̂1 = Σ (xi − x̄)(yi − ȳ) / Σ (xi − x̄)^2\nθ̂0 = ȳ − θ̂1 x̄\n```\n\nThe slope estimate is a ratio of an estimated covariance to an estimated variance.\n\n## Multiple explanatory variables\n\nGPA may depend on SAT score, family income and other factors. With several explanatory variables, least squares again minimises the sum of squared errors. Closed-form solutions exist but are more naturally written with matrices.\n\nThe explanatory variables can be chosen: x, x^2, or other functions h(x). A model linear in the parameters can still describe nonlinear relationships.\n\n### Overfitting\n\nWith 10 data points and 10 free parameters, a model can fit the data perfectly, but the result is not reliable for new data. Choosing the complexity of the model matters.\n\n## Reported quantities\n\n- **Standard error:** an estimate of the noise standard deviation σ, which says how much randomness remains.\n- **R squared:** roughly, the fraction of the variance of Y explained by the model. If 40% of the variance of Y remains, X explains 60% of the variation.\n\nConfidence intervals for the coefficients can also be computed.\n\n## Pitfalls of regression\n\n- **Unequal noise variance:** if the noise variance depends on x, the fit is influenced most by the noisiest points.\n- **Redundant variables:** if two explanatory variables are almost the same, such as two SAT attempts, the coefficients are hard to interpret.\n- **Correlation is not causation:** a good linear fit does not show that one variable causes the other.\n\n## Hypothesis testing\n\nTwo hypotheses H0 and H1 each specify a distribution for the data X. A test divides the set of possible data into a **rejection region**, where H0 is rejected and H1 accepted, and its complement.\n\nTwo kinds of error:\n\n| Error | Meaning | Probability |\n| --- | --- | --- |\n| False rejection | Reject H0 when H0 is true | α |\n| False acceptance | Do not reject H0 when H1 is true | β |\n\nReducing one error probability tends to increase the other.\n\n### Likelihood ratio tests\n\nThe **likelihood ratio** compares how likely the observed data are under the two hypotheses. A **likelihood ratio test** rejects H0 when the likelihood ratio exceeds a threshold ξ. In the Bayesian setting, the threshold depends on the prior probabilities of the hypotheses. In the classical setting, ξ is chosen so that α has a desired value, such as 5%, which then determines β.\n\nThe next lecture continues with examples.\n\n## Common pitfalls\n\n- **Reading confidence intervals as probability statements about θ.**\n- **Using too many parameters.** Perfect fits can be meaningless.\n- **Inferring causation from regression.**\n- **Ignoring unequal noise variances or redundant explanatory variables.**\n- **Trying to make both error probabilities small at once with fixed data.** There is a trade-off between α and β.\n\n## Key takeaways\n\n- Least squares regression fits a line by minimising the sum of squared errors.\n- With independent normal noise, least squares is maximum likelihood.\n- The slope estimate is an estimated covariance divided by an estimated variance.\n- Overfitting, unequal noise, redundant variables and causal interpretation are pitfalls.\n- Hypothesis tests split the data space into rejection and acceptance regions, with error probabilities α and β; likelihood ratio tests are a standard choice.\n",
+          "contentStatus": "full",
+          "videoId": "tBUHRpFZy0s",
+          "sourceUrl": "https://ocw.mit.edu/courses/6-041-probabilistic-systems-analysis-and-applied-probability-fall-2010/resources/lecture-24-classical-inference-ii/",
+          "speaker": "Prof. John Tsitsiklis"
+        },
+        {
+          "id": "lecture-25-classical-inference-iii-course-overview",
+          "title": "Lecture 25: Classical Inference III; Course Overview",
+          "startSeconds": 0,
+          "endSeconds": 3125,
+          "chapters": [
+            {
+              "title": "Hypothesis testing overview",
+              "startSeconds": 0
+            },
+            {
+              "title": "Likelihood ratio tests and thresholds",
+              "startSeconds": 180
+            },
+            {
+              "title": "Normal data with different means",
+              "startSeconds": 600
+            },
+            {
+              "title": "Normal data with different variances",
+              "startSeconds": 840
+            },
+            {
+              "title": "Testing whether a coin is fair",
+              "startSeconds": 1140
+            },
+            {
+              "title": "Significance and \"not rejected\"",
+              "startSeconds": 1500
+            },
+            {
+              "title": "Chi-square tests for a die",
+              "startSeconds": 1740
+            },
+            {
+              "title": "Testing whether data are normal",
+              "startSeconds": 2160
+            },
+            {
+              "title": "Empirical CDFs and goodness of fit",
+              "startSeconds": 2340
+            },
+            {
+              "title": "Course overview and statistics in practice",
+              "startSeconds": 2640
+            },
+            {
+              "title": "Choosing hypotheses before seeing data",
+              "startSeconds": 2940
+            }
+          ],
+          "summary": "This lecture finishes classical hypothesis testing with likelihood ratio tests for normal data, significance tests for a fair coin, chi-square tests for a die, and goodness-of-fit tests based on empirical CDFs. It closes with an overview of the course and warnings about misusing statistical tests.",
+          "quiz": [
+            {
+              "question": "What does a likelihood ratio test do?",
+              "choices": [
+                "It estimates a prior",
+                "It summarises the data by the likelihood ratio and rejects H0 when it exceeds a threshold",
+                "It always accepts H0"
+              ],
+              "correctIndex": 1,
+              "explanation": "The data are condensed into a single statistic, the likelihood ratio, which is compared with a threshold."
+            },
+            {
+              "question": "In a significance test at the 5% level, how is the rejection region chosen?",
+              "choices": [
+                "So that H1 is rejected 5% of the time",
+                "So that the data always fall inside it",
+                "So that, if H0 is true, the probability of rejecting it is 5%"
+              ],
+              "correctIndex": 2,
+              "explanation": "The threshold is set from the distribution of the test statistic under H0."
+            },
+            {
+              "question": "Why do statisticians often say that H0 is \"not rejected\" rather than \"accepted\"?",
+              "choices": [
+                "Failing to reject H0 does not prove it is true",
+                "H0 is always false",
+                "The test has no errors"
+              ],
+              "correctIndex": 0,
+              "explanation": "The data may simply not show the deviation, for example if the sample is small."
+            },
+            {
+              "question": "What is the chi-square statistic for testing whether a die is fair, with Ni observations of face i in n rolls?",
+              "choices": [
+                "Σ Ni / n",
+                "Σ (Ni − n/6)^2 / (n/6)",
+                "Σ (Ni − n/6)"
+              ],
+              "correctIndex": 1,
+              "explanation": "It measures the total squared discrepancy between observed and expected counts, scaled by the expected counts."
+            }
+          ],
+          "exercise": {
+            "prompt": "(a) A coin is tossed 1,000 times to test whether it is fair. Under H0 the number of heads has mean 500 and standard deviation about 15.8. Using the normal approximation, find approximately the range of head counts outside which H0 is rejected at the 5% level. (b) A die is rolled 60 times, and the faces appear 8, 9, 10, 11, 12 and 10 times. Compute the chi-square statistic. (c) Explain why choosing which hypothesis to test after looking at the data can produce false findings.",
+            "hints": [
+              "For (a), 1.96 standard deviations is about 31.",
+              "For (b), the expected count for each face is 10.",
+              "For (c), with many hypotheses tested, some will look significant by chance."
+            ]
+          },
+          "content": "## Introduction\n\nThis lecture finishes classical hypothesis testing and the course. It covers tests between two hypotheses, significance tests where the alternative is composite, chi-square tests, and goodness-of-fit tests, and ends with remarks on the course and on the misuse of statistics.\n\n## Designing a test\n\nA hypothesis test checks whether a **null hypothesis** H0, the default or \"normal\" situation, holds, or whether an alternative H1 is more plausible. Designing a test means dividing the set of possible data into a rejection region and an acceptance region.\n\n### Likelihood ratio tests\n\nFor two simple hypotheses, the data are summarised by the **likelihood ratio** L(x), the probability or density of the data under H1 divided by that under H0. A large value means the data are more likely under H1. The test rejects H0 when L(X) exceeds a threshold ξ.\n\n- α = P(reject H0 | H0 true), a false rejection.\n- β = P(do not reject H0 | H1 true).\n\nChoosing α = 5% determines the threshold through the distribution of L(X) under H0, and then determines β. Other shapes of rejection region are possible, but likelihood ratio tests handle the trade-off well.\n\n### Normal data with different means\n\nSuppose the data are normal with variance 1, with mean 0 under H0 and a positive mean under H1. The likelihood ratio is an increasing function of the sum of the observations, so the test rejects H0 when the sum exceeds a threshold, found from normal tables to give α = 5%.\n\n### Normal data with different variances\n\nIf both hypotheses have mean 0 but different variances, the likelihood ratio depends on the sum of squares of the observations. The threshold is found from the distribution of that sum under H0, using its 95th percentile.\n\n## Testing whether a coin is fair\n\nH0 says the coin is fair; the alternative is that it is not fair, which covers many values of the bias. Toss the coin 1,000 times and let S be the number of heads. Under H0, S has mean 500.\n\nSummarise the data by S, and reject H0 if S is far from 500. Choose the threshold so that, under H0, the probability of such an outlier is at most 5%. Using the central limit theorem and normal tables, the threshold in the lecture is about 31 heads away from 500. If 472 heads are observed, H0 is not rejected.\n\n### \"Not rejected\"\n\nStatisticians prefer to say that H0 is **not rejected** rather than accepted. The data may fail to reveal a deviation: the coin might be unfair but give a fair-looking result, or the tosses might not be independent as assumed. A default theory is kept while no evidence contradicts it, but it is never proved. With a small number of tosses, small deviations cannot be detected.\n\n## Chi-square tests\n\nTo test whether a die is fair, with independent rolls, count Ni, the number of times face i appears in n rolls. Under the fair-die hypothesis, each face is expected about n/6 times. The **chi-square statistic** is\n\n```text\nT = Σ over i of (Ni − n/6)^2 / (n/6)\n```\n\nLarge T means the counts are far from uniform. The threshold is chosen so that P(T > ξ | H0) = 5%, using the distribution of T under H0, which is tabulated.\n\n## Testing whether data are normal\n\nTo test whether continuous data follow a normal distribution:\n\n- **Bins:** divide the range into bins, count the data in each, and compare with the expected counts using a chi-square statistic. Wide bins lose information.\n- **Empirical CDF:** the empirical CDF at x is the fraction of data points at or below x. Compare it with the hypothesised CDF, and reject H0 if the largest distance between them is large. The distribution of this distance has been tabulated.\n\nIn general, a classical test measures the discrepancy between theory and data and rejects the hypothesis when the discrepancy is large.\n\n## Course overview and statistics in practice\n\nThe lecturer notes that statistics differs from probability: given data, one must choose a model, such as bin sizes for histograms, or explanatory variables in regression. Data are now generated everywhere.\n\nProbability rests on axioms, but the use of statistics involves judgement. Many published findings, for example that a drug affects a disease, may be false because of incorrect statistics. If many hypotheses are tested, some will appear significant by chance at the 5% level.\n\nA basic principle: **choose the hypothesis to test before collecting or examining the data**. Looking at the data first and then testing the features that look abnormal inflates false findings.\n\n## Common pitfalls\n\n- **Saying H0 is \"accepted\" or proved.** Not rejecting H0 leaves it open.\n- **Choosing hypotheses after seeing the data.** This inflates false positives.\n- **Testing many hypotheses and reporting only the significant ones.**\n- **Using wide bins in goodness-of-fit tests.** Information is lost.\n- **Ignoring model assumptions,** such as independence of coin tosses.\n\n## Key takeaways\n\n- Likelihood ratio tests compare two hypotheses using a single statistic and a threshold set by α.\n- Significance tests reject H0 when the data are unlikely under H0.\n- Say H0 is \"not rejected\" rather than \"accepted\".\n- Chi-square statistics compare observed and expected counts; empirical CDFs test continuous distributions.\n- Choose hypotheses before looking at the data.\n",
+          "contentStatus": "full",
+          "videoId": "rYefUsYuEp0",
+          "sourceUrl": "https://ocw.mit.edu/courses/6-041-probabilistic-systems-analysis-and-applied-probability-fall-2010/resources/lecture-25-classical-inference-iii-course-overview/",
+          "speaker": "Prof. John Tsitsiklis"
+        }
+      ]
+    }
+  ],
+  "summarySource": "transcript"
+}
