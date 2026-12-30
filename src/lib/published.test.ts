@@ -106,6 +106,7 @@ describe("isPublishedCourse", () => {
       "mit-6-042-unit-3-counting",
       "mit-6-042-unit-4-probability",
       "mit-6-041-unit-1-probability-models-and-discrete-random-variables",
+      "mit-6-041-unit-2-continuous-random-variables",
       "parallel-ai-agents-mobile-apps",
       "hands-on-cybersecurity-ethical-hacking-kali",
     ]);
