@@ -1,0 +1,679 @@
+{
+  "id": "mit-6-042-unit-1-proofs",
+  "title": "Mathematics for Computer Science, Unit 1: Proofs (MIT 6.042J)",
+  "description": "Unit 1 of MIT’s mathematics for computer science course: what a mathematical proof is, propositions, implication and axioms; proof by contradiction and induction, including the false “all horses are the same colour” proof and courtyard tilings; good proof style, invariants and the eight puzzle, and strong induction with the Unstacking Game; number theory with the water jug problem, divisibility, linear combinations, Euclid’s algorithm and the GCD; and congruences, modular inverses, Euler’s theorem, Fermat’s little theorem and RSA. Five written lessons, one per lecture from MIT OpenCourseWare’s 6.042J Mathematics for Computer Science video lectures (Fall 2010). Each lesson has notes, a quiz and an exercise, so you can learn without watching the video.",
+  "level": "Intermediate",
+  "category": "Mathematics",
+  "source": {
+    "name": "MIT OpenCourseWare",
+    "channelUrl": "https://www.youtube.com/@mitocw",
+    "creator": "Prof. Tom Leighton",
+    "videoTitle": "MIT 6.042J Mathematics for Computer Science (Fall 2010), video lectures by Prof. Tom Leighton and Dr. Marten van Dijk, lectures 1–5",
+    "videoId": "L3LMbpZIKhQ",
+    "videoUrl": "https://www.youtube.com/watch?v=L3LMbpZIKhQ",
+    "duration": "6:04:25",
+    "durationSeconds": 21865,
+    "kind": "ocw",
+    "courseUrl": "https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-fall-2010/",
+    "license": {
+      "name": "CC BY-NC-SA 4.0",
+      "url": "https://creativecommons.org/licenses/by-nc-sa/4.0/"
+    }
+  },
+  "thumbnailUrl": "https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-fall-2010/42ba5c4fb2e9df43aa8b2bc0566b459f_6-042jf10.jpg",
+  "modules": [
+    {
+      "id": "part-a-proofs-and-induction",
+      "title": "Part A: Proofs and induction",
+      "lessons": [
+        {
+          "id": "lecture-1-introduction-and-proofs",
+          "title": "Lecture 1: Introduction and Proofs",
+          "startSeconds": 0,
+          "endSeconds": 2646,
+          "chapters": [
+            {
+              "title": "What is a proof?",
+              "startSeconds": 0
+            },
+            {
+              "title": "Ways society ascertains truth",
+              "startSeconds": 120
+            },
+            {
+              "title": "Proof by authority and inner conviction",
+              "startSeconds": 300
+            },
+            {
+              "title": "A mathematical proof defined",
+              "startSeconds": 440
+            },
+            {
+              "title": "Propositions and predicates",
+              "startSeconds": 500
+            },
+            {
+              "title": "Euler's prime polynomial: 40 examples are not a proof",
+              "startSeconds": 660
+            },
+            {
+              "title": "Euler's sum of fourth powers and Elkies' counterexample",
+              "startSeconds": 860
+            },
+            {
+              "title": "Elliptic curves, factoring and RSA",
+              "startSeconds": 1040
+            },
+            {
+              "title": "The four colour theorem and proof by picture",
+              "startSeconds": 1200
+            },
+            {
+              "title": "Goldbach's conjecture",
+              "startSeconds": 1400
+            },
+            {
+              "title": "Riemann hypothesis and the Poincaré conjecture",
+              "startSeconds": 1560
+            },
+            {
+              "title": "Implication and its truth table",
+              "startSeconds": 1680
+            },
+            {
+              "title": "If and only if",
+              "startSeconds": 1920
+            },
+            {
+              "title": "Not every sentence is a proposition",
+              "startSeconds": 2060
+            },
+            {
+              "title": "Axioms",
+              "startSeconds": 2120
+            },
+            {
+              "title": "Euclidean, spherical and hyperbolic parallels",
+              "startSeconds": 2240
+            },
+            {
+              "title": "Consistent and complete axioms; Gödel",
+              "startSeconds": 2400
+            }
+          ],
+          "summary": "Leighton defines a mathematical proof as a verification of a proposition by a chain of logical deductions from a set of axioms, and contrasts it with other ways of establishing truth, such as experiment, juries, authority and inner conviction. He introduces propositions, predicates, quantifiers, implication and if-and-only-if, shows with Euler's polynomial n² + n + 41 that many checked examples do not make a proof, and ends with axioms, consistency, completeness and Gödel's theorem.",
+          "quiz": [
+            {
+              "question": "Which of these best matches the lecture's definition of a mathematical proof?",
+              "choices": [
+                "A statement accepted because an expert says it is true",
+                "A verification of a proposition by a chain of logical deductions from a set of axioms",
+                "A statement that has been checked for many examples"
+              ],
+              "correctIndex": 1,
+              "explanation": "The definition has three parts: a proposition being verified, logical deductions, and the axioms they start from."
+            },
+            {
+              "question": "n² + n + 41 is prime for every n from 0 to 39. What does this show?",
+              "choices": [
+                "It proves the claim, because 40 cases is more than enough",
+                "It shows the claim is false for small n",
+                "It suggests the claim might be true, but it is not a proof, and n = 40 gives 41², which is not prime"
+              ],
+              "correctIndex": 2,
+              "explanation": "Checking examples can suggest a conjecture, but a single counterexample, here n = 40, makes a 'for all' claim false."
+            },
+            {
+              "question": "When is the implication p ⇒ q false?",
+              "choices": [
+                "Only when p is true and q is false",
+                "When p is false and q is true",
+                "Whenever p is false"
+              ],
+              "correctIndex": 0,
+              "explanation": "An implication is true if p is false or q is true. The only failing case is a true hypothesis with a false conclusion. So 'false implies anything' is true."
+            },
+            {
+              "question": "What does it mean for a set of axioms to be consistent?",
+              "choices": [
+                "They contain no assumptions",
+                "No proposition can be proved both true and false from them",
+                "Every proposition can be proved true or false from them"
+              ],
+              "correctIndex": 1,
+              "explanation": "Consistency rules out contradictions. Completeness is the separate property that every proposition can be settled one way or the other."
+            }
+          ],
+          "exercise": {
+            "prompt": "(a) Build the truth table for p ⇒ q and for p ⇔ q. (b) Decide whether 'for all integers n, n ≥ 2 if and only if n² ≥ 4' is true, and justify your answer. (c) Find a value of n for which n² + n + 41 is not prime, other than 40. (d) Give one sentence that is not a proposition and explain why.",
+            "hint": "(a) p ⇒ q is false only in the row T, F; p ⇔ q is true exactly when p and q have the same truth value. (b) It is false: take n = −3. Then n² = 9 ≥ 4 but n ≥ 2 is false, so the two sides differ. (c) n = 41 gives 41² + 41 + 41 = 41·43. (d) 'This statement is false' cannot be true or false without contradiction; a greeting or a question also works."
+          },
+          "content": "## Introduction: what is a proof?\n\nThe lecture opens by asking what a proof is. A student offers the mathematical answer: a chain of statements, each supported by the ones before, leading from assumptions to conclusions. Leighton agrees, but points out that this is one special case of a broader idea. Across many fields, a **proof** is a **method for ascertaining the truth**, that is, for establishing or verifying it.\n\n### Other ways of ascertaining truth\n\n| Method | Example from the lecture |\n|---|---|\n| Experiment and observation | Dropping chalk to observe gravity; the basis of physics |\n| Sampling and counterexamples | Repeating an experiment; finding cases where a claim fails |\n| Juries and judges weighing evidence | Court verdicts |\n| Religious authority | Truth taken from scripture as interpreted by others |\n| The word of a boss, customer or professor | \"The customer is always right\" |\n| Inner conviction | \"There are no bugs in my program\" or \"I don't see why it isn't true\" |\n\nLeighton warns especially about inner conviction, because saying \"I don't see why not\" quietly shifts the burden of proof onto whoever disagrees. He also notes what he likes about mathematics: a young student can challenge an experienced professor and win, because the argument, not the authority, decides.\n\n### The mathematical definition\n\n> A **mathematical proof** is a verification of a **proposition** by a chain of **logical deductions** from a set of **axioms**.\n\nThe rest of the lecture examines the three bold terms.\n\n## Propositions, predicates and quantifiers\n\nA **proposition** is a statement that is either true or false. You may not know which, but it must be one or the other. \"2 + 3 = 5\" is a true proposition.\n\n### Euler's polynomial\n\nConsider: *for all natural numbers n, n² + n + 41 is prime.*\n\n- The symbol ∀ means **for all**.\n- The **natural numbers** are 0, 1, 2, 3, … (the non-negative integers). This set is the **universe of discourse**.\n- \"n² + n + 41 is prime\" is a **predicate**: a statement whose truth depends on the value of a variable.\n- ∀ is a **quantifier**.\n\nTrying values, n = 0 gives 41, n = 1 gives 43, n = 2 gives 47, n = 3 gives 53, and it keeps working up to n = 39, which gives 1601. In physics or statistics, 40 successful trials would look convincing. But at **n = 40**, the value is 1681 = 41², which is not prime. So the proposition is **false**. The lesson: checking many cases can suggest that a claim is true, but it never proves a \"for all\" statement.\n\n### Famous propositions\n\n- **Euler's sum of fourth powers.** Euler conjectured in 1769 that a⁴ + b⁴ + c⁴ = d⁴ has no positive integer solutions. In 1987 Noam Elkies found a counterexample: 95800⁴ + 217519⁴ + 414560⁴ = 422481⁴. The true statement uses the **there exists** quantifier ∃: there exist positive integers a, b, c, d satisfying the equation.\n- **313x³ + y³ = z³** has no positive integer solutions. This is false, but the smallest counterexample has more than 1000 digits, so no exhaustive computer search could find it. Equations like this are **elliptic curves**, which matter for factoring large integers, and factoring is what breaks cryptosystems such as RSA.\n- **The four colour theorem**: the regions of any map can be coloured with four colours so that neighbouring regions get different colours. Conjectured by Guthrie in 1853, it had many false proofs, including Kempe's 1879 proof by pictures, believed for over a decade until Heawood found the flaw. Appel and Haken proved it in 1977 with a computer checking thousands of cases. Leighton warns that **proofs by picture** are often convincing and often wrong.\n- **Goldbach's conjecture** (1742): every even integer greater than 2 is the sum of two primes, for example 24 = 11 + 13. Nobody knows whether it is true. A newspaper handout in class illustrated it with 20 = 9 + 11, wrongly treating 9 as prime.\n- **The Riemann hypothesis** (1859) is still open. The **Poincaré conjecture** was proved by Grigori Perelman, who declined both the Fields Medal and the Millennium Prize.\n\n## Implication and if and only if\n\nThe lecture uses **Z** for the integers (…, −2, −1, 0, 1, 2, …). Consider: *for all n in Z, n ≥ 2 ⇒ n² ≥ 4.* The symbol ⇒ means **implies**; the textbook writes it differently, and any standard convention is fine.\n\n**p ⇒ q** is true if **p is false or q is true**.\n\n| p | q | p ⇒ q | q ⇒ p | p ⇔ q |\n|---|---|---|---|---|\n| T | T | T | T | T |\n| T | F | F | T | F |\n| F | T | T | F | F |\n| F | F | T | T | T |\n\nSo \"false implies anything\" is true: \"pigs fly ⇒ I am king\" is true because pigs do not fly.\n\n**If and only if** (⇔) means both directions: p ⇒ q and q ⇒ p. It is true exactly when p and q have the same truth value. Changing the earlier statement to *n ≥ 2 ⇔ n² ≥ 4* makes it false, because n = −3 has n² = 9 ≥ 4 but is not ≥ 2. To prove an if-and-only-if, always prove both directions.\n\n### Not every sentence is a proposition\n\n\"This statement is false\" cannot be true or false without contradiction. Greetings such as \"Hello\" and questions are neither true nor false. In this course, though, almost everything studied is a proposition.\n\n## Axioms\n\nAn **axiom** is a proposition that is **assumed** to be true, without proof, because it seems reasonable. The word comes from the Greek for \"worthy\". Mathematics does not avoid assumptions; it makes them explicit, so anyone who accepts the axioms must accept the conclusions drawn from them. For example, \"if a = b and b = c, then a = c\" is taken as an axiom.\n\nDifferent fields can use contradictory axioms, and that is acceptable as long as each states its own:\n\n| Geometry | Given a line L and a point p not on L … |\n|---|---|\n| Euclidean (plane) | exactly one line through p is parallel to L |\n| Spherical | no line through p is parallel to L |\n| Hyperbolic | infinitely many lines through p are parallel to L |\n\nTwo desirable properties of a set of axioms:\n\n- **Consistent**: no proposition can be proved both true and false.\n- **Complete**: every proposition can be proved either true or false.\n\nLogicians such as Russell and Whitehead tried to find one set of axioms with both properties. In the 1930s **Kurt Gödel** proved that no set of axioms can be both consistent and complete. So if we insist on consistency, some true facts can never be proved.\n\n## Common pitfalls\n\n- Treating many checked examples as a proof. Euler's polynomial works for 40 values and then fails.\n- Forgetting that \"false ⇒ anything\" is true.\n- Proving only one direction of an if-and-only-if statement.\n- Trusting a proof by picture, which can hide cases the drawing does not show.\n- Believing printed sources without checking; the newspaper example mislabels 9 as prime.\n\n## Key takeaways\n\n- A mathematical proof verifies a proposition by logical deductions from stated axioms.\n- A proposition is true or false; a predicate depends on variables and becomes a proposition once quantified.\n- One counterexample disproves a \"for all\" claim; examples alone never prove one.\n- p ⇒ q fails only when p is true and q is false; p ⇔ q requires both directions.\n- Axioms are explicit assumptions; consistency avoids contradictions, and Gödel showed consistency and completeness cannot both hold.\n",
+          "contentStatus": "full",
+          "videoId": "L3LMbpZIKhQ",
+          "sourceUrl": "https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-fall-2010/resources/lecture-1-introduction-and-proofs/",
+          "speaker": "Prof. Tom Leighton"
+        },
+        {
+          "id": "lecture-2-induction",
+          "title": "Lecture 2: Induction",
+          "startSeconds": 0,
+          "endSeconds": 4762,
+          "chapters": [
+            {
+              "title": "Direct proofs and proof by contradiction",
+              "startSeconds": 60
+            },
+            {
+              "title": "√2 is irrational",
+              "startSeconds": 240
+            },
+            {
+              "title": "The Pythagoreans and irrational numbers",
+              "startSeconds": 560
+            },
+            {
+              "title": "A false proof by PowerPoint: 90 > 92",
+              "startSeconds": 800
+            },
+            {
+              "title": "Why the picture proof fails",
+              "startSeconds": 1000
+            },
+            {
+              "title": "Induction: the most important technique in the course",
+              "startSeconds": 1160
+            },
+            {
+              "title": "The induction axiom",
+              "startSeconds": 1260
+            },
+            {
+              "title": "Summation notation and edge cases",
+              "startSeconds": 1500
+            },
+            {
+              "title": "Induction proof: 1 + 2 + … + n = n(n+1)/2",
+              "startSeconds": 1680
+            },
+            {
+              "title": "Induction proof: 3 divides n³ − n",
+              "startSeconds": 2160
+            },
+            {
+              "title": "Starting induction at a value other than 0",
+              "startSeconds": 2500
+            },
+            {
+              "title": "False proof: all horses are the same colour",
+              "startSeconds": 2580
+            },
+            {
+              "title": "Finding the bug in the horses proof",
+              "startSeconds": 3060
+            },
+            {
+              "title": "Courtyard tiling: Bill in the centre",
+              "startSeconds": 3540
+            },
+            {
+              "title": "Why the centre hypothesis fails; Bill in a corner",
+              "startSeconds": 4020
+            },
+            {
+              "title": "Strengthening the hypothesis: Bill anywhere",
+              "startSeconds": 4500
+            },
+            {
+              "title": "If at first you don't succeed, try something harder",
+              "startSeconds": 4640
+            }
+          ],
+          "summary": "The lecture introduces proof by contradiction with the irrationality of √2, exposes a false proof by picture that 'shows' 90 > 92, and then develops induction: the induction axiom, the base case and inductive step, and worked proofs for the sum 1 + … + n and for 3 dividing n³ − n. A false induction proof that all horses are the same colour shows why every step from the base case on must be checked, and a courtyard tiling problem shows that a stronger induction hypothesis can be easier to prove.",
+          "quiz": [
+            {
+              "question": "In a proof by contradiction of a proposition p, what do you do?",
+              "choices": [
+                "Assume p is true and derive p",
+                "Check p for many examples",
+                "Assume p is false and derive a falsehood, which shows p must be true"
+              ],
+              "correctIndex": 2,
+              "explanation": "If 'not p' implies a falsehood, then not p must be false, so p is true."
+            },
+            {
+              "question": "What are the two parts of an ordinary induction proof that P(n) holds for all n ≥ b?",
+              "choices": [
+                "The base case P(b), and the inductive step: for all n ≥ b, P(n) ⇒ P(n+1)",
+                "The base case only",
+                "Assuming P(n) is false and finding a contradiction"
+              ],
+              "correctIndex": 0,
+              "explanation": "The induction axiom says that if P(b) holds and P(n) ⇒ P(n+1) for every n ≥ b, then P(n) holds for all n ≥ b."
+            },
+            {
+              "question": "Where is the flaw in the 'all horses are the same colour' proof?",
+              "choices": [
+                "Induction does not always work",
+                "The step P(1) ⇒ P(2) fails, because the two groups of n horses share no horse when n = 1",
+                "The base case P(1) is false"
+              ],
+              "correctIndex": 1,
+              "explanation": "For two horses the overlap between the first n and the last n horses is empty, so there is no shared horse to link their colours. The argument works for n ≥ 2, but the missing link is exactly P(1) ⇒ P(2)."
+            },
+            {
+              "question": "Why does strengthening the tiling hypothesis to 'any one square missing' make the proof easier?",
+              "choices": [
+                "A stronger statement is always easier to prove",
+                "It removes the need for a base case",
+                "The stronger hypothesis gives more to assume in the inductive step, so each quadrant can be tiled whatever square is missing"
+              ],
+              "correctIndex": 2,
+              "explanation": "With 'centre missing', the quadrants have a corner missing, which the hypothesis does not cover. With 'any square missing', each quadrant's missing square is allowed, so the inductive step goes through."
+            }
+          ],
+          "exercise": {
+            "prompt": "(a) Prove by induction that for all n ≥ 0, 1 + 3 + 5 + … + (2n + 1) = (n + 1)². (b) Prove by induction that 3 divides n³ − n for all n ≥ 0, writing out the base case and inductive step. (c) Explain in your own words why the horses proof fails. (d) Optional: describe how to tile an 8 × 8 courtyard with any one square missing using L-shaped tiles.",
+            "hint": "(a) Base case n = 0: the sum is 1 = 1². Inductive step: add 2(n+1) + 1 = 2n + 3 to (n+1)² to get (n+1)² + 2n + 3 = (n+2)². (b) Base: 0. Step: (n+1)³ − (n+1) = (n³ − n) + 3n² + 3n, and each term is divisible by 3. (c) With two horses, the first n horses and the last n horses have no horse in common. (d) Split into four 4 × 4 quadrants, put one L tile over the three central squares of the quadrants that do not contain the missing square, then tile each 4 × 4 recursively, and so on."
+          },
+          "content": "## Introduction: from direct proofs to contradiction\n\nEarlier proofs in the course were **direct proofs**: start from axioms and known theorems and make logical deductions until you reach the result. The course does not ask you to name rules such as modus ponens; reasonable steps are fine. But on an exam you cannot declare the statement you were asked to prove to be an axiom, and you should not make unjustified leaps or write \"obviously\" unless it really is.\n\nAn **indirect proof**, such as **proof by contradiction**, works differently. To prove p:\n\n1. Write \"by contradiction\" and assume **not p**.\n2. Make logical deductions until you reach a **contradiction**, a falsehood.\n3. Conclude that the assumption was wrong, so p is true.\n\nWhy is this valid? The implication \"not p ⇒ false\" can only be true if \"not p\" is false, that is, if p is true.\n\n## √2 is irrational\n\nAn **irrational** number cannot be written as a ratio of integers. A direct proof that √2 is irrational is hard, because you would have to rule out every possible fraction. By contradiction it is short.\n\n1. Assume √2 is rational, so √2 = a/b where a/b is in **lowest terms**: a and b have no common divisor.\n2. Squaring gives 2 = a²/b², so a² = 2b². Thus a² is even, and therefore **a is even**.\n3. Write a = 2k. Then a² = 4k² = 2b², so b² = 2k². Thus b² is even, and therefore **b is even**.\n4. Now a and b are both even, so they share the divisor 2. This contradicts a/b being in lowest terms.\n\nThe assumption is false, so √2 is irrational. A contradiction is sometimes marked with a symbol such as ⇒⇐, and the end of a proof with a box, a check mark or QED.\n\n### The Pythagoreans\n\nAccording to legend, the Pythagoreans, a religious society in ancient Greece, held that no irrational numbers exist and that every constructible length is rational. Since a right triangle with legs of length 1 has hypotenuse √2, their beliefs implied √2 was rational. The discovery that it is irrational made their axioms inconsistent. The legend says they tried to suppress the result and killed the person who revealed it.\n\n## A false proof by picture: 90 > 92\n\nLeighton shows a slide \"proof\" that 90 > 92. Two 9 × 10 right triangles form a 9 × 10 rectangle of area 90. The triangles are slid along the diagonal and cut so that the pieces rearrange into a small rectangle a bit wider than 2 by 2 (area more than 4) and a larger rectangle a bit taller than 11 by 8 (area more than 88). Together that is more than 92.\n\nThe flaw is in the drawing. The length labelled \"a little more than 2\" is in fact **less** than 2 (about 1.8), and even the original triangle is not drawn to scale: the side labelled 9 looks longer than the side labelled 10. If the length were \"2 minus\", the areas would come out less than 92, which is consistent. Proofs by picture invite you to trust what the drawing looks like, and a careful step-by-step proof makes bugs easier to find.\n\n## Induction\n\nLeighton calls induction the most powerful and most commonly used proof technique in computer science, and says it will appear on the midterm and final.\n\n### The induction axiom\n\nLet P(n) be a predicate. If\n\n- **P(0)** is true, and\n- **for all natural numbers n, P(n) ⇒ P(n + 1)**,\n\nthen **P(n) is true for all natural numbers n**.\n\nThe domino picture explains why this is reasonable: P(0) knocks over the first domino, and each implication P(n) ⇒ P(n + 1) knocks over the next. The \"and so on forever\" part is why it is taken as an axiom.\n\nThe starting point need not be 0. If P(b) is true and P(n) ⇒ P(n + 1) for all n ≥ b, then P(n) is true for all n ≥ b. The start b can even be negative, as long as it is an integer.\n\n### Summation notation\n\nThe sum 1 + 2 + … + n can also be written Σᵢ₌₁ⁿ i or with the range 1 ≤ i ≤ n under the sigma. The \"…\" notation is risky because it relies on spotting a pattern. Edge cases: for n = 1 the sum is just 1, and for n ≤ 0 the sum is **0**, because there are no terms.\n\n## Worked induction proofs\n\n### The sum 1 + 2 + … + n\n\n**Theorem.** For all n ≥ 0, Σᵢ₌₁ⁿ i = n(n + 1)/2.\n\n1. Write \"by induction\" and define P(n): \"Σᵢ₌₁ⁿ i = n(n + 1)/2\".\n2. **Base case** n = 0: the left side is 0 and the right side is 0.\n3. **Inductive step**: fix n ≥ 0 and show P(n) ⇒ P(n + 1). If P(n) is false the implication is automatically true, so assume P(n). Then\n\n```text\n1 + … + n + (n + 1) = n(n + 1)/2 + (n + 1)\n                    = (n + 1)(n + 2)/2\n```\n\nwhich is P(n + 1). By induction, P(n) holds for all n ≥ 0.\n\nNote that induction proved the formula but did not explain *why* it is true, and it did not help find the formula: you had to know the answer first.\n\n### 3 divides n³ − n\n\nLet P(n) be \"3 divides n³ − n\".\n\n- **Base case** n = 0: 3 divides 0.\n- **Inductive step**: assume 3 divides n³ − n. Expand (n + 1)³ − (n + 1) = n³ + 3n² + 2n. This does not obviously use the assumption, so rewrite it as **(n³ − n) + 3n² + 3n**. Each piece is divisible by 3: the first by the inductive hypothesis, the others because they have a factor of 3.\n\nIf an induction proof never uses the inductive hypothesis, that is a warning sign.\n\n## False proof: all horses are the same colour\n\n**Claim.** In any set of n ≥ 1 horses, all the horses have the same colour. (The statement \"all horses are the same colour\" has no variable, so it is turned into a predicate about n.)\n\n- **Base case** n = 1: one horse is the same colour as itself.\n- **Inductive step**: take n + 1 horses h₁, h₂, …, hₙ₊₁. The first n have the same colour by P(n), and the last n have the same colour by P(n). These groups overlap in h₂, …, hₙ, so all n + 1 have the same colour.\n\n**The bug.** Check the step from n = 1 to n = 2. With horses h₁ and h₂, the \"overlap\" h₂, …, hₙ is empty, so nothing links the colour of h₁ to the colour of h₂. The \"…\" hid this. The argument proves P(n) ⇒ P(n + 1) for all n ≥ 2, but not **P(1) ⇒ P(2)**, which is false. If you start at base case P(2), the base case fails, since two horses can have different colours. The proof does show that *if* every pair of horses had the same colour, then all horses would.\n\n## Courtyard tiling: strengthening the hypothesis\n\nA 2ⁿ × 2ⁿ courtyard is to be tiled with L-shaped tiles (three squares), leaving one square for a statue, \"Bill\".\n\n- With P(n) = \"a 2ⁿ × 2ⁿ courtyard with the **centre** square missing can be tiled\", the inductive step fails. Splitting the larger courtyard into four quadrants, the quadrant containing Bill has a corner missing, not the centre, and the other quadrants have nothing missing.\n- Changing to \"a **corner** square missing\" makes the inductive step work, and a student suggested using that as a lemma to recover the centre case, which works but is more complicated.\n- The simpler fix is to prove something **stronger**: P(n) = \"a 2ⁿ × 2ⁿ courtyard with **any one** square missing can be tiled\". Base case n = 0 is trivial. For the inductive step, Bill lies in one quadrant; place one L tile over the three central squares of the other three quadrants. Each quadrant now has exactly one square missing (Bill, or a square covered by the L), so P(n) tiles all four.\n\nA stronger hypothesis gives you more to assume, which can make a harder-looking statement easier to prove. Leighton's rule: **if at first you don't succeed with induction, try something harder.**\n\n## Common pitfalls\n\n- Forgetting to write down or check the **base case**.\n- Checking the inductive step only for \"large\" n and missing a small case, as the \"…\" did in the horses proof.\n- Assuming P(n) without saying it is for the inductive step.\n- Choosing an induction hypothesis too weak for the step to go through.\n- Trusting a picture that is not drawn to scale.\n\n## Key takeaways\n\n- Proof by contradiction assumes the negation and derives a falsehood; it proves √2 irrational.\n- Induction needs a base case P(b) and the inductive step P(n) ⇒ P(n + 1) for **every** n ≥ b.\n- Induction can verify a formula without explaining or discovering it.\n- Always check the smallest values of n in the inductive step.\n- A stronger induction hypothesis can be easier to prove.\n",
+          "contentStatus": "full",
+          "videoId": "z8HKWUWS-lA",
+          "sourceUrl": "https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-fall-2010/resources/lecture-2-induction/",
+          "speaker": "Prof. Tom Leighton"
+        },
+        {
+          "id": "lecture-3-strong-induction",
+          "title": "Lecture 3: Strong Induction",
+          "startSeconds": 0,
+          "endSeconds": 4916,
+          "chapters": [
+            {
+              "title": "What makes a good proof",
+              "startSeconds": 0
+            },
+            {
+              "title": "Good proofs are like good code: software failures",
+              "startSeconds": 180
+            },
+            {
+              "title": "Famous gaps: Gauss and Poincaré",
+              "startSeconds": 440
+            },
+            {
+              "title": "Top 10 proof techniques not to use",
+              "startSeconds": 580
+            },
+            {
+              "title": "Fermat's Last Theorem",
+              "startSeconds": 760
+            },
+            {
+              "title": "The eight puzzle",
+              "startSeconds": 860
+            },
+            {
+              "title": "Invariants",
+              "startSeconds": 1260
+            },
+            {
+              "title": "Row moves and column moves",
+              "startSeconds": 1380
+            },
+            {
+              "title": "Inversions",
+              "startSeconds": 2040
+            },
+            {
+              "title": "Parity of inversions is preserved",
+              "startSeconds": 2280
+            },
+            {
+              "title": "Invariant proof by induction",
+              "startSeconds": 2640
+            },
+            {
+              "title": "The puzzle is impossible",
+              "startSeconds": 3120
+            },
+            {
+              "title": "Strong induction axiom",
+              "startSeconds": 3540
+            },
+            {
+              "title": "The Unstacking Game",
+              "startSeconds": 3720
+            },
+            {
+              "title": "Every strategy scores the same",
+              "startSeconds": 4380
+            },
+            {
+              "title": "Strengthening the hypothesis to find the score",
+              "startSeconds": 4680
+            }
+          ],
+          "summary": "Leighton lists what makes a good proof and a top-10 of proof techniques to avoid, then proves with an invariant that the eight puzzle cannot be solved from a start state where two tiles are swapped: the parity of the number of inversions never changes. He then introduces strong induction, where the inductive step may assume all earlier cases, and uses it on the Unstacking Game to show every strategy gives the same score, n(n − 1)/2.",
+          "quiz": [
+            {
+              "question": "To show that a system can never reach a target state using an invariant, what must you show?",
+              "choices": [
+                "A property that holds at the start, is preserved by every move, and does not hold in the target state",
+                "That the target state can be reached in a few moves",
+                "That every state has the same number of tiles"
+              ],
+              "correctIndex": 0,
+              "explanation": "If a property holds initially and survives every move, every reachable state has it. A target without it is unreachable."
+            },
+            {
+              "question": "In the eight puzzle, how does a column move change the number of inversions?",
+              "choices": [
+                "It leaves the order unchanged",
+                "It changes it by +2, −2 or 0, so the parity stays the same",
+                "It always increases it by 1"
+              ],
+              "correctIndex": 1,
+              "explanation": "A column move reverses exactly two pairs. Depending on whether those pairs were inversions before, the count goes up by 2, down by 2, or stays the same. A row move changes nothing."
+            },
+            {
+              "question": "How does strong induction differ from ordinary induction?",
+              "choices": [
+                "It does not need a base case",
+                "It can prove statements that ordinary induction cannot",
+                "In the inductive step you may assume P(0), P(1), …, P(n) all hold, not just P(n)"
+              ],
+              "correctIndex": 2,
+              "explanation": "Strong induction lets you assume every earlier case. Anything provable with strong induction can be proved with ordinary induction, but strong induction is often easier."
+            },
+            {
+              "question": "In the Unstacking Game with n blocks, what is the score of every strategy?",
+              "choices": [
+                "n(n − 1)/2",
+                "n!",
+                "2ⁿ"
+              ],
+              "correctIndex": 0,
+              "explanation": "Strong induction with the stronger hypothesis that the score is n(n − 1)/2 shows the score does not depend on how the stack is split."
+            }
+          ],
+          "exercise": {
+            "prompt": "(a) Count the inversions in the sequence a, b, c, f, d, g, e, h and say whether the parity is even or odd. (b) Explain why the eight puzzle with start state a, b, c, d, e, f, h, g cannot be solved, even if the blank may end anywhere. (c) Prove by strong induction that every strategy in the Unstacking Game with n blocks scores n(n − 1)/2. (d) Name three proof techniques from the lecture's top-10 list and say what is wrong with each.",
+            "hint": "(a) The inversions are (f, d), (f, e) and (g, e): three, which is odd. (b) The start has one inversion (odd parity); every move preserves parity; the solved state has zero inversions (even), and moving the blank does not change the letter order. (c) Base n = 1: score 0 = 1·0/2. If the first split is k and n + 1 − k, the score is k(n + 1 − k) + k(k − 1)/2 + (n + 1 − k)(n − k)/2, which simplifies to (n + 1)n/2. (d) For example proof by example, proof by picture, proof by omission ('the details are trivial')."
+          },
+          "content": "## Introduction: what makes a good proof\n\nLeighton lists seven qualities of a good proof. It should be:\n\n1. **Correct**.\n2. **Complete**: all key steps are present.\n3. **Clear**.\n4. **Brief**: crisp, without crushing the reader in detail.\n5. **Elegant**: clever and to the point, the mathematician's idea of beauty.\n6. **Well organised**: use lemmas the way code uses subroutines.\n7. **In order**: work forwards from known facts to the conclusion.\n\nHe warns against \"backwards\" proofs taught in some schools, which start from the statement to be proved, manipulate it until they reach something like 1 = 1, and tick it off. That can be valid if every step is reversible, but readers expect a proof to run top-down, and the backwards style makes mistakes likely.\n\n### Why proofs matter in computer science\n\nGood proofs resemble good code, and learning to argue carefully helps you show that programs do what they should. The lecture recalls failures: an Airbus A300 crash linked to software, the Therac-25 radiation machine whose race condition delivered fatal overdoses, a voting-machine bug in the 2000 US election that gave a candidate negative votes, and an airline computer fault that grounded fleets. Even great mathematicians slip: Gauss's thesis proof of the fundamental theorem of algebra used a claim he said nobody had doubted, and the gap was not filled for over a century. Poincaré first called his conjecture a simple fact, then downgraded it.\n\n### Top 10 proof techniques not to use\n\n| # | Technique | Problem |\n|---|---|---|\n| 10 | Throwing in the kitchen sink | Every known theorem is written down, relevant or not |\n| 9 | Proof by example | One case, such as n = 2, is offered as the general proof |\n| 8 | Vigorous hand-waving | Gestures replace argument |\n| 7 | Cumbersome notation | The reader gets lost and gives up |\n| 6 | Proof by exhaustion | The reader is worn down |\n| 5 | Proof by omission | \"The details are trivial\" or \"left to the reader\" |\n| 4 | Proof by picture | The drawing may be misleading |\n| 3 | Vehement assertion | Loudness is not truth |\n| 2 | Appeal to intuition | \"Any moron knows that\" discourages questions |\n| 1 | Appeal to eminent authority | \"Fermat told me he had a proof\" |\n\nFermat wrote that he had a proof that xⁿ + yⁿ = zⁿ has no positive integer solutions for n > 2, but that it was too long for the margin. No such proof was ever found, and Andrew Wiles proved the theorem more than 350 years later.\n\n## The eight puzzle and invariants\n\nThe **eight puzzle** is a 3 × 3 grid with letters a to h and one blank. A legal move slides a letter into the adjacent blank, horizontally or vertically. The start has g and h swapped: a, b, c, d, e, f, h, g. Volunteers try to reach alphabetical order and fail, because it is impossible.\n\nAn **invariant** is a property that holds at the start and is preserved by every legal move. Every reachable state then has the property. If the target state lacks it, the target is unreachable.\n\n### Moves and order\n\nNumber the cells 1 to 9 in reading order and read the letters in that order.\n\n- **Lemma 1.** A row move does not change the order of the letters. The letter moves from cell i to cell i − 1 or i + 1, and nothing else moves, so it passes no other letter.\n- **Lemma 2.** A column move changes the relative order of exactly two pairs. The letter moves from cell i to i − 3 or i + 3, jumping over the two letters in between.\n\nTrying examples is encouraged for *finding* what to prove; it just cannot replace the proof.\n\n### Inversions\n\nTwo letters L₁ and L₂ form an **inversion** if L₁ comes before L₂ in the alphabet but appears after L₂ in the puzzle. For example, a, b, c, f, d, g, e, h has three inversions: (f, d), (f, e) and (g, e).\n\n- **Lemma 3.** A move changes the number of inversions by +2, −2 or 0. A row move changes nothing. A column move reverses two pairs: if both were in order the count rises by 2, if both were inverted it falls by 2, and if one of each it stays the same.\n- **Corollary.** A move does not change the **parity** (even or odd) of the number of inversions.\n\n### The invariant proof\n\n**Invariant.** In every state reachable from the start a, b, c, d, e, f, h, g, the number of inversions is odd.\n\nThe proof is by induction, as invariant proofs always are. Let P(n) be: after any sequence of n moves from the start, the number of inversions is odd.\n\n- **Base case** n = 0: the start has one inversion, (h, g), which is odd.\n- **Inductive step**: after n moves the parity is odd by P(n); the (n + 1)st move preserves parity by the corollary; so it is still odd.\n\n**Theorem.** No sequence of legal moves takes the start to the ordered state. The ordered state has zero inversions, which is even, so it is not reachable. Letting the blank end elsewhere does not help, because the blank does not affect the letter order. The same idea, with one extra lemma, handles the 15 puzzle, which carried a large prize in the 1880s even though it was unsolvable.\n\nInvariants are how you would argue that reactor software never reaches meltdown or that aircraft software never reaches a crash state.\n\n## Strong induction\n\n**Strong induction axiom.** If P(0) is true, and for all n, (P(0) ∧ P(1) ∧ … ∧ P(n)) ⇒ P(n + 1), then P(n) is true for all n.\n\nThe only difference from ordinary induction is that the inductive step may assume **all** earlier cases, not just P(n). Strong induction proves nothing that ordinary induction cannot, but it often makes proofs much easier.\n\n## The Unstacking Game\n\nStart with a stack of n blocks. A move splits one stack into two non-empty stacks of sizes x and y and scores x·y points. Continue until every stack has one block, and add up the points. In class, students and TAs played with 8 blocks and both scored 28.\n\n**Theorem.** Every strategy for the n-block game gives the same score.\n\nThe first attempt uses P(n): \"every strategy for n blocks gives the same score\". If n + 1 blocks are first split into k and n + 1 − k, the score is\n\n```text\nk(n + 1 − k) + S(k) + S(n + 1 − k)\n```\n\nStrong induction is needed because k can be any value from 1 to n, so you need to know that *every* smaller game has a well-defined score. But the expression still seems to depend on k, so the proof is stuck. The remedy from the previous lecture applies: **strengthen the hypothesis**.\n\nLet P(n) be: \"every strategy for n blocks scores n(n − 1)/2\". This matches 28 for n = 8, and 1 and 3 for n = 2 and 3.\n\n- **Base case** n = 1: no moves, score 0 = 1·0/2.\n- **Inductive step**: assume the formula for all sizes up to n. Then the score for n + 1 is\n\n```text\nk(n + 1 − k) + k(k − 1)/2 + (n + 1 − k)(n − k)/2 = (n + 1)n/2\n```\n\nThe k terms cancel, so the score is (n + 1)n/2 whatever the first split. So every strategy gives the same score, and the score is n(n − 1)/2.\n\n## Common pitfalls\n\n- Using one of the top-10 techniques, especially \"obvious\" or \"trivial\" for a step that needs proof.\n- Writing a proof backwards from the goal.\n- Forgetting to check that you have listed **all** types of moves when proving an invariant.\n- Using ordinary induction when the subproblems can have any smaller size; strong induction fits better.\n- Giving up when an induction hypothesis is too weak instead of strengthening it.\n\n## Key takeaways\n\n- Good proofs are correct, complete, clear, brief, elegant, organised and in order.\n- An invariant that holds at the start and survives every move holds in every reachable state; a target without it is unreachable.\n- In the eight puzzle, the parity of the number of inversions is invariant, which proves the swapped start cannot be solved.\n- Strong induction assumes all earlier cases and is often easier, though not more powerful, than ordinary induction.\n- In the Unstacking Game every strategy scores n(n − 1)/2.\n",
+          "contentStatus": "full",
+          "videoId": "NuGDkmwEObM",
+          "sourceUrl": "https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-fall-2010/resources/lecture-3-strong-induction/",
+          "speaker": "Prof. Tom Leighton"
+        }
+      ]
+    },
+    {
+      "id": "part-b-number-theory",
+      "title": "Part B: Number theory",
+      "lessons": [
+        {
+          "id": "lecture-4-number-theory-i",
+          "title": "Lecture 4: Number Theory I",
+          "startSeconds": 0,
+          "endSeconds": 4821,
+          "chapters": [
+            {
+              "title": "What is number theory?",
+              "startSeconds": 0
+            },
+            {
+              "title": "Die Hard 3: the water jug puzzle",
+              "startSeconds": 180
+            },
+            {
+              "title": "Measuring four gallons with 3 and 5 gallon jugs",
+              "startSeconds": 320
+            },
+            {
+              "title": "Why 3 and 6 gallon jugs cannot make four gallons",
+              "startSeconds": 440
+            },
+            {
+              "title": "Divisibility",
+              "startSeconds": 520
+            },
+            {
+              "title": "Modelling the jugs as a state machine",
+              "startSeconds": 620
+            },
+            {
+              "title": "Transitions: emptying, filling and pouring",
+              "startSeconds": 780
+            },
+            {
+              "title": "Invariant: m divides both jugs",
+              "startSeconds": 1260
+            },
+            {
+              "title": "Die Hard 5: 33 and 55 gallon jugs",
+              "startSeconds": 1800
+            },
+            {
+              "title": "GCD and relatively prime numbers",
+              "startSeconds": 1920
+            },
+            {
+              "title": "Any linear combination within range can be reached",
+              "startSeconds": 2160
+            },
+            {
+              "title": "Making the coefficient of a positive",
+              "startSeconds": 2280
+            },
+            {
+              "title": "The filling and pouring algorithm",
+              "startSeconds": 2580
+            },
+            {
+              "title": "Proving the algorithm reaches L",
+              "startSeconds": 2880
+            },
+            {
+              "title": "Euclid's algorithm (the Pulverizer)",
+              "startSeconds": 3540
+            },
+            {
+              "title": "GCD(a, b) = GCD(rem(b, a), a)",
+              "startSeconds": 3660
+            },
+            {
+              "title": "GCD is a linear combination of a and b",
+              "startSeconds": 4320
+            },
+            {
+              "title": "GCD is the smallest positive linear combination",
+              "startSeconds": 4680
+            }
+          ],
+          "summary": "Number theory, the study of the integers, is introduced through the water jug puzzle from Die Hard 3. Modelling the jugs as a state machine and using an invariant shows that any amount measured must be a multiple of the GCD of the jug sizes, and an explicit filling-and-pouring algorithm shows every linear combination of the sizes within range can be measured. Euclid's algorithm then shows that GCD(a, b) is itself a linear combination of a and b, so the GCD is the smallest positive linear combination.",
+          "quiz": [
+            {
+              "question": "What does 'm divides a' mean?",
+              "choices": [
+                "a divided by m is a prime",
+                "There is an integer k such that a = k·m",
+                "There is an integer k such that m = k·a"
+              ],
+              "correctIndex": 1,
+              "explanation": "m | a means a is an integer multiple of m. Every integer divides 0, because 0 = 0·m."
+            },
+            {
+              "question": "Why can a 33 gallon jug and a 55 gallon jug never measure exactly 4 gallons?",
+              "choices": [
+                "The jugs are too heavy",
+                "Only odd amounts can be measured",
+                "Both sizes are divisible by 11, so every reachable amount is a multiple of 11, and 4 is not"
+              ],
+              "correctIndex": 2,
+              "explanation": "If m divides both jug sizes, m divides the amount in each jug in every reachable state. Here m = 11."
+            },
+            {
+              "question": "What does the lemma behind Euclid's algorithm say?",
+              "choices": [
+                "GCD(a, b) = GCD(rem(b, a), a)",
+                "GCD(a, b) = a + b",
+                "GCD(a, b) = rem(a, b)"
+              ],
+              "correctIndex": 0,
+              "explanation": "Replacing b by its remainder on division by a does not change the common divisors, so the GCD stays the same, and the numbers get smaller."
+            },
+            {
+              "question": "Which statement characterises GCD(a, b)?",
+              "choices": [
+                "It is always 1",
+                "It is the smallest positive linear combination of a and b",
+                "It is the largest linear combination of a and b"
+              ],
+              "correctIndex": 1,
+              "explanation": "The GCD divides every linear combination, and the GCD itself is a linear combination, so it is the smallest positive one."
+            }
+          ],
+          "exercise": {
+            "prompt": "(a) Use Euclid's algorithm to compute GCD(252, 105), writing each step as a remainder. (b) Write GCD(252, 105) as a linear combination of 252 and 105 by working backwards. (c) Can jugs of 6 and 15 gallons measure exactly 9 gallons? Exactly 4? Explain. (d) Describe a sequence of fills and pours that leaves 4 gallons in the 5 gallon jug, starting from empty 3 and 5 gallon jugs.",
+            "hint": "(a) 252 = 2·105 + 42; 105 = 2·42 + 21; 42 = 2·21 + 0, so the GCD is 21. (b) 21 = 105 − 2·42 = 105 − 2(252 − 2·105) = 5·105 − 2·252. (c) GCD(6, 15) = 3, which divides 9 but not 4, so 9 is possible and 4 is not. (d) One way: fill 3, pour into 5; fill 3, pour into 5 until full (1 left in the 3); empty 5; pour the 1 into 5; fill 3; pour into 5, giving 4."
+          },
+          "content": "## Introduction: number theory and the water jug puzzle\n\n**Number theory** is the study of the **integers**: …, −2, −1, 0, 1, 2, 3, … It is one of the oldest branches of mathematics, and it found major practical use in **cryptography**, the practice of hiding information, which the course returns to in the next lecture. The lecture uses the same tools as before, induction and invariants.\n\nThe motivating example is a scene from *Die Hard 3*: a bomb is disarmed only by placing exactly four gallons of water on a scale, using a five gallon jug and a three gallon jug. In class the jugs are filled with tennis balls, one per gallon. One solution:\n\n1. Fill the 3 gallon jug and pour it into the 5 gallon jug: (3, 0) in the (3, 5) jugs becomes (0, 3).\n2. Fill the 3 gallon jug again and pour into the 5 gallon jug until it is full. Two gallons go in, leaving 1 in the small jug: (1, 5).\n3. Empty the 5 gallon jug and pour the 1 gallon into it: (0, 1).\n4. Fill the 3 gallon jug and pour it into the 5 gallon jug: (0, 4).\n\nSo four gallons can be measured. But with a 3 gallon jug and a **6** gallon jug it cannot, because every operation leaves a multiple of 3 gallons in each jug.\n\n## Divisibility\n\n**m divides a**, written m | a, if there is an integer k such that **a = k·m**. For example 3 | 6. Every integer divides 0, since 0 = 0·m.\n\n## The jugs as a state machine\n\nLet the jugs hold **a** and **b** gallons, with a ≤ b.\n\n**Theorem.** If m | a and m | b, then m divides the amount in each jug in every state reachable by filling, emptying and pouring.\n\nA **state** is a pair (x, y): x gallons in the a jug, y in the b jug. The start state is (0, 0). The transitions from (x, y) are:\n\n| Operation | New state | Condition |\n|---|---|---|\n| Empty the a jug | (0, y) | |\n| Empty the b jug | (x, 0) | |\n| Fill the a jug | (a, y) | |\n| Fill the b jug | (x, b) | |\n| Pour a into b | (0, x + y) | if x + y ≤ b |\n| Pour a into b | (x + y − b, b) | if x + y ≥ b |\n| Pour b into a | (x + y, 0) | if x + y ≤ a |\n| Pour b into a | (a, x + y − a) | if x + y ≥ a |\n\n### The invariant\n\nLet P(n) be: \"if (x, y) is the state after n transitions, then m | x and m | y\".\n\n- **Base case** n = 0: the state is (0, 0), and m | 0.\n- **Inductive step**: assume m divides x and y. After one more transition, each jug holds one of 0, x, y, a, b, x + y, x + y − a or x + y − b. By the assumption m | a and m | b, and by the fact that if m divides two numbers it divides any linear combination of them, m divides every one of these. So P(n + 1) holds.\n\n**Corollary.** GCD(a, b) divides the amount in each jug in every reachable state.\n\nThe **greatest common divisor**, GCD(a, b), is the largest positive integer dividing both. GCD(3, 5) = 1 and GCD(52, 44) = 4. Two numbers with GCD 1 are **relatively prime**.\n\nIn the joke \"Die Hard 5\", the jugs hold 33 and 55 gallons. Both are divisible by 11, and 11 does not divide 4, so 4 gallons is impossible.\n\n## Every linear combination in range can be reached\n\nA **linear combination** of a and b is s·a + t·b with integers s and t, which may be negative. For example 4 = −2·3 + 2·5.\n\n**Theorem.** Every linear combination L = s·a + t·b with 0 ≤ L ≤ b can be obtained in one of the jugs.\n\nFirst rewrite L so that the coefficient of a is positive. Adding n·b·a to the first term and subtracting n·a·b from the second does not change L, and choosing n large enough makes s′ = s + n·b > 0. For instance 4 = −2·3 + 2·5 = 3·3 − 1·5.\n\n**Algorithm.** Repeat s′ times: fill the a jug and pour it into the b jug; whenever the b jug becomes full, empty it and keep pouring.\n\nFor 4 = 3·3 − 1·5 the three rounds are:\n\n| Round | States (3 jug, 5 jug) |\n|---|---|\n| 1 | (0, 0) → (3, 0) → (0, 3) |\n| 2 | (0, 3) → (3, 3) → (1, 5) → (1, 0) → (0, 1) |\n| 3 | (0, 1) → (3, 1) → (0, 4) |\n\n**Why it works.** The a jug is filled s′ times, adding s′·a gallons, and the b jug is emptied u times for some u, removing u·b gallons. Let r be the amount left in the b jug, so 0 ≤ r ≤ b and r = s′·a − u·b. Since L = s′·a + t′·b,\n\n```text\nr = L − (t′ + u)·b\n```\n\nBoth L and r lie between 0 and b (taking 0 < L < b, since L = 0 and L = b are easy). If t′ + u were not zero, r would fall outside that range. So t′ + u = 0 and r = L.\n\n## Euclid's algorithm\n\nThe **division theorem**: for any integers b and a > 0 there are a unique quotient q and remainder r with b = q·a + r and 0 ≤ r < a. Write r = rem(b, a). (The lecture states the range of r loosely in the captions; the standard statement is 0 ≤ r < a, *verify*.)\n\n**Lemma.** GCD(a, b) = GCD(rem(b, a), a).\n\nExample:\n\n```text\nGCD(105, 224): 224 = 2·105 + 14  → GCD(14, 105)\n              105 = 7·14 + 7    → GCD(7, 14)\n               14 = 2·7 + 0     → GCD(0, 7) = 7\n```\n\nRepeating this is **Euclid's algorithm**, called the **Pulverizer** in the course text. It ends because the remainders keep getting smaller.\n\nThe lemma holds because any common divisor of a and b also divides b − q·a = rem(b, a), and conversely any common divisor of rem(b, a) and a also divides b = rem(b, a) + q·a. So the two pairs have the same common divisors.\n\n## The GCD is a linear combination\n\n**Theorem.** GCD(a, b) is a linear combination of a and b.\n\nProof by induction with the invariant: after n steps of Euclid's algorithm, the current pair (x, y) consists of linear combinations of a and b, and GCD(x, y) = GCD(a, b).\n\n- **Base case**: (x, y) = (a, b), and a = 1·a + 0·b, b = 0·a + 1·b.\n- **Inductive step**: the next pair is (rem(y, x), x) = (y − q·x, x). A linear combination of linear combinations is again a linear combination, and the lemma keeps the GCD unchanged.\n\nAt the end the pair is (0, d) with d = GCD(0, d) = GCD(a, b), and d is a linear combination of a and b.\n\n### Putting it together\n\n- The GCD divides every reachable amount, and every linear combination.\n- Every linear combination in range can be reached.\n- The GCD is itself a linear combination.\n\nTherefore **GCD(a, b) is the smallest positive linear combination of a and b**, and the amounts that can be measured with a and b gallon jugs are exactly the multiples of GCD(a, b) within range.\n\n## Common pitfalls\n\n- Forgetting that every integer divides 0.\n- Listing only some of the jug transitions; pouring has two cases depending on whether the target jug fills up.\n- Using a negative coefficient as the repeat count in the algorithm; rewrite the combination so the coefficient of a is positive.\n- Stopping Euclid's algorithm before the remainder is 0; the GCD is the last non-zero remainder.\n\n## Key takeaways\n\n- m | a means a = k·m for some integer k.\n- Any amount measured with a and b gallon jugs is a multiple of GCD(a, b).\n- Every linear combination of a and b within range can be measured.\n- Euclid's algorithm computes GCD(a, b) by repeatedly replacing the pair with (remainder, smaller number).\n- GCD(a, b) is a linear combination of a and b, and the smallest positive one.\n",
+          "contentStatus": "full",
+          "videoId": "NuY7szYSXSw",
+          "sourceUrl": "https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-fall-2010/resources/lecture-4-number-theory-i/",
+          "speaker": "Dr. Marten van Dijk"
+        },
+        {
+          "id": "lecture-5-number-theory-ii",
+          "title": "Lecture 5: Number Theory II",
+          "startSeconds": 0,
+          "endSeconds": 4720,
+          "chapters": [
+            {
+              "title": "Encryption as an application of number theory",
+              "startSeconds": 0
+            },
+            {
+              "title": "Turing's code, version 1: multiply by a secret prime",
+              "startSeconds": 240
+            },
+            {
+              "title": "Breaking version 1 with a GCD",
+              "startSeconds": 540
+            },
+            {
+              "title": "Turing's code, version 2: multiply modulo a public prime",
+              "startSeconds": 660
+            },
+            {
+              "title": "Congruences",
+              "startSeconds": 900
+            },
+            {
+              "title": "Multiplicative inverses",
+              "startSeconds": 1020
+            },
+            {
+              "title": "Decrypting version 2",
+              "startSeconds": 1260
+            },
+            {
+              "title": "Known-plaintext attack on version 2",
+              "startSeconds": 1560
+            },
+            {
+              "title": "Euler's totient function",
+              "startSeconds": 1920
+            },
+            {
+              "title": "Euler's theorem",
+              "startSeconds": 2280
+            },
+            {
+              "title": "Inverses exist exactly when GCD is 1",
+              "startSeconds": 2460
+            },
+            {
+              "title": "Lemma: multiplying by k permutes the residues",
+              "startSeconds": 2700
+            },
+            {
+              "title": "Proof of Euler's theorem",
+              "startSeconds": 3360
+            },
+            {
+              "title": "Fermat's little theorem and inverses mod p",
+              "startSeconds": 3540
+            },
+            {
+              "title": "RSA: keys, encryption and decryption",
+              "startSeconds": 3840
+            },
+            {
+              "title": "Why RSA decryption works",
+              "startSeconds": 4140
+            },
+            {
+              "title": "Fully homomorphic encryption",
+              "startSeconds": 4620
+            }
+          ],
+          "summary": "The second number theory lecture uses encryption as its theme. Two simple schemes attributed to Turing are described and broken, which motivates congruences and multiplicative inverses. Euler's totient function and Euler's theorem are proved, Fermat's little theorem follows as a special case, and these results are used to explain RSA public-key encryption and prove that its decryption recovers the original message.",
+          "quiz": [
+            {
+              "question": "When does x have a multiplicative inverse modulo n?",
+              "choices": [
+                "Always",
+                "Only when x is prime",
+                "Exactly when GCD(x, n) = 1"
+              ],
+              "correctIndex": 2,
+              "explanation": "If GCD(x, n) = 1 then 1 is a linear combination s·n + t·x, so t·x ≡ 1 (mod n). If the GCD is bigger than 1, no such inverse exists."
+            },
+            {
+              "question": "What does Euler's theorem say?",
+              "choices": [
+                "If GCD(k, n) = 1, then k^φ(n) ≡ 1 (mod n)",
+                "k^n ≡ k (mod n) for every k",
+                "φ(n) = n − 1 for every n"
+              ],
+              "correctIndex": 0,
+              "explanation": "φ(n) counts the integers from 1 to n − 1 that are relatively prime to n, and raising k to that power gives 1 modulo n when k and n share no common factor."
+            },
+            {
+              "question": "In RSA, what is the public key?",
+              "choices": [
+                "The primes p and q",
+                "The pair (e, n), where n = p·q and GCD(e, (p − 1)(q − 1)) = 1",
+                "The pair (d, n)"
+              ],
+              "correctIndex": 1,
+              "explanation": "Anyone can encrypt with (e, n). The secret key is (d, n), where d is the inverse of e modulo (p − 1)(q − 1)."
+            },
+            {
+              "question": "Why was Turing's code version 1 insecure?",
+              "choices": [
+                "Multiplying is slow",
+                "The message was not a prime",
+                "The GCD of two ciphertexts encrypted with the same secret prime k reveals k"
+              ],
+              "correctIndex": 2,
+              "explanation": "Ciphertexts m₁·k and m₂·k share the factor k, and with distinct prime messages their GCD is k."
+            }
+          ],
+          "exercise": {
+            "prompt": "(a) Compute φ(12) and φ(15). (b) Find the multiplicative inverse of 3 modulo 7. (c) Check Fermat's little theorem for k = 2 and p = 5. (d) In RSA let p = 5, q = 11, e = 3. Find n, check that e is valid, find d, and encrypt m = 4. (e) Explain how an attacker who knows one plaintext and its ciphertext can recover the key in Turing's code version 2.",
+            "hint": "(a) φ(12) = 4 (1, 5, 7, 11); φ(15) = 8 (1, 2, 4, 7, 8, 11, 13, 14). (b) 3·5 = 15 ≡ 1 (mod 7), so the inverse is 5. (c) 2⁴ = 16 ≡ 1 (mod 5). (d) n = 55, (p − 1)(q − 1) = 40, GCD(3, 40) = 1, d = 27 because 3·27 = 81 ≡ 1 (mod 40). 4³ = 64 ≡ 9 (mod 55). (e) Compute the inverse of the plaintext m modulo the public prime p and multiply it by the ciphertext to get k modulo p."
+          },
+          "content": "## Introduction: encryption\n\n**Cryptology** is the art of hiding information. In a typical encryption scheme the sender and receiver share keys beforehand. An encryption algorithm turns a **plaintext** m into a **ciphertext** m′, and decryption turns m′ back into m using the keys. Both should be efficient, and someone who intercepts m′ without the keys should learn nothing about m.\n\nThe lecture attributes the first proposal to use number theory in cryptography to Alan Turing, before the Second World War, and reconstructs two simple schemes in that spirit.\n\n## Turing's code, version 1\n\n1. Turn the message into a number, for example \"victory\" becomes 22090320151825 by writing each letter's position in the alphabet with two digits. A few extra digits can make it a **prime** m.\n2. Sender and receiver share a secret prime **k**.\n3. Encrypt: m′ = m·k. Decrypt: divide m′ by k.\n\nFactoring a product of two large primes is believed to be hard, so one ciphertext alone may not reveal m. But if an attacker intercepts two ciphertexts m₁·k and m₂·k encrypted with the same key, their **GCD is k** (when the messages are distinct primes). The key is exposed, so the scheme is not secure.\n\n## Turing's code, version 2\n\nNow share a **public** prime p, known to everyone, as well as the secret prime k. The message m is a number with 0 ≤ m ≤ p − 1, and\n\n```text\nm′ = rem(m·k, p)\n```\n\nDecryption needs a way to \"divide by k\" modulo p. That is what modular inverses provide.\n\n### Congruences\n\n**x ≡ y (mod n)** means n divides x − y. For example 31 ≡ 16 (mod 5), because 31 − 16 = 15 = 3·5.\n\n### Multiplicative inverses\n\nThe **multiplicative inverse** of x modulo n is a number x⁻¹ in {0, 1, …, n − 1} such that\n\n```text\nx · x⁻¹ ≡ 1 (mod n)\n```\n\nExamples: 2·3 = 6 ≡ 1 (mod 5), so 2 and 3 are inverses modulo 5. And 5·5 = 25 ≡ 1 (mod 6), so 5 is its own inverse modulo 6.\n\n**Key fact.** k has an inverse modulo n **if and only if** GCD(k, n) = 1. If the GCD is 1, then 1 = s·n + t·k, so t·k − 1 is a multiple of n and t is the inverse.\n\n### Decryption and the known-plaintext attack\n\nSince m′ = rem(m·k, p), we have m′ ≡ m·k (mod p). Multiplying by k⁻¹ gives m′·k⁻¹ ≡ m (mod p), and because m is in 0 … p − 1, m = rem(m′·k⁻¹, p).\n\nBut the scheme falls to a **known-plaintext attack**. If an attacker knows one message m and its ciphertext m′, then m′ ≡ m·k (mod p). Since p is prime and m is not a multiple of p, m has an inverse modulo p, so k ≡ m′·m⁻¹ (mod p). With k known, every future message can be decrypted.\n\n## Euler's totient function and Euler's theorem\n\n**Euler's totient function** φ(n) is the number of integers in 1, 2, …, n − 1 that are relatively prime to n.\n\n| n | Relatively prime to n | φ(n) |\n|---|---|---|\n| 12 | 1, 5, 7, 11 | 4 |\n| 15 | 1, 2, 4, 7, 8, 11, 13, 14 | 8 |\n\n**Euler's theorem.** If GCD(n, k) = 1, then k^φ(n) ≡ 1 (mod n).\n\n### Ingredients of the proof\n\n- **Cancellation lemma.** If GCD(n, k) = 1 and a·k ≡ b·k (mod n), then a ≡ b (mod n). Multiply both sides by k⁻¹.\n- **Permutation lemma.** Let k₁, …, k_r be the integers in 1 … n − 1 relatively prime to n, so r = φ(n). Then the remainders rem(k₁·k, n), …, rem(k_r·k, n) are the same set.\n  - The remainders are all different: if rem(kᵢ·k, n) = rem(kⱼ·k, n) then kᵢ·k ≡ kⱼ·k (mod n), so kᵢ ≡ kⱼ (mod n) by cancellation, and since both lie in 1 … n − 1, kᵢ = kⱼ.\n  - Each remainder is relatively prime to n: GCD(n, rem(kᵢ·k, n)) = GCD(n, kᵢ·k) = 1, because both kᵢ and k are relatively prime to n.\n  - A subset with r elements of a set with r elements is the whole set.\n\n### The proof\n\nMultiply the kᵢ together. Because the two sets are equal, the product equals the product of the remainders, so\n\n```text\nk₁·k₂·…·k_r ≡ (k₁·k)·(k₂·k)·…·(k_r·k) = (k₁·k₂·…·k_r) · k^r  (mod n)\n```\n\nThe product k₁·…·k_r is relatively prime to n, so it can be cancelled, leaving 1 ≡ k^r (mod n), that is k^φ(n) ≡ 1 (mod n).\n\n## Fermat's little theorem\n\nIf p is prime and 1 ≤ k ≤ p − 1, then **k^(p−1) ≡ 1 (mod p)**. This follows from Euler's theorem because every integer from 1 to p − 1 is relatively prime to p, so φ(p) = p − 1.\n\nA consequence: k · k^(p−2) = k^(p−1) ≡ 1 (mod p), so **k⁻¹ ≡ k^(p−2) (mod p)**. (One caption says \"modulo k\" here; the modulus is p, *verify*.)\n\n## RSA\n\nRSA, invented at MIT in 1977 by Rivest, Shamir and Adleman, was the first widely used **public-key** scheme: sender and receiver do not need to share a secret key beforehand.\n\n### Key generation\n\n1. Generate two distinct large primes p and q.\n2. Let n = p·q. Security relies on factoring such a product being hard.\n3. Choose e with GCD(e, (p − 1)(q − 1)) = 1. The **public key** is (e, n).\n4. Compute d with d·e ≡ 1 (mod (p − 1)(q − 1)). It exists because e is relatively prime to (p − 1)(q − 1). The **secret key** is (d, n).\n\n### Encryption and decryption\n\n```text\nencrypt:  m′ = rem(m^e, n)\ndecrypt:  m  = rem(m′^d, n)\n```\n\n### Why decryption works\n\nm′ ≡ m^e (mod n), so m′^d ≡ m^(e·d) (mod n). Since e·d ≡ 1 (mod (p − 1)(q − 1)), there is an integer r with e·d = 1 + r(p − 1)(q − 1), and\n\n```text\nm^(e·d) = m · (m^(p−1))^(r(q−1))\n```\n\n- If p does not divide m, Fermat's little theorem gives m^(p−1) ≡ 1 (mod p), so m′^d ≡ m (mod p).\n- If p divides m, both m′^d and m are ≡ 0 (mod p).\n\nSo p divides m′^d − m in every case, and likewise q divides it. Two distinct primes dividing a number means their product n divides it, so m′^d ≡ m (mod n). Since 0 ≤ m ≤ n − 1, m = rem(m′^d, n).\n\nRSA has been widely used for decades. The lecture closes by mentioning fully homomorphic encryption: Craig Gentry's 2009 result allowing computations on encrypted data, and later simpler constructions. The hard part of cryptography research is proving security, usually by reducing breaking the scheme to a problem believed to be hard.\n\n## Common pitfalls\n\n- Assuming every number has an inverse modulo n; it needs GCD 1.\n- Reusing a key across messages in a weak scheme, which can leak it through a GCD.\n- Confusing the public key (e, n) with the secret key (d, n).\n- Computing d modulo n instead of modulo (p − 1)(q − 1).\n- Applying Fermat's little theorem when p divides the base.\n\n## Key takeaways\n\n- x ≡ y (mod n) means n divides x − y.\n- x has an inverse modulo n exactly when GCD(x, n) = 1.\n- Simple multiplication-based codes fall to GCD or known-plaintext attacks.\n- Euler's theorem: k^φ(n) ≡ 1 (mod n) if GCD(k, n) = 1; Fermat's little theorem is the case n prime.\n- RSA publishes (e, n), keeps d secret, and decrypts by raising the ciphertext to the power d modulo n.\n",
+          "contentStatus": "full",
+          "videoId": "XX7ePR21Ook",
+          "sourceUrl": "https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-fall-2010/resources/lecture-5-number-theory-ii/",
+          "speaker": "Dr. Marten van Dijk"
+        }
+      ]
+    }
+  ],
+  "summarySource": "transcript"
+}
