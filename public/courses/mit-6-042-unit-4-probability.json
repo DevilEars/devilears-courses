@@ -1,0 +1,857 @@
+{
+  "id": "mit-6-042-unit-4-probability",
+  "title": "Mathematics for Computer Science, Unit 4: Probability (MIT 6.042J)",
+  "description": "Unit 4 of MIT’s mathematics for computer science course: an introduction to probability, conditional probability, independence, random variables, expectation, large deviations and random walks. Eight written lessons, one per lecture from MIT OpenCourseWare’s 6.042J Mathematics for Computer Science video lectures (Fall 2010). Each lesson has notes, a quiz and an exercise, so you can learn without watching the video.",
+  "level": "Intermediate",
+  "category": "Mathematics",
+  "source": {
+    "name": "MIT OpenCourseWare",
+    "channelUrl": "https://www.youtube.com/@mitocw",
+    "creator": "Prof. Tom Leighton",
+    "videoTitle": "MIT 6.042J Mathematics for Computer Science (Fall 2010), video lectures by Prof. Tom Leighton, lectures 18–25",
+    "videoId": "SmFwFdESMHI",
+    "videoUrl": "https://www.youtube.com/watch?v=SmFwFdESMHI",
+    "duration": "10:59:05",
+    "durationSeconds": 39545,
+    "kind": "ocw",
+    "courseUrl": "https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-fall-2010/",
+    "license": {
+      "name": "CC BY-NC-SA 4.0",
+      "url": "https://creativecommons.org/licenses/by-nc-sa/4.0/"
+    }
+  },
+  "thumbnailUrl": "https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-fall-2010/42ba5c4fb2e9df43aa8b2bc0566b459f_6-042jf10.jpg",
+  "modules": [
+    {
+      "id": "part-a-probability-spaces",
+      "title": "Part A: Probability, conditional probability and independence",
+      "lessons": [
+        {
+          "id": "lecture-18-probability-introduction",
+          "title": "Lecture 18: Probability Introduction",
+          "startSeconds": 0,
+          "endSeconds": 5033,
+          "chapters": [
+            {
+              "title": "Why probability matters",
+              "startSeconds": 0
+            },
+            {
+              "title": "The Monty Hall problem",
+              "startSeconds": 420
+            },
+            {
+              "title": "The public controversy",
+              "startSeconds": 1140
+            },
+            {
+              "title": "Outcomes and sample spaces",
+              "startSeconds": 1680
+            },
+            {
+              "title": "The tree method",
+              "startSeconds": 2100
+            },
+            {
+              "title": "Probability spaces",
+              "startSeconds": 2460
+            },
+            {
+              "title": "Assigning probabilities to the tree",
+              "startSeconds": 2640
+            },
+            {
+              "title": "Events",
+              "startSeconds": 3300
+            },
+            {
+              "title": "Staying versus switching",
+              "startSeconds": 3540
+            },
+            {
+              "title": "Nontransitive dice and uniform spaces",
+              "startSeconds": 3720
+            },
+            {
+              "title": "Rolling the dice twice",
+              "startSeconds": 4560
+            }
+          ],
+          "summary": "This lecture introduces outcomes, sample spaces, probability spaces and events, and uses the tree method to solve the Monty Hall problem. It then applies the same method to a set of nontransitive dice, where no single die is best.",
+          "quiz": [
+            {
+              "question": "Which conditions define a probability function Pr on a sample space S?",
+              "choices": [
+                "Every outcome has probability between 0 and 1, and the probabilities of all outcomes sum to 1",
+                "Every outcome has the same probability 1/|S|",
+                "Every outcome has probability greater than 0, and the probabilities can sum to any number"
+              ],
+              "correctIndex": 0,
+              "explanation": "Only nonnegativity (between 0 and 1) and a total of 1 are required; outcomes need not be equally likely."
+            },
+            {
+              "question": "In Monty Hall, the host always reveals a different door that hides a goat. What is the probability of winning by switching?",
+              "choices": [
+                "1/3",
+                "2/3",
+                "1/2"
+              ],
+              "correctIndex": 1,
+              "explanation": "Switching wins in six of the twelve outcomes, each with probability 1/9, giving 6/9 = 2/3."
+            },
+            {
+              "question": "How is the probability of an event computed?",
+              "choices": [
+                "By multiplying the probabilities of all outcomes in the event",
+                "By counting the outcomes in the event and always dividing by |S|",
+                "By adding the probabilities of all outcomes in the event"
+              ],
+              "correctIndex": 2,
+              "explanation": "An event is a subset of the sample space. Counting and dividing by |S| works only when the space is uniform."
+            },
+            {
+              "question": "A fair die A shows 2, 6 or 7; B shows 1, 5 or 9; C shows 3, 4 or 8, each value equally likely. Which statement is true for one roll?",
+              "choices": [
+                "A beats B, B beats C and C beats A, each with probability 5/9",
+                "B is the best die because it has the highest face",
+                "All three dice are equally good because their faces have the same sum"
+              ],
+              "correctIndex": 0,
+              "explanation": "Each die loses to another with probability 5/9. Having the advantage is not a transitive relation."
+            }
+          ],
+          "exercise": {
+            "prompt": "(a) List every Monty Hall outcome (prize, first choice, revealed door) in which the player first chooses door 1. Give the probability of each and the probability that switching wins, given that first choice. (b) Throw two fair standard dice. What is the probability that their sum is 7? (c) For the dice A = {2, 6, 7} and B = {1, 5, 9}, enumerate the nine pairs and find the probability that A beats B on a single roll.",
+            "hint": "(a) There are four outcomes starting from door 1; two have probability 1/18 and two have probability 1/9. (b) Use the 36 ordered pairs, which are equally likely. (c) Make a 3 by 3 table."
+          },
+          "content": "## Introduction: why probability needs a systematic method\n\nProbability appears throughout computer science: randomised algorithms run faster by using random choices, and hashing, performance analysis, coding theory and cryptography all rely on it. It is also used to assess the reliability of systems, to interpret opinion polls and to evaluate medical tests and studies. Despite its importance, human intuition about probability is often wrong. The remedy taught in this lecture is to write down the model explicitly and follow a fixed procedure instead of guessing.\n\n## The Monty Hall problem\n\nThe Monty Hall problem comes from the game show *Let's Make a Deal*. A prize is hidden behind one of three doors, and the other two hide goats. You choose a door. The host, who knows where the prize is, opens a different door showing a goat and offers you the chance to switch to the remaining closed door. Should you switch?\n\nIn 1990 the columnist Marilyn answered this question in *Parade* magazine: switch, because it wins with probability 2/3. Many readers, including mathematicians, insisted that the two remaining doors are equally likely, giving 1/2. Her illustrations, such as imagining a million doors, and suggestions to repeat the experiment were not formal proofs. Marilyn was nevertheless correct, as the analysis below shows.\n\n## Outcomes, sample spaces and the tree method\n\nAn **outcome**, also called a **sample point** or **atomic event**, records every random choice in an experiment. The **sample space** S is the set of all possible outcomes.\n\nAssume the player always switches, and describe an outcome by three numbers: (prize door, player's first door, door revealed by the host). For example, (2, 1, 3) is a win for a switching player. Not every triple is possible: (1, 2, 1) is impossible because the host never reveals the prize, and (2, 1, 1) is impossible because the host never reveals the player's own door.\n\nThe **tree method** builds the sample space one step at a time:\n\n1. There are three branches for where the prize is placed.\n2. From each of those, there are three branches for the player's first choice.\n3. From each of those, there are branches for the door the host reveals. If the player's first choice was the prize, the host has two choices; otherwise the host has only one.\n\nThis gives 12 outcomes. Half of them are wins for the switching player and half are losses. That does not mean the winning probability is 1/2, because the outcomes are not necessarily equally likely.\n\n## Probability spaces\n\nA **probability space** consists of a sample space S and a probability function Pr that assigns a real number to every outcome, such that:\n\n- 0 ≤ Pr[w] ≤ 1 for every outcome w in S;\n- the sum of Pr[w] over all w in S equals 1.\n\nAny assignment satisfying these two rules defines a valid probability space. The practical task is to choose one that models the experiment, which requires explicit assumptions. For Monty Hall:\n\n- The prize is in each door with probability 1/3.\n- The player does not know where the prize is and chooses each door with probability 1/3, wherever the prize is.\n- When the host has two possible doors to reveal, each is chosen with probability 1/2.\n\nWrite these probabilities on the edges of the tree. A forced choice gets probability 1. The probability of an outcome is the **product of the probabilities along its path** from the root.\n\n| Situation | Number of outcomes | Probability of each | Switching result |\n| --- | --- | --- | --- |\n| First choice is the prize | 6 | (1/3)(1/3)(1/2) = 1/18 | Loss |\n| First choice is a goat | 6 | (1/3)(1/3)(1) = 1/9 | Win |\n\nThe third assumption does not change the overall answer with three doors. With four or more doors, however, a host strategy known to the player can give the player useful information.\n\n## Events\n\nAn **event** is any subset E of the sample space. Its probability is the sum of the probabilities of its outcomes:\n\nPr[E] = sum over w in E of Pr[w].\n\nThe six winning outcomes for switching therefore give probability 6/9 = **2/3**. The six losing outcomes give 6/18 = **1/3**. The two values add to 1, as they must.\n\nStaying wins exactly when switching loses, because after the host's move only the original door and one alternative remain. So staying wins with probability 1/3. Switching is twice as likely to win.\n\n## A uniform space: nontransitive dice\n\nA probability space is **uniform** if every outcome has the same probability. With |S| outcomes, each then has probability 1/|S|, and the probability of an event E is |E|/|S|.\n\nConsider three dice. Each has three distinct values, every value appearing on two of its six faces, so each value has probability 1/3:\n\n- Die A: 2, 6, 7\n- Die B: 1, 5, 9\n- Die C: 3, 4, 8\n\nTwo players each roll their die, and the higher value wins. For any pair of dice there are 3 × 3 = 9 equally likely outcomes.\n\n| Match | The first die wins | Probability |\n| --- | --- | --- |\n| C against A | C's 3 and 4 each beat only 2; C's 8 beats all three values | 5/9 |\n| B against C | B's 5 beats 3 and 4; B's 9 beats all three values | 5/9 |\n| A against B | A's 2 beats only 1; A's 6 and 7 each beat 1 and 5 | 5/9 |\n\nThe three dice have the same sum of values, yet they form a cycle: A tends to beat B, B tends to beat C, and C tends to beat A. Such dice are **nontransitive**. The player who chooses second can always pick a die that is more likely to beat the first player's choice.\n\nChanging the rules can reverse the result. Suppose each player rolls twice and the higher sum wins. There are now 9 × 9 = 81 equally likely outcomes. For one roll A beats B, but with two rolls B's sum beats A's sum 42 times out of 81, A's beats B's 37 times, and 2 outcomes tie. In fact, the whole cycle reverses with two rolls. Different numbers of rolls can produce further orderings, and with more faces, dice can be constructed to realise very general patterns of pairwise wins.\n\n## Common pitfalls\n\n- **Assuming outcomes are equally likely.** Counting favourable outcomes and dividing by the total is valid only for a uniform space. Doing so for Monty Hall gives the incorrect answer 1/2.\n- **Leaving assumptions unstated.** The analysis depends on how the prize is hidden and how the host chooses a door. A host who revealed a goat by accident would define a different problem.\n- **Relying on a few trials.** A handful of classroom games cannot establish a probability.\n- **Assuming probabilities behave transitively.** Because A beats B and B beats C, it does not follow that A beats C.\n- **Drawing large trees wastefully.** Group outcomes, for example by the sum of two rolls, to keep counting manageable.\n\n## Key takeaways\n\n- An outcome records all random choices; the sample space is the set of all outcomes.\n- A probability function gives each outcome a value in [0, 1], and all values sum to 1.\n- Build outcomes with a tree, multiply edge probabilities along a path, and add the probabilities of the outcomes in an event.\n- In the standard Monty Hall game, switching wins with probability 2/3.\n- Calculations on an explicit probability space are more reliable than intuition.\n",
+          "contentStatus": "full",
+          "videoId": "SmFwFdESMHI",
+          "sourceUrl": "https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-fall-2010/resources/lecture-18-probability-introduction/",
+          "speaker": "Prof. Tom Leighton"
+        },
+        {
+          "id": "lecture-19-conditional-probability",
+          "title": "Lecture 19: Conditional Probability",
+          "startSeconds": 0,
+          "endSeconds": 4902,
+          "chapters": [
+            {
+              "title": "Conditional probability",
+              "startSeconds": 0
+            },
+            {
+              "title": "The product rule",
+              "startSeconds": 300
+            },
+            {
+              "title": "A best-of-three series",
+              "startSeconds": 480
+            },
+            {
+              "title": "Conditioning on later events",
+              "startSeconds": 1200
+            },
+            {
+              "title": "The fair and unfair coins",
+              "startSeconds": 1620
+            },
+            {
+              "title": "Prior probabilities and repeated flips",
+              "startSeconds": 2040
+            },
+            {
+              "title": "Polls",
+              "startSeconds": 2400
+            },
+            {
+              "title": "Medical testing",
+              "startSeconds": 2580
+            },
+            {
+              "title": "Carnival dice and inclusion-exclusion",
+              "startSeconds": 3240
+            },
+            {
+              "title": "Conditioning and set rules",
+              "startSeconds": 3780
+            },
+            {
+              "title": "Combined admissions data",
+              "startSeconds": 4020
+            },
+            {
+              "title": "Airline on-time rates",
+              "startSeconds": 4560
+            }
+          ],
+          "summary": "This lecture defines conditional probability and the product rule, and applies them to a playoff series, coin inference and medical testing. It also shows how inclusion-exclusion extends to probability and why combining groups can reverse a comparison.",
+          "quiz": [
+            {
+              "question": "For Pr[B] > 0, what is Pr[A | B]?",
+              "choices": [
+                "Pr[A] / Pr[B]",
+                "Pr[A ∩ B] / Pr[B]",
+                "Pr[A ∩ B] / Pr[A]"
+              ],
+              "correctIndex": 1,
+              "explanation": "Conditioning on B restricts attention to B and renormalises by dividing by Pr[B]."
+            },
+            {
+              "question": "A coin is chosen at random from a fair coin and a two-headed coin. It lands heads. What is the probability that it is the fair coin?",
+              "choices": [
+                "1/2",
+                "3/4",
+                "1/3"
+              ],
+              "correctIndex": 2,
+              "explanation": "Fair coin and heads has probability 1/4; heads has total probability 3/4; (1/4)/(3/4) = 1/3."
+            },
+            {
+              "question": "In the lecture's medical test, 10% of people have the disease, the false-negative rate is 10% and the false-positive rate is 30%. What fraction of positive results belong to people with the disease?",
+              "choices": [
+                "25%",
+                "70%",
+                "90%"
+              ],
+              "correctIndex": 0,
+              "explanation": "True positives are 0.09 of the population and false positives are 0.27, so 0.09/0.36 = 0.25."
+            },
+            {
+              "question": "You pick a number and roll three fair dice, winning if your number appears at least once. Why is the winning probability not 1/2?",
+              "choices": [
+                "The player must get the number on every die to win",
+                "The events for the three dice overlap, so adding 1/6 three times counts some outcomes more than once",
+                "The three dice are not allowed to show the same number"
+              ],
+              "correctIndex": 1,
+              "explanation": "Probabilities add directly only for disjoint events. Inclusion-exclusion gives 91/216 ≈ 0.421."
+            }
+          ],
+          "exercise": {
+            "prompt": "(a) A fair coin and a two-headed coin are chosen with equal probability, and the chosen coin is flipped three times, giving three heads. What is the probability that it is the fair coin? (b) A disease affects 1% of people. A test is positive for 99% of people with the disease and for 5% of people without it. Find the probability that a person with a positive test has the disease. (c) In the carnival dice game, compute the probability of winning by first finding the probability of losing.",
+            "hint": "(a) Use p = 1/2 and k = 3 in p / (p + 2^k (1 − p)). (b) Draw a tree with the disease first and the test result second. (c) Losing means all three dice miss the chosen number."
+          },
+          "content": "## Introduction: updating probability with information\n\nThe edges of a probability tree already carried statements such as: given that the prize is in box 1, the contestant chooses box 1 with probability 1/3. This lecture makes that idea precise. The **conditional probability** of A given B, written Pr[A | B], is the probability that A occurs when we know that B occurs.\n\n## Definition and the product rule\n\nIf Pr[B] > 0, then\n\nPr[A | B] = Pr[A ∩ B] / Pr[B].\n\nKnowing that B happened removes every outcome outside B. The remaining outcomes in which A happens are those in A ∩ B. Dividing by Pr[B] rescales the probabilities so that the reduced space has total probability 1. For example, Pr[B | B] = 1.\n\nMultiplying both sides by Pr[B] gives the **product rule**:\n\nPr[A ∩ B] = Pr[B] Pr[A | B].\n\nBy induction, this extends to n events:\n\nPr[A₁ ∩ A₂ ∩ … ∩ Aₙ] = Pr[A₁] Pr[A₂ | A₁] Pr[A₃ | A₁ ∩ A₂] … Pr[Aₙ | A₁ ∩ … ∩ Aₙ₋₁].\n\nThis justifies the tree method: each edge is labelled with a probability conditional on the path so far, and the probability of a leaf is the product along its path.\n\n## Example: a best-of-three series\n\nTwo teams play until one has won two games. Your team wins the first game with probability 1/2. After a win, it wins the next game with probability 2/3; after a loss, it wins the next game with probability 1/3.\n\n| Series | Probability | Your team wins the series? |\n| --- | --- | --- |\n| WW | (1/2)(2/3) = 1/3 | Yes |\n| WLW | (1/2)(1/3)(1/3) = 1/18 | Yes |\n| WLL | (1/2)(1/3)(2/3) = 1/9 | No |\n| LWW | (1/2)(1/3)(2/3) = 1/9 | Yes |\n| LWL | (1/2)(1/3)(1/3) = 1/18 | No |\n| LL | (1/2)(2/3) = 1/3 | No |\n\nLet A be winning the series and B winning the first game. Then Pr[A ∩ B] = 1/3 + 1/18 = 7/18, so\n\nPr[A | B] = (7/18) / (1/2) = **7/9**.\n\nThe total probability of winning the series is also 1/2 by symmetry, and Pr[B | A] is again 7/9.\n\nThe conditional formula works regardless of the order in which events occurred. Conditioning an earlier event on a later one is sometimes called an *a posteriori* probability. It describes the proportion among all cases in which the later event occurred.\n\nIn general, **Pr[A | B] differs from Pr[B | A]**. If A is contained in B and is a small part of it, then Pr[B | A] = 1 while Pr[A | B] is small. The two conditional probabilities are equal when Pr[A] = Pr[B], or when both events have a zero-probability intersection.\n\n## Example: which coin was flipped?\n\nChoose one of two coins with equal probability: a fair coin, or a coin with heads on both sides. Flip it and observe heads. The outcomes are:\n\n- fair coin, heads: 1/4\n- fair coin, tails: 1/4\n- two-headed coin, heads: 1/2\n\nThe probability that the coin is fair, given heads, is (1/4) / (1/4 + 1/2) = **1/3**. The initial choice was 50–50, but heads is more consistent with the two-headed coin. Observing tails would prove that the coin is fair.\n\n### The starting probability matters\n\nSuppose the fair coin is chosen with probability p. After k flips all showing heads,\n\nPr[fair | k heads] = p / (p + 2^k (1 − p)).\n\nFor a single heads this is p / (2 − p). If 0 < p < 1 and k grows, the probability approaches 0. But if p = 1, it remains 1 however many heads appear. Without knowing p, the observations alone do not determine the answer.\n\nSimilarly, if a random poll finds that 60% of the sample supports a candidate, either the whole population is close to 60% or the sample happened to be unrepresentative. The population itself is fixed; the randomness comes from choosing the sample.\n\n## Example: medical testing\n\nSuppose 10% of a population has a disease. A test is negative for 10% of people who have it (**false negatives**) and positive for 30% of people who do not (**false positives**).\n\n| Person | Test result | Probability |\n| --- | --- | --- |\n| Has the disease | Positive | 0.1 × 0.9 = 0.09 |\n| Has the disease | Negative | 0.1 × 0.1 = 0.01 |\n| Does not have it | Positive | 0.9 × 0.3 = 0.27 |\n| Does not have it | Negative | 0.9 × 0.7 = 0.63 |\n\nGiven a positive test, the probability of having the disease is 0.09 / (0.09 + 0.27) = **0.25**. Most people are healthy, so false positives outnumber true positives. A negative result is much more reassuring: only 0.01 / 0.64 = 1/64 of negative results are from people with the disease. Extra information, such as known exposure to the disease, would change the starting probability and must be included in the model.\n\nThe test is correct overall with probability 0.09 + 0.63 = 0.72. Simply declaring that everyone is healthy would be correct 90% of the time. Overall accuracy therefore does not by itself measure how useful a test or forecast is.\n\n## Unions of events: carnival dice\n\nA player chooses a number from 1 to 6 and rolls three fair dice, winning if the number appears at least once. Let Aᵢ be the event that die i shows the chosen number. Adding 1/6 + 1/6 + 1/6 = 1/2 is wrong because several dice can show the number together. Probabilities add directly only for disjoint events; otherwise the same argument with seven dice would give the impossible probability 7/6.\n\nInclusion-exclusion carries over from counting to probability, with each outcome weighted by its probability:\n\nPr[A₁ ∪ A₂ ∪ A₃] = 3/6 − 3/36 + 1/216 = 91/216 ≈ **0.421**.\n\nThe lecture first gives this value as 0.421 and a moment later calls it \"41%\", according to the captions (verify against the video).\n\nProbability rules also hold when every term is conditioned on the same event C. For example:\n\nPr[A ∪ B | C] = Pr[A | C] + Pr[B | C] − Pr[A ∩ B | C].\n\nThis applies to events on the **left** of the conditioning bar. You cannot split the condition itself. If C and D are disjoint, Pr[A | C ∪ D] is generally not Pr[A | C] + Pr[A | D].\n\n## Combining groups can reverse comparisons\n\nThe lecture describes a discrimination lawsuit concerning PhD admissions at Berkeley. According to that account, men were admitted at a higher rate in every department, while women were admitted at a higher rate across the whole university. Both can be true. Consider this illustrative data:\n\n| Department | Women admitted | Men admitted |\n| --- | --- | --- |\n| Computer science | 0 / 1 = 0% | 50 / 100 = 50% |\n| Electrical engineering | 70 / 100 = 70% | 1 / 1 = 100% |\n| Combined | 70 / 101 ≈ 69% | 51 / 101 ≈ 50% |\n\nMen have the higher rate in each department, but women have the higher combined rate because most women applied to the department with the higher admission rate. Which comparison is more informative depends on the data and the question being asked.\n\nAn airline comparison is clearer. In newspaper data for five cities, American Airlines had a better on-time rate than America West in **every** city. Overall, however, America West had about 90% on-time flights (6,520 of 7,260), against about 87% for American (3,300 of 3,820). America West flew many of its flights through Phoenix, where weather was good, while American had many flights through Seattle, where delays were common. A traveller going to any one of the five cities was better served by American.\n\n## Common pitfalls\n\n- **Reversing a conditional.** The probability of a positive test given disease is not the probability of disease given a positive test.\n- **Ignoring the prior probability.** Error rates of a test are not enough; you also need to know how common the condition is.\n- **Adding probabilities of overlapping events.** Use inclusion-exclusion unless the events are disjoint.\n- **Applying set rules to the conditioning event.** Fix the condition and apply the rules to the event being measured.\n- **Trusting an aggregate percentage alone.** Check the subgroups and how heavily each contributes to the total.\n\n## Key takeaways\n\n- Pr[A | B] = Pr[A ∩ B] / Pr[B], which gives the product rule behind probability trees.\n- To solve a conditional problem, draw the tree, define the events, and divide.\n- Conditional probabilities can be computed backward or forward in time with the same formula.\n- Combined data are weighted averages and can show the opposite trend to every subgroup.\n",
+          "contentStatus": "full",
+          "videoId": "E6FbvM-FGZ8",
+          "sourceUrl": "https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-fall-2010/resources/lecture-19-conditional-probability/",
+          "speaker": "Prof. Tom Leighton"
+        },
+        {
+          "id": "lecture-20-independence",
+          "title": "Lecture 20: Independence",
+          "startSeconds": 0,
+          "endSeconds": 4918,
+          "chapters": [
+            {
+              "title": "Independent events",
+              "startSeconds": 0
+            },
+            {
+              "title": "Product rule for independent events",
+              "startSeconds": 540
+            },
+            {
+              "title": "Matching coins and tossing Frisbees",
+              "startSeconds": 780
+            },
+            {
+              "title": "Blood evidence and assumed independence",
+              "startSeconds": 1320
+            },
+            {
+              "title": "Mutual independence",
+              "startSeconds": 1680
+            },
+            {
+              "title": "Pairwise versus mutual independence",
+              "startSeconds": 2040
+            },
+            {
+              "title": "Bounds under weaker assumptions",
+              "startSeconds": 2460
+            },
+            {
+              "title": "Choosing the relevant condition",
+              "startSeconds": 2580
+            },
+            {
+              "title": "The birthday problem",
+              "startSeconds": 3000
+            },
+            {
+              "title": "Approximating the birthday probability",
+              "startSeconds": 4080
+            },
+            {
+              "title": "Hash collisions and birthday attacks",
+              "startSeconds": 4560
+            }
+          ],
+          "summary": "This lecture defines independence, pairwise independence and mutual independence, and shows how strongly conclusions depend on which kind is assumed. It then analyses the birthday problem and applies the resulting birthday principle to collisions in hash functions.",
+          "quiz": [
+            {
+              "question": "Two biased Frisbee tosses each land right side up with probability p ≠ 1/2, independently. What should you call to have the best chance in a 'same or different' game?",
+              "choices": [
+                "Different",
+                "Either; both are always equally likely",
+                "Same"
+              ],
+              "correctIndex": 2,
+              "explanation": "The probability of a match is p² + (1 − p)², whose minimum is 1/2 at p = 1/2. Any bias makes a match more likely."
+            },
+            {
+              "question": "Flip three fair, independent coins. A₁: coins 1 and 2 match; A₂: coins 2 and 3 match; A₃: coins 3 and 1 match. Which is true?",
+              "choices": [
+                "The events are pairwise independent but not mutually independent",
+                "The events are mutually independent",
+                "No pair of the events is independent"
+              ],
+              "correctIndex": 0,
+              "explanation": "Each pair has probability 1/4 for both events. All three occur only for HHH or TTT, with probability 1/4, whereas (1/2)³ = 1/8."
+            },
+            {
+              "question": "Three blood markers occur with probabilities 1/10, 1/5 and 1/4. If only pairwise independence is known, what is the best upper bound on matching all three?",
+              "choices": [
+                "1/10",
+                "1/50",
+                "1/200"
+              ],
+              "correctIndex": 1,
+              "explanation": "Matching all three implies matching the first two, which under pairwise independence has probability (1/10)(1/5) = 1/50."
+            },
+            {
+              "question": "If random values are placed uniformly and independently into N bins, roughly how many values are needed for a 50% chance of a collision?",
+              "choices": [
+                "About N/2",
+                "About log₂ N",
+                "About 1.177 √N"
+              ],
+              "correctIndex": 2,
+              "explanation": "The probability of no collision is approximately e^(−M²/(2N)), which equals 1/2 when M = √(2 ln 2 · N)."
+            }
+          ],
+          "exercise": {
+            "prompt": "(a) Two independent tosses each land heads with probability p = 1/4. Are the events 'the first toss is heads' and 'the two tosses match' independent? (b) In the blood example, give the probability or upper bound of matching all three markers under mutual independence, under pairwise independence only, and with no independence assumed. (c) A hash function produces 1,000,000 equally likely, independent values. Approximately how many messages give a 50% chance of a collision?",
+            "hint": "(a) Compare p with p² + (1 − p)². (b) The probability of an intersection cannot exceed the probability of intersecting fewer of the same events. (c) Use 1.177 √N."
+          },
+          "content": "## Introduction: when information changes nothing\n\nPeople often assume that events do not influence one another, because the calculations then become easy. This assumption is not always true, and proving it in practice can be difficult. This lecture defines independence precisely and examines what happens when it is assumed without justification.\n\n## Defining independence\n\nEvent A is **independent** of event B if either Pr[B] = 0 or\n\nPr[A | B] = Pr[A].\n\nLearning that B occurred does not change the probability of A. Every event is independent of an impossible event.\n\nIn either case, A and B are independent exactly when\n\nPr[A ∩ B] = Pr[A] Pr[B].\n\nThis form is easier to use, and it shows that independence is symmetric: if A is independent of B, then B is independent of A. Some textbooks take this equation as the definition.\n\nIf two coins are independent, the first coin landing heads tells you nothing about the second. Coins fastened together would not give independent results.\n\n## Example: matching coins\n\nFlip two independent fair coins. Let A be the event that the coins match and B the event that the first coin is heads. These events both depend on the first coin, so they seem dependent. Checking the definition shows otherwise: given that the first coin is heads, the coins match if the second is heads, with probability 1/2. Unconditionally, the coins match with HH or TT, again with probability 1/4 + 1/4 = 1/2. So A and B are independent.\n\nNow let both coins land heads with probability p. Then Pr[A | B] = p (when p > 0), while\n\nPr[A] = p² + (1 − p)² = 1 − 2p + 2p².\n\nEquating them gives 2p² − 3p + 1 = (1 − 2p)(1 − p) = 0. Together with the case p = 0, the events are independent only for p = 0, p = 1/2 and p = 1.\n\nThis has a practical consequence. A tossed Frisbee is not a fair coin, so Ultimate players sometimes toss twice and call whether the two results are the same or different, intending a fair choice. But p² + (1 − p)² has its minimum value 1/2 at p = 1/2 and grows as p moves away in either direction. Calling \"same\" wins more than half the time whenever the Frisbee is biased.\n\n## Mutual independence\n\nThree or more events require a stronger definition. Events A₁, …, Aₙ are **mutually independent** if, for every subset, the probability that all events in the subset occur is the product of their individual probabilities. Equivalently, knowing that any collection of the other events occurred does not change the probability of the remaining event.\n\nFor three events, four equations must hold:\n\n- Pr[A₁ ∩ A₂] = Pr[A₁] Pr[A₂]\n- Pr[A₁ ∩ A₃] = Pr[A₁] Pr[A₃]\n- Pr[A₂ ∩ A₃] = Pr[A₂] Pr[A₃]\n- Pr[A₁ ∩ A₂ ∩ A₃] = Pr[A₁] Pr[A₂] Pr[A₃]\n\nIf only every pair is independent, the events are **pairwise independent**.\n\n### Pairwise independence is not enough\n\nFlip three fair, mutually independent coins. Let A₁ be the event that coin 1 matches coin 2, A₂ that coin 2 matches coin 3, and A₃ that coin 3 matches coin 1. Each event has probability 1/2.\n\nAny two of the events imply the third: if coin 1 matches coin 2 and coin 2 matches coin 3, all three coins are the same. So any two occur together only for HHH or TTT, with probability 1/4 = (1/2)(1/2). The events are pairwise independent.\n\nBut all three also occur together with probability 1/4, while (1/2)³ = 1/8. They are not mutually independent.\n\n## Dependence in forensic evidence\n\nDuring the O. J. Simpson case, a prosecution witness testified that three blood characteristics occurred in the population at rates of about 1/10, 1/5 and 1/4, and concluded that 1 in 200 people had all three. The defence challenged whether the characteristics were known to be independent. The same issue arises when many DNA markers are multiplied together.\n\nThe conclusion depends on the assumption:\n\n| Assumption | Probability of matching all three markers |\n| --- | --- |\n| Mutually independent | Exactly (1/10)(1/5)(1/4) = 1/200 |\n| Pairwise independent only | At most (1/10)(1/5) = 1/50 |\n| No independence known | At most 1/10 |\n\nMatching all three implies matching any two, or any one, so those probabilities are upper bounds. The lecture also mentions the failure of mortgage models, which treated many mortgage defaults as independent, as a contributing factor in a financial crisis.\n\nA second dispute in the same case concerned **which condition to use**. The defence argued that the probability a man kills his wife given that he abuses her is only about 1 in 2,000. This ignored the known fact that the wife had been murdered. Conditioning also on her murder gives a much larger probability, stated in the lecture as more than 1/2. To judge whether evidence of abuse is relevant, the better comparison is between the probability that the husband killed her given that she was murdered and the same probability when abuse is also known.\n\n## The birthday problem\n\nAmong M people, what is the probability that at least two share a birthday? Model the birthdays as mutually independent and uniformly distributed over N = 365 days. Real birthdays are neither perfectly uniform nor perfectly independent, because of seasonal patterns and twins, but the model is a useful starting point.\n\nThere are Nᴹ equally likely assignments. The number in which all birthdays differ is N(N − 1)…(N − M + 1), so\n\nPr[all different] = N! / ((N − M)! Nᴹ),\n\nand the probability of at least one match is 1 minus this value.\n\n| People | Probability all birthdays differ | Probability of a shared birthday |\n| --- | --- | --- |\n| 23 | about 0.493 | about 0.507 |\n| 42 | about 0.086 | about 0.914 |\n| 100 | about 3.07 × 10⁻⁷ | nearly 1 |\n\nStirling's approximation, N! ≈ √(2πN) (N/e)ᴺ, gives an approximation to this product. If M grows more slowly than N^(2/3), that is, M = o(N^(2/3)), it simplifies further to\n\nPr[all different] ≈ e^(−M²/(2N)).\n\nSetting this equal to 1/2 gives M = √(2 ln 2 · N) ≈ **1.177 √N**.\n\n## Hash collisions\n\nA **hash function** maps a large set of items to a smaller set S, for example messages to fixed-length digests used in digital signatures. Two different inputs x and y **collide** if h(x) = h(y). A collision in a signing scheme could allow a signature on one document to authenticate another.\n\nThe pigeonhole principle guarantees a collision only when there are more inputs than possible hash values. The **birthday principle** says that collisions are likely much sooner: if S has at least 100 elements and at least about 1.2 √|S| inputs receive random, uniform and mutually independent hash values, a collision occurs with probability at least 1/2. Searching for such collisions is the basis of **birthday attacks**, which is one reason cryptographic hash values must be long.\n\n## Common pitfalls\n\n- **Confusing independence with disjointness.** Two disjoint events that both have positive probability are dependent: if one occurs, the other cannot.\n- **Multiplying probabilities without checking independence.** The general product rule uses conditional probabilities; the simple product requires independence.\n- **Checking only pairs or only the full intersection.** Mutual independence requires the product equation for every subset.\n- **Omitting relevant information from a condition.** Include all known facts that bear on the question.\n- **Assuming a hash is safe until the number of inputs approaches the number of outputs.** Collisions become likely around the square root.\n\n## Key takeaways\n\n- A and B are independent if Pr[A ∩ B] = Pr[A] Pr[B].\n- Mutual independence implies pairwise independence, but not conversely.\n- Weaker independence assumptions give weaker bounds.\n- Among roughly √N random items in N bins, a collision is likely.\n",
+          "contentStatus": "full",
+          "videoId": "l1BCv3qqW4A",
+          "sourceUrl": "https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-fall-2010/resources/lecture-20-independence/",
+          "speaker": "Prof. Tom Leighton"
+        }
+      ]
+    },
+    {
+      "id": "part-b-random-variables",
+      "title": "Part B: Random variables and expectation",
+      "lessons": [
+        {
+          "id": "lecture-21-random-variables",
+          "title": "Lecture 21: Random Variables",
+          "startSeconds": 0,
+          "endSeconds": 4975,
+          "chapters": [
+            {
+              "title": "Random variables and indicators",
+              "startSeconds": 0
+            },
+            {
+              "title": "Independent random variables",
+              "startSeconds": 720
+            },
+            {
+              "title": "Two dice",
+              "startSeconds": 1020
+            },
+            {
+              "title": "Mutual independence",
+              "startSeconds": 1560
+            },
+            {
+              "title": "Distribution functions",
+              "startSeconds": 1740
+            },
+            {
+              "title": "Bernoulli and uniform variables",
+              "startSeconds": 1920
+            },
+            {
+              "title": "The two-envelope game",
+              "startSeconds": 2100
+            },
+            {
+              "title": "Analysing the randomised strategy",
+              "startSeconds": 2760
+            },
+            {
+              "title": "The binomial distribution",
+              "startSeconds": 3840
+            },
+            {
+              "title": "Approximating binomial probabilities",
+              "startSeconds": 4560
+            }
+          ],
+          "summary": "This lecture defines random variables, independence between them, and probability and cumulative distribution functions. It uses a uniform random threshold to win a two-envelope game more than half the time, and then studies the binomial distribution.",
+          "quiz": [
+            {
+              "question": "What is a random variable?",
+              "choices": [
+                "A function that assigns a real number to every outcome in a sample space",
+                "An outcome chosen uniformly from the sample space",
+                "Any subset of the sample space"
+              ],
+              "correctIndex": 0,
+              "explanation": "A random variable maps outcomes to real numbers, such as the number of heads in three coin tosses."
+            },
+            {
+              "question": "Roll two independent fair dice. Which pair of random variables is independent?",
+              "choices": [
+                "The sum of both dice and the indicator that the sum is 7",
+                "The first die and the indicator that the sum is 7",
+                "The first die and the sum of both dice"
+              ],
+              "correctIndex": 1,
+              "explanation": "For every value of the first die, exactly one value of the second die makes the sum 7."
+            },
+            {
+              "question": "Two envelopes hold different integers between 0 and 100. Using a uniform random half-integer threshold, what is the minimum probability of getting the larger number?",
+              "choices": [
+                "50%",
+                "75%",
+                "50.5%"
+              ],
+              "correctIndex": 2,
+              "explanation": "The winning probability is 1/2 + (z − y)/(2n), and z − y is at least 1, so it is at least 1/2 + 1/200."
+            },
+            {
+              "question": "A system has n mutually independent components, each failing with probability p. What is the probability of exactly k failures?",
+              "choices": [
+                "C(n, k) pᵏ (1 − p)ⁿ⁻ᵏ",
+                "pᵏ (1 − p)ⁿ⁻ᵏ",
+                "C(n, k) / n"
+              ],
+              "correctIndex": 0,
+              "explanation": "Each particular set of k failed components has probability pᵏ(1 − p)ⁿ⁻ᵏ, and there are C(n, k) ways to choose which components fail."
+            }
+          ],
+          "exercise": {
+            "prompt": "(a) Toss three fair, independent coins. Let R be the number of heads and M = 1 if all three coins match. Compute the distribution of R and determine whether R and M are independent. (b) In the envelope game with n = 100, the envelopes contain 20 and 60. What is the probability that the randomised strategy wins? (c) Each bit sent over a channel is lost independently with probability 0.1. Five bits are sent. What is the probability that exactly two are lost?",
+            "hint": "(a) Compare Pr[R = 1 and M = 1] with Pr[R = 1] Pr[M = 1]. (b) Substitute into 1/2 + (z − y)/(2n). (c) Use the binomial formula with n = 5, k = 2 and p = 0.1."
+          },
+          "content": "## Introduction: from whether something happens to how much happens\n\nEarlier lectures asked how likely an event is, such as winning a game. Often we also want to know a quantity, such as how much money is won or how many components fail. Random variables describe such quantities.\n\n## Random variables\n\nA **random variable** R is a function that assigns a real number to every outcome in a sample space. Toss three fair coins. R, the number of heads, is a random variable taking values from 0 to 3. Another random variable M can equal 1 if all three coins match and 0 otherwise. A random variable that is 1 when an outcome has some property and 0 otherwise is an **indicator** (or characteristic) random variable.\n\nA random variable partitions the sample space: each block contains all outcomes on which the variable takes the same value. We write [R = x] for the event consisting of those outcomes, and its probability is the sum of their probabilities.\n\n| x | 0 | 1 | 2 | 3 |\n| --- | --- | --- | --- | --- |\n| Pr[R = x] | 1/8 | 3/8 | 3/8 | 1/8 |\n\nM equals 1 only for HHH and TTT, so Pr[M = 1] = 1/4. Summing several values gives probabilities such as Pr[R ≥ 2] = 3/8 + 1/8 = 1/2. This course deals with discrete random variables; continuous ones use integrals instead of sums.\n\n## Independent random variables\n\nRandom variables R₁ and R₂ are **independent** if, for all values x₁ and x₂,\n\nPr[R₁ = x₁ and R₂ = x₂] = Pr[R₁ = x₁] Pr[R₂ = x₂].\n\nKnowing the value of one gives no information about the other.\n\nTo prove independence, check every pair of values. To prove dependence, one counterexample is enough. For the three coins, R and M are dependent: Pr[R = 1 and M = 1] = 0, but Pr[R = 1] Pr[M = 1] = (3/8)(1/4) ≠ 0.\n\n### Two dice\n\nRoll two independent fair dice, D₁ and D₂. Let S = D₁ + D₂, and let T = 1 if S = 7 and 0 otherwise.\n\n- **D₁ and S are dependent.** If D₁ = 1, S cannot be 12. So Pr[S = 12 and D₁ = 1] = 0, whereas Pr[S = 12] Pr[D₁ = 1] = (1/36)(1/6).\n- **D₁ and T are independent.** Whatever D₁ shows, exactly one value of D₂ makes the sum 7. Thus Pr[T = 1 | D₁ = d] = 1/6 = Pr[T = 1], and the complementary probability is always 5/6. Checking all 6 × 2 combinations confirms independence.\n\nThis is special to the sum 7. If T instead indicated that the sum is 6, seeing D₁ = 6 would rule that out.\n\nSeveral random variables R₁, …, Rₙ are **mutually independent** if, for all values x₁, …, xₙ,\n\nPr[R₁ = x₁ and … and Rₙ = xₙ] = Pr[R₁ = x₁] … Pr[Rₙ = xₙ].\n\nUnlike the definition for events, it is enough here to write the equation involving all the variables: summing over all possible values of any unwanted variable recovers the equation for the remaining subset.\n\n## Distribution functions\n\nThe **probability distribution function** (PDF) of R is f(x) = Pr[R = x]. The **cumulative distribution function** (CDF) is\n\nF(x) = Pr[R ≤ x] = sum over y ≤ x of Pr[R = y].\n\n| Distribution | Meaning | PDF | CDF |\n| --- | --- | --- | --- |\n| Bernoulli (indicator) | Takes only the values 0 and 1 | In the lecture's notation, f(0) = p and f(1) = 1 − p | F(0) = p, F(1) = 1 |\n| Uniform on 1, …, n | Every integer from 1 to n is equally likely | f(k) = 1/n | F(k) = k/n, for k = 1, …, n |\n| Binomial | Number of successes in n independent trials | f(k) = C(n, k) pᵏ (1 − p)ⁿ⁻ᵏ | Sum of the PDF values up to k |\n\nFor the Bernoulli variable, the lecture labels the probability of **0** as p. For the binomial distribution below, p is the probability that an individual trial succeeds (or that a component fails). Note which convention is being used in each case.\n\nA fair die is uniform on 1 through 6, with Pr[die ≤ 2] = 2/6.\n\n## The two-envelope game\n\nAn opponent puts two different integers from 0 to n into two envelopes, without telling you anything else. You open one envelope at random, see its number, and decide whether to keep it or switch. You win if you finish with the larger number.\n\nUse a randomised strategy:\n\n1. Choose a threshold x uniformly from the n half-integers 1/2, 3/2, …, n − 1/2.\n2. Open a random envelope and look at its number.\n3. Switch if the number is less than x; otherwise keep it.\n\nLet y be the smaller number and z the larger, which the opponent may choose in advance.\n\n- If x < y, which has probability y/n, you never switch. You win only if you opened z, with probability 1/2.\n- If y < x < z, which has probability (z − y)/n, you switch exactly when you opened y. You always win.\n- If x > z, which has probability (n − z)/n, you always switch. Again you win with probability 1/2.\n\nAdding the winning outcomes gives\n\nPr[win] = y/(2n) + (z − y)/n + (n − z)/(2n) = **1/2 + (z − y)/(2n)**.\n\nSince z − y ≥ 1, this is at least 1/2 + 1/(2n): at least 50.5% for n = 100 and at least 55% for n = 10. The hardest case is a pair of consecutive numbers.\n\nIf the opponent knows a fixed strategy in advance, the opponent can choose numbers that hold the player to 1/2. The randomised threshold prevents this. The lecture states, without proof, that this is an optimal pairing of strategies, a **minimax** solution: the opponent does best by choosing y uniformly from 0 to n − 1 and setting z = y + 1. This is an example of a randomised algorithm gaining an advantage from randomness.\n\n## The binomial distribution\n\nSuppose n components fail mutually independently, each with probability p, and R counts the failures. A particular outcome with k failures has probability pᵏ(1 − p)ⁿ⁻ᵏ. There are C(n, k) ways to choose which components fail, so\n\nfₙ,ₚ(k) = C(n, k) pᵏ (1 − p)ⁿ⁻ᵏ, for k = 0, 1, …, n.\n\nWhen p = 1/2, this becomes C(n, k) / 2ⁿ.\n\n### Approximating binomial probabilities\n\nWrite k = αn. Stirling's approximation gives\n\nfₙ,ₚ(αn) ≤ 2^(n [α log₂(p/α) + (1 − α) log₂((1 − p)/(1 − α))]) / √(2π α (1 − α) n),\n\nand the two sides are asymptotically equivalent for large n.\n\nThe distribution peaks near α = p, where the probability is at most, and approximately, 1 / √(2π p (1 − p) n). For 100 fair coin flips, the probability of **exactly** 50 heads is about\n\n1 / √(50π) ≈ 0.080,\n\neven though 50 heads is the single most likely result.\n\nFor exactly 25 heads in 100 flips, α = 1/4 and the exponential factor is 2^(−0.1887 × 100), giving a probability of about 1.9 × 10⁻⁷. The probability of at most 25 heads is still less than one in a million; the lecture leaves the details of that cumulative calculation to recitation.\n\nThe binomial distribution is therefore concentrated around pn. Its peak has height on the order of 1/√n, and most of its probability lies within a width on the order of √n. Further away, probabilities fall exponentially. For example, if each bit on a noisy channel is lost independently with probability 1%, the lecture estimates the probability of losing 2% of 10,000 bits as roughly 2⁻⁶⁰.\n\n## Common pitfalls\n\n- **Testing independence on a few values only.** Independence must hold for every combination of values.\n- **Confusing the PDF and the CDF.** Use the cumulative distribution to answer \"at most\" or \"at least\" questions, and note that F(x) includes x itself.\n- **Using a predictable threshold against an opponent.** A fixed threshold can be exploited; a random one cannot be reduced below the guaranteed probability.\n- **Thinking the most likely binomial outcome must have a large probability.** With many trials, even the most likely exact count can be unlikely.\n\n## Key takeaways\n\n- A random variable assigns a number to each outcome and partitions the sample space.\n- Random variables are independent when their joint probabilities equal the products of their individual probabilities.\n- The PDF gives exact-value probabilities; the CDF accumulates them.\n- Randomisation gives a guaranteed advantage in the two-envelope game.\n- The binomial distribution counts successes among independent trials and concentrates around pn.\n",
+          "contentStatus": "full",
+          "videoId": "MOfhhFaQdjw",
+          "sourceUrl": "https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-fall-2010/resources/lecture-21-random-variables/",
+          "speaker": "Prof. Tom Leighton"
+        },
+        {
+          "id": "lecture-22-expectation-i",
+          "title": "Lecture 22: Expectation I",
+          "startSeconds": 0,
+          "endSeconds": 5027,
+          "chapters": [
+            {
+              "title": "Expected value and median",
+              "startSeconds": 0
+            },
+            {
+              "title": "A three-player coin game",
+              "startSeconds": 360
+            },
+            {
+              "title": "Analysing the game",
+              "startSeconds": 1140
+            },
+            {
+              "title": "Colluding players",
+              "startSeconds": 1440
+            },
+            {
+              "title": "Lotteries and prediction pools",
+              "startSeconds": 1740
+            },
+            {
+              "title": "Alternative formulas for expectation",
+              "startSeconds": 2220
+            },
+            {
+              "title": "Mean time to failure",
+              "startSeconds": 2760
+            },
+            {
+              "title": "Families and stopping rules",
+              "startSeconds": 3120
+            },
+            {
+              "title": "Infinite expectation and sampling",
+              "startSeconds": 3480
+            },
+            {
+              "title": "Linearity of expectation",
+              "startSeconds": 4080
+            },
+            {
+              "title": "The hat-check problem",
+              "startSeconds": 4440
+            }
+          ],
+          "summary": "This lecture defines expected value and gives several equivalent ways to compute it, including the tail-sum formula for nonnegative integer variables. It then introduces linearity of expectation, which holds even for dependent random variables, and applies it to the hat-check problem.",
+          "quiz": [
+            {
+              "question": "A system fails independently with probability 0.01 at every step. What is the expected number of steps until the first failure?",
+              "choices": [
+                "1,000",
+                "100",
+                "10"
+              ],
+              "correctIndex": 1,
+              "explanation": "The mean time to failure is 1/p = 1/0.01 = 100."
+            },
+            {
+              "question": "In the lecture's three-player game, two players secretly choose opposite sides of the coin. What is the third player's expected net gain per round?",
+              "choices": [
+                "$0",
+                "+$1",
+                "−$0.50"
+              ],
+              "correctIndex": 2,
+              "explanation": "The two colluding players ensure that the third player can never win the whole pot. Averaging the remaining outcomes gives −0.50."
+            },
+            {
+              "question": "When does Ex[R₁ + R₂ + … + Rₖ] = Ex[R₁] + … + Ex[Rₖ] hold?",
+              "choices": [
+                "For any random variables on the same probability space, independent or not",
+                "Only if the variables are pairwise independent",
+                "Only if the variables are mutually independent"
+              ],
+              "correctIndex": 0,
+              "explanation": "Linearity of expectation does not require independence."
+            },
+            {
+              "question": "If Pr[D ≥ i] = 1/i for every positive integer i, what is Ex[D]?",
+              "choices": [
+                "Less than 2",
+                "Infinite",
+                "1"
+              ],
+              "correctIndex": 1,
+              "explanation": "The tail-sum formula gives the harmonic series 1 + 1/2 + 1/3 + …, which diverges."
+            }
+          ],
+          "exercise": {
+            "prompt": "(a) Under the lecture's definition, find the median of a fair die and explain why it differs from the mean. (b) A fair coin is flipped until the first heads. What is the expected number of flips? (c) Twelve people put their phones into a bag and each takes one back at random. How many people are expected to receive their own phone? Write your answer using indicators and explain why dependence does not matter.",
+            "hint": "(a) Check Pr[R < m] ≤ 1/2 and Pr[R > m] < 1/2. (b) The expected waiting time is 1/p. (c) Let Rᵢ = 1 if person i gets their own phone."
+          },
+          "content": "## Introduction: the average value of a random variable\n\nKnowing whether you win is not always enough; often you want to know how much you can expect to win on average. The **expected value** of a random variable, also called its expectation, mean or average, is the weighted average of its values.\n\n## Definition\n\nFor a random variable R on a sample space S,\n\nEx[R] = sum over w in S of R(w) Pr[w].\n\nGrouping together all outcomes with the same value gives an equivalent formula:\n\nEx[R] = sum over values x of x Pr[R = x].\n\nFor a fair six-sided die,\n\nEx[R] = (1 + 2 + 3 + 4 + 5 + 6) / 6 = 21/6 = **3.5**.\n\nThe expected value need not be a value that the random variable can actually take.\n\n### Mean versus median\n\nThe **median** splits the probability roughly in half. In this lecture, a median m is a value in the range of R such that\n\nPr[R < m] ≤ 1/2 and Pr[R > m] < 1/2.\n\nFor a fair die, m = 4 works: Pr[R < 4] = 1/2 and Pr[R > 4] = 1/3. The value 3 does not, because Pr[R > 3] = 1/2. Other books use slightly different inequalities and may get 3 instead. The lecturer also remarks that the course text may have written the conditions incorrectly. Most of the course focuses on the mean, which is easier to work with.\n\n## A game that can be turned unfair\n\nThree players each put $2 into a pot and guess whether a fair coin will land heads or tails. The players who guess correctly split the $6 pot. (If nobody guesses correctly, the money is returned.) A player's net gain is the amount received minus the $2 wager:\n\n- sole correct player: +$4;\n- one of two correct players: +$1;\n- all three correct, or all incorrect: $0;\n- incorrect with at least one other player correct: −$2.\n\nIf all three players choose independently and uniformly, there are 16 equally likely combinations of three guesses and the coin. Averaging one player's gains gives **0**, so the game is fair.\n\nNow suppose two players collude and always choose opposite sides. The third player can then never be the sole correct guesser, because exactly one of the colluding pair matches the coin. The third player either shares the pot with that player for +$1, or guesses wrong and loses $2. Each happens with probability 1/2, so the expected gain is\n\n(1/2)(1) + (1/2)(−2) = **−$0.50**.\n\n## Avoiding crowded choices\n\nLottery players tend to choose similar numbers, such as birthdays, sports statistics or simple sequences. When several people pick the winning numbers, they share the prize. Choosing an unpopular combination does not make winning more likely, but it means keeping more of the prize if you do win.\n\nThe lecture describes how the statistician Herman Chernoff found that random picks could have a positive expected return in a state lottery during the 1980s. The captions give this return as \"7%, or $0.7 on the dollar\"; these two forms disagree, so verify which figure was meant. Because a few random picks usually avoid the popular combinations, this works even without knowing exactly which combinations are popular. Lotteries later offered random selection widely.\n\nA similar effect occurs in a pool where the closest guess to the total score of a game wins, and ties split the prize. If many players guess the most likely score, a less likely score on either side can give a higher expected payout, because you win the entire pot whenever the result is closer to your guess. **Maximising the expected return is different from maximising the probability of winning.** The best choice also depends on what other players do.\n\nExpected value is not the only consideration: a bet can have a high expected return while carrying a large risk of loss. Variance, covered later, measures that spread.\n\n## The tail-sum formula\n\nIf R takes values in the natural numbers 0, 1, 2, …, then\n\nEx[R] = sum from i = 0 to ∞ of Pr[R > i] = sum from i = 1 to ∞ of Pr[R ≥ i].\n\nTo see why, think of an outcome with R = k as k units. The first R ≥ 1 adds one unit, R ≥ 2 adds another, and so on up to R ≥ k. Note that the tail probabilities are **not** multiplied by i.\n\n### Mean time to failure\n\nA system fails at each step with probability p, independently of previous steps. Let R be the step of the first failure. R > i means the first i steps succeeded, so Pr[R > i] = (1 − p)ⁱ. With α = 1 − p,\n\nEx[R] = sum from i = 0 to ∞ of αⁱ = 1/(1 − α) = **1/p**.\n\nA 1% failure probability per step gives a mean time to failure of 100 steps.\n\n### Families\n\nModel births as independent and equally likely to be a boy or a girl. If a couple continues until they have their first girl, the expected number of children is 1/(1/2) = 2. Removing the final girl leaves an expected **one boy**. Some such families have no boys and others have several.\n\nIf a couple continues until they have at least one child of each sex, the first child sets a sex, and they then need an expected two more children to obtain the other sex. The expected total is **3**.\n\n## When averages from data mislead\n\nSuppose a network experiment sends 100 packets twice and measures average delays of 10 ms and then 9 ms. It is tempting to conclude that the expected delay is about 10 ms. But suppose the delay D satisfies Pr[D ≥ i] = 1/i for i ≥ 1. Then\n\nEx[D] = 1 + 1/2 + 1/3 + … = ∞.\n\nWith only 100 samples, extremely long delays are unlikely to appear, yet those rare delays make the expectation infinite. By contrast, if Pr[D ≥ i] = 1/i², the sum converges and the expectation is small (less than 2). Averaging samples works well for well-behaved distributions, but not when rare, extreme values dominate. Discarding large observations as anomalies can hide the same problem.\n\n## Linearity of expectation\n\nFor any random variables on the same probability space,\n\nEx[R₁ + R₂ + … + Rₖ] = Ex[R₁] + Ex[R₂] + … + Ex[Rₖ].\n\nThe two-variable case follows directly from the definition, and induction extends it to k variables. **No independence is required.** The expected sum of two fair dice is 3.5 + 3.5 = 7, without enumerating 36 outcomes, and this remains true even if the dice are dependent.\n\n### The hat-check problem\n\nn people leave their hats in a cloakroom and receive hats back in a random order. Let Rᵢ = 1 if person i gets their own hat and 0 otherwise. The total R = R₁ + … + Rₙ counts the people with the correct hat.\n\nThe expectation of an indicator is simply the probability that it equals 1. Every person has probability 1/n of receiving their own hat, regardless of the order in which hats are handed out. Therefore\n\nEx[R] = n × (1/n) = **1**.\n\nThe indicators are dependent: for example, if the first n − 1 people all have their own hats, so does the last. Linearity still applies.\n\nThe same answer holds for a very different distribution. If n people sit around a rotating restaurant tray and someone spins it to one of n positions, each person again gets their own dish with probability 1/n. There are only n possible rotations instead of n! permutations, but the expected number of people who get their own dish is still 1.\n\n## Common pitfalls\n\n- **Expecting the mean to be a possible or typical outcome.** A die never shows 3.5.\n- **Choosing the most probable outcome when the goal is the best payoff.** Account for how much each outcome pays.\n- **Multiplying tail probabilities by i in the tail-sum formula.** Only the formula using exact-value probabilities has that factor.\n- **Treating a small sample average as conclusive.** Check whether the distribution has a heavy tail.\n- **Assuming linearity needs independence.** It does not.\n\n## Key takeaways\n\n- Expectation is the probability-weighted average of a random variable.\n- For a nonnegative integer variable, expectation is the sum of its tail probabilities.\n- With independent failure probability p per step, the mean time to failure is 1/p.\n- A count can often be written as a sum of indicators, whose expectations are easy to add.\n",
+          "contentStatus": "full",
+          "videoId": "gGlMSe7uEkA",
+          "sourceUrl": "https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-fall-2010/resources/lecture-22-expectation-i/",
+          "speaker": "Prof. Tom Leighton"
+        },
+        {
+          "id": "lecture-23-expectation-ii",
+          "title": "Lecture 23: Expectation II",
+          "startSeconds": 0,
+          "endSeconds": 5020,
+          "chapters": [
+            {
+              "title": "Expected number of events",
+              "startSeconds": 0
+            },
+            {
+              "title": "Fair coins and a binomial identity",
+              "startSeconds": 300
+            },
+            {
+              "title": "The union bound",
+              "startSeconds": 660
+            },
+            {
+              "title": "Murphy's law for independent events",
+              "startSeconds": 1020
+            },
+            {
+              "title": "A card trick explained",
+              "startSeconds": 1620
+            },
+            {
+              "title": "Products of random variables",
+              "startSeconds": 2580
+            },
+            {
+              "title": "Why ratios are different",
+              "startSeconds": 3000
+            },
+            {
+              "title": "Comparing code sizes",
+              "startSeconds": 3360
+            },
+            {
+              "title": "Variance and standard deviation",
+              "startSeconds": 4260
+            }
+          ],
+          "summary": "This lecture uses indicators to find the expected number of events that occur, and derives bounds on the probability that at least one event occurs. It then examines products and ratios of random variables and introduces variance and standard deviation.",
+          "quiz": [
+            {
+              "question": "A reactor can fail in 100 different ways, each with probability 1/1,000,000. What can be said without any independence assumption?",
+              "choices": [
+                "The probability of failure is exactly 1/10,000",
+                "The probability of failure is 1/100",
+                "The probability of failure is at most 1/10,000"
+              ],
+              "correctIndex": 2,
+              "explanation": "By the union bound, the probability that at least one event occurs is at most the sum of the probabilities: 100/1,000,000."
+            },
+            {
+              "question": "Events are mutually independent and the expected number that occur is 10. What is the upper bound on the probability that none occur?",
+              "choices": [
+                "e⁻¹⁰",
+                "1/10",
+                "0.5"
+              ],
+              "correctIndex": 0,
+              "explanation": "The probability that none occur is at most e raised to minus the expected number of events."
+            },
+            {
+              "question": "R is a fair die roll. Is Ex[R²] equal to (Ex[R])²?",
+              "choices": [
+                "Yes, for every random variable",
+                "No, because R is not independent of itself",
+                "Yes, by the product rule"
+              ],
+              "correctIndex": 1,
+              "explanation": "Ex[R²] = 91/6 ≈ 15.17, while (Ex[R])² = 12.25. Products of expectations require independence."
+            },
+            {
+              "question": "R equals +1,000 or −1,000 with equal probability. What are its variance and standard deviation?",
+              "choices": [
+                "Variance 1,000; standard deviation 1,000,000",
+                "Variance 0; standard deviation 0",
+                "Variance 1,000,000; standard deviation 1,000"
+              ],
+              "correctIndex": 2,
+              "explanation": "The mean is 0, and the squared deviation is always 1,000,000. Its square root is 1,000."
+            }
+          ],
+          "exercise": {
+            "prompt": "(a) Flip n mutually independent biased coins, each heads with probability p. Find the expected number of heads. (b) Two equally likely programs have lengths (R, Z) = (3, 1) and (1, 3) on two processors. Compute Ex[R/Z] and Ex[Z/R] and explain the result. (c) A fair coin is flipped and you win $5 for heads and lose $5 for tails. Find the variance and standard deviation of your winnings.",
+            "hint": "(a) Sum n indicators. (b) Average the two ratios in each direction. (c) First find the mean, then average the squared deviations."
+          },
+          "content": "## Introduction: counting how many events occur\n\nMany random quantities count how many events from a collection occur: how many coins land heads, how many components fail, or how many people receive their own hat. This lecture develops general bounds for such counts and then turns to products, ratios and measures of spread.\n\n## The expected number of events\n\nLet A₁, …, Aₙ be events, and let T be the number of them that occur. Define the indicator Tᵢ to be 1 if Aᵢ occurs and 0 otherwise. Then T = T₁ + … + Tₙ. Since Ex[Tᵢ] = Pr[Aᵢ], linearity gives\n\nEx[T] = Pr[A₁] + Pr[A₂] + … + Pr[Aₙ].\n\nNo independence is needed. For n fair coins, the expected number of heads is **n/2**, even if some coins are fastened together, as long as each individual coin is still fair.\n\n### A binomial identity from probability\n\nIf the n coins are mutually independent, the same expectation can be written directly:\n\nEx[T] = sum from i = 0 to n of i C(n, i) / 2ⁿ.\n\nThis also equals n/2. Multiplying both sides by 2ⁿ proves\n\nsum from i = 0 to n of i C(n, i) = n 2ⁿ⁻¹.\n\nWhen a random variable splits naturally into a sum of indicators, use that decomposition: it is usually much simpler.\n\n## The union bound\n\nThe tail-sum formula says Ex[T] = Pr[T ≥ 1] + Pr[T ≥ 2] + … . Dropping all but the first term gives\n\nPr[at least one of A₁, …, Aₙ occurs] ≤ Pr[A₁] + … + Pr[Aₙ].\n\nThis is useful when the expected number is well below 1. If the expected number exceeds 1, the bound is weaker than the trivial fact that every probability is at most 1.\n\nFor example, suppose a nuclear reactor has 100 possible causes of meltdown, each with probability one in a million. The probability of a meltdown is at most 100/1,000,000 = **1/10,000**. With 100 such reactors, applying the bound again gives at most **1/100**. Similarly, 100 lottery tickets that each win with probability one in a million give a winning probability of at most 1/10,000.\n\n## Murphy's law\n\nNow suppose the expected number of events is large, say 10: there are 1,000 possible causes, each with probability 1/100. This does not guarantee that anything happens. If all the causes always occur together or not at all, the probability that any occurs is still only 1/100. A similar dependence appeared with the rotating restaurant tray, where either everyone receives their own dish or nobody does.\n\nIndependence changes the picture. If A₁, …, Aₙ are **mutually independent**, then\n\nPr[T = 0] = product over i of (1 − Pr[Aᵢ]) ≤ product over i of e^(−Pr[Aᵢ]) = e^(−Ex[T]),\n\nusing the inequality 1 − x ≤ e^(−x). This is the lecture's mathematical version of **Murphy's law**. If at least 10 mutually independent events are expected, the probability that none occurs is at most e⁻¹⁰ < 1/22,000, no matter how many events there are.\n\nThis explains why remarkable coincidences happen. Any particular strange event may have a tiny probability, but there are billions of possible strange events, so it is very likely that some of them will occur. Likewise, one lottery ticket is unlikely to win, but when many people choose numbers at random, someone is likely to win.\n\n## A card trick\n\nThe lecturer deals out a shuffled deck of 52 cards plus two jokers. Each student secretly chooses a starting number from 1 to 9 and lands on that card. Each card then tells the student how far to jump next: cards 2 through 9 keep their values, while aces, tens, face cards and jokers count as 1. The student remembers the last card reached before running out of deck. The lecturer follows the same procedure from his own starting point, and usually almost everyone ends on the same card.\n\nOnce two paths land on the same card, they remain together. Treating many cards as 1 makes the jumps short, creating more opportunities for paths to meet. The lecturer reports that a simulation gave about a 90% chance that all paths meet.\n\nThe explanation resembles Murphy's law, but the theorem does not apply strictly: cards are dealt without replacement, so the collision events are not mutually independent. It would apply more cleanly to cards drawn with replacement.\n\n## Products of random variables\n\nIf R₁ and R₂ are **independent**, then\n\nEx[R₁ R₂] = Ex[R₁] Ex[R₂].\n\nBy induction, the same holds for any number of mutually independent random variables. For two independent fair dice, the expected product is (7/2)(7/2) = **12.25**, found without listing 36 outcomes.\n\nA nonconstant die roll is not independent of itself, so Ex[R²] differs from (Ex[R])². For a fair die, Ex[R²] = (1 + 4 + 9 + 16 + 25 + 36)/6 = 91/6 ≈ 15.17.\n\nA constant is independent of every random variable. Combining the sum and product rules, for any constants a and b,\n\nEx[aR + b] = a Ex[R] + b.\n\n## Ratios do not behave like products\n\nIn general, Ex[1/R] ≠ 1/Ex[R]. If R is +1 or −1 with equal probability, then 1/R = R, so Ex[1/R] = 0, while 1/Ex[R] is division by zero.\n\nAnother false claim is that Ex[R/T] > 1 implies Ex[R] > Ex[T], even for independent R and T. The attempted proof multiplies by Ex[T] and writes Ex[R/T] Ex[T] = Ex[(R/T) T]. But R/T is generally not independent of T, and multiplying by a negative Ex[T] would reverse the inequality anyway.\n\n### Comparing processor code sizes\n\nThe lecture examines a published comparison of RISC and Z8002 processors, using simplified numbers:\n\n| Benchmark | RISC length R | Z8002 length Z | Z/R |\n| --- | --- | --- | --- |\n| String search | 150 | 120 | 0.8 |\n| Bit test | 120 | 180 | 1.5 |\n| Ackermann function | 150 | 300 | 2 |\n| Recursive sorting | 2,800 | 1,400 | 0.5 |\n\nThe average ratio is 1.2, which seems to say that Z8002 code is 20% longer. But if each benchmark is equally likely, the average RISC length is 805 and the average Z8002 length is 500, so the Z8002 code is shorter on average. The recursive-sorting program, by far the largest, loses influence when each program's ratio is weighted equally.\n\nAn even simpler example shows the problem. Let (R, Z) be (2, 1) or (1, 2) with equal probability. Then both Ex[R/Z] and Ex[Z/R] equal (2 + 1/2)/2 = 1.25. Averaging ratios would suggest that each is 25% larger than the other.\n\n## Variance and standard deviation\n\nRandom variables with the same expectation can behave very differently. Let R be +1,000 or −1,000 with equal probability, and S be +1 or −1 with equal probability. Both have mean 0, so both are fair betting games, but R is far riskier.\n\nThe **variance** is the expected squared deviation from the mean:\n\nVar[R] = Ex[(R − Ex[R])²].\n\nThus Var[R] = 1,000,000 and Var[S] = 1.\n\nThe average of the deviations themselves is always zero, because positive and negative deviations cancel. Absolute values would measure spread, but they are harder to work with. Squares make useful theorems possible; for example, the variance of a sum of independent random variables is the sum of their variances.\n\nThe **standard deviation** is σ(R) = √Var[R], also called the root-mean-square deviation. It returns the measure to the original units: σ(R) = 1,000 and σ(S) = 1.\n\n## Common pitfalls\n\n- **Using the union bound as an exact probability.** It is an upper bound and is exact only when the events do not overlap, apart from zero-probability overlaps.\n- **Applying Murphy's law to dependent events.** A large expected count does not ensure that an event occurs if the events are dependent.\n- **Multiplying expectations of dependent variables.** Unlike expectation of a sum, expectation of a product needs independence.\n- **Averaging ratios and interpreting the result as a ratio of averages.** Compare average values directly when that is the quantity of interest.\n\n## Key takeaways\n\n- The expected number of events that occur is the sum of their probabilities.\n- A small expected count means it is unlikely that any event occurs; a large expected count of independent events means at least one almost certainly occurs.\n- Expectations multiply for independent random variables, but there is no comparable rule for ratios.\n- Variance and standard deviation measure how far a random variable tends to be from its mean.\n",
+          "contentStatus": "full",
+          "videoId": "oI9fMUqgfxY",
+          "sourceUrl": "https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-fall-2010/resources/lecture-23-expectation-ii/",
+          "speaker": "Prof. Tom Leighton"
+        }
+      ]
+    },
+    {
+      "id": "part-c-deviations-and-walks",
+      "title": "Part C: Large deviations and random walks",
+      "lessons": [
+        {
+          "id": "lecture-24-large-deviations",
+          "title": "Lecture 24: Large Deviations",
+          "startSeconds": 0,
+          "endSeconds": 4998,
+          "chapters": [
+            {
+              "title": "Markov's theorem",
+              "startSeconds": 0
+            },
+            {
+              "title": "Tight and loose Markov bounds",
+              "startSeconds": 660
+            },
+            {
+              "title": "Bounding low values",
+              "startSeconds": 960
+            },
+            {
+              "title": "Chebyshev's theorem",
+              "startSeconds": 1380
+            },
+            {
+              "title": "IQ scores and one-sided bounds",
+              "startSeconds": 1680
+            },
+            {
+              "title": "The Chernoff bound",
+              "startSeconds": 2400
+            },
+            {
+              "title": "Lottery winners",
+              "startSeconds": 2880
+            },
+            {
+              "title": "Proof of the Chernoff bound",
+              "startSeconds": 3420
+            },
+            {
+              "title": "Randomised load balancing",
+              "startSeconds": 4260
+            },
+            {
+              "title": "The importance of independence",
+              "startSeconds": 4920
+            }
+          ],
+          "summary": "This lecture develops Markov's theorem, Chebyshev's theorem and the Chernoff bound, which limit the probability that a random variable is far from its expectation. It compares the bounds on lottery winners and applies the Chernoff bound to randomised load balancing.",
+          "quiz": [
+            {
+              "question": "The average weight in a population is 100 pounds. What is the largest possible fraction of people weighing at least 200 pounds, knowing only this average?",
+              "choices": [
+                "1/2",
+                "1/4",
+                "1/100"
+              ],
+              "correctIndex": 0,
+              "explanation": "Weight is nonnegative, so Markov's theorem gives 100/200 = 1/2."
+            },
+            {
+              "question": "Test scores are at most 100 and average 75. What is the maximum fraction of students scoring 50 or below?",
+              "choices": [
+                "2/3",
+                "1/2",
+                "1/4"
+              ],
+              "correctIndex": 1,
+              "explanation": "Apply Markov's theorem to 100 − R: (100 − 75)/(100 − 50) = 1/2."
+            },
+            {
+              "question": "At most what fraction of a class can score two or more standard deviations above the average?",
+              "choices": [
+                "1/8",
+                "1/4",
+                "1/5"
+              ],
+              "correctIndex": 2,
+              "explanation": "The one-sided bound is 1/(c² + 1) = 1/5. The two-sided bound for at least two standard deviations in either direction is 1/4."
+            },
+            {
+              "question": "Which assumption is required by the Chernoff bound but not by Markov's theorem?",
+              "choices": [
+                "The sum consists of mutually independent random variables, each between 0 and 1",
+                "The random variable is nonnegative",
+                "The random variable has a known mean"
+              ],
+              "correctIndex": 0,
+              "explanation": "Chernoff needs mutual independence and bounded variables. Without independence, Markov's theorem can still apply."
+            }
+          ],
+          "exercise": {
+            "prompt": "(a) A nonnegative random variable has mean 20 and standard deviation 4. Use Markov's theorem and Chebyshev's theorem to bound Pr[R ≥ 40]. (b) In the lottery example, what does the Chernoff bound say about having at least 2,000 winners if players choose independently, and what does Markov's theorem say if they do not? (c) Ten servers receive jobs independently and uniformly at random. A single server exceeds 110% of its expected load with probability at most e⁻¹². Bound the probability that at least one server does so.",
+            "hint": "(a) 40 is five standard deviations above 20. (b) The expected number of winners is 1,000. (c) Use the union bound."
+          },
+          "content": "## Introduction: how far from the mean?\n\nThe number of heads in many fair coin tosses is usually close to half the number of tosses. Other random variables, such as network delays with very heavy tails, can behave quite differently. This lecture gives bounds on the probability of large deviations. Each stronger bound requires more information about the random variable.\n\n## Markov's theorem\n\n**Markov's theorem.** If R is a nonnegative random variable, then for every x > 0,\n\nPr[R ≥ x] ≤ Ex[R] / x.\n\nTo prove it, split the expectation into the contribution from outcomes where R ≥ x and the contribution where R < x. The second contribution is at least 0 because R ≥ 0. In the first, R is at least x, so that contribution is at least x Pr[R ≥ x]. Hence Ex[R] ≥ x Pr[R ≥ x].\n\nSubstituting x = c Ex[R] gives Pr[R ≥ c Ex[R]] ≤ 1/c.\n\nIf a population has an average weight of 100 pounds, a randomly chosen person weighs at least 200 pounds with probability at most 100/200 = **1/2**. Equivalently, at most half the population weighs 200 pounds or more. The same reasoning shows that not everyone in a class can score above the class average.\n\nMarkov's bound is sometimes exact. With the rotating restaurant tray, the expected number of people who get their own dish is 1, so the probability that all n people do is at most 1/n. The actual probability is exactly 1/n, because only one of the n rotations returns every dish. In the hat-check problem the expected number is also 1, and Markov again gives 1/n, but the actual probability that everyone gets their own hat is only **1/n!**.\n\nNonnegativity is essential. If R is +1,000 or −1,000 with equal probability, its mean is 0, yet Pr[R ≥ 1,000] = 1/2. If a variable can be negative but has a lower limit, adding a constant makes it nonnegative, and Markov's theorem can then be applied to the shifted variable.\n\n### Bounding small values\n\nSuppose R is always at most u. For x < u, R ≤ x is equivalent to u − R ≥ u − x. Since u − R ≥ 0,\n\nPr[R ≤ x] ≤ (u − Ex[R]) / (u − x).\n\nIf test scores are at most 100 and the average is 75, at most (100 − 75)/(100 − 50) = **1/2** of the class scored 50 or below.\n\n## Chebyshev's theorem\n\nWhen the variance is also known, better bounds are usually possible.\n\n**Chebyshev's theorem.** For any random variable R and x > 0,\n\nPr[|R − Ex[R]| ≥ x] ≤ Var[R] / x².\n\nSquaring both sides of the inequality inside the probability shows that this event is the same as (R − Ex[R])² ≥ x². The left-hand variable is nonnegative and has expectation Var[R], so Markov's theorem gives the result.\n\nIn terms of standard deviations, for c > 0,\n\nPr[|R − Ex[R]| ≥ c σ(R)] ≤ **1/c²**.\n\nFor IQ scores with mean 100 and standard deviation 15:\n\n| Method | Bound on Pr[IQ ≥ 250] |\n| --- | --- |\n| Markov | 100/250 = 0.4 |\n| Chebyshev (250 is 10 standard deviations above the mean) | 1/10² = 0.01 |\n| One-sided Chebyshev | 1/(10² + 1) = 1/101 |\n\nYou cannot halve the two-sided bound to get 1/200 unless the distribution is known to be symmetric. The **one-sided** bound states that, for either side,\n\nPr[R − Ex[R] ≥ c σ(R)] ≤ 1/(c² + 1), and likewise Pr[R − Ex[R] ≤ −c σ(R)] ≤ 1/(c² + 1).\n\nFor any distribution of test scores, at most 1/4 of students are two or more standard deviations from the mean in either direction, and at most 1/5 are two or more standard deviations above it.\n\n## The Chernoff bound\n\n**Chernoff bound.** Let T₁, …, Tₙ be mutually independent random variables, each taking values between 0 and 1, and let T be their sum. For any c > 1,\n\nPr[T ≥ c Ex[T]] ≤ e^(−z Ex[T]), where z = c ln c + 1 − c.\n\nVariables with other bounds can be rescaled to lie between 0 and 1. Unlike the binomial distribution, the variables need not have the same distribution or be restricted to 0 and 1. The bound depends only on the expected sum and on c, not separately on n. When c = 1, z = 0 and the bound is the trivial value 1.\n\nFor Ex[T] = 100 and c = 2, z = 2 ln 2 − 1 ≈ 0.386 ≥ 0.38, so Pr[T ≥ 200] ≤ **e⁻³⁸**.\n\n### Lottery example\n\nTen million people each pick a four-digit number in a lottery, and each wins with probability 1/10,000. The number of winners T is a sum of 10 million indicators, with Ex[T] = **1,000**.\n\n- If the picks are mutually independent, Pr[T ≥ 2,000] ≤ **e⁻³⁸⁰**.\n- With no assumption about independence, Markov's theorem still gives Pr[T ≥ 2,000] ≤ 1,000/2,000 = **1/2**.\n- For at least 1,100 winners, c = 1.1 and z ≈ 0.00484, so independent picks give Pr[T ≥ 1,100] ≤ **e⁻⁴·⁸** < 0.01.\n\n### Proof for indicator variables\n\nAssume each Tⱼ is 0 or 1. For c > 1, raising c to both sides preserves the inequality. Apply Markov's theorem to the nonnegative variable cᵀ:\n\nPr[T ≥ c Ex[T]] = Pr[cᵀ ≥ c^(c Ex[T])] ≤ Ex[cᵀ] / c^(c Ex[T]).\n\nNow cᵀ = c^T₁ c^T₂ … c^Tₙ. These factors are mutually independent because the Tⱼ are, so the expectation of the product is the product of the expectations. For each indicator,\n\nEx[c^Tⱼ] = c Pr[Tⱼ = 1] + 1 Pr[Tⱼ = 0] = 1 + (c − 1) Ex[Tⱼ] ≤ e^((c − 1) Ex[Tⱼ]),\n\nusing 1 + x ≤ eˣ. Multiplying over j and applying linearity,\n\nEx[cᵀ] ≤ e^((c − 1) Ex[T]).\n\nDividing by c^(c Ex[T]) = e^((c ln c) Ex[T]) gives e^(−(c ln c + 1 − c) Ex[T]).\n\nChebyshev's and Chernoff's bounds are both obtained by applying Markov's theorem to a transformed, nonnegative version of the original variable.\n\n## Randomised load balancing\n\nA website receives N = 100,000 requests, to be distributed over M = 10 identical servers. Job j takes time Lⱼ, normalised so that 0 ≤ Lⱼ ≤ 1. With an average job of 1/4 second, the total load is L = 25,000 seconds, so a perfectly balanced server gets **2,500 seconds**. (The lecturer briefly says \"milliseconds\" here; the units are seconds, matching the total load.)\n\nAssigning jobs in fixed blocks or in round-robin order can be unbalanced if large jobs follow a pattern. Instead, send each job to a uniformly random server, without needing to know its length in advance.\n\nLet Rᵢⱼ be the load that job j places on server i: it is Lⱼ with probability 1/M and 0 otherwise. By linearity, each server's expected load is **L/M**. Since each Rᵢⱼ lies between 0 and 1 and jobs are assigned independently, the Chernoff bound gives\n\nPr[Rᵢ ≥ c L/M] ≤ e^(−z L/M).\n\nFor c = 1.1, this is at most e^(−0.0048 × 2,500) = e⁻¹² < **1/160,000**. A single overloaded server is still a problem, so use the union bound over all ten servers:\n\nPr[some server is overloaded] ≤ 10/160,000 = **1/16,000**.\n\n## Independence in real financial models\n\nThe lecture ends with a warning about the subprime mortgage crisis. Analysts grouped many loans into financial products and, treating loan defaults as mutually independent, concluded that a large excess of defaults was extremely unlikely. In reality, defaults were strongly correlated: when some loans failed, many others failed too. Without independence, a bound such as e⁻³⁸⁰ provides no assurance.\n\n## Common pitfalls\n\n- **Applying Markov's theorem to a variable that can be negative.**\n- **Halving a two-sided bound.** Do this only for a symmetric distribution.\n- **Using the Chernoff bound on dependent variables.** Check mutual independence first.\n- **Forgetting to rescale.** Every term in the Chernoff sum must lie between 0 and 1.\n- **Stopping at the bound for one component.** Use the union bound if any one of several components failing matters.\n\n## Key takeaways\n\n- Markov: uses only the mean and nonnegativity.\n- Chebyshev: also uses the variance, and bounds deviations in either direction.\n- Chernoff: gives exponentially small tails for sums of independent bounded variables.\n- With less information a bound is still correct, but it may be loose.\n",
+          "contentStatus": "full",
+          "videoId": "q4mwO2qS2z4",
+          "sourceUrl": "https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-fall-2010/resources/lecture-24-large-deviations/",
+          "speaker": "Prof. Tom Leighton"
+        },
+        {
+          "id": "lecture-25-random-walks",
+          "title": "Lecture 25: Random Walks",
+          "startSeconds": 0,
+          "endSeconds": 4672,
+          "chapters": [
+            {
+              "title": "Gambler's ruin and roulette",
+              "startSeconds": 0
+            },
+            {
+              "title": "One-dimensional random walks",
+              "startSeconds": 480
+            },
+            {
+              "title": "A recurrence for winning",
+              "startSeconds": 720
+            },
+            {
+              "title": "Solving the biased walk",
+              "startSeconds": 1500
+            },
+            {
+              "title": "The fair game",
+              "startSeconds": 2340
+            },
+            {
+              "title": "Drift and swings",
+              "startSeconds": 2880
+            },
+            {
+              "title": "Expected duration",
+              "startSeconds": 3180
+            },
+            {
+              "title": "Duration of a fair game",
+              "startSeconds": 4020
+            },
+            {
+              "title": "Quit while you're ahead",
+              "startSeconds": 4260
+            }
+          ],
+          "summary": "This lecture models gambling as a one-dimensional random walk and uses linear recurrences to find the probability of reaching a winning target before going broke, and the expected number of bets. It shows that a small casino advantage makes ruin very likely, and that even a player who continues a fair game indefinitely goes broke with probability 1.",
+          "quiz": [
+            {
+              "question": "On a roulette wheel with 18 red, 18 black and 2 green slots, what is the probability of winning a bet on red?",
+              "choices": [
+                "18/36",
+                "9/19",
+                "1/2"
+              ],
+              "correctIndex": 1,
+              "explanation": "There are 38 slots in total, and 18/38 = 9/19."
+            },
+            {
+              "question": "In an unfavourable game with p < 1/2, what upper bound applies to the probability of winning m dollars before losing n dollars?",
+              "choices": [
+                "n/(n + m)",
+                "pⁿ",
+                "(p/(1 − p))ᵐ"
+              ],
+              "correctIndex": 2,
+              "explanation": "The exact probability is at most (p/(1 − p))ᵐ, which does not depend on the starting amount n."
+            },
+            {
+              "question": "In a fair game, you start with $1,000 and stop when you are up $100 or broke. What is the probability of reaching the target?",
+              "choices": [
+                "10/11",
+                "1/11",
+                "1/2"
+              ],
+              "correctIndex": 0,
+              "explanation": "For a fair game the probability is n/(n + m) = 1,000/1,100 = 10/11."
+            },
+            {
+              "question": "You play a fair game with no target and keep playing until you are broke. Which statement is true?",
+              "choices": [
+                "The expected number of bets equals your starting money",
+                "You go broke with probability 1, but the expected number of bets is infinite",
+                "You never go broke, because the game is fair"
+              ],
+              "correctIndex": 1,
+              "explanation": "The expected duration nm grows without bound as m grows, while the probability of ruin, m/(n + m), approaches 1."
+            }
+          ],
+          "exercise": {
+            "prompt": "(a) A gambler starts with $2, bets $1 each time, and stops on reaching $4 or $0. Each bet is won with probability p = 2/5. Find the exact probability of reaching $4. (b) Repeat for a fair game, p = 1/2, and find the expected number of bets. (c) On roulette with p = 9/19, find the upper bound on the probability of winning $3 before going broke, and the expected loss per $1 bet.",
+            "hint": "(a) Use r = (1 − p)/p = 3/2 and (r² − 1)/(r⁴ − 1). (b) Use n/(n + m) and nm. (c) Use (9/10)³ and 1 − 2p."
+          },
+          "content": "## Introduction: gambler's ruin\n\nA gambler enters a casino with n dollars. Each bet wins $1 with probability p or loses $1 with probability 1 − p. The gambler stops after getting ahead by m dollars, leaving with n + m, or after losing everything. The **gambler's ruin** problem asks how likely the gambler is to leave as a winner.\n\nAmerican roulette has numbers 1 through 36, half red and half black, plus two green slots, 0 and 00. Betting on red wins with probability\n\np = 18/38 = **9/19** ≈ 0.474,\n\nand loses with probability 10/19. The expected loss is only 1/19 of a dollar, about 5 cents, per $1 bet. Because the game is close to fair, a player might bring $1,000 and plan to quit after winning $100, expecting to reach the nearer goal most of the time. As this lecture shows, that expectation is badly wrong.\n\n## Random walks\n\nA **random walk** moves between positions according to random steps. Random walks on graphs underlie methods such as Google's PageRank, which models a surfer following links between web pages.\n\nThe gambler's money follows a **one-dimensional** random walk: only one value changes, moving up or down by 1 at each bet. The bets are mutually independent, so the future depends only on the current amount, not on how the gambler got there. Some random walks do have dependent steps; the playoff series with momentum from an earlier lecture is an example.\n\n- If p = 1/2, the walk is **unbiased**.\n- If p ≠ 1/2, the walk is **biased**. In a casino it is biased towards losing.\n\nThere are two stopping boundaries: 0 and T = n + m.\n\n## The probability of winning\n\nLet Xₙ be the probability of reaching T before 0 when starting with n dollars, treating T as fixed. A probability tree would be infinite, so instead use a recurrence:\n\n- X₀ = 0 (already broke);\n- X_T = 1 (already reached the target);\n- Xₙ = p Xₙ₊₁ + (1 − p) Xₙ₋₁ for 0 < n < T.\n\nThe last line follows by conditioning on the first bet: after a win the gambler has n + 1 dollars, and after a loss n − 1.\n\nThis is a linear homogeneous recurrence. Its characteristic equation, p r² − r + (1 − p) = 0, has roots 1 and (1 − p)/p.\n\n### Biased games\n\nIf p ≠ 1/2, the roots are distinct. Write r = (1 − p)/p. The general solution is Xₙ = A rⁿ + B. The condition X₀ = 0 gives B = −A, and X_T = 1 gives A = 1/(rᵀ − 1). Therefore\n\nXₙ = **(rⁿ − 1) / (rᵀ − 1)**.\n\nWhen p < 1/2, r > 1. The fraction (rⁿ − 1)/(rᵀ − 1) is less than 1, and adding 1 to both numerator and denominator of such a fraction increases it. Hence\n\nXₙ ≤ rⁿ / rᵀ = r^(−m) = **(p / (1 − p))ᵐ**.\n\nFor roulette, p/(1 − p) = 9/10.\n\n| Target winnings | Upper bound on probability of reaching it |\n| --- | --- |\n| $10 | (0.9)¹⁰ ≈ 0.349 |\n| $100 | (0.9)¹⁰⁰ < 1/37,648 |\n| $1,000 | (0.9)¹⁰⁰⁰ < 2 × 10⁻⁴⁶ |\n\nThe bound depends only on the target, **not on the starting money**. Bringing more money cannot raise the chance of winning $100 above roughly 1 in 37,648.\n\n### Fair games\n\nIf p = 1/2, the characteristic equation has a double root 1, so the general solution is Xₙ = An + B. The boundary conditions give B = 0 and A = 1/T, hence\n\nXₙ = **n / (n + m)**.\n\nA fair-game player starting with $1,000 and aiming for $100 wins with probability 1,000/1,100 = **10/11**. This matches common intuition, but roulette's small disadvantage changes 10/11 into less than 1/37,648.\n\n## Drift versus swings\n\nThe expected loss on each bet is (1 − p) − p = **1 − 2p**. After x bets, by linearity, the expected loss, or **drift**, is (1 − 2p)x. Random fluctuations, or **swings**, around that drift are typically on the order of √x. Because drift grows linearly and swings grow only as a square root, the downward drift dominates over many bets.\n\n## How long the game lasts\n\nWith two boundaries, the probability of playing forever is 0: computing the probability of ruin and adding it to the probability of winning gives 1.\n\nLet Eₙ be the expected number of bets before stopping. Then E₀ = 0, E_T = 0, and\n\nEₙ = 1 + p Eₙ₊₁ + (1 − p) Eₙ₋₁.\n\nThis recurrence is **inhomogeneous** because of the extra 1 for the first bet, and both boundary values are 0.\n\n### Biased duration\n\nSolve the homogeneous recurrence, then add a particular solution. A constant particular solution does not work; the linear function n/(1 − 2p) does. Fitting the boundary conditions gives, for p ≠ 1/2,\n\nEₙ = n/(1 − 2p) − [T/(1 − 2p)] (rⁿ − 1)/(rᵀ − 1).\n\nThe second term is T/(1 − 2p) times the probability of winning. For roulette with n = 1,000 and m = 100, the first term is 19,000 and the second is about 0.56, so the player makes about **19,000 bets**. This is very close to dividing the starting money by the expected loss per bet. As the target m grows, the expected duration for p < 1/2 approaches n/(1 − 2p).\n\n### Fair duration\n\nThe formula divides by zero when p = 1/2. Solving the recurrence again, the homogeneous solution is An + B, and the particular solution −n² works where constant and linear guesses fail. The boundary conditions give\n\nEₙ = Tn − n² = **n m**.\n\nStarting with $1,000 and aiming to win $100 in a fair game, you expect to make 100,000 bets.\n\n## Quit while you're ahead\n\nSuppose you play a fair game with no winning target, stopping only when you go broke. As m → ∞, the expected duration nm becomes infinite. Nevertheless, you go broke with probability 1.\n\nProof by contradiction: suppose some starting amount n and some ε > 0 exist such that the probability of eventually going broke is at most 1 − ε. Then, for every m, the probability of going broke before winning m is also at most 1 − ε. That probability is m/(n + m), so\n\nm/(n + m) ≤ 1 − ε, which rearranges to m ≤ ((1 − ε)/ε) n.\n\nThe right-hand side is fixed, so this fails for large m. Therefore ruin is certain, even though the expected waiting time is infinite. The lesson for a gambler is to stop while ahead; for a fair game, the larger swings eventually reach zero.\n\n## Common pitfalls\n\n- **Treating a nearly fair game as fair.** A small bias accumulates over many bets.\n- **Thinking more starting money makes winning likely in an unfavourable game.** It mainly increases how long you play.\n- **Plugging p = 1/2 into the biased formulas.** The fair case has a repeated root and needs its own solution.\n- **Confusing infinite expected time with a positive probability of playing forever.** A random time can be finite with probability 1 and still have infinite expectation.\n- **Reversing the recurrence indices.** With p as the chance of winning, the next amount is n + 1 with probability p.\n\n## Key takeaways\n\n- Conditioning on the first step turns random-walk problems into linear recurrences.\n- In an unfavourable game, the probability of winning m dollars is at most (p/(1 − p))ᵐ.\n- In a fair game, the probability of winning is n/(n + m), and the expected duration is nm.\n- Over long walks, linear drift outweighs fluctuations of order √x.\n- A player who never stops will go broke with probability 1 in a fair or unfavourable game.\n",
+          "contentStatus": "full",
+          "videoId": "56iFMY8QW2k",
+          "sourceUrl": "https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-fall-2010/resources/lecture-25-random-walks/",
+          "speaker": "Prof. Tom Leighton"
+        }
+      ]
+    }
+  ],
+  "summarySource": "transcript"
+}
