@@ -1,0 +1,933 @@
+{
+  "id": "mit-6-042-unit-3-counting",
+  "title": "Mathematics for Computer Science, Unit 3: Counting (MIT 6.042J)",
+  "description": "Unit 3 of MIT’s mathematics for computer science course: sums, sums and asymptotics, divide and conquer recurrences, linear recurrences, and counting rules. Six written lessons, one per lecture from MIT OpenCourseWare’s 6.042J Mathematics for Computer Science video lectures (Fall 2010). Each lesson has notes, a quiz and an exercise, so you can learn without watching the video.",
+  "level": "Intermediate",
+  "category": "Mathematics",
+  "source": {
+    "name": "MIT OpenCourseWare",
+    "channelUrl": "https://www.youtube.com/@mitocw",
+    "creator": "Prof. Tom Leighton",
+    "videoTitle": "MIT 6.042J Mathematics for Computer Science (Fall 2010), video lectures by Prof. Tom Leighton and Dr. Marten van Dijk, lectures 12–17",
+    "videoId": "fAeShezAGLE",
+    "videoUrl": "https://www.youtube.com/watch?v=fAeShezAGLE",
+    "duration": "8:08:06",
+    "durationSeconds": 29286,
+    "kind": "ocw",
+    "courseUrl": "https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-fall-2010/",
+    "license": {
+      "name": "CC BY-NC-SA 4.0",
+      "url": "https://creativecommons.org/licenses/by-nc-sa/4.0/"
+    }
+  },
+  "thumbnailUrl": "https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-fall-2010/42ba5c4fb2e9df43aa8b2bc0566b459f_6-042jf10.jpg",
+  "modules": [
+    {
+      "id": "part-a-sums",
+      "title": "Part A: Sums and asymptotics",
+      "lessons": [
+        {
+          "id": "lecture-12-sums",
+          "title": "Lecture 12: Sums",
+          "startSeconds": 0,
+          "endSeconds": 4697,
+          "chapters": [
+            {
+              "title": "Annuities",
+              "startSeconds": 0
+            },
+            {
+              "title": "What is an annuity worth today?",
+              "startSeconds": 180
+            },
+            {
+              "title": "Interest rates and present value",
+              "startSeconds": 300
+            },
+            {
+              "title": "Present value of each payment",
+              "startSeconds": 480
+            },
+            {
+              "title": "The geometric sum",
+              "startSeconds": 600
+            },
+            {
+              "title": "Evaluating the geometric sum",
+              "startSeconds": 660
+            },
+            {
+              "title": "The perturbation method",
+              "startSeconds": 720
+            },
+            {
+              "title": "Closed form for an annuity",
+              "startSeconds": 900
+            },
+            {
+              "title": "A numerical example",
+              "startSeconds": 960
+            },
+            {
+              "title": "Infinite annuities",
+              "startSeconds": 1080
+            },
+            {
+              "title": "Infinite geometric series",
+              "startSeconds": 1260
+            },
+            {
+              "title": "Sums with a factor of i",
+              "startSeconds": 1440
+            },
+            {
+              "title": "The derivative method",
+              "startSeconds": 1680
+            },
+            {
+              "title": "An annuity with growing payments",
+              "startSeconds": 1980
+            },
+            {
+              "title": "Guessing a closed form",
+              "startSeconds": 2340
+            },
+            {
+              "title": "Sums of squares by undetermined coefficients",
+              "startSeconds": 2460
+            },
+            {
+              "title": "Bounding sums by integrals",
+              "startSeconds": 2760
+            },
+            {
+              "title": "Integral bounds for an increasing function",
+              "startSeconds": 2880
+            },
+            {
+              "title": "Sum of the first n square roots",
+              "startSeconds": 3360
+            },
+            {
+              "title": "Asymptotic notation",
+              "startSeconds": 3660
+            },
+            {
+              "title": "Integral bounds for a decreasing function",
+              "startSeconds": 4020
+            },
+            {
+              "title": "Sum of 1 over the square root",
+              "startSeconds": 4380
+            }
+          ],
+          "summary": "The lecture values annuities by discounting future payments, which leads to geometric sums, and derives the closed form of the finite and infinite geometric series by the perturbation method. It sums series such as the sum of i times x to the i by differentiating, finds a closed form for the sum of squares by fitting a cubic, and bounds sums of increasing or decreasing functions by integrals, introducing the idea that two quantities are asymptotically the same.",
+          "quiz": [
+            {
+              "question": "What is the sum of x^i for i from 0 to n − 1, when x is not 1?",
+              "choices": [
+                "(1 − x^n) / (1 − x)",
+                "(1 − x) / (1 − x^n)",
+                "n x"
+              ],
+              "correctIndex": 0,
+              "explanation": "The perturbation method subtracts x times the sum from the sum, leaving 1 − x^n."
+            },
+            {
+              "question": "What is the present value of an annuity that pays m dollars at the start of each year forever, at interest rate p > 0?",
+              "choices": [
+                "m(1 + p)",
+                "m(1 + p) / p",
+                "m / p"
+              ],
+              "correctIndex": 1,
+              "explanation": "The infinite geometric series sums to 1 / (1 − x) with x = 1/(1 + p), which simplifies to (1 + p)/p, times m."
+            },
+            {
+              "question": "How can the sum of i x^i be found from the geometric sum?",
+              "choices": [
+                "Integrate the geometric sum",
+                "Square the geometric sum",
+                "Differentiate the geometric sum and multiply by x"
+              ],
+              "correctIndex": 2,
+              "explanation": "Differentiating x^i brings down a factor of i."
+            },
+            {
+              "question": "For a positive increasing function f, how does the integral from 1 to n of f compare with the sum of f(i) for i from 1 to n?",
+              "choices": [
+                "The sum lies between the integral plus f(1) and the integral plus f(n), up to the placement of the rectangles",
+                "The sum always equals the integral",
+                "The sum is always smaller than the integral"
+              ],
+              "correctIndex": 0,
+              "explanation": "Rectangles drawn on the graph of f trap the area under the curve, giving upper and lower bounds that differ by about f(n) − f(1)."
+            }
+          ],
+          "exercise": {
+            "prompt": "(a) Derive the closed form of the geometric sum by the perturbation method. (b) An annuity pays $50,000 at the beginning of each year for 20 years, and the interest rate is 8%. Write the present-value sum and the closed form. (c) Use undetermined coefficients to find a cubic formula for the sum of the first n squares, and check it for n = 1 and n = 2. (d) Explain why integral bounds for the sum of the first n square roots differ by a term of order √n while the sum itself grows like n^(3/2).",
+            "hint": "(a) Write S and xS and subtract. (c) The lecture obtains n(n + 1)(2n + 1)/6, with coefficients 1/3, 1/2, 1/6 and 0. (d) The two bounds differ by about √n, and n^(3/2) grows faster."
+          },
+          "content": "## Introduction: what is an annuity worth?\n\nThis lecture starts the counting part of the course with **sums**. The motivating example is an **annuity**: a financial instrument that pays a fixed amount every year for some number of years. The question is what a promise to pay m dollars at the beginning of each year, for n years, is worth **today**.\n\nMoney today is worth more than the same amount later, because it can earn interest. Assume a fixed interest rate p. Then 1 dollar paid one year from now is worth 1/(1 + p) today, and 1 dollar paid i years from now is worth 1/(1 + p)^i today.\n\n## Present value of an annuity\n\nThe payment now is worth m. The payment in one year is worth m/(1 + p). The payment in n − 1 years is worth m/(1 + p)^(n−1). So the present value is\n\nm + m/(1 + p) + m/(1 + p)^2 + … + m/(1 + p)^(n−1).\n\nPull out m and set x = 1/(1 + p). The value is m times the **geometric sum** of x^i for i from 0 to n − 1.\n\n## The geometric sum\n\n**Theorem.** For x ≠ 1,\n\n1 + x + x^2 + … + x^(n−1) = (1 − x^n) / (1 − x).\n\nOne can check the formula by induction, but the lecture emphasises the **perturbation method**. Let S be the sum. Then xS is x + x^2 + … + x^n. Subtracting,\n\nS − xS = 1 − x^n,\n\nbecause the middle terms cancel. Hence S(1 − x) = 1 − x^n, and dividing by 1 − x gives the formula. This cancellation trick is used throughout applied mathematics.\n\n### Back to the annuity\n\nSubstituting x = 1/(1 + p) and simplifying by multiplying numerator and denominator by 1 + p gives a closed form. In the lecture's numerical example the value comes out to about $607,906. The annuity is worth more when the interest rate p is smaller, because future payments are discounted less.\n\n## Infinite annuities\n\nIf the payments continue forever, the sum is infinite. As n goes to infinity, x^n goes to 0 when |x| < 1, which holds when p > 0. The infinite geometric series is therefore\n\n1 + x + x^2 + … = 1 / (1 − x).\n\nFor the annuity this gives m(1 + p)/p. The lecture compares taking a million dollars today with receiving $50,000 a year forever, and notes that the comparison depends on the interest rate. A dollar later is worth less than a dollar today when p > 0.\n\nA related infinite sum is 1 + 1/2 + 1/4 + … = 2, and more generally the sum of (1/2)^i is 2. The formula 1/(1 − x) with x = 1/3 gives 3/2.\n\n## Sums with an extra factor of i\n\nConsider the sum of i x^i. The perturbation method does not cancel cleanly, because the coefficients i are different.\n\nThe **derivative method** starts from the geometric sum. Differentiating both sides of\n\nsum of x^i = (1 − x^(n+1)) / (1 − x)\n\nbrings down a factor of i on the left. Multiplying by x then produces the sum of i x^i, and the right-hand side can be differentiated and simplified. A version that integrates instead puts factors of i in the denominator.\n\nThe lecture applies the infinite version to a company whose payments grow: it pays i m dollars in year i, forever, at the end of the year. The resulting present value is m(1 + p)/p^2. With an interest rate of 6%, the example company is worth about $14.7 million. As always, the calculation assumes the interest rate and the payment pattern are the right ones.\n\n## Guessing a closed form\n\nSome sums have no obvious perturbation. The sum of the first n integers is n(n + 1)/2. For the sum of i^2 from 1 to n, one can guess that the answer is a cubic polynomial a n^3 + b n^2 + c n + d.\n\nPlug in small values of n to get equations:\n\n- n = 0 gives d = 0 in the lecture's setup, or one uses n = 1, 2, 3, 4.\n- Solving the system gives a = 1/3, b = 1/2, c = 1/6 and d = 0.\n\nSo the sum of the first n squares is n(n + 1)(2n + 1)/6. Fitting coefficients this way is the method of **undetermined coefficients**. A guess still needs a proof, for example by induction, before it is known to hold for every n.\n\n## Bounding sums by integrals\n\nWhen no closed form is available, a sum can be compared with an integral.\n\nSuppose f is positive and **increasing**. Draw rectangles of width 1 whose heights are f(1), f(2), …, f(n). The sum is the total area of the rectangles. Comparing that area with the area under the curve y = f(x) gives bounds. The lecture presents this as a picture argument, while noting that picture proofs are usually discouraged.\n\nFor an increasing f, the sum of f(i) for i from 1 to n is at least f(1) plus the integral from 1 to n of f(x), and at most the integral from 1 to n of f(x) plus f(n). The two bounds differ by f(n) − f(1).\n\n### Square roots\n\nFor f(i) = √i, the integral of √x is (2/3) x^(3/2). The bounds show that the sum of the first n square roots is about (2/3) n^(3/2). In the lecture's numerical check a bound evaluates to 667. The gap between the bounds grows like √n, while the sum grows like n^(3/2), so the relative error shrinks.\n\nThe lecture writes the sum as (2/3) n^(3/2) plus a smaller error term, and says that the sum and (2/3) n^(3/2) are **asymptotically the same**: their ratio tends to 1. The formal definition is developed further in the next lecture.\n\n### Decreasing functions\n\nIf f is positive and **decreasing**, the rectangles and the curve swap roles. For the sum of 1/√i, the integral of x^(−1/2) is 2√x. The lecture concludes that the sum equals 2√n minus an error that stays between constants, and then drops the detailed error term because it becomes negligible relative to 2√n as n grows. A student question about the direction of an inequality is discussed near the end; the direction depends on whether a term being removed makes the bound larger or smaller.\n\n## Common pitfalls\n\n- Discounting a payment i years ahead by dividing by 1 + p only once, instead of by (1 + p)^i.\n- Using the geometric formula when x = 1. If x = 1 the sum is simply n.\n- Treating a fitted polynomial as proved without checking it, for example by induction.\n- Using the increasing-function integral bounds for a decreasing function without swapping the upper and lower bounds.\n- Confusing an absolute error that grows with a relative error that shrinks.\n\n## Key takeaways\n\n- Present value discounts a payment i years ahead by (1 + p)^i.\n- The geometric sum equals (1 − x^n)/(1 − x) for x ≠ 1, by the perturbation method.\n- An infinite geometric series with |x| < 1 sums to 1/(1 − x).\n- Differentiating a geometric sum produces sums such as the sum of i x^i.\n- Undetermined coefficients can find a closed form, which should then be proved.\n- Integrals bound sums, and the bounds can show that a sum is asymptotically a simple function of n.\n",
+          "contentStatus": "full",
+          "videoId": "fAeShezAGLE",
+          "sourceUrl": "https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-fall-2010/resources/lecture-12-sums/",
+          "speaker": "Prof. Tom Leighton"
+        },
+        {
+          "id": "lecture-13-sums-and-asymptotics",
+          "title": "Lecture 13: Sums and Asymptotics",
+          "startSeconds": 0,
+          "endSeconds": 5014,
+          "chapters": [
+            {
+              "title": "Block stacking and the centre of mass",
+              "startSeconds": 0
+            },
+            {
+              "title": "Can a block hang completely off the table?",
+              "startSeconds": 120
+            },
+            {
+              "title": "A classroom stacking attempt",
+              "startSeconds": 420
+            },
+            {
+              "title": "The greedy stacking strategy",
+              "startSeconds": 660
+            },
+            {
+              "title": "The stability constraint",
+              "startSeconds": 900
+            },
+            {
+              "title": "Centres of mass of the top blocks",
+              "startSeconds": 1080
+            },
+            {
+              "title": "Overhang of each block",
+              "startSeconds": 1260
+            },
+            {
+              "title": "Total overhang as a harmonic sum",
+              "startSeconds": 1500
+            },
+            {
+              "title": "Bounding the harmonic sum by an integral",
+              "startSeconds": 1680
+            },
+            {
+              "title": "How many blocks to reach a given overhang",
+              "startSeconds": 1980
+            },
+            {
+              "title": "Optimality and leaning stacks",
+              "startSeconds": 2040
+            },
+            {
+              "title": "Products and factorials",
+              "startSeconds": 2160
+            },
+            {
+              "title": "Bounding n! using logarithms",
+              "startSeconds": 2280
+            },
+            {
+              "title": "Stirling's formula",
+              "startSeconds": 2460
+            },
+            {
+              "title": "Asymptotic notation",
+              "startSeconds": 2700
+            },
+            {
+              "title": "Big O notation",
+              "startSeconds": 2820
+            },
+            {
+              "title": "Examples of big O",
+              "startSeconds": 3000
+            },
+            {
+              "title": "Big O in algorithm analysis",
+              "startSeconds": 3300
+            },
+            {
+              "title": "Big Omega",
+              "startSeconds": 3840
+            },
+            {
+              "title": "Big Theta",
+              "startSeconds": 4020
+            },
+            {
+              "title": "Little o and little omega",
+              "startSeconds": 4320
+            },
+            {
+              "title": "A false induction with big O",
+              "startSeconds": 4620
+            }
+          ],
+          "summary": "The lecture analyses how far a stack of blocks can overhang a table: a greedy stack of n blocks reaches about half the n-th harmonic number, which grows like the logarithm. It then turns products into sums with logarithms, bounds n! by integrals and states Stirling's formula. The rest develops asymptotic notation: big O, Omega, Theta, little o and little omega, and warns against using asymptotic notation inside an induction.",
+          "quiz": [
+            {
+              "question": "In the greedy block-stacking strategy, how far does the top of a stack of n blocks extend beyond the table, in block lengths?",
+              "choices": [
+                "About n squared",
+                "About half the n-th harmonic number",
+                "Exactly n"
+              ],
+              "correctIndex": 1,
+              "explanation": "Each block extends 1/(2k) beyond the one below, and the sum of 1/k is the harmonic number."
+            },
+            {
+              "question": "How does the n-th harmonic number grow?",
+              "choices": [
+                "Like n",
+                "Like the square root of n",
+                "Like the natural logarithm of n"
+              ],
+              "correctIndex": 2,
+              "explanation": "Integral bounds place the harmonic number close to ln n."
+            },
+            {
+              "question": "What does f(x) = O(g(x)) mean, in the limit form used in the lecture?",
+              "choices": [
+                "The limit of f(x)/g(x) is finite",
+                "The limit of f(x)/g(x) is 1",
+                "f(x) equals g(x)"
+              ],
+              "correctIndex": 0,
+              "explanation": "Big O says f grows no faster than g, up to a constant factor."
+            },
+            {
+              "question": "Why does the lecture warn against asymptotic notation inside an induction?",
+              "choices": [
+                "Induction cannot be used for sums",
+                "Big O hides constants and describes a function, so it can make a false inductive step look valid",
+                "Big O is only defined for logarithms"
+              ],
+              "correctIndex": 1,
+              "explanation": "The false proof that the sum of the first n integers is O(n) relies on treating a hidden constant as if it stayed fixed."
+            }
+          ],
+          "exercise": {
+            "prompt": "(a) Explain the stability rule for a stack of blocks. (b) Show that the greedy overhang of n blocks is (1/2) times the n-th harmonic number. (c) Decide whether x^2 = O(x), and whether x^10 = O(e^x), using limits. (d) Explain the mistake in the false induction that concludes 1 + 2 + … + n = O(n).",
+            "hint": "(b) The k-th block from the top sticks out by 1/(2k). (c) x^2/x tends to infinity; x^10/e^x tends to 0. (d) The O(n) term conceals a constant that grows with n."
+          },
+          "content": "## Introduction: stacking blocks\n\nThis lecture applies the summation methods from the previous lecture to famous problems, starting with the **centre of mass** and **stacking blocks**. The question is how far a stack of identical blocks can extend past the edge of a table without falling.\n\nIn class, students try to build an overhang. In practice the blocks can slide, and air currents matter, but the mathematical question is about stability under gravity.\n\n## The greedy stacking strategy\n\nAssume each block has length 1. A **greedy** strategy pushes each block, from the top downward, as far out as it will go without tipping, and never moves a block back.\n\nNumber the blocks from the top. Let r_k be the horizontal position of the right edge of the k-th block from the top.\n\n**Stability constraint.** The centre of mass C_k of the top k blocks must lie above the block that supports them, the (k + 1)st block. If the centre of mass is beyond the edge of the supporting block, the top k blocks tip over.\n\nIn the greedy strategy, the centre of mass of the top k blocks sits right at the edge of the supporting block.\n\n## Overhang as a harmonic sum\n\nThe centre of mass of the top k blocks is the average of the centre of mass of the k-th block alone and the centre of mass of the top k − 1 blocks, weighted by how many blocks each part contains. The centre of a single block of length 1 is half a block length from its edge.\n\nWorking through the recurrence gives\n\nr_k − r_(k+1) = 1/(2k).\n\nSo the top block sticks out over the second by 1/2, the second sticks out over the third by 1/4, the third over the fourth by 1/6, and so on. The overhangs get smaller as one goes down the stack.\n\nAdding these differences, the distance from the outer edge of the top block to the edge of the table is\n\n(1/2) (1 + 1/2 + 1/3 + … + 1/n) = H_n / 2,\n\nwhere H_n is the **n-th harmonic number**.\n\nH_n is bigger than 2 already for modest n, so a stack can extend more than one block length past the table. The teaching assistants' stack used five blocks.\n\n## Bounding the harmonic sum\n\nThe function 1/x is positive and decreasing. For a positive decreasing function, the integral bounds from the previous lecture say that the sum of f(i) is at most f(1) plus the integral, and the integral gives the matching lower bound after adjusting by the endpoint terms.\n\nThe integral of 1/x is the natural logarithm. So H_n grows like ln n. More precisely,\n\nH_n = ln n + γ + (a term of order 1/n),\n\nwhere γ is **Euler's constant**. The lecture notes that it is still unknown whether γ is rational or irrational.\n\nBecause the overhang is H_n / 2, it grows without bound, but slowly. To get an overhang of 100 block lengths, one needs H_n to be about 200, which requires an enormous number of blocks.\n\nThe greedy stack is optimal among stacks that do not lean in more complicated ways: no ordinary stack gets farther out. The course text discusses optimal solutions. If blocks may lean, the possible overhang can grow like n^(1/3), which is much larger than log n.\n\n## Products and factorials\n\nn! = 1 · 2 · … · n is a product, and the product notation hides a sum. Taking logarithms turns the product into a sum:\n\nln(n!) = ln 1 + ln 2 + … + ln n.\n\nThe function ln x is positive and increasing for x ≥ 1, so the integral bounds for increasing functions apply. The integral of ln x is x ln x − x. This gives bounds of the form\n\nn! is between quantities on the order of (n/e)^n.\n\nThe lecture writes bounds involving n^(n+1) and e^(n−1). Tighter bounds are known and are important enough to have a name, **Stirling's formula**:\n\nn! is asymptotically √(2πn) (n/e)^n.\n\nThe lecture states Stirling's formula and a version with an error factor, and says it is worth remembering. It also asks why π appears in a formula for n!, which comes from the analysis behind the formula.\n\n## Asymptotic notation\n\nAsymptotic notation describes how a function grows as its argument becomes large, ignoring constant factors and lower-order terms.\n\n### Big O\n\n> f(x) = O(g(x)) if the limit of f(x)/g(x), as x goes to infinity, is finite.\n\nThis means f is bounded above by a constant times g for all large x: f grows at the same rate as g, or more slowly.\n\nExamples from the lecture:\n\n- x^2 is not O(x), because x^2/x tends to infinity.\n- 10^6 x^2 is O(x^2), because the ratio tends to 10^6, which is finite.\n- x^10 = O(e^x), because x^10 / e^x tends to 0.\n- Any constant function is O of any other constant function.\n\nIn algorithm analysis, running times are usually described with big O in terms of the input size. Constants and lower-order terms are dropped because they do not change the growth rate that matters for large inputs. The lecture mentions matrix multiplication as an example of a problem studied in later algorithms courses.\n\n### Omega and Theta\n\n> f(x) = Ω(g(x)) if g(x) = O(f(x)).\n\nOmega is the opposite of big O: f grows at least as fast as g, up to a constant factor.\n\n> f(x) = Θ(g(x)) if the limit of f(x)/g(x) is positive and finite.\n\nTheta means f and g grow at the same rate, up to a constant factor. For example, 10x^3 − 20x + 1 = Θ(x^3). It is not Θ(x), because the cubic grows strictly faster.\n\nThe lecture compares these symbols with ≤, ≥ and =, and notes that strict inequalities correspond to the little-o notation.\n\n### Little o and little omega\n\n> f(x) = o(g(x)) if the limit of f(x)/g(x) is 0.\n\n> f(x) is little omega of g(x) if that limit is infinity.\n\nLittle o means f grows strictly more slowly than g. For example, x/100 is not little o of x, because the ratio tends to 1/100, not 0. But x is little o of x^2.\n\nThe notation f ~ g, meaning the ratio tends to 1, was already used for sums that are asymptotically the same.\n\n## A false induction with big O\n\nThe lecture ends with a false proof, by induction on n, that 1 + 2 + … + n = O(n). The inductive step adds n + 1 to a sum that is assumed to be O(n), and concludes that the result is still O(n), which is absurd because the sum is about n^2/2.\n\nThe mistake is that O(n) does not stand for one fixed function during the induction. It hides a constant, and that constant can grow as n grows. Asymptotic notation describes the growth of a function, not a claim about one fixed n that can be carried unchanged through an inductive step. The lecture's advice is never to use asymptotic notation inside an inductive proof.\n\n## Common pitfalls\n\n- Forgetting that stability depends on the centre of mass of all the blocks above a supporting block, not only on the block immediately above.\n- Thinking the harmonic overhang grows quickly. It grows like a logarithm.\n- Treating n! as if it were already a closed form without a product.\n- Reading big O as an equality, or assuming it gives a lower bound.\n- Using big O inside an induction, where the hidden constant may change.\n\n## Key takeaways\n\n- A greedy stack of n blocks overhangs the table by H_n / 2 block lengths.\n- H_n is ln n plus Euler's constant, up to a term of order 1/n.\n- Logarithms turn products such as n! into sums that integral bounds can estimate.\n- Stirling's formula says n! is asymptotically √(2πn) (n/e)^n.\n- Big O, Omega and Theta describe upper bounds, lower bounds and tight bounds on growth; little o describes a strictly slower growth.\n- Do not put asymptotic notation inside an induction.\n",
+          "contentStatus": "full",
+          "videoId": "X9eErxRjQEI",
+          "sourceUrl": "https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-fall-2010/resources/lecture-13-sums-and-asymptotics/",
+          "speaker": "Prof. Tom Leighton"
+        }
+      ]
+    },
+    {
+      "id": "part-b-recurrences",
+      "title": "Part B: Recurrences",
+      "lessons": [
+        {
+          "id": "lecture-14-divide-and-conquer-recurrences",
+          "title": "Lecture 14: Divide and Conquer Recurrences",
+          "startSeconds": 0,
+          "endSeconds": 4962,
+          "chapters": [
+            {
+              "title": "Recurrences and the Towers of Hanoi",
+              "startSeconds": 0
+            },
+            {
+              "title": "Rules of the Towers of Hanoi",
+              "startSeconds": 60
+            },
+            {
+              "title": "A recursive strategy",
+              "startSeconds": 300
+            },
+            {
+              "title": "The Hanoi recurrence",
+              "startSeconds": 420
+            },
+            {
+              "title": "Why the recursive solution is optimal",
+              "startSeconds": 540
+            },
+            {
+              "title": "Guessing a closed form",
+              "startSeconds": 720
+            },
+            {
+              "title": "Verifying the guess by induction",
+              "startSeconds": 780
+            },
+            {
+              "title": "Plug and chug",
+              "startSeconds": 960
+            },
+            {
+              "title": "Expanding the Hanoi recurrence",
+              "startSeconds": 1080
+            },
+            {
+              "title": "Merge sort",
+              "startSeconds": 1260
+            },
+            {
+              "title": "Merging two sorted lists",
+              "startSeconds": 1380
+            },
+            {
+              "title": "The merge sort recurrence",
+              "startSeconds": 1620
+            },
+            {
+              "title": "Unrolling the merge sort recurrence",
+              "startSeconds": 1800
+            },
+            {
+              "title": "A recurrence with floors and ceilings",
+              "startSeconds": 2280
+            },
+            {
+              "title": "Guess and verify for the comparison count",
+              "startSeconds": 2460
+            },
+            {
+              "title": "Divide-and-conquer recurrences",
+              "startSeconds": 2940
+            },
+            {
+              "title": "The Akra-Bazzi theorem",
+              "startSeconds": 3300
+            },
+            {
+              "title": "Applying Akra-Bazzi to Hanoi",
+              "startSeconds": 3720
+            },
+            {
+              "title": "Applying Akra-Bazzi to merge sort",
+              "startSeconds": 3900
+            },
+            {
+              "title": "A recurrence whose exponent is not an integer",
+              "startSeconds": 4320
+            },
+            {
+              "title": "Asymptotic notation and induction, again",
+              "startSeconds": 4620
+            }
+          ],
+          "summary": "The lecture sets up recurrences for the Towers of Hanoi and for merge sort, and solves them by guessing and checking with induction and by unrolling, or plug and chug. It then introduces divide-and-conquer recurrences and the Akra-Bazzi theorem, which gives an asymptotic solution even when the subproblem sizes involve floors and ceilings. It closes by repeating the warning that asymptotic notation should not be mixed into an inductive predicate.",
+          "quiz": [
+            {
+              "question": "What recurrence describes the number of moves T(n) in the recursive Towers of Hanoi solution?",
+              "choices": [
+                "T(n) = T(n − 1) + n",
+                "T(n) = T(n/2) + 1",
+                "T(n) = 2T(n − 1) + 1, with T(1) = 1"
+              ],
+              "correctIndex": 2,
+              "explanation": "Move n − 1 disks to the spare peg, move the largest disk, then move the n − 1 disks onto it."
+            },
+            {
+              "question": "What is the closed form of that Hanoi recurrence?",
+              "choices": [
+                "T(n) = 2^n − 1",
+                "T(n) = n^2",
+                "T(n) = 2n"
+              ],
+              "correctIndex": 0,
+              "explanation": "The guess 2^n − 1 matches T(1) = 1 and satisfies the recurrence."
+            },
+            {
+              "question": "How many comparisons does merge sort use in the worst case, asymptotically?",
+              "choices": [
+                "Θ(2^n)",
+                "Θ(n log n)",
+                "Θ(n)"
+              ],
+              "correctIndex": 1,
+              "explanation": "Unrolling gives about n comparisons at each of about log n levels."
+            },
+            {
+              "question": "What is plug and chug?",
+              "choices": [
+                "Guessing without checking",
+                "Differentiating a sum",
+                "Expanding a recurrence repeatedly until a pattern appears, then summing it"
+              ],
+              "correctIndex": 2,
+              "explanation": "The recurrence is substituted into itself until the base case is reached."
+            }
+          ],
+          "exercise": {
+            "prompt": "(a) Write the Towers of Hanoi recurrence and prove by induction that T(n) = 2^n − 1. (b) Explain why no solution uses fewer moves. (c) Write a merge-sort recurrence and explain why its solution is Θ(n log n). (d) State what kind of recurrence the Akra-Bazzi theorem handles, and why floors and ceilings are a reason to use it.",
+            "hint": "(a) T(n) = 2T(n − 1) + 1. (b) The largest disk must move, and the other n − 1 disks must be stacked off it before and on it afterwards. (c) Two subproblems of size n/2, plus Θ(n) work to merge."
+          },
+          "content": "## Introduction: recurrences\n\nThis lecture is about **recurrences**: how to model a problem by relating its solution to solutions of smaller instances, and how to solve the resulting equation. The first example is the **Towers of Hanoi**.\n\n## The Towers of Hanoi\n\nThe puzzle has three pegs and n disks of different sizes. A larger disk may never be placed on a smaller disk. The goal is to move the whole stack from one peg to another. The lecture mentions the legend of monks moving disks, in which the world ends when the task is finished, and asks whether the number of moves is even finite.\n\n### A recursive strategy\n\nTo move n disks from the start peg to the target peg:\n\n1. Move the top n − 1 disks to the spare peg.\n2. Move the largest disk to the target peg.\n3. Move the n − 1 disks from the spare peg onto the largest disk.\n\nIf T(n) is the number of moves, this gives\n\nT(n) = 2T(n − 1) + 1,\n\nwith T(1) = 1, or T(0) = 0 if an empty stack is allowed.\n\n### Optimality\n\nThe largest disk must move at some point. Before it can move, the n − 1 smaller disks must all be on the spare peg, which takes at least T(n − 1) moves if T(n − 1) is the minimum. After the largest disk moves, the n − 1 disks must be moved onto it, which again takes at least T(n − 1) moves. So no method uses fewer moves than the recursive strategy.\n\n## Solving the recurrence\n\nComputing small values gives T(1) = 1, T(2) = 3, T(3) = 7, T(4) = 15, which suggests\n\nT(n) = 2^n − 1.\n\nA guess is not a proof. By induction: the base case holds because 2^1 − 1 = 1. If T(n) = 2^n − 1, then T(n + 1) = 2(2^n − 1) + 1 = 2^(n+1) − 1. For seven disks the number of moves is 127.\n\nGuessing needs insight. The **plug and chug** method, also called expansion or iteration, avoids the guess:\n\nT(n) = 2T(n − 1) + 1 = 2(2T(n − 2) + 1) + 1 = 4T(n − 2) + 2 + 1,\n\nand continuing,\n\nT(n) = 2^(n−1) T(1) + 2^(n−2) + … + 2 + 1 = 2^(n−1) + … + 1 = 2^n − 1.\n\nThe pattern in the expansion is usually easy to recognise, and the resulting geometric sum is known.\n\n## Merge sort\n\nThe next problem is sorting n numbers. **Merge sort** recursively sorts the first half and the second half, then **merges** the two sorted lists.\n\nTo merge, repeatedly compare the smallest remaining item of each list and output the smaller one. Merging two lists with n items in total uses at most n − 1 comparisons, because each comparison outputs an item, and the last item can be output without a comparison.\n\nLet T(n) be the worst-case number of comparisons. For n a power of 2,\n\nT(n) = 2T(n/2) + (n − 1),\n\nwith T(1) = 0.\n\n### Unrolling\n\nPlug and chug gives\n\nT(n) = 2T(n/2) + (n − 1) = 4T(n/4) + 2(n/2 − 1) + (n − 1),\n\nand after log n levels,\n\nT(n) = n T(1) + (n − 1) + (n − 2) + (n − 4) + … .\n\nThere are log n levels, each contributing about n comparisons, minus the subtracted 1s. The result is\n\nT(n) = n log n − n + 1\n\nfor n a power of 2. Asymptotically this is Θ(n log n), much smaller than the exponential number of moves in Hanoi, because each step shrinks the problem by a factor of 2 rather than by 1.\n\n### Floors and ceilings\n\nIf n is not a power of 2, the halves have sizes floor(n/2) and ceiling(n/2). A related comparison count satisfies\n\nS(n) = S(floor(n/2)) + S(ceiling(n/2)) + 1,\n\nwith S(1) = 0. The lecture computes small values, guesses S(n) = n − 1, and verifies the guess by induction, using that floor(x) + ceiling(x) = 2x when x is an integer or a half-integer of this form. Guess and verify works here, but floors and ceilings can make other recurrences unpleasant.\n\n## Divide-and-conquer recurrences\n\nA **divide-and-conquer recurrence** expresses T(x) in terms of values T at arguments that are a constant fraction of x, such as x/2, plus a driving function. Small irregularities such as floors and ceilings are allowed, provided they are not too large.\n\nThe Hanoi recurrence is not of this kind, because the subproblem has size n − 1, which is not a constant fraction smaller. Merge sort is, because n/2 is half of n. Such recurrences arise whenever an algorithm solves a problem using recursive pieces that are smaller by a constant factor.\n\n## The Akra-Bazzi theorem\n\nThe **Akra-Bazzi theorem** gives an asymptotic solution for divide-and-conquer recurrences. In the form used in the lecture, one finds a number p such that the coefficients a_i and fractions b_i satisfy\n\nthe sum of a_i b_i^p = 1.\n\nThen T(x) is Θ of\n\nx^p (1 + the integral from 1 to x of g(u) / u^(p+1) du),\n\nwhere g is the driving function, under technical conditions on g and on the error terms.\n\n### Hanoi is not divide and conquer\n\nThe lecture asks whether the Hanoi recurrence T(n) = 2T(n − 1) + 1 is a divide-and-conquer recurrence, and the answer is no. The subproblem has size n − 1, not a constant fraction of n. Each fraction b_i must be strictly less than 1. Recurrences that shrink the size by 1 or 2 are linear recurrences, which the next lecture treats. The Hanoi solution remains T(n) = 2^n − 1.\n\n### Merge sort\n\nFor T(n) = 2T(n/2) + (n − 1), one has a₁ = 2 and b₁ = 1/2. The equation 2 (1/2)^p = 1 gives p = 1. The integral of (u − 1)/u^2 behaves like ln x, and the theorem gives T(n) = Θ(n log n), matching the unrolled solution. The constant factor is related to ln 2 when the logarithm base is changed, and constants do not affect the Θ statement.\n\n### A non-integer exponent\n\nThe lecture also treats a recurrence with two subproblems of different fractional sizes, and solves\n\n2 (1/2)^p + (8/9)(3/4)^p = 1\n\nor a similar equation. Trying p = 2 works for one of the examples. In another example the right p lies between 1 and 2 and is not an integer. The integral then produces a power of x, and lower-order terms can be dropped. The value of the theorem is that it still applies when floors and ceilings are present, and it gives the asymptotic growth even when it does not give an exact count.\n\n## Asymptotic notation and induction\n\nThe lecture returns to the warning from the previous lecture. A false argument tries to prove that a recurrence solution is O(n) by induction, substituting the asymptotic bound into the recurrence. Because O(n) hides a constant, the inductive step can appear to preserve a bound that is false. Asymptotic notation should not be placed inside the predicate of an induction.\n\n## Common pitfalls\n\n- Writing the Hanoi recurrence with one recursive call instead of two.\n- Accepting a guessed closed form without an induction or another proof.\n- Forgetting the merge cost n − 1 in the merge sort recurrence.\n- Ignoring floors and ceilings when n is not a power of 2.\n- Calling Hanoi a divide-and-conquer recurrence: its subproblem is only one disk smaller.\n- Using big O inside an induction.\n\n## Key takeaways\n\n- The Towers of Hanoi recurrence is T(n) = 2T(n − 1) + 1, with solution 2^n − 1, and that solution is optimal.\n- Plug and chug expands a recurrence until a pattern and a known sum appear.\n- Merge sort satisfies T(n) = 2T(n/2) + (n − 1) and uses Θ(n log n) comparisons.\n- Divide-and-conquer recurrences reduce the problem size by a constant factor.\n- The Akra-Bazzi theorem gives an asymptotic solution, including when floors and ceilings appear.\n",
+          "contentStatus": "full",
+          "videoId": "Kqf0uO0oV6s",
+          "sourceUrl": "https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-fall-2010/resources/lecture-14-divide-and-conquer-recurrences/",
+          "speaker": "Prof. Tom Leighton"
+        },
+        {
+          "id": "lecture-15-linear-recurrences",
+          "title": "Lecture 15: Linear Recurrences",
+          "startSeconds": 0,
+          "endSeconds": 4700,
+          "chapters": [
+            {
+              "title": "Linear recurrences",
+              "startSeconds": 0
+            },
+            {
+              "title": "Faculty positions and population models",
+              "startSeconds": 60
+            },
+            {
+              "title": "Boundary conditions",
+              "startSeconds": 300
+            },
+            {
+              "title": "Fibonacci's rabbits",
+              "startSeconds": 540
+            },
+            {
+              "title": "Definition of a linear recurrence",
+              "startSeconds": 660
+            },
+            {
+              "title": "Linear versus divide and conquer",
+              "startSeconds": 780
+            },
+            {
+              "title": "Guessing an exponential solution",
+              "startSeconds": 840
+            },
+            {
+              "title": "The characteristic roots",
+              "startSeconds": 900
+            },
+            {
+              "title": "Linear combinations of solutions",
+              "startSeconds": 1020
+            },
+            {
+              "title": "Using the boundary conditions",
+              "startSeconds": 1200
+            },
+            {
+              "title": "Binet-style closed form",
+              "startSeconds": 1380
+            },
+            {
+              "title": "When the faculty jobs are filled",
+              "startSeconds": 1800
+            },
+            {
+              "title": "The general homogeneous method",
+              "startSeconds": 1980
+            },
+            {
+              "title": "The characteristic equation",
+              "startSeconds": 2100
+            },
+            {
+              "title": "Distinct roots",
+              "startSeconds": 2220
+            },
+            {
+              "title": "Repeated roots",
+              "startSeconds": 2460
+            },
+            {
+              "title": "A plant population example",
+              "startSeconds": 2580
+            },
+            {
+              "title": "Homogeneous and inhomogeneous recurrences",
+              "startSeconds": 3120
+            },
+            {
+              "title": "Particular solutions",
+              "startSeconds": 3300
+            },
+            {
+              "title": "An inhomogeneous example",
+              "startSeconds": 3480
+            },
+            {
+              "title": "When the first guess fails",
+              "startSeconds": 4140
+            },
+            {
+              "title": "Combining solutions and using boundary conditions",
+              "startSeconds": 4500
+            }
+          ],
+          "summary": "The lecture solves linear recurrences, illustrated by a model of faculty hiring and by the Fibonacci sequence. For a homogeneous linear recurrence, solutions of the form alpha to the n come from the roots of the characteristic equation, linear combinations of those solutions are again solutions, and the boundary conditions fix the constants. Repeated roots contribute extra factors of n. For an inhomogeneous recurrence, a particular solution is guessed from the added function and added to the general homogeneous solution before the boundary conditions are applied.",
+          "quiz": [
+            {
+              "question": "What is the characteristic equation of the Fibonacci recurrence f(n) = f(n − 1) + f(n − 2)?",
+              "choices": [
+                "α^2 − α − 1 = 0",
+                "α^2 + α + 1 = 0",
+                "α − 1 = 0"
+              ],
+              "correctIndex": 0,
+              "explanation": "Substituting f(n) = α^n and dividing by α^(n−2) gives α^2 = α + 1."
+            },
+            {
+              "question": "If a homogeneous linear recurrence has distinct characteristic roots α₁ and α₂, what is the general solution?",
+              "choices": [
+                "α₁^n + α₂^n only",
+                "c₁ α₁^n + c₂ α₂^n",
+                "c₁ α₁^n"
+              ],
+              "correctIndex": 1,
+              "explanation": "Any linear combination of solutions is a solution, and the constants are fixed by the boundary conditions."
+            },
+            {
+              "question": "If a root α is repeated r times, which functions are included?",
+              "choices": [
+                "Only α^n",
+                "n^r",
+                "α^n, n α^n, …, n^(r−1) α^n"
+              ],
+              "correctIndex": 2,
+              "explanation": "A repeated root contributes powers of n times α^n, up to n^(r−1)."
+            },
+            {
+              "question": "How is an inhomogeneous linear recurrence solved?",
+              "choices": [
+                "Add a particular solution to the general homogeneous solution, then apply the boundary conditions",
+                "Ignore the added function",
+                "Use Akra-Bazzi only"
+              ],
+              "correctIndex": 0,
+              "explanation": "The homogeneous solution supplies the arbitrary constants, and the particular solution accounts for the inhomogeneous term."
+            }
+          ],
+          "exercise": {
+            "prompt": "(a) Find the characteristic roots of f(n) = f(n − 1) + f(n − 2). (b) Explain how the boundary conditions determine c₁ and c₂. (c) For f(n) = 4f(n − 1) + 3^n, describe the homogeneous solution and a suitable guess for a particular solution. (d) What should you try if the natural guess for a particular solution already solves the homogeneous recurrence?",
+            "hint": "(a) (1 ± √5)/2. (c) Homogeneous solution c·4^n; try a constant times 3^n. (d) Multiply the guess by n, or by a higher power of n if needed."
+          },
+          "content": "## Introduction: linear recurrences\n\nThis lecture studies **linear recurrences**, a different kind of recurrence from the divide-and-conquer recurrences of the previous lecture. In a divide-and-conquer recurrence the argument is reduced by a constant factor, such as n/2. In a linear recurrence the argument is reduced by a constant amount, such as 1 or 2.\n\n## A faculty population model\n\nThe opening example models the number of computer science professors. Universities are not creating many new positions, and each year professors produce graduates who become professors, except that first-year professors are too busy to do so. The model assumes no retirements, so faculty stay forever.\n\nLet f(n) be the number of professors in year n. The question is when all M jobs are filled. The boundary condition starts with one new professor. Small values such as f(2), f(3) and f(5) can be computed directly, and the new professors in a year are the graduates produced by professors who are not in their first year.\n\n## Fibonacci's rabbits\n\nThe same recurrence appears in Fibonacci's rabbit problem. A pair of rabbits produces a new pair every month after its first month of life. If f(n) is the number of pairs in month n, then\n\nf(n) = f(n − 1) + f(n − 2).\n\nFibonacci is credited with the problem. A closed form was found later, by de Moivre in the 18th century. The Fibonacci recurrence also appears in the analysis of an algorithm's running time.\n\n## Definition\n\n> A **linear recurrence** of order d has the form\n>\n> f(n) = a₁ f(n − 1) + a₂ f(n − 2) + … + a_d f(n − d),\n>\n> where the coefficients a_i are constants.\n\nThe Fibonacci recurrence is linear of order 2, with a₁ = a₂ = 1.\n\n## Solving a homogeneous linear recurrence\n\nGuess that f(n) = α^n. For Fibonacci, this gives\n\nα^n = α^(n−1) + α^(n−2).\n\nDividing by α^(n−2), assuming α ≠ 0, gives the **characteristic equation**\n\nα^2 − α − 1 = 0.\n\nThe roots are\n\nα₁ = (1 + √5)/2, α₂ = (1 − √5)/2.\n\nSo α₁^n and α₂^n both satisfy the recurrence, before boundary conditions are imposed.\n\n**Linear combinations.** If two sequences satisfy a homogeneous linear recurrence, so does any linear combination of them. Therefore\n\nf(n) = c₁ α₁^n + c₂ α₂^n\n\nis a solution for any constants c₁ and c₂.\n\n### Boundary conditions\n\nThe constants are determined by the boundary conditions. For the usual Fibonacci numbers, f(0) = 0 and f(1) = 1. The first condition gives c₂ = −c₁. The second determines c₁. The result is\n\nf(n) = (α₁^n − α₂^n) / √5.\n\nBecause |α₂| is about 0.618, which is less than 1, α₂^n becomes small. So f(n) is the closest integer to α₁^n / √5. Different boundary conditions, such as f(0) = 10 and f(1) = 20, give different constants but the same characteristic roots.\n\n### Back to faculty jobs\n\nThe faculty model satisfies a Fibonacci-type recurrence. Using the closed form, the lecture estimates when all M jobs are filled. For M = 10,000, the jobs are filled in about 20 years.\n\n## The general method\n\nFor a homogeneous linear recurrence of order d, substitute f(n) = α^n and divide by α^(n−d). The characteristic equation is\n\nα^d − a₁ α^(d−1) − a₂ α^(d−2) − … − a_d = 0.\n\n### Distinct roots\n\nIf the d roots α₁, …, α_d are all different, the general solution is\n\nf(n) = c₁ α₁^n + c₂ α₂^n + … + c_d α_d^n.\n\nThe d boundary conditions determine the d constants. Even if some roots are complex, f(n) is real when the coefficients and boundary values are real.\n\n### Repeated roots\n\nIf a root α is repeated r times, so that (x − α)^r is a factor of the characteristic polynomial, then\n\nα^n, n α^n, n^2 α^n, …, n^(r−1) α^n\n\nare solutions. They are combined with the solutions coming from the other roots.\n\n### A plant population\n\nThe lecture models a plant that lives forever but reproduces only in its first year. The number of plants f(n) satisfies a linear recurrence. After finding the characteristic roots and applying the boundary condition, such as f(1) = 1, one obtains the growth of the population. If the algebra is hard to check, the closed form can be verified by induction against the original recurrence. The lecture says the method does not produce a wrong answer when carried out correctly, but checking is still wise.\n\n## Inhomogeneous recurrences\n\nA recurrence is **homogeneous** if every term involves f, so that the right-hand side is 0 when all terms in f are moved to one side. It is **inhomogeneous** if a function g(n), not depending on f, is added:\n\nf(n) − a₁ f(n − 1) − … − a_d f(n − d) = g(n).\n\nThe method:\n\n1. Solve the homogeneous recurrence, ignoring boundary conditions, and keep the arbitrary constants.\n2. Find one **particular solution** of the inhomogeneous recurrence, again ignoring boundary conditions.\n3. Add them to get the general solution.\n4. Use the boundary conditions to determine the constants.\n\n### Example\n\nFor f(n) = 4f(n − 1) + 3^n, the homogeneous equation is f(n) − 4f(n − 1) = 0, with characteristic equation α − 4 = 0. The homogeneous solution is c · 4^n.\n\nBecause the added term is 3^n, guess a particular solution c · 3^n. Substituting into the inhomogeneous recurrence determines c. If the added term were 5^n, the guess would be a constant times 5^n. If the added term is a polynomial, guess a polynomial of the same degree.\n\nThen add the homogeneous and particular solutions, and use the boundary condition to find the constant.\n\n### When the guess fails\n\nIf the natural guess already solves the homogeneous recurrence, it cannot be adjusted to match the inhomogeneous term. The next guess multiplies by n. If that fails too, multiply by a higher power of n. This is the same idea as repeated roots.\n\nFor example, if the homogeneous solution is c · 2^n and the added term is also a multiple of 2^n, the guess a · 2^n fails. Try a n · 2^n instead, substitute, and solve for a. Then add the homogeneous solution and apply the boundary condition, such as f(0) = 1.\n\nThe lecture concludes that this method works for the linear recurrences one meets in the course.\n\n## Common pitfalls\n\n- Treating a linear recurrence as divide and conquer. Linear recurrences reduce the index by a fixed amount, not by a constant factor.\n- Forgetting that the characteristic equation comes after dividing by a power of α.\n- Applying boundary conditions before adding the particular solution.\n- Using only α^n when α is a repeated root.\n- Keeping a guess for the particular solution that already satisfies the homogeneous recurrence.\n\n## Key takeaways\n\n- A linear recurrence expresses f(n) as a constant-coefficient combination of earlier values.\n- Exponential guesses lead to the characteristic equation.\n- Distinct roots give a linear combination of exponentials; repeated roots add factors of n.\n- Boundary conditions determine the constants.\n- An inhomogeneous recurrence is solved by adding a particular solution to the general homogeneous solution.\n- If a particular-solution guess fails, multiply it by n.\n",
+          "contentStatus": "full",
+          "videoId": "TWBB-JlmYUc",
+          "sourceUrl": "https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-fall-2010/resources/lecture-15-linear-recurrences/",
+          "speaker": "Prof. Tom Leighton"
+        }
+      ]
+    },
+    {
+      "id": "part-c-counting-rules",
+      "title": "Part C: Counting rules",
+      "lessons": [
+        {
+          "id": "lecture-16-counting-rules-i",
+          "title": "Lecture 16: Counting Rules I",
+          "startSeconds": 0,
+          "endSeconds": 4796,
+          "chapters": [
+            {
+              "title": "Counting, sets and sequences",
+              "startSeconds": 0
+            },
+            {
+              "title": "Sets and ordered sequences",
+              "startSeconds": 180
+            },
+            {
+              "title": "Permutations",
+              "startSeconds": 300
+            },
+            {
+              "title": "Counting permutations",
+              "startSeconds": 480
+            },
+            {
+              "title": "Functions",
+              "startSeconds": 600
+            },
+            {
+              "title": "Surjective, injective and bijective functions",
+              "startSeconds": 780
+            },
+            {
+              "title": "Examples of the three kinds of function",
+              "startSeconds": 960
+            },
+            {
+              "title": "Permutations as bijections",
+              "startSeconds": 1080
+            },
+            {
+              "title": "The mapping rule",
+              "startSeconds": 1200
+            },
+            {
+              "title": "Doughnuts and binary sequences",
+              "startSeconds": 1380
+            },
+            {
+              "title": "The bijection rule",
+              "startSeconds": 1560
+            },
+            {
+              "title": "Subsets and bit strings",
+              "startSeconds": 1680
+            },
+            {
+              "title": "The pigeonhole principle",
+              "startSeconds": 1920
+            },
+            {
+              "title": "Generalised pigeonhole principle",
+              "startSeconds": 2040
+            },
+            {
+              "title": "Two people in Boston with the same number of hairs",
+              "startSeconds": 2160
+            },
+            {
+              "title": "Subsets with the same sum",
+              "startSeconds": 2460
+            },
+            {
+              "title": "The division rule",
+              "startSeconds": 2820
+            },
+            {
+              "title": "Identical rooks on a chessboard",
+              "startSeconds": 2940
+            },
+            {
+              "title": "The generalised product rule",
+              "startSeconds": 3480
+            },
+            {
+              "title": "Counting permutations with the product rule",
+              "startSeconds": 3720
+            },
+            {
+              "title": "Serial numbers with distinct digits",
+              "startSeconds": 3960
+            },
+            {
+              "title": "The product rule and the sum rule",
+              "startSeconds": 4260
+            },
+            {
+              "title": "Counting passwords",
+              "startSeconds": 4440
+            }
+          ],
+          "summary": "This lecture begins counting. It defines sequences, permutations and functions, including surjective, injective and bijective functions, and uses bijections to count doughnut selections and subsets. It states the pigeonhole principle and a generalised form, with examples about hairs on heads and subsets with equal sums, and states the division rule, illustrated by placing identical rooks. It finishes with the generalised product rule, the product rule and the sum rule, applied to permutations, serial numbers and passwords.",
+          "quiz": [
+            {
+              "question": "How many permutations does a set of n elements have?",
+              "choices": [
+                "n^2",
+                "n!",
+                "2^n"
+              ],
+              "correctIndex": 1,
+              "explanation": "There are n choices for the first position, n − 1 for the second, and so on down to 1."
+            },
+            {
+              "question": "What is a bijective function?",
+              "choices": [
+                "A function that maps every element of the codomain at least once",
+                "A function that maps every element of the codomain at most once",
+                "A function that maps every element of the codomain to exactly once"
+              ],
+              "correctIndex": 2,
+              "explanation": "Bijective means both surjective and injective."
+            },
+            {
+              "question": "What does the bijection rule say?",
+              "choices": [
+                "If there is a bijection between two sets, they have the same size",
+                "If there is any function between two sets, they have the same size",
+                "Every set has 2^n subsets"
+              ],
+              "correctIndex": 0,
+              "explanation": "A bijection pairs the elements of the two sets one for one."
+            },
+            {
+              "question": "What does the pigeonhole principle say?",
+              "choices": [
+                "There are always more holes than pigeons",
+                "If more than n pigeons go into n holes, some hole contains at least two pigeons",
+                "Every hole contains the same number of pigeons"
+              ],
+              "correctIndex": 1,
+              "explanation": "If |X| > |Y|, no function from X to Y is injective, so two elements of X map to the same element of Y."
+            }
+          ],
+          "exercise": {
+            "prompt": "(a) Count the permutations of {a, b, c}. (b) Explain how subsets of an n-element set correspond to n-bit strings, and how many subsets there are. (c) Ten two-digit numbers are given. Explain why two different subsets have the same sum. (d) State the generalised product rule, and use it to count the sequences of length 3 with distinct entries chosen from n symbols.",
+            "hint": "(a) 6. (b) Each element is either in the subset or not, giving 2^n subsets. (c) There are 2^10 = 1024 subsets, and the possible subset sums range from 0 to at most 10 × 99 = 990. (d) n(n − 1)(n − 2)."
+          },
+          "content": "## Introduction: counting\n\nThis lecture begins the counting part of the course. It introduces sets, sequences, permutations and functions, and then the basic counting rules: the mapping rule, the bijection rule, the pigeonhole principle, the division rule, the product rule and the sum rule. The following lectures turn to probability.\n\n## Sets, sequences and permutations\n\nA **set** is an unordered collection of elements. The set {a, b, c} has three elements. Order does not matter, and an element is not repeated.\n\nA **sequence** is an ordered collection. Its entries are also called components or terms. The sequences (a, b, c) and (c, b, a) are different, and a sequence may repeat an element, as in (a, b, a).\n\n> A **permutation** of a set is a sequence that contains each element of the set exactly once.\n\nThe permutations of {a, b, c} are (a, b, c), (a, c, b), (b, a, c), (b, c, a), (c, a, b) and (c, b, a).\n\nTo count permutations of n elements: there are n choices for the first term, then n − 1 choices for the second, then n − 2 for the third, and so on, down to 1 choice for the last term. So there are\n\nn! = n (n − 1) (n − 2) … 1\n\npermutations.\n\n## Functions\n\nA **function** f from X to Y is a relation that assigns to each element of X exactly one element of Y. X is the **domain**. One writes f(a) = 1 if a is mapped to 1.\n\n- **Surjective** (onto): every element of Y is mapped to at least once.\n- **Injective** (one-to-one): every element of Y is mapped to at most once.\n- **Bijective**: every element of Y is mapped to exactly once, so the function is both surjective and injective.\n\nFor example, a function that sends a to 1, b to 3 and c to 3 is not injective, because 3 is hit twice, and it is not surjective if Y contains an element that is never hit.\n\nA permutation can be viewed as a bijection. If (a₁, …, a_n) is a permutation of S = {a₁, …, a_n}, define f so that f(a) = i exactly when a is in the i-th position. Each position is used exactly once, so f is bijective.\n\n## The mapping rule and the bijection rule\n\n**Mapping rule.** If there is a surjection from X to Y, then |X| ≥ |Y|. If there is an injection from X to Y, then |X| ≤ |Y|. If there is a bijection, both inequalities hold, so |X| = |Y|.\n\n**Bijection rule.** If there is a bijection between X and Y, then X and Y have the same number of elements.\n\n### Doughnuts\n\nHow many ways are there to choose 12 doughnuts from 5 varieties, if doughnuts of the same variety are identical? Represent a selection by a sequence of 0s and 1s: the 1s stand for doughnuts and the 0s stand for dividers between varieties. There are 12 ones and 4 dividers. This representation is a bijection between selections and such binary sequences, so the two sets have the same size. The lecture uses this to show how a bijection turns a hard count into an easier one.\n\n### Subsets and bit strings\n\nA subset of an n-element set X corresponds to an n-bit string: bit i is 1 if the i-th element is in the subset, and 0 otherwise. This is a bijection. Each bit has 2 choices, so there are 2^n bit strings and therefore 2^n subsets.\n\n## The pigeonhole principle\n\n> If |X| > |Y|, then for every function from X to Y, at least two elements of X map to the same element of Y.\n\nThe picture is pigeons flying into holes: if there are more pigeons than holes, some hole gets at least two pigeons.\n\n**Generalised pigeonhole principle.** If |X| > k |Y|, then some element of Y is the image of more than k elements of X.\n\n### Hairs on heads\n\nThe lecture considers non-bald people in Boston, about half a million of them. The number of hairs on a head is at most about 200,000. Let X be the people and Y the possible hair counts. Then |X| is more than twice |Y|, so at least three people have the same number of hairs. The argument does not exhibit those people; it proves they exist.\n\n### Subsets with the same sum\n\nTake any 10 two-digit numbers. There are 2^10 = 1024 subsets. The sum of a subset is at least 0 and at most 10 × 99 = 990, so there are at most 991 possible sums. Since 1024 > 990, two different subsets have the same sum. Again, the proof does not say which subsets they are.\n\n## The division rule\n\n> A function f from X to Y is **k-to-1** if it maps exactly k elements of X to every element of Y.\n\n**Division rule.** If f is k-to-1, then |X| = k |Y|, so |Y| = |X| / k. If k = 1, the function is a bijection.\n\n### Identical rooks\n\nHow many ways are there to place 2 identical rooks on an 8 × 8 chessboard so that they share neither a row nor a column?\n\nFirst count placements of 2 distinguishable rooks. There are 8 × 8 = 64 choices for the first rook. The second rook has 7 choices of row and 7 choices of column, so 49 choices. That gives 64 × 49 ordered placements.\n\nBecause the rooks are identical, each unordered placement corresponds to 2 ordered placements. By the division rule, the number of ways is 64 × 49 / 2.\n\n## The product rule\n\n**Generalised product rule.** Suppose S is a set of sequences. If there are n₁ possible first entries, and for each choice of the first entry there are n₂ possible second entries, and for each choice of the first two entries there are n₃ possible third entries, and so on, then\n\n|S| = n₁ n₂ n₃ … .\n\nThe number of choices at a step may depend on earlier choices, but if it is the same number n_i for every earlier choice, the product applies.\n\nFor permutations, this gives n (n − 1) … 1 again.\n\n### Serial numbers\n\nThe lecture counts 8-digit serial numbers in which no digit is repeated, or a similar distinct-digit condition, using the generalised product rule: 10 choices for the first digit, 9 for the second, and so on. The resulting count is about 1,814,400. A serial number is defective, in the example, if some digit occurs more than once.\n\n**Product rule.** The Cartesian product A₁ × A₂ × … × A_n is the set of sequences whose i-th entry comes from A_i. Its size is |A₁| |A₂| … |A_n|. For n-bit sequences, each position has 2 choices, so there are 2^n sequences.\n\n## The sum rule\n\nIf A₁, …, A_n are disjoint sets, then\n\n|A₁ ∪ A₂ ∪ … ∪ A_n| = |A₁| + |A₂| + … + |A_n|.\n\n### Passwords\n\nThe lecture counts passwords whose first symbol must be a letter, with later symbols chosen from a larger set, and with the length allowed to be one of two values. There are 52 letters if upper and lower case are distinguished. Passwords of different lengths form disjoint groups, so the sum rule adds the counts, and the product rule counts the passwords of each length. For example, if the first symbol is a letter and the remaining symbols come from a set S, the counts for the allowed lengths are added. Counting problems often need several rules together.\n\n## Common pitfalls\n\n- Treating a set as ordered, or a sequence as unordered.\n- Calling a function bijective when it is only injective or only surjective.\n- Using the pigeonhole principle to claim a specific pair, when it only proves that some pair exists.\n- Forgetting to divide by k when objects are identical and each unordered outcome was counted k times.\n- Adding counts of overlapping sets with the sum rule.\n\n## Key takeaways\n\n- A set of n elements has n! permutations and 2^n subsets.\n- A bijection shows that two sets have the same size.\n- If more items are mapped into fewer boxes, some box receives more than one item.\n- A k-to-1 map means the domain is k times as large as the codomain.\n- The product rule multiplies choices along a sequence; the sum rule adds counts of disjoint cases.\n",
+          "contentStatus": "full",
+          "videoId": "pNt5Ll6hGqo",
+          "sourceUrl": "https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-fall-2010/resources/lecture-16-counting-rules-i/",
+          "speaker": "Prof. Tom Leighton"
+        },
+        {
+          "id": "lecture-17-counting-rules-ii",
+          "title": "Lecture 17: Counting Rules II",
+          "startSeconds": 0,
+          "endSeconds": 5117,
+          "chapters": [
+            {
+              "title": "Inclusion-exclusion",
+              "startSeconds": 0
+            },
+            {
+              "title": "Venn diagrams and the sum rule",
+              "startSeconds": 60
+            },
+            {
+              "title": "Two sets",
+              "startSeconds": 120
+            },
+            {
+              "title": "Three sets",
+              "startSeconds": 300
+            },
+            {
+              "title": "The general inclusion-exclusion formula",
+              "startSeconds": 600
+            },
+            {
+              "title": "Permutations with adjacent digits",
+              "startSeconds": 840
+            },
+            {
+              "title": "Counting the special permutations by bijections",
+              "startSeconds": 1080
+            },
+            {
+              "title": "Intersections of the permutation sets",
+              "startSeconds": 1260
+            },
+            {
+              "title": "The bookkeeper rule",
+              "startSeconds": 1620
+            },
+            {
+              "title": "Multinomial coefficients",
+              "startSeconds": 1740
+            },
+            {
+              "title": "Bit sequences with a fixed number of ones",
+              "startSeconds": 1860
+            },
+            {
+              "title": "The binomial theorem",
+              "startSeconds": 1980
+            },
+            {
+              "title": "Poker hands",
+              "startSeconds": 2280
+            },
+            {
+              "title": "Four of a kind",
+              "startSeconds": 2460
+            },
+            {
+              "title": "Full houses",
+              "startSeconds": 2880
+            },
+            {
+              "title": "Two pairs",
+              "startSeconds": 3300
+            },
+            {
+              "title": "Double counting two pairs",
+              "startSeconds": 3660
+            },
+            {
+              "title": "A second count of two pairs",
+              "startSeconds": 4020
+            },
+            {
+              "title": "Hands containing every suit",
+              "startSeconds": 4200
+            },
+            {
+              "title": "Combinatorial proofs",
+              "startSeconds": 4560
+            },
+            {
+              "title": "Choosing a team and Pascal's identity",
+              "startSeconds": 4680
+            },
+            {
+              "title": "A binomial identity by double counting",
+              "startSeconds": 4860
+            }
+          ],
+          "summary": "This lecture generalises the sum rule to inclusion-exclusion, first for two and three sets and then in general, and applies it to permutations in which certain digits are adjacent. It states the bookkeeper rule and multinomial coefficients, connects binomial coefficients with the binomial theorem, and counts poker hands such as four of a kind, full houses and two pairs, correcting a double count with the division rule. It ends with combinatorial proofs, which establish an identity by counting the same set in two ways.",
+          "quiz": [
+            {
+              "question": "What is |A ∪ B|?",
+              "choices": [
+                "|A| + |B|",
+                "|A| |B|",
+                "|A| + |B| − |A ∩ B|"
+              ],
+              "correctIndex": 2,
+              "explanation": "Adding |A| and |B| counts the intersection twice, so it is subtracted once."
+            },
+            {
+              "question": "How many sequences are there with n₁ copies of one symbol, n₂ copies of another, and so on, where n₁ + n₂ + … = n?",
+              "choices": [
+                "n! / (n₁! n₂! …)",
+                "n!",
+                "2^n"
+              ],
+              "correctIndex": 0,
+              "explanation": "This is the bookkeeper rule: divide n! by the factorials of the repetition counts."
+            },
+            {
+              "question": "What is the binomial coefficient C(n, k)?",
+              "choices": [
+                "n^k",
+                "n! / (k! (n − k)!)",
+                "n! / k!"
+              ],
+              "correctIndex": 1,
+              "explanation": "It counts the k-element subsets of an n-element set."
+            },
+            {
+              "question": "What is a combinatorial proof?",
+              "choices": [
+                "A proof by induction only",
+                "A proof that draws a Venn diagram",
+                "A proof that counts the same set in two ways and equates the results"
+              ],
+              "correctIndex": 2,
+              "explanation": "If two expressions count the same collection, they are equal."
+            }
+          ],
+          "exercise": {
+            "prompt": "(a) Write inclusion-exclusion for three sets. (b) How many 16-bit sequences have exactly four 1s? (c) Explain why counting two-pair poker hands by choosing the first pair and then the second pair double-counts each hand. (d) Prove Pascal's identity C(n, k) = C(n − 1, k − 1) + C(n − 1, k) by counting teams.",
+            "hint": "(b) C(16, 4) = 16! / (4! 12!). (c) The two pairs can be chosen in either order. (d) Split the k-person teams according to whether a fixed student, such as Bob, is included."
+          },
+          "content": "## Introduction: inclusion-exclusion\n\nThis lecture continues counting with **inclusion-exclusion**, which generalises the sum rule to sets that overlap. It then covers the bookkeeper rule, binomial coefficients, poker hands, and combinatorial proofs.\n\n## Two and three sets\n\nThe sum rule says that if sets are disjoint, the size of their union is the sum of their sizes. If they overlap, adding the sizes counts the overlap more than once.\n\nFor two sets,\n\n|A ∪ B| = |A| + |B| − |A ∩ B|.\n\nThe intersection is counted twice by |A| + |B|, so it is subtracted once.\n\nFor three sets A, B and C, start with |A| + |B| + |C|. Each pairwise intersection has been counted twice, so subtract |A ∩ B|, |A ∩ C| and |B ∩ C|. The triple intersection was added three times and then subtracted three times, so it has been removed entirely and must be added back:\n\n|A ∪ B ∪ C| = |A| + |B| + |C| − |A ∩ B| − |A ∩ C| − |B ∩ C| + |A ∩ B ∩ C|.\n\n## The general formula\n\nFor sets A₁, …, A_n, inclusion-exclusion adds the sizes of the individual sets, subtracts the sizes of all pairwise intersections, adds the sizes of all triple intersections, and continues with alternating signs up to the intersection of all n sets.\n\nEquivalently, for each k from 1 to n, take every intersection of k of the sets, add those sizes if k is odd, and subtract them if k is even.\n\n## Permutations with adjacent digits\n\nConsider permutations of the digits 0, 1, …, 9. Count the permutations in which 4 and 2 are adjacent in that order, or 6 and 0 are adjacent in that order, or another specified adjacent pair occurs.\n\nLet P₄₂ be the permutations in which 4 is immediately followed by 2, and define P₆₀ and the third set similarly. The desired count is the size of the union, found by inclusion-exclusion.\n\nTo count P₄₂, treat the adjacent block \"42\" as a single symbol. The permutation then rearranges 9 symbols, so |P₄₂| = 9!. The same holds for each of the three sets.\n\nAn intersection such as P₄₂ ∩ P₆₀ requires both blocks. Treating each block as one symbol leaves 8 symbols, so the intersection has size 8!, unless the blocks interfere. The intersection of all three sets treats the required adjacencies together; in the lecture's example it has size 7!.\n\nCombining these counts gives\n\n3 · 9! − 3 · 8! + 7!.\n\nThe lecture checks the intersections carefully, because blocks can overlap in different ways.\n\n## The bookkeeper rule\n\nSuppose a sequence has length n and contains exactly n₁ letters of one type, n₂ of another type, and so on, with n₁ + n₂ + … = n. If all letters were distinct there would be n! sequences. Permuting the identical copies of one letter among themselves does not change the sequence, so divide by n₁!, n₂!, and so on.\n\n> **Bookkeeper rule.** The number of sequences is n! / (n₁! n₂! … ).\n\nThis quantity is a **multinomial coefficient**. When there are only two types, it is a **binomial coefficient**:\n\nC(n, k) = n! / (k! (n − k)!).\n\nFor example, the number of 16-bit sequences with exactly four 1s is the number of ways to choose 4 positions out of 16 for the 1s:\n\nC(16, 4) = 16! / (4! 12!).\n\n## The binomial theorem\n\nExpanding (a + b)^n produces terms a^(n−k) b^k. The coefficient of a^(n−k) b^k is the number of ways to choose which k of the n factors contribute b, which is C(n, k). So\n\n(a + b)^n = sum over k of C(n, k) a^(n−k) b^k.\n\nFor n = 2 this is a^2 + 2ab + b^2. For n = 3 the terms are a^3, 3a^2 b, 3ab^2 and b^3.\n\n## Poker hands\n\nA deck has 52 cards. Each card has one of 4 suits and one of 13 values. A poker hand is a set of 5 cards, and order does not matter. The total number of hands is C(52, 5).\n\n### Four of a kind\n\nA four-of-a-kind hand has four cards of the same value, plus one other card.\n\n- Choose the value of the four of a kind: 13 choices. All four suits of that value are used.\n- Choose the value of the extra card: 12 choices.\n- Choose the suit of the extra card: 4 choices.\n\nSo there are 13 × 12 × 4 four-of-a-kind hands.\n\n### Full houses\n\nA full house has three cards of one value and two cards of another value.\n\n- Choose the value of the three of a kind: 13 choices.\n- Choose 3 suits out of 4 for those cards: C(4, 3) choices.\n- Choose the value of the pair: 12 choices.\n- Choose 2 suits out of 4 for the pair: C(4, 2) choices.\n\nThe product counts each full house once, because the three of a kind and the pair have different roles.\n\n### Two pairs\n\nA two-pair hand has two cards of one value, two cards of another value, and a fifth card of a third value.\n\nIf one chooses the value of the first pair, its suits, the value of the second pair, its suits, and the fifth card, the two pairs can be chosen in either order. Each hand is counted twice. The map from these descriptions to hands is 2-to-1, so the division rule says to divide by 2.\n\nA second method chooses the two pair values together, as a 2-element subset of the 13 values, so order does not arise. Then choose suits for each pair, and choose the fifth card. This count matches the divided count. The lecture recommends checking a count by solving the problem in a different way, and checking whether a proposed representation is really a bijection.\n\n### Hands containing every suit\n\nA five-card hand that contains every suit must have two cards of one suit and one card of each of the other three suits. One can assign values in a fixed suit order and then place the extra card, but some hands are described more than once, depending on which card of the doubled suit is regarded as the extra card. The division rule, or a direct choice of the doubled suit, repairs the count. Counting the same set in two ways produces a combinatorial identity.\n\n## Combinatorial proofs\n\nA **combinatorial proof** counts one set in two ways and concludes that the two expressions are equal.\n\n### Pascal's identity\n\nHow many ways are there to choose a team of k students out of n? One answer is C(n, k).\n\nFix one student, Bob. The teams that include Bob are formed by choosing the other k − 1 members from the remaining n − 1 students: C(n − 1, k − 1). The teams that exclude Bob are formed by choosing all k members from the other n − 1 students: C(n − 1, k). These two groups are disjoint and cover all teams, so the sum rule gives **Pascal's identity**:\n\nC(n, k) = C(n − 1, k − 1) + C(n − 1, k).\n\n### Another double count\n\nThe lecture also counts selections of n balls from a basket of n red balls and 2n green balls. One count is C(3n, n). Another splits the selections by the number of red balls, from 0 to n, and adds those cases. Equating the two counts proves an identity relating binomial coefficients. The same style of argument is practised in recitation.\n\n## Common pitfalls\n\n- Adding overlapping sets without subtracting the intersections.\n- Forgetting to add back the triple intersection in inclusion-exclusion for three sets.\n- Treating identical repeated letters as distinct in the bookkeeper rule.\n- Assuming a representation of poker hands is a bijection when two descriptions give the same hand.\n- Forgetting that a poker hand is unordered.\n\n## Key takeaways\n\n- Inclusion-exclusion corrects the sum rule for overlaps by alternating sums of intersections.\n- The bookkeeper rule counts sequences with repeated symbols by n! / (n₁! n₂! …).\n- C(n, k) counts k-element subsets and is the coefficient in the binomial theorem.\n- Poker-hand counts use products of choices, and the division rule when a hand is represented more than once.\n- A combinatorial proof equates two counts of the same set, as in Pascal's identity.\n",
+          "contentStatus": "full",
+          "videoId": "09yIb3VHhMI",
+          "sourceUrl": "https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-fall-2010/resources/lecture-17-counting-rules-ii/",
+          "speaker": "Prof. Tom Leighton"
+        }
+      ]
+    }
+  ],
+  "summarySource": "transcript"
+}
