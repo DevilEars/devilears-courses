@@ -1,0 +1,567 @@
+{
+  "id": "mit-6-041-unit-2-continuous-random-variables",
+  "title": "Probabilistic Systems Analysis and Applied Probability, Unit 2: Continuous Random Variables (MIT 6.041)",
+  "description": "Unit 2 of MIT’s probability course: continuous random variables, multiple continuous random variables, continuous Bayes’ rule and derived distributions, convolution, covariance and correlation, iterated expectations, and the sum of a random number of random variables. Five written lessons, one per lecture from MIT OpenCourseWare’s 6.041 Probabilistic Systems Analysis and Applied Probability video lectures by Prof. John Tsitsiklis (Fall 2010). Each lesson has notes, a quiz and an exercise, so you can learn without watching the video.",
+  "level": "Intermediate",
+  "category": "Mathematics",
+  "source": {
+    "name": "MIT OpenCourseWare",
+    "channelUrl": "https://www.youtube.com/@mitocw",
+    "creator": "Prof. John Tsitsiklis",
+    "videoTitle": "MIT 6.041 Probabilistic Systems Analysis and Applied Probability (Fall 2010), video lectures by Prof. John Tsitsiklis, lectures 8–12",
+    "videoId": "mHfn_7ym6to",
+    "videoUrl": "https://www.youtube.com/watch?v=mHfn_7ym6to",
+    "duration": "4:09:53",
+    "durationSeconds": 14993,
+    "kind": "ocw",
+    "courseUrl": "https://ocw.mit.edu/courses/6-041-probabilistic-systems-analysis-and-applied-probability-fall-2010/",
+    "license": {
+      "name": "CC BY-NC-SA 4.0",
+      "url": "https://creativecommons.org/licenses/by-nc-sa/4.0/"
+    }
+  },
+  "thumbnailUrl": "https://ocw.mit.edu/courses/6-041-probabilistic-systems-analysis-and-applied-probability-fall-2010/cfc114d5c85a0a7c7be2f638d18851ca_6-041f10.jpg",
+  "modules": [
+    {
+      "id": "part-a-continuous-random-variables",
+      "title": "Part A: Continuous random variables",
+      "lessons": [
+        {
+          "id": "lecture-8-continuous-random-variables",
+          "title": "Lecture 8: Continuous Random Variables",
+          "startSeconds": 0,
+          "endSeconds": 3028,
+          "chapters": [
+            {
+              "title": "From discrete to continuous random variables",
+              "startSeconds": 0
+            },
+            {
+              "title": "Probability density functions",
+              "startSeconds": 240
+            },
+            {
+              "title": "Properties of densities",
+              "startSeconds": 480
+            },
+            {
+              "title": "Densities as probability per unit length",
+              "startSeconds": 600
+            },
+            {
+              "title": "Expectation and variance",
+              "startSeconds": 780
+            },
+            {
+              "title": "The uniform random variable",
+              "startSeconds": 1020
+            },
+            {
+              "title": "Cumulative distribution functions",
+              "startSeconds": 1200
+            },
+            {
+              "title": "Mixed random variables",
+              "startSeconds": 1620
+            },
+            {
+              "title": "Normal random variables",
+              "startSeconds": 1920
+            },
+            {
+              "title": "Linear functions of normal random variables",
+              "startSeconds": 2280
+            },
+            {
+              "title": "The standard normal table and standardising",
+              "startSeconds": 2460
+            }
+          ],
+          "summary": "This lecture introduces continuous random variables through probability density functions, with expectation, variance and the uniform distribution. It defines cumulative distribution functions for discrete, continuous and mixed random variables, and studies normal random variables and the standard normal table.",
+          "quiz": [
+            {
+              "question": "How is P(a ≤ X ≤ b) computed for a continuous random variable with density fX?",
+              "choices": [
+                "As fX(a) + fX(b)",
+                "As the sum of fX(x) over the integers between a and b",
+                "As the integral of fX(x) from a to b"
+              ],
+              "correctIndex": 2,
+              "explanation": "Probabilities are areas under the density, just as they are sums of PMF values in the discrete case."
+            },
+            {
+              "question": "Can a density fX(x) be larger than 1?",
+              "choices": [
+                "Yes, because a density is probability per unit length, not a probability",
+                "No, because probabilities cannot exceed 1",
+                "Only for normal random variables"
+              ],
+              "correctIndex": 0,
+              "explanation": "Only the total area under the density must equal 1."
+            },
+            {
+              "question": "X is uniform on [a, b]. What is its density on that interval?",
+              "choices": [
+                "1/2",
+                "1/(b − a)",
+                "b − a"
+              ],
+              "correctIndex": 1,
+              "explanation": "A constant density over an interval of length b − a must have height 1/(b − a) so that the area is 1."
+            },
+            {
+              "question": "X is normal with mean μ and variance σ^2. Which random variable is standard normal?",
+              "choices": [
+                "X − μ",
+                "X/σ",
+                "(X − μ)/σ"
+              ],
+              "correctIndex": 2,
+              "explanation": "Subtracting the mean centres the variable at 0, and dividing by σ gives variance 1."
+            }
+          ],
+          "exercise": {
+            "prompt": "(a) X has density fX(x) = 2x for 0 ≤ x ≤ 1 and 0 otherwise. Check that it is a valid density, and find P(X ≤ 1/2), E[X] and the CDF FX(x). (b) X is uniform on [2, 8]. Find E[X] and var(X). (c) Test scores are normal with mean 70 and standard deviation 10. Use the standard normal table value Φ(1) ≈ 0.8413 to find the probability that a score is below 80.",
+            "hints": [
+              "For (a), integrate 2x from 0 to 1 to check the area, and integrate x · 2x for the expectation.",
+              "For (b), the variance of a uniform random variable on [a, b] is (b − a)^2 / 12.",
+              "For (c), standardise: (80 − 70)/10 = 1."
+            ]
+          },
+          "content": "## Introduction\n\nThe previous lectures studied discrete random variables. This lecture redoes the same concepts for random variables that take **continuous** values, and introduces the most famous continuous random variable, the **normal**.\n\n## Probability density functions\n\nFor a discrete random variable, the PMF places probability masses at points on the real line. For a continuous random variable, probability is spread out, and it is described by a **probability density function (PDF)** fX.\n\nA random variable X is **continuous** if there is a density fX such that, for every interval,\n\n```text\nP(a ≤ X ≤ b) = integral from a to b of fX(x) dx\n```\n\nThis mirrors the discrete formula, where the PMF is summed over the values in the interval. Sums become integrals, and masses become densities.\n\nProperties:\n\n- fX(x) ≥ 0 for all x.\n- The integral of fX over the whole line equals 1.\n- P(X = a) = 0 for any single point a, because an interval of zero length has zero area.\n\n### Densities are not probabilities\n\nFor a small interval of length δ around x, P(x ≤ X ≤ x + δ) ≈ fX(x) δ. So the density is **probability per unit length**. A density can be larger than 1, as long as the total area under it is 1.\n\n## Expectation and variance\n\nThe definitions translate from sums to integrals:\n\n```text\nE[X] = integral of x fX(x) dx\nE[g(X)] = integral of g(x) fX(x) dx\nvar(X) = E[(X − E[X])^2] = E[X^2] − (E[X])^2\n```\n\nThe expectation is still the centre of gravity of the distribution, and the long-run average over many independent repetitions.\n\n## The uniform random variable\n\nX is **uniform** on [a, b] if its density is constant on that interval and zero outside:\n\n```text\nfX(x) = 1/(b − a),   a ≤ x ≤ b\n```\n\nIt expresses the idea that all values in the range are equally likely. By symmetry, E[X] = (a + b)/2, the midpoint. The standard deviation is proportional to the width b − a; in fact var(X) = (b − a)^2 / 12.\n\n## Cumulative distribution functions\n\nThe **cumulative distribution function (CDF)** works for any random variable:\n\n```text\nFX(x) = P(X ≤ x)\n```\n\n- For a continuous random variable, FX is the area under the density to the left of x, and the density is the derivative of the CDF (except possibly at corners).\n- For a discrete random variable, the CDF is a staircase that jumps at each possible value by the PMF value there.\n\nProperties: FX is nondecreasing, approaches 0 as x → −∞ and 1 as x → +∞.\n\n### Mixed random variables\n\nSome random variables are neither purely discrete nor purely continuous. Example: flip a coin; on heads receive half a dollar, on tails receive a uniform random amount between 0 and 1 dollar. The CDF has a jump at 1/2, where a positive probability mass sits, and increases continuously elsewhere. CDFs handle such mixtures naturally.\n\n## Normal random variables\n\nThe **normal** (Gaussian) distribution is the most important distribution in probability. If a quantity is the sum of many small independent random contributions, the sum is approximately normal, whatever the distributions of the contributions.\n\nThe standard normal has density\n\n```text\nf(x) = (1 / sqrt(2π)) exp(−x^2 / 2)\n```\n\nThe factor 1/sqrt(2π) makes the total area equal to 1. By symmetry the mean is 0. A general normal random variable has density\n\n```text\nfX(x) = (1 / (σ sqrt(2π))) exp(−(x − μ)^2 / (2σ^2))\n```\n\nwith mean μ and standard deviation σ. A smaller σ gives a narrower, taller bell.\n\n### Linear functions\n\nIf X is normal with mean μ and variance σ^2 and Y = aX + b, then Y is normal with mean aμ + b and variance a^2 σ^2. The mean and variance rules hold for any random variable; the extra fact here is that Y is still normal.\n\n## The standard normal table\n\nThe normal density has no closed-form antiderivative, so probabilities are read from a table of the standard normal CDF Φ(y) = P(Y ≤ y). To handle any normal X with mean μ and standard deviation σ, **standardise**:\n\n```text\nP(X ≤ c) = P((X − μ)/σ ≤ (c − μ)/σ) = Φ((c − μ)/σ)\n```\n\nThe value (X − μ)/σ tells how many standard deviations X is away from its mean. Example from the lecture: the table gives Φ(0.63) = 0.7357.\n\n## Common pitfalls\n\n- **Reading a density as a probability.** Densities are probability per unit length and can exceed 1.\n- **Assigning positive probability to a single point.** For continuous random variables, P(X = a) = 0.\n- **Forgetting to standardise before using the normal table.** The table is for mean 0 and variance 1.\n- **Dividing by σ^2 instead of σ when standardising.** The standard deviation σ is the right divisor.\n- **Assuming every random variable is discrete or continuous.** Mixed random variables have CDFs with both jumps and continuous growth.\n\n## Key takeaways\n\n- A continuous random variable is described by a density; interval probabilities are areas under it.\n- Expectations and variances use integrals in place of sums.\n- The CDF FX(x) = P(X ≤ x) describes discrete, continuous and mixed random variables.\n- A uniform random variable on [a, b] has density 1/(b − a) and mean (a + b)/2.\n- Normal random variables stay normal under linear transformations, and normal probabilities come from the standard normal table after standardising.\n",
+          "contentStatus": "full",
+          "videoId": "mHfn_7ym6to",
+          "sourceUrl": "https://ocw.mit.edu/courses/6-041-probabilistic-systems-analysis-and-applied-probability-fall-2010/resources/lecture-8-continuous-random-variables/",
+          "speaker": "Prof. John Tsitsiklis"
+        },
+        {
+          "id": "lecture-9-multiple-continuous-random-variables",
+          "title": "Lecture 9: Multiple Continuous Random Variables",
+          "startSeconds": 0,
+          "endSeconds": 3049,
+          "chapters": [
+            {
+              "title": "Review of densities",
+              "startSeconds": 0
+            },
+            {
+              "title": "Joint PDFs",
+              "startSeconds": 420
+            },
+            {
+              "title": "Marginal densities",
+              "startSeconds": 780
+            },
+            {
+              "title": "Independence of continuous random variables",
+              "startSeconds": 1020
+            },
+            {
+              "title": "Buffon's needle",
+              "startSeconds": 1140
+            },
+            {
+              "title": "Estimating pi and Monte Carlo",
+              "startSeconds": 1680
+            },
+            {
+              "title": "Conditional densities",
+              "startSeconds": 1860
+            },
+            {
+              "title": "Conditional densities as slices",
+              "startSeconds": 2160
+            },
+            {
+              "title": "Breaking a stick twice",
+              "startSeconds": 2400
+            },
+            {
+              "title": "The marginal density of the second break",
+              "startSeconds": 2760
+            }
+          ],
+          "summary": "This lecture introduces joint, marginal and conditional densities for continuous random variables and independence in terms of densities. Buffon's needle problem illustrates modelling with joint densities, and a stick-breaking example shows how conditional densities are used.",
+          "quiz": [
+            {
+              "question": "How is the probability that (X, Y) lies in a set A computed from a joint density?",
+              "choices": [
+                "By integrating the joint density over A",
+                "By summing the joint density over the points in A",
+                "By multiplying the joint density by the number of points in A"
+              ],
+              "correctIndex": 0,
+              "explanation": "For jointly continuous random variables, probabilities are volumes under the joint density."
+            },
+            {
+              "question": "When are continuous random variables X and Y independent?",
+              "choices": [
+                "When they have the same density",
+                "When fX,Y(x, y) = fX(x) fY(y) for all x and y",
+                "When fX,Y(x, y) = fX(x) + fY(y)"
+              ],
+              "correctIndex": 1,
+              "explanation": "Independence means the joint density factors into the product of the marginals."
+            },
+            {
+              "question": "How is the conditional density fX|Y(x | y) defined when fY(y) > 0?",
+              "choices": [
+                "fX,Y(x, y) / fX(x)",
+                "fX(x) fY(y)",
+                "fX,Y(x, y) / fY(y)"
+              ],
+              "correctIndex": 2,
+              "explanation": "It is the continuous analogue of pX|Y(x | y) = pX,Y(x, y) / pY(y)."
+            },
+            {
+              "question": "In Buffon's needle, a needle of length l is dropped on a floor with lines a distance d apart, with d ≥ l. What is the probability that the needle crosses a line?",
+              "choices": [
+                "2l / (π d)",
+                "l / d",
+                "π l / (2 d)"
+              ],
+              "correctIndex": 0,
+              "explanation": "Integrating the joint density of the distance and angle over the crossing region gives 2l/(π d)."
+            }
+          ],
+          "exercise": {
+            "prompt": "(a) X and Y have joint density fX,Y(x, y) = 2 for 0 ≤ y ≤ x ≤ 1. Find the marginal density of X and the conditional density of Y given X = x. (b) Are X and Y in (a) independent? Explain. (c) A stick of length 1 is broken at a uniform point X, and the piece [0, X] is broken again at a uniform point Y. Find E[Y | X = x] and E[Y].",
+            "hints": [
+              "For (a), integrate the joint density over y from 0 to x.",
+              "For (b), compare the joint density with the product of the marginals, or note that the range of Y depends on X.",
+              "For (c), given X = x, Y is uniform on [0, x]."
+            ]
+          },
+          "content": "## Introduction\n\nThis lecture extends continuous random variables to pairs. It introduces the **joint PDF**, which describes two related continuous random variables, and the **conditional PDF**, which describes one random variable when the value of the other is known.\n\n## Review: densities\n\nA continuous random variable has a density fX ≥ 0 with total integral 1, and P(a ≤ X ≤ b) is the integral of fX from a to b. The density is probability per unit length. The expected value rule is E[g(X)] = ∫ g(x) fX(x) dx.\n\n## Joint PDFs\n\nX and Y are **jointly continuous** if there is a **joint density** fX,Y such that for any set A in the plane,\n\n```text\nP((X, Y) ∈ A) = ∬ over A of fX,Y(x, y) dx dy\n```\n\nThe joint density is nonnegative, and its integral over the whole plane is 1: the volume under the surface is 1. For a small rectangle of sides δx and δy near (x, y), the probability is approximately fX,Y(x, y) δx δy.\n\nThe expected value rule becomes E[g(X, Y)] = ∬ g(x, y) fX,Y(x, y) dx dy.\n\n### Marginal densities\n\nIntegrating out one variable gives the marginal density:\n\n```text\nfX(x) = integral of fX,Y(x, y) dy\n```\n\n## Independence\n\nContinuous random variables X and Y are **independent** if\n\n```text\nfX,Y(x, y) = fX(x) fY(y)   for all x, y\n```\n\nThen P(X ∈ A and Y ∈ B) = P(X ∈ A) P(Y ∈ B), and knowing Y tells nothing about X.\n\n## Buffon's needle\n\nA floor has parallel lines a distance d apart. A needle of length l ≤ d is thrown \"at random\". What is the probability that it crosses a line?\n\n1. **Sample space.** Let X be the distance from the centre of the needle to the nearest line, so 0 ≤ X ≤ d/2, and let Θ be the angle between the needle and the lines, between 0 and π/2.\n2. **Model.** \"At random\" is modelled by X uniform on [0, d/2], Θ uniform on [0, π/2], and X independent of Θ. The joint density is (2/d) × (2/π) = 4/(π d).\n3. **Event.** The needle crosses a line when X ≤ (l/2) sin Θ.\n4. **Probability.** Integrate the joint density over that region:\n\n```text\nP(cross) = 2l / (π d)\n```\n\nThe answer involves π. Throwing many needles and counting crossings gives an estimate of π. The lecturer mentions a story, which he says may be apocryphal, of a wounded soldier after the American Civil War throwing needles to estimate π. More seriously, the same idea, **Monte Carlo** simulation, estimates integrals that are too hard to compute directly, especially in high dimensions.\n\n## Conditional densities\n\nConditioning on {Y = y} is delicate because that event has probability zero. The conditional density describes the distribution of X given that Y is very close to y. It is defined as\n\n```text\nfX|Y(x | y) = fX,Y(x, y) / fY(y),   when fY(y) > 0\n```\n\nFor fixed y, it is a slice of the joint density, rescaled so that its integral over x is 1. If X and Y are independent, fX|Y(x | y) = fX(x): learning Y does not change the distribution of X.\n\nThe multiplication rule holds: fX,Y(x, y) = fY(y) fX|Y(x | y).\n\n## Breaking a stick twice\n\nA stick of length l is broken at a point X chosen uniformly at random. The piece from 0 to X is then broken at a point Y chosen uniformly on [0, X].\n\n- X is uniform on [0, l], so fX(x) = 1/l.\n- Given X = x, Y is uniform on [0, x], so fY|X(y | x) = 1/x for 0 ≤ y ≤ x.\n- The joint density is fX,Y(x, y) = 1/(l x) on 0 ≤ y ≤ x ≤ l.\n\nTo find the marginal density of Y, integrate the joint density over the possible x, from x = y to x = l:\n\n```text\nfY(y) = (1/l) ln(l / y),   0 < y ≤ l\n```\n\nThe density grows without bound as y approaches 0. The conditional expectation E[Y | X = x] = x/2, and averaging over X gives E[Y] = E[X]/2 = l/4. The lecturer notes that this simple answer might have been guessed.\n\n## Common pitfalls\n\n- **Treating P(Y = y) as positive.** Conditional densities are defined as limits or by the ratio of densities, not by dividing by P(Y = y).\n- **Forgetting to rescale a slice.** A conditional density must integrate to 1 over x.\n- **Ignoring the range of integration.** In the stick example, x runs only from y to l.\n- **Assuming a vague \"at random\" fixes the model.** Buffon's needle needs explicit assumptions about X and Θ.\n- **Checking independence at one point only.** The joint density must factor everywhere.\n\n## Key takeaways\n\n- Joint densities give probabilities of regions in the plane by integration.\n- Marginals come from integrating out the other variable.\n- X and Y are independent when the joint density is the product of the marginals.\n- fX|Y(x | y) = fX,Y(x, y) / fY(y) is a rescaled slice of the joint density.\n- Buffon's needle crosses a line with probability 2l/(π d), an example of geometric probability and Monte Carlo ideas.\n",
+          "contentStatus": "full",
+          "videoId": "CadZXGNauY0",
+          "sourceUrl": "https://ocw.mit.edu/courses/6-041-probabilistic-systems-analysis-and-applied-probability-fall-2010/resources/lecture-9-multiple-continuous-random-variables/",
+          "speaker": "Prof. John Tsitsiklis"
+        },
+        {
+          "id": "lecture-10-continuous-bayes-rule-derived-distributions",
+          "title": "Lecture 10: Continuous Bayes' Rule; Derived Distributions",
+          "startSeconds": 0,
+          "endSeconds": 2931,
+          "chapters": [
+            {
+              "title": "Agenda and review",
+              "startSeconds": 0
+            },
+            {
+              "title": "Inference with discrete and continuous variables",
+              "startSeconds": 180
+            },
+            {
+              "title": "Bayes' rule for continuous random variables",
+              "startSeconds": 420
+            },
+            {
+              "title": "Mixed cases: a discrete bit with continuous noise",
+              "startSeconds": 600
+            },
+            {
+              "title": "A continuous unknown with a discrete observation",
+              "startSeconds": 1020
+            },
+            {
+              "title": "Derived distributions",
+              "startSeconds": 1200
+            },
+            {
+              "title": "The CDF method",
+              "startSeconds": 1380
+            },
+            {
+              "title": "Example: Y = X cubed",
+              "startSeconds": 1620
+            },
+            {
+              "title": "Example: travel time from a uniform speed",
+              "startSeconds": 1980
+            },
+            {
+              "title": "Linear functions of a random variable",
+              "startSeconds": 2280
+            },
+            {
+              "title": "The linear formula and normal random variables",
+              "startSeconds": 2580
+            }
+          ],
+          "summary": "This lecture writes Bayes' rule for continuous random variables and for mixtures of discrete and continuous variables, then develops derived distributions: finding the distribution of Y = g(X) with the CDF method, including linear functions.",
+          "quiz": [
+            {
+              "question": "For jointly continuous X and Y, which is the continuous form of Bayes' rule?",
+              "choices": [
+                "fX|Y(x | y) = fX(x) + fY|X(y | x)",
+                "fX|Y(x | y) = fX(x) fY|X(y | x) / fY(y)",
+                "fX|Y(x | y) = fY(y) / fX(x)"
+              ],
+              "correctIndex": 1,
+              "explanation": "It is the discrete Bayes rule with PMFs replaced by densities."
+            },
+            {
+              "question": "What is the first step of the CDF method for Y = g(X)?",
+              "choices": [
+                "Differentiate g",
+                "Compute E[Y]",
+                "Write FY(y) = P(g(X) ≤ y) and rewrite the event in terms of X"
+              ],
+              "correctIndex": 2,
+              "explanation": "The CDF of Y is found from the distribution of X, and then differentiated to get the density."
+            },
+            {
+              "question": "If Y = aX + b with a ≠ 0, what is fY(y)?",
+              "choices": [
+                "(1/|a|) fX((y − b)/a)",
+                "a fX(a y + b)",
+                "fX(y − b)"
+              ],
+              "correctIndex": 0,
+              "explanation": "Scaling stretches the density by |a| and divides its height by |a| to keep the area equal to 1."
+            },
+            {
+              "question": "X is uniform on [0, 2] and Y = X^3. What is FY(y) for 0 ≤ y ≤ 8?",
+              "choices": [
+                "y / 8",
+                "y^(1/3) / 2",
+                "y^3 / 2"
+              ],
+              "correctIndex": 1,
+              "explanation": "P(X^3 ≤ y) = P(X ≤ y^(1/3)) = y^(1/3) / 2."
+            }
+          ],
+          "exercise": {
+            "prompt": "(a) X is uniform on [0, 1] and Y = X^2. Find the CDF and density of Y. (b) X has density fX and Y = 3X − 2. Write fY in terms of fX. (c) A bit X is 0 or 1 with probability 1/2 each. Given X = x, the observation Y is normal with mean x and variance 1. Find P(X = 1 | Y = y) in terms of the two normal densities.",
+            "hints": [
+              "For (a), P(X^2 ≤ y) = P(X ≤ sqrt(y)) for y in [0, 1].",
+              "For (b), use the linear formula with a = 3.",
+              "For (c), the posterior probability is proportional to (1/2) times the density of Y given X = 1."
+            ]
+          },
+          "content": "## Introduction\n\nThis lecture covers two topics. First, it extends Bayes' rule to continuous random variables and to mixtures of discrete and continuous random variables, which is the setting of inference. Second, it studies **derived distributions**: given the distribution of X, find the distribution of Y = g(X).\n\n## Review\n\nIn the discrete case, joint, marginal and conditional PMFs are related by pX,Y(x, y) = pY(y) pX|Y(x | y). In the continuous case, the same relations hold with PMFs replaced by PDFs and sums by integrals.\n\n## Inference\n\nIn an **inference** problem, X is an unknown quantity and Y is an observation related to it. We start with a model: the distribution of X (the prior) and the distribution of Y given X (the observation model). The output is the distribution of X given the observed Y.\n\n### Continuous Bayes' rule\n\nIf X and Y are both continuous,\n\n```text\nfX|Y(x | y) = fX(x) fY|X(y | x) / fY(y)\n```\n\nwhere fY(y) = ∫ fX(x) fY|X(y | x) dx. This is the same calculation as in the discrete case, with p replaced by f.\n\n### Mixed cases\n\nSometimes one variable is discrete and the other continuous.\n\n- **Discrete X, continuous Y.** A bit X is sent, and a noisy version Y is observed. The model gives P(X = x) and the conditional density fY|X(y | x). Writing the joint probability of {X = x} and {Y in a small interval around y} in two ways and letting the interval shrink gives\n\n```text\nP(X = x | Y = y) = P(X = x) fY|X(y | x) / fY(y)\n```\n\nwith fY(y) = Σ over x of P(X = x) fY|X(y | x). The posterior probability of each x is proportional to the prior times the likelihood.\n\n- **Continuous X, discrete Y.** A device emits photons, and individual photons are counted, so the observation is discrete. The roles are reversed:\n\n```text\nfX|Y(x | y) = fX(x) P(Y = y | X = x) / P(Y = y)\n```\n\nThe lecturer remarks that, in essence, this is all there is to Bayesian inference; the practical difficulties are in building the models and doing the calculations.\n\n## Derived distributions\n\nGiven the distribution of X and Y = g(X), the distribution of Y is a **derived distribution**. Sometimes only E[Y] is needed, and the expected value rule gives it without finding the distribution of Y. When the full distribution is needed, a systematic method is available.\n\n### The CDF method\n\n1. Write FY(y) = P(Y ≤ y) = P(g(X) ≤ y).\n2. Rewrite the event {g(X) ≤ y} as an event described directly in terms of X.\n3. Compute its probability using the distribution of X.\n4. Differentiate: fY(y) = dFY(y)/dy.\n\nThe CDF must be found for all y, not just one value.\n\n### Example: Y = X cubed\n\nX is uniform on [0, 2]. Is Y = X^3 uniform? For 0 ≤ y ≤ 8,\n\n```text\nFY(y) = P(X^3 ≤ y) = P(X ≤ y^(1/3)) = y^(1/3) / 2\nfY(y) = (1/6) y^(−2/3)\n```\n\nThe density blows up as y approaches 0, so Y is not uniform.\n\n### Example: travel time\n\nA car drives 200 miles with cruise-control speed V uniform between 30 and 60 miles per hour. The time is T = 200/V. Then\n\n```text\nFT(t) = P(200/V ≤ t) = P(V ≥ 200/t)\n```\n\nBecause the function is decreasing, the inequality reverses. For t between 200/60 and 200/30, the probability is computed from the uniform density of V, and differentiating gives the density of T.\n\n## Linear functions\n\nLet Y = aX + b. If a > 0, stretching the axis by a spreads the density out by a and lowers it by a:\n\n```text\nfY(y) = (1/|a|) fX((y − b)/a)\n```\n\nThe absolute value covers a < 0, where the inequality reverses when dividing. A shift by b moves the density sideways without changing its shape.\n\nApplying this formula to a normal X shows that aX + b is normal, as stated in the lecture on continuous random variables.\n\n## Common pitfalls\n\n- **Mixing PMFs and PDFs in Bayes' rule.** Use the PMF for a discrete variable and the density for a continuous one.\n- **Forgetting to reverse inequalities for decreasing functions.** T = 200/V is decreasing in V.\n- **Assuming a transformed uniform random variable is uniform.** X^3 is not uniform when X is.\n- **Dropping the absolute value in the linear formula.** For negative a the density would otherwise come out negative.\n- **Computing the full distribution when only an expectation is needed.** The expected value rule may be enough.\n\n## Key takeaways\n\n- Bayes' rule for continuous variables replaces PMFs with densities.\n- Mixed discrete–continuous inference uses a PMF for the discrete variable and a density for the continuous one.\n- The CDF method finds the distribution of Y = g(X) by rewriting P(g(X) ≤ y) in terms of X and differentiating.\n- For Y = aX + b, fY(y) = fX((y − b)/a) / |a|.\n- Linear functions of normal random variables are normal.\n",
+          "contentStatus": "full",
+          "videoId": "H_k1w3cfny8",
+          "sourceUrl": "https://ocw.mit.edu/courses/6-041-probabilistic-systems-analysis-and-applied-probability-fall-2010/resources/lecture-10-continuous-bayes-rule-derived-distributions/",
+          "speaker": "Prof. John Tsitsiklis"
+        }
+      ]
+    },
+    {
+      "id": "part-b-further-topics",
+      "title": "Part B: Derived distributions, covariance and iterated expectations",
+      "lessons": [
+        {
+          "id": "lecture-11-derived-distributions-convolution-correlation",
+          "title": "Lecture 11: Derived Distributions; Convolution; Covariance and Correlation",
+          "startSeconds": 0,
+          "endSeconds": 3113,
+          "chapters": [
+            {
+              "title": "Functions of several random variables",
+              "startSeconds": 0
+            },
+            {
+              "title": "The ratio of two uniform random variables",
+              "startSeconds": 120
+            },
+            {
+              "title": "Infinite expectations",
+              "startSeconds": 480
+            },
+            {
+              "title": "The derivative formula for monotone functions",
+              "startSeconds": 780
+            },
+            {
+              "title": "Convolution of discrete random variables",
+              "startSeconds": 1440
+            },
+            {
+              "title": "Convolution of continuous random variables",
+              "startSeconds": 1860
+            },
+            {
+              "title": "Sums of independent normal random variables",
+              "startSeconds": 1980
+            },
+            {
+              "title": "Covariance",
+              "startSeconds": 2520
+            },
+            {
+              "title": "Variance of sums",
+              "startSeconds": 2700
+            },
+            {
+              "title": "The correlation coefficient",
+              "startSeconds": 2880
+            }
+          ],
+          "summary": "This lecture extends the CDF method to functions of several random variables, including the ratio of two independent uniforms, and gives a derivative formula for monotone functions. It introduces convolution for sums of independent random variables, and defines covariance and the correlation coefficient.",
+          "quiz": [
+            {
+              "question": "X and Y are independent and continuous. What is the density of W = X + Y?",
+              "choices": [
+                "fX(w) + fY(w)",
+                "fX(w) fY(w)",
+                "The convolution integral of fX and fY"
+              ],
+              "correctIndex": 2,
+              "explanation": "fW(w) = ∫ fX(x) fY(w − x) dx."
+            },
+            {
+              "question": "What is true about covariance and independence?",
+              "choices": [
+                "Independent random variables have covariance zero, but zero covariance does not always imply independence",
+                "Zero covariance always implies independence",
+                "Independent random variables always have positive covariance"
+              ],
+              "correctIndex": 0,
+              "explanation": "Independence implies cov(X, Y) = 0; the converse can fail."
+            },
+            {
+              "question": "What are the possible values of the correlation coefficient ρ(X, Y)?",
+              "choices": [
+                "Between 0 and 1",
+                "Between −1 and 1",
+                "Any real number"
+              ],
+              "correctIndex": 1,
+              "explanation": "The correlation coefficient is the covariance normalised by the standard deviations."
+            },
+            {
+              "question": "If X and Y are independent normal random variables, what is the distribution of X + Y?",
+              "choices": [
+                "Uniform",
+                "Exponential",
+                "Normal"
+              ],
+              "correctIndex": 2,
+              "explanation": "The sum of independent normal random variables is normal."
+            }
+          ],
+          "exercise": {
+            "prompt": "(a) X and Y are independent and uniform on [0, 1]. Find the CDF and density of Z = Y/X for z > 1. (b) X and Y are independent, each uniform on {1, 2, 3}. Find the PMF of W = X + Y. (c) Suppose var(X) = 4, var(Y) = 9 and cov(X, Y) = 3. Find var(X + Y) and the correlation coefficient ρ(X, Y).",
+            "hints": [
+              "For (a), the CDF is 1 minus the area of a triangle with legs 1 and 1/z.",
+              "For (b), list the pairs that give each sum from 2 to 6.",
+              "For (c), var(X + Y) = var(X) + var(Y) + 2 cov(X, Y), and ρ = cov(X, Y) / (σX σY)."
+            ]
+          },
+          "content": "## Introduction\n\nThe previous lecture found distributions of functions of a single random variable. This lecture considers functions of several random variables, especially the sum of two independent random variables, and then introduces covariance and correlation. The lecturer notes that this material, from chapter 4 of the text, is conceptually harder and recommends reading the text first.\n\n## The CDF method for several random variables\n\nThe procedure is the same as before:\n\n1. Find the CDF of the random variable of interest, Z = g(X, Y).\n2. Differentiate to get its density.\n\nThe extra difficulty is that the CDF is the probability of an event involving several random variables, computed from the joint density.\n\n### The ratio of two independent uniforms\n\nLet (X, Y) be uniform on the unit square, so X and Y are independent and uniform on [0, 1]. Let Z = Y/X. The event {Y/X ≤ z} is the set of points below the line of slope z.\n\n| Range | FZ(z) | fZ(z) |\n| --- | --- | --- |\n| z ≤ 0 | 0 | 0 |\n| 0 < z ≤ 1 | z/2 | 1/2 |\n| z > 1 | 1 − 1/(2z) | 1/(2z^2) |\n\nFor z ≤ 1 the region is a triangle of area z/2. For z > 1, the complementary triangle has area 1/(2z).\n\n### Infinite expectations\n\nE[Z] = ∫ z fZ(z) dz includes ∫ dz/(2z) over z > 1, which diverges. So E[Z] is infinite. When the tail of a density decays slowly, the expectation can be infinite.\n\nA question raised in the lecture: is E[Y/X] equal to E[Y]/E[X]? No. Since X and Y are independent, Y and 1/X are independent, so E[Y/X] = E[Y] E[1/X], which is a different quantity.\n\n## The derivative formula for monotone functions\n\nIf Y = g(X) and g is strictly monotone, a shortcut avoids the CDF. A small interval of length δ around x maps to an interval of length about δ |g'(x)| around y = g(x). The probabilities match, so\n\n```text\nfY(y) = fX(x) / |dy/dx|,   where x = g^(−1)(y)\n```\n\nValues of y where g is flat collect more probability, because a wide range of x values maps to a narrow range of y. The formula gives the same answer as the CDF method.\n\n## Convolution\n\nLet W = X + Y with X and Y **independent**.\n\n### Discrete case\n\n```text\npW(w) = sum over x of pX(x) pY(w − x)\n```\n\nThis is the **convolution** of the two PMFs. Mechanically: flip one PMF left to right, slide it along, and for each shift w add the products of overlapping values.\n\n### Continuous case\n\n```text\nfW(w) = integral of fX(x) fY(w − x) dx\n```\n\n### Sums of independent normals\n\nThe joint density of two independent normal random variables has elliptical contours centred at the means. If the variables have different variances the ellipse is stretched; with equal variances the contours are circles. Tilted contours would indicate dependence.\n\nComputing the convolution shows that **the sum of two independent normal random variables is normal**, with mean equal to the sum of the means and variance equal to the sum of the variances.\n\n## Covariance\n\nScatter plots can show that large values of X tend to come with large values of Y, or with small values. The **covariance** measures this:\n\n```text\ncov(X, Y) = E[(X − E[X])(Y − E[Y])] = E[XY] − E[X] E[Y]\n```\n\n- Positive covariance: X and Y tend to be above or below their means together.\n- Negative covariance: one tends to be above its mean when the other is below.\n- cov(X, X) = var(X).\n\n## Variance of sums\n\n```text\nvar(X + Y) = var(X) + var(Y) + 2 cov(X, Y)\n```\n\nFor several random variables, the variance of the sum is the sum of all variances plus twice the sum of the covariances of all pairs. If X and Y are independent, cov(X, Y) = 0, and variances add. The converse is not necessarily true: zero covariance does not always mean independence.\n\n## The correlation coefficient\n\nCovariance depends on units. The **correlation coefficient**\n\n```text\nρ(X, Y) = cov(X, Y) / (σX σY)\n```\n\nis unitless and always lies between −1 and 1. Values near ±1 indicate a strong linear association. |ρ| = 1 exactly when one variable is a linear function of the other, so all points lie on a line.\n\n## Common pitfalls\n\n- **Using convolution for dependent random variables.** The convolution formula assumes independence.\n- **Assuming E[Y/X] = E[Y]/E[X].** Ratios of expectations are not expectations of ratios.\n- **Forgetting that expectations can be infinite.** Slowly decaying tails can make the integral diverge.\n- **Concluding independence from zero covariance.** Zero covariance does not guarantee independence.\n- **Dropping the absolute value in the derivative formula.** Densities must stay nonnegative.\n\n## Key takeaways\n\n- The CDF method works for functions of several random variables.\n- The ratio of two independent uniform random variables has an infinite expectation.\n- For strictly monotone g, fY(y) = fX(x) / |g'(x)|.\n- The distribution of the sum of independent random variables is the convolution of their distributions; sums of independent normals are normal.\n- Covariance measures association, var(X + Y) = var(X) + var(Y) + 2 cov(X, Y), and the correlation coefficient lies in [−1, 1].\n",
+          "contentStatus": "full",
+          "videoId": "l4NoMKEHQwM",
+          "sourceUrl": "https://ocw.mit.edu/courses/6-041-probabilistic-systems-analysis-and-applied-probability-fall-2010/resources/lecture-11-derived-distributions-convolution-correlation/",
+          "speaker": "Prof. John Tsitsiklis"
+        },
+        {
+          "id": "lecture-12-iterated-expectations-random-sum",
+          "title": "Lecture 12: Iterated Expectations; Sum of a Random Number of Random Variables",
+          "startSeconds": 0,
+          "endSeconds": 2872,
+          "chapters": [
+            {
+              "title": "Conditional expectations revisited",
+              "startSeconds": 0
+            },
+            {
+              "title": "Conditional expectation as a random variable",
+              "startSeconds": 240
+            },
+            {
+              "title": "The law of iterated expectations",
+              "startSeconds": 480
+            },
+            {
+              "title": "Conditional variance as a random variable",
+              "startSeconds": 660
+            },
+            {
+              "title": "The law of total variance",
+              "startSeconds": 840
+            },
+            {
+              "title": "Example: quiz scores by section",
+              "startSeconds": 1140
+            },
+            {
+              "title": "A second numerical example",
+              "startSeconds": 1860
+            },
+            {
+              "title": "Sum of a random number of random variables",
+              "startSeconds": 2160
+            },
+            {
+              "title": "Mean of a random sum",
+              "startSeconds": 2460
+            },
+            {
+              "title": "Variance of a random sum",
+              "startSeconds": 2640
+            }
+          ],
+          "summary": "This lecture treats the conditional expectation and conditional variance given a random variable as random variables themselves, and derives the law of iterated expectations and the law of total variance. It applies these tools to the sum of a random number of independent random variables.",
+          "quiz": [
+            {
+              "question": "What does the law of iterated expectations state?",
+              "choices": [
+                "E[E[X | Y]] = E[X]",
+                "E[X | Y] = E[X] always",
+                "E[E[X | Y]] = E[Y]"
+              ],
+              "correctIndex": 0,
+              "explanation": "Averaging the conditional expectation over Y gives the unconditional expectation."
+            },
+            {
+              "question": "Which statement about E[X | Y] is correct?",
+              "choices": [
+                "It is a function of X only",
+                "It is a random variable, a function of Y",
+                "It is always a fixed number"
+              ],
+              "correctIndex": 1,
+              "explanation": "Its value depends on the realised value of Y, so before the experiment it is random."
+            },
+            {
+              "question": "What is the law of total variance?",
+              "choices": [
+                "var(X) = var(X | Y) + E[X | Y]",
+                "var(X) = E[var(X | Y)] − var(E[X | Y])",
+                "var(X) = E[var(X | Y)] + var(E[X | Y])"
+              ],
+              "correctIndex": 2,
+              "explanation": "Total variability splits into average variability within the conditional models plus variability of the conditional means."
+            },
+            {
+              "question": "Y = X1 + ... + XN, where the Xi are i.i.d. and independent of N. What is E[Y]?",
+              "choices": [
+                "E[N] E[X]",
+                "E[N] + E[X]",
+                "E[X] / E[N]"
+              ],
+              "correctIndex": 0,
+              "explanation": "Given N = n, E[Y | N = n] = n E[X], so E[Y] = E[N] E[X]."
+            }
+          ],
+          "exercise": {
+            "prompt": "(a) A class has two sections. Section 1 has 1/3 of the students and mean score 90; section 2 has 2/3 of the students and mean score 60. Find the overall mean score. (b) In the same class, the variance of the section means is 200 and each section has score variance 10. Find the overall variance of scores. (c) A shopper visits N stores, where E[N] = 4 and var(N) = 2. At each store the amount spent has mean 10 and variance 5, independently. Find the mean and variance of the total spent.",
+            "hints": [
+              "For (a), use iterated expectations.",
+              "For (b), add the average within-section variance to the variance of the section means.",
+              "For (c), var(Y) = (E[X])^2 var(N) + E[N] var(X)."
+            ]
+          },
+          "content": "## Introduction\n\nThe lecturer describes this lecture as finishing the core material of the class, apart from a small module later. It revisits conditional expectations from a more abstract angle, treating them as random variables, and introduces conditional variances. These tools are then applied to a sum of a random number of random variables.\n\n## Conditional expectation given a random variable\n\nFor a fixed value y, E[X | Y = y] is the expectation of X computed with the conditional distribution given Y = y.\n\nIn the stick-breaking example, a stick is broken at X, and given the first piece has length Y = y, the second break is uniform on [0, y]. So E[X | Y = y] = y/2. This is an equality between numbers. Before the experiment, Y is unknown, so the conditional expectation is y/2 for whatever Y turns out to be.\n\nThis leads to defining **E[X | Y]**, the **conditional expectation of X given Y**, as a **random variable**: it is the function of Y that takes the value E[X | Y = y] when Y = y. In the stick example, E[X | Y] = Y/2.\n\n## The law of iterated expectations\n\nSince E[X | Y] is a function of Y, its expectation can be computed with the expected value rule. The result is the **law of iterated expectations**:\n\n```text\nE[E[X | Y]] = E[X]\n```\n\nThis is the total expectation theorem in new notation: compute the expectation in each conditional world and take the weighted average. In the stick example, E[X] = E[Y/2] = E[Y]/2.\n\n## Conditional variance\n\nSimilarly, var(X | Y = y) is the variance of X in the conditional model given Y = y. The **conditional variance** var(X | Y) is the random variable that takes the value var(X | Y = y) when Y = y.\n\n## The law of total variance\n\n```text\nvar(X) = E[var(X | Y)] + var(E[X | Y])\n```\n\nThe proof starts from var(X | Y) = E[X^2 | Y] − (E[X | Y])^2, takes expectations, and uses iterated expectations. The lecturer recommends going through the proof to become comfortable with the notation.\n\nInterpretation: E[X | Y] can be viewed as an estimate of X based on Y, and the terms relate to estimation error.\n\n### Example: quiz scores by section\n\nPick a student at random. Let X be the quiz score and Y the section. Section 1 has one third of the students and an average score of 90; section 2 has two thirds and an average of 60.\n\n- E[X | Y] is 90 with probability 1/3 and 60 with probability 2/3.\n- E[X] = (1/3) × 90 + (2/3) × 60 = 70.\n- var(E[X | Y]) = (1/3)(90 − 70)^2 + (2/3)(60 − 70)^2 = 200.\n\nIf each section has score variance 10, then E[var(X | Y)] = 10, and var(X) = 10 + 200 = 210.\n\nWith sections that differ a lot, such as undergraduates and postdoctoral students, the overall variability comes from two sources: variability **within** sections, measured by E[var(X | Y)], and variability **between** section means, measured by var(E[X | Y]).\n\n## Sum of a random number of random variables\n\nA shopper visits N stores and spends Xi at store i. The total spent is\n\n```text\nY = X1 + X2 + ... + XN\n```\n\nAssume the Xi are independent, identically distributed, and independent of N. The number of terms is itself random.\n\n### Mean\n\nCondition on N = n: E[Y | N = n] = n E[X]. So E[Y | N] = N E[X], and by iterated expectations\n\n```text\nE[Y] = E[N] E[X]\n```\n\nIf you expect to visit 10 stores and spend 100 dollars at each, you expect to spend 1,000 dollars.\n\n### Variance\n\nUse the law of total variance conditioning on N.\n\n- E[Y | N] = N E[X], so var(E[Y | N]) = (E[X])^2 var(N).\n- Given N = n, the variance of the sum of n independent terms is n var(X), so var(Y | N) = N var(X) and E[var(Y | N)] = E[N] var(X).\n\nTherefore\n\n```text\nvar(Y) = (E[X])^2 var(N) + E[N] var(X)\n```\n\nThe first term is variability from the random number of stores; the second is variability from spending within stores.\n\n## Common pitfalls\n\n- **Treating E[X | Y] as a number.** It is a random variable that depends on Y.\n- **Confusing E[X | Y = y] with E[X | Y].** The first is a number for a fixed y; the second is a random variable.\n- **Leaving out the between-group term in the total variance.** var(X) includes var(E[X | Y]).\n- **Using var(Y) = E[N] var(X) for a random sum.** The variability of N adds (E[X])^2 var(N).\n- **Applying the random-sum formulas when N depends on the Xi.** The formulas assume N is independent of the terms.\n\n## Key takeaways\n\n- E[X | Y] and var(X | Y) are random variables that are functions of Y.\n- E[E[X | Y]] = E[X].\n- var(X) = E[var(X | Y)] + var(E[X | Y]).\n- For a random sum of i.i.d. terms independent of N, E[Y] = E[N] E[X].\n- Its variance is (E[X])^2 var(N) + E[N] var(X).\n",
+          "contentStatus": "full",
+          "videoId": "P7a4bjE6Crk",
+          "sourceUrl": "https://ocw.mit.edu/courses/6-041-probabilistic-systems-analysis-and-applied-probability-fall-2010/resources/lecture-12-iterated-expectations-sum-of-a-random-number-of-random-variables/",
+          "speaker": "Prof. John Tsitsiklis"
+        }
+      ]
+    }
+  ],
+  "summarySource": "transcript"
+}
