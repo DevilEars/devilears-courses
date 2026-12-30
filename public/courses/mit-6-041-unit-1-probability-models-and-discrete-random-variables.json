@@ -1,0 +1,791 @@
+{
+  "id": "mit-6-041-unit-1-probability-models-and-discrete-random-variables",
+  "title": "Probabilistic Systems Analysis and Applied Probability, Unit 1: Probability Models and Discrete Random Variables (MIT 6.041)",
+  "description": "Unit 1 of MIT’s probability course: probability models and axioms, conditioning and Bayes’ rule, independence, counting, discrete random variables, probability mass functions and expectations, discrete random variable examples and joint PMFs, and multiple discrete random variables with expectations, conditioning and independence. Seven written lessons, one per lecture from MIT OpenCourseWare’s 6.041 Probabilistic Systems Analysis and Applied Probability video lectures by Prof. John Tsitsiklis (Fall 2010). Each lesson has notes, a quiz and an exercise, so you can learn without watching the video.",
+  "level": "Intermediate",
+  "category": "Mathematics",
+  "source": {
+    "name": "MIT OpenCourseWare",
+    "channelUrl": "https://www.youtube.com/@mitocw",
+    "creator": "Prof. John Tsitsiklis",
+    "videoTitle": "MIT 6.041 Probabilistic Systems Analysis and Applied Probability (Fall 2010), video lectures by Prof. John Tsitsiklis, lectures 1–7",
+    "videoId": "j9WZyLZCBzs",
+    "videoUrl": "https://www.youtube.com/watch?v=j9WZyLZCBzs",
+    "duration": "5:52:27",
+    "durationSeconds": 21147,
+    "kind": "ocw",
+    "courseUrl": "https://ocw.mit.edu/courses/6-041-probabilistic-systems-analysis-and-applied-probability-fall-2010/",
+    "license": {
+      "name": "CC BY-NC-SA 4.0",
+      "url": "https://creativecommons.org/licenses/by-nc-sa/4.0/"
+    }
+  },
+  "thumbnailUrl": "https://ocw.mit.edu/courses/6-041-probabilistic-systems-analysis-and-applied-probability-fall-2010/cfc114d5c85a0a7c7be2f638d18851ca_6-041f10.jpg",
+  "modules": [
+    {
+      "id": "part-a-probability-models",
+      "title": "Part A: Probability models, conditioning and independence",
+      "lessons": [
+        {
+          "id": "lecture-1-probability-models-and-axioms",
+          "title": "Lecture 1: Probability Models and Axioms",
+          "startSeconds": 0,
+          "endSeconds": 3070,
+          "chapters": [
+            {
+              "title": "Course overview and problem solving",
+              "startSeconds": 0
+            },
+            {
+              "title": "Why probability",
+              "startSeconds": 420
+            },
+            {
+              "title": "Sample spaces and outcomes",
+              "startSeconds": 660
+            },
+            {
+              "title": "Sequential descriptions and trees",
+              "startSeconds": 1020
+            },
+            {
+              "title": "Continuous sample spaces",
+              "startSeconds": 1200
+            },
+            {
+              "title": "Events and probability laws",
+              "startSeconds": 1320
+            },
+            {
+              "title": "The axioms of probability",
+              "startSeconds": 1440
+            },
+            {
+              "title": "Consequences of the axioms",
+              "startSeconds": 1740
+            },
+            {
+              "title": "Discrete uniform example: two die rolls",
+              "startSeconds": 2220
+            },
+            {
+              "title": "Continuous uniform example: a dart on a square",
+              "startSeconds": 2580
+            },
+            {
+              "title": "Countable additivity",
+              "startSeconds": 2820
+            }
+          ],
+          "summary": "This lecture sets up probability models: a sample space of outcomes, events as subsets, and a probability law that obeys the axioms of probability. It works through discrete and continuous uniform examples and ends with the countable additivity axiom.",
+          "quiz": [
+            {
+              "question": "Which statement best describes a sample space?",
+              "choices": [
+                "The set of events whose probabilities add to more than 1",
+                "The set of all possible outcomes of an experiment, where the outcomes are mutually exclusive and collectively exhaustive",
+                "The set of outcomes that have positive probability"
+              ],
+              "correctIndex": 1,
+              "explanation": "Exactly one outcome occurs when the experiment is run, so the outcomes must be mutually exclusive and cover every possibility."
+            },
+            {
+              "question": "Which of these is one of the axioms of probability?",
+              "choices": [
+                "Every outcome has the same probability",
+                "P(A union B) equals P(A) + P(B) for any two events",
+                "P(A) is at least 0 for every event A, and P(of the whole sample space) equals 1"
+              ],
+              "correctIndex": 2,
+              "explanation": "Nonnegativity, normalisation and (countable) additivity for disjoint events are the axioms. Additivity for overlapping events is not true in general."
+            },
+            {
+              "question": "A fair four-sided die is rolled twice, giving 16 equally likely outcomes. What is the probability that the sum of the two rolls is odd?",
+              "choices": [
+                "8/16",
+                "4/16",
+                "1/16"
+              ],
+              "correctIndex": 0,
+              "explanation": "The sum is odd when one roll is odd and the other even: 8 of the 16 outcomes."
+            },
+            {
+              "question": "A point is chosen uniformly in the unit square. What does the lecture conclude about the probability of any single point?",
+              "choices": [
+                "It is undefined",
+                "It is zero, because a single point has zero area",
+                "It is 1, because some point must be chosen"
+              ],
+              "correctIndex": 1,
+              "explanation": "Probabilities are areas in this model, and a point has area zero. The next lecture explains why this does not make the point impossible."
+            }
+          ],
+          "exercise": {
+            "prompt": "(a) A fair coin is tossed until the first heads. Write the sample space and, using P(first heads on toss n) = 2^(-n), compute the probability that the number of tosses is odd. (b) A fair four-sided die (faces 1 to 4) is rolled twice. Find the probability that the minimum of the two rolls is 2. (c) A dart lands uniformly in the unit square. Find the probability that the sum of its coordinates is at most 1/2.",
+            "hints": [
+              "For (a), add 2^(-1) + 2^(-3) + 2^(-5) + ... , a geometric series.",
+              "For (b), list the outcomes (x, y) with min(x, y) = 2.",
+              "For (c), the region is a right triangle with legs of length 1/2."
+            ]
+          },
+          "content": "## Introduction: a framework for uncertainty\n\nProbability theory is a framework for reasoning about situations that involve randomness and uncertainty. The same basic concepts apply across engineering, science and the social sciences, so the course concentrates on the ideas rather than on plugging numbers into formulas. Interesting probability problems often have several solutions, and the short ones usually come from understanding the structure of the problem.\n\nThe lecture opens with a small example. After section assignments, each student is happy with probability 0.9 and unhappy with probability 0.1. Unhappy students can ask for a reassignment, after which 90% of them become happy. The probability that a random student ends up unhappy is 0.1 × 0.1 = 0.01, about one student in a class of a hundred.\n\n## Sample spaces and outcomes\n\nA **probabilistic experiment** produces a result that is not known in advance. A **probability model** has two parts:\n\n1. A **sample space**, written Ω, which is the set of all possible **outcomes**.\n2. A **probability law**, which assigns a probability to every subset of the sample space.\n\nThe outcomes must be **mutually exclusive** (no two can happen together) and **collectively exhaustive** (one of them must happen). At the end of the experiment exactly one outcome has occurred.\n\nChoosing the sample space involves judgement. For two coin tosses you could record only the pair of results, or also the weather; you keep the details that matter and leave out those that do not.\n\n### Sequential descriptions and trees\n\nWhen an experiment happens in stages, a **tree** describes it well. Each path from the root to a leaf is one outcome. Rolling a four-sided die twice gives a tree with 4 branches at the first stage and 4 at the second, so 4 × 4 = 16 outcomes, the pairs (1,1), (1,2), ..., (4,4). The two rolls form one experiment, not two.\n\n### Continuous sample spaces\n\nSample spaces can be infinite. If a dart lands somewhere in the unit square, the outcome is a point (x, y) with 0 ≤ x ≤ 1 and 0 ≤ y ≤ 1, and there are infinitely many such points.\n\n## Events and probability laws\n\nAn **event** is a subset of the sample space. If the outcome falls in the subset A, we say that event A **occurred**. Probabilities are assigned to events, and the notation P(A) is used for the probability of A.\n\n## The axioms of probability\n\n| Axiom | Statement |\n| --- | --- |\n| Nonnegativity | P(A) ≥ 0 for every event A |\n| Normalisation | P(Ω) = 1 |\n| Additivity | If A and B are disjoint, P(A ∪ B) = P(A) + P(B) |\n\nThe lecturer compares probability with mass or with a pound of cream cheese spread over the sample space: the total amount is 1, and the amount in disjoint pieces adds up.\n\n### Consequences\n\n- **Complement:** P(A complement) = 1 − P(A), so P(A) ≤ 1.\n- **Finite additivity:** if A1, ..., An are pairwise disjoint, the probability of their union is the sum of their probabilities.\n- **Finite outcomes:** the probability of a finite set of outcomes is the sum of the probabilities of its individual outcomes.\n\n## Discrete uniform example: two rolls of a four-sided die\n\nThere are 16 outcomes, each with probability 1/16. To find the probability of an event:\n\n1. Identify the outcomes in the event.\n2. Add their probabilities.\n\n| Event | Outcomes | Probability |\n| --- | --- | --- |\n| Outcome is (1,1) or (1,2) | 2 | 2/16 |\n| First roll x equals 1 | 4 | 4/16 |\n| Sum is odd | 8 | 8/16 |\n| Minimum of the two rolls is 2 | 5 | 5/16 |\n\nIn general, if a finite sample space has n equally likely outcomes, each has probability 1/n, and an event with k outcomes has probability k/n.\n\n## Continuous uniform example: a dart on the unit square\n\nHere the probability of a region is its **area**. The whole square has area 1, which satisfies normalisation. The probability that x + y ≤ 1/2 is the area of a triangle with legs of length 1/2, which is (1/2) × (1/2) × (1/2) = 1/8. The probability procedure is the same as in the discrete case; only the calculation (areas instead of counting) differs.\n\n## Countable additivity\n\nFlip a fair coin until the first heads. The outcome is the number of tosses, so the sample space is {1, 2, 3, ...}. Suppose P(n tosses) = 2^(−n). The probability that the number of tosses is even is 2^(−2) + 2^(−4) + ... = 1/3.\n\nThis sum has infinitely many terms. Finite additivity does not justify it, so one more axiom is added: **countable additivity**. If A1, A2, A3, ... is a *sequence* of disjoint events, then the probability of their union equals the sum of their probabilities. A sequence means the events can be listed as first, second, third, and so on. The next lecture returns to why this distinction matters.\n\n## Common pitfalls\n\n- **Leaving outcomes out or double counting them.** Outcomes must be mutually exclusive and collectively exhaustive.\n- **Adding probabilities of overlapping events.** Additivity applies to disjoint events only.\n- **Treating two stages as separate experiments.** Two rolls of a die form one experiment with pairs as outcomes.\n- **Assuming every sample space is finite.** Coin tosses until heads and darts on a square give infinite sample spaces.\n- **Using finite additivity for infinitely many events.** Infinite sums need countable additivity.\n\n## Key takeaways\n\n- A probability model consists of a sample space and a probability law.\n- Events are subsets of the sample space.\n- The axioms are nonnegativity, normalisation and additivity for disjoint events.\n- In a uniform discrete model, probability is (favourable outcomes) / (total outcomes); in a uniform model on the unit square, probability is area.\n- Countable additivity extends additivity to sequences of disjoint events.\n",
+          "contentStatus": "full",
+          "videoId": "j9WZyLZCBzs",
+          "sourceUrl": "https://ocw.mit.edu/courses/6-041-probabilistic-systems-analysis-and-applied-probability-fall-2010/resources/lecture-1-probability-models-and-axioms/",
+          "speaker": "Prof. John Tsitsiklis"
+        },
+        {
+          "id": "lecture-2-conditioning-and-bayes-rule",
+          "title": "Lecture 2: Conditioning and Bayes' Rule",
+          "startSeconds": 0,
+          "endSeconds": 3070,
+          "chapters": [
+            {
+              "title": "Review and the agenda",
+              "startSeconds": 0
+            },
+            {
+              "title": "Countable additivity and uncountable sets",
+              "startSeconds": 180
+            },
+            {
+              "title": "Zero probability does not mean impossible",
+              "startSeconds": 480
+            },
+            {
+              "title": "Conditional probability",
+              "startSeconds": 720
+            },
+            {
+              "title": "Conditional probabilities are a probability law",
+              "startSeconds": 1080
+            },
+            {
+              "title": "Example: two die rolls",
+              "startSeconds": 1200
+            },
+            {
+              "title": "Conditioning keeps a uniform model uniform",
+              "startSeconds": 1380
+            },
+            {
+              "title": "The radar example and the multiplication rule",
+              "startSeconds": 1440
+            },
+            {
+              "title": "The multiplication rule for several events",
+              "startSeconds": 2040
+            },
+            {
+              "title": "Total probability theorem",
+              "startSeconds": 2220
+            },
+            {
+              "title": "Bayes' rule",
+              "startSeconds": 2640
+            }
+          ],
+          "summary": "This lecture revisits countable additivity, defines conditional probability, and develops the multiplication rule, the total probability theorem and Bayes' rule. A radar detection example shows how Bayes' rule turns observed effects back into beliefs about their causes.",
+          "quiz": [
+            {
+              "question": "How is the conditional probability P(A | B) defined when P(B) > 0?",
+              "choices": [
+                "P(A) / P(B)",
+                "P(A ∩ B) / P(A)",
+                "P(A ∩ B) / P(B)"
+              ],
+              "correctIndex": 2,
+              "explanation": "Conditioning on B restricts attention to B, and the probability of A inside B is the share of B's probability that also lies in A."
+            },
+            {
+              "question": "In the lecture's model a point is chosen uniformly in the unit square. What is true of a single point?",
+              "choices": [
+                "It has probability zero but is not impossible",
+                "It is impossible",
+                "It has probability 1 divided by the number of points"
+              ],
+              "correctIndex": 0,
+              "explanation": "Each point has zero area, yet one point is chosen. Zero probability does not mean impossible."
+            },
+            {
+              "question": "A plane is present with probability 0.05. The radar detects a plane with probability 0.99 when one is present and gives a false alarm with probability 0.10 when none is present. What is P(detection)?",
+              "choices": [
+                "0.99",
+                "0.1445",
+                "0.0495"
+              ],
+              "correctIndex": 1,
+              "explanation": "By total probability, 0.05 × 0.99 + 0.95 × 0.10 = 0.0495 + 0.095 = 0.1445."
+            },
+            {
+              "question": "What does Bayes' rule do?",
+              "choices": [
+                "It adds the probabilities of disjoint events",
+                "It shows that two events are independent",
+                "It reverses the conditioning, giving P(cause | effect) from P(effect | cause) and the prior probabilities of the causes"
+              ],
+              "correctIndex": 2,
+              "explanation": "Bayes' rule turns the probabilities of observations given scenarios into the probabilities of scenarios given an observation."
+            }
+          ],
+          "exercise": {
+            "prompt": "(a) A four-sided die with faces 1, 2, 3, 4 is rolled twice; all 16 pairs are equally likely. Given that the minimum of the two rolls is 2, find the probability that the maximum is 3. (b) Using the radar numbers in the quiz, find the probability that a plane is present given that the radar registered something. (c) A test for a disease is positive for 95% of sick people and for 2% of healthy people. If 1% of the population is sick, find the probability that a person who tests positive is sick.",
+            "hints": [
+              "For (a), the conditioning event has 5 outcomes, and two of them, (2,3) and (3,2), have maximum 3.",
+              "For (b), divide 0.0495 by 0.1445.",
+              "For (c), use total probability for the denominator: 0.01 × 0.95 + 0.99 × 0.02."
+            ]
+          },
+          "content": "## Introduction\n\nThe lecture starts by finishing the discussion of countable additivity, then turns to the main topic: how probabilities change when we learn partial information about an experiment. It introduces conditional probability and three tools built on it: the multiplication rule, the total probability theorem and Bayes' rule. These are divide-and-conquer methods, and Bayes' rule is the basic tool for inference.\n\n## Countable additivity and uncountable sets\n\nCountable additivity says that if A1, A2, A3, ... is a sequence of disjoint events, the probability of their union is the sum of their probabilities. Why must the events form a sequence?\n\nConsider a point chosen uniformly in the unit square, so that probability equals area. Each single point has area zero, so each has probability zero. If we could add the probabilities of *all* the points, the square would have probability 0, contradicting P(Ω) = 1. The mistake is that the points of the square cannot be arranged as a sequence: the square is **uncountable**. Countable additivity applies only to collections that can be listed.\n\n### Zero probability does not mean impossible\n\nEvery individual point has probability zero, yet the dart lands on some point. So an event of probability zero need not be impossible. Similarly, the event \"the dart misses the corner (0, 0)\" has probability 1 but is not certain.\n\n## Conditional probability\n\nSuppose we are told that the outcome lies in an event B. The old sample space is partly irrelevant, and we revise our beliefs. The **conditional probability** of A given B is\n\n```text\nP(A | B) = P(A ∩ B) / P(B),   provided P(B) > 0\n```\n\nEquivalently, P(A ∩ B) = P(B) P(A | B) = P(A) P(B | A). Conditional probabilities given a fixed B form a probability law: they are nonnegative, P(B | B) = 1, and they add over disjoint events.\n\n### Example: two rolls of a four-sided die\n\nThe die has faces 1, 2, 3 and 4, and all 16 pairs are equally likely. Let B be the event that the minimum of the two rolls is 2; B contains 5 outcomes: (2,2), (2,3), (2,4), (3,2) and (4,2). Given B:\n\n- P(maximum = 1 | B) = 0, because a minimum of 2 rules out a maximum of 1.\n- P(maximum = 2 | B): the intersection is the single outcome (2,2), so the probability is (1/16) / (5/16) = 1/5.\n\nThe shortcut: the outcomes in B were equally likely and stay equally likely after conditioning. A uniform model conditioned on an event is still uniform on that event, so the answer is 1 divided by the 5 outcomes in B.\n\n## Specifying a model with conditional probabilities: the radar\n\nA plane is in a sector of sky with probability 0.05 (event A). A radar registers something (event B) with probability 0.99 if a plane is present, and gives a false alarm with probability 0.10 if no plane is present.\n\nA tree describes the stages: first plane or no plane, then detection or no detection. The probability of a leaf is the product of the branch probabilities, which is the **multiplication rule**.\n\n| Outcome | Probability |\n| --- | --- |\n| Plane and detection | 0.05 × 0.99 = 0.0495 |\n| Plane and no detection | 0.05 × 0.01 = 0.0005 |\n| No plane and detection | 0.95 × 0.10 = 0.095 |\n| No plane and no detection | 0.95 × 0.90 = 0.855 |\n\nThe probability of a detection is 0.0495 + 0.095 = 0.1445. Given a detection, the probability that a plane is present is 0.0495 / 0.1445 ≈ 0.34. Although the radar is accurate, a detection means a plane is present only about a third of the time, because planes are rare and false alarms from the many plane-free occasions add up. The same reasoning applies to medical tests.\n\n## The multiplication rule for several events\n\nFor three events,\n\n```text\nP(A ∩ B ∩ C) = P(A) × P(B | A) × P(C | A ∩ B)\n```\n\nIn a multi-stage tree, multiply the conditional probabilities along the path to an outcome.\n\n## The total probability theorem\n\nSuppose A1, ..., An form a **partition** of the sample space: they are disjoint and their union is Ω. These are the possible scenarios. Then\n\n```text\nP(B) = P(A1) P(B | A1) + ... + P(An) P(B | An)\n```\n\nThe radar calculation is the case of two scenarios.\n\n## Bayes' rule\n\nCombining the definition of conditional probability with the total probability theorem gives **Bayes' rule**:\n\n```text\nP(Ai | B) = P(Ai) P(B | Ai) / [P(A1) P(B | A1) + ... + P(An) P(B | An)]\n```\n\nThe probabilities P(Ai) are the initial beliefs about the scenarios. The model of the measuring device gives P(B | Ai). After observing B, Bayes' rule gives the revised beliefs P(Ai | B). It reverses the conditioning: from the probability of an effect given a cause, it finds the probability of a cause given an effect. It is the foundation of inference from partial observations.\n\n## Common pitfalls\n\n- **Applying countable additivity to uncountable collections.** The unit square cannot be listed as a sequence of points.\n- **Reading probability zero as impossible.** In continuous models, individual points have probability zero but can occur.\n- **Confusing P(A | B) with P(B | A).** A detection given a plane is very different from a plane given a detection.\n- **Ignoring prior probabilities.** A reliable radar can still give a detection that is more likely a false alarm when planes are rare.\n- **Using scenarios that overlap or leave gaps.** The total probability theorem needs a partition.\n\n## Key takeaways\n\n- P(A | B) = P(A ∩ B) / P(B), and conditional probabilities obey the usual axioms.\n- Conditioning a uniform model on an event gives a uniform model on that event.\n- The multiplication rule finds the probability of a path by multiplying branch probabilities.\n- The total probability theorem computes P(B) by splitting into scenarios.\n- Bayes' rule reverses conditioning and is the basic tool of inference.\n",
+          "contentStatus": "full",
+          "videoId": "TluTv5V0RmE",
+          "sourceUrl": "https://ocw.mit.edu/courses/6-041-probabilistic-systems-analysis-and-applied-probability-fall-2010/resources/lecture-2-conditioning-and-bayes-rule/",
+          "speaker": "Prof. John Tsitsiklis"
+        },
+        {
+          "id": "lecture-3-independence",
+          "title": "Lecture 3: Independence",
+          "startSeconds": 0,
+          "endSeconds": 2788,
+          "chapters": [
+            {
+              "title": "Review of conditioning and Bayes' rule",
+              "startSeconds": 0
+            },
+            {
+              "title": "Three coin tosses: a worked example",
+              "startSeconds": 300
+            },
+            {
+              "title": "Defining independence",
+              "startSeconds": 660
+            },
+            {
+              "title": "Independence versus disjointness",
+              "startSeconds": 1080
+            },
+            {
+              "title": "Conditional independence",
+              "startSeconds": 1260
+            },
+            {
+              "title": "Independence can depend on the model: two coins",
+              "startSeconds": 1440
+            },
+            {
+              "title": "Independence of several events",
+              "startSeconds": 1860
+            },
+            {
+              "title": "Pairwise independence is not enough",
+              "startSeconds": 2100
+            },
+            {
+              "title": "The king and sibling puzzle",
+              "startSeconds": 2460
+            }
+          ],
+          "summary": "This lecture defines independence of two events, contrasts it with disjointness, and introduces conditional independence and independence of several events. Examples with coin tosses show that independence can hold in one model and fail in another, and a puzzle about a royal family shows how wording affects assumptions.",
+          "quiz": [
+            {
+              "question": "Which is the definition of independence of events A and B used in the lecture?",
+              "choices": [
+                "P(A ∩ B) = P(A) P(B)",
+                "P(A ∩ B) = 0",
+                "P(A | B) = P(B | A)"
+              ],
+              "correctIndex": 0,
+              "explanation": "The product definition works even when an event has probability zero, unlike the definition through conditional probability."
+            },
+            {
+              "question": "If A and B are disjoint and both have positive probability, are they independent?",
+              "choices": [
+                "Yes, if they have the same probability",
+                "No, because P(A ∩ B) = 0 but P(A) P(B) > 0",
+                "Yes, because they cannot happen together"
+              ],
+              "correctIndex": 1,
+              "explanation": "Disjoint events are strongly dependent: knowing one occurred tells you the other did not."
+            },
+            {
+              "question": "A fair coin is tossed twice. A is 'first toss heads', B is 'second toss heads', C is 'the two tosses give the same result'. Which is true?",
+              "choices": [
+                "All three are independent as a collection",
+                "No two of them are independent",
+                "The events are pairwise independent, but not independent as a collection, because A ∩ B determines C"
+              ],
+              "correctIndex": 2,
+              "explanation": "Each pair satisfies the product rule, but P(A ∩ B ∩ C) = 1/4 while P(A) P(B) P(C) = 1/8."
+            },
+            {
+              "question": "A family has two children, each a boy or a girl with probability 1/2 independently. Given that at least one is a boy, what is the probability that both are boys?",
+              "choices": [
+                "1/3",
+                "1/2",
+                "1/4"
+              ],
+              "correctIndex": 0,
+              "explanation": "The equally likely outcomes BB, BG, GB remain, and only one of them is two boys."
+            }
+          ],
+          "exercise": {
+            "prompt": "(a) Two independent events have P(A) = 0.4 and P(B) = 0.5. Find P(A ∩ B) and P(A ∪ B). (b) A coin with P(heads) = 0.6 is tossed three times independently. Find the probability of heads, tails, tails in that order, and the probability of exactly one head. (c) For the two fair tosses in the quiz, check that B and C are independent, and compute P(C | A ∩ B).",
+            "hints": [
+              "For (a), use P(A ∪ B) = P(A) + P(B) − P(A ∩ B).",
+              "For (b), each sequence with one head has probability 0.6 × 0.4 × 0.4, and there are three such sequences.",
+              "For (c), B ∩ C is the outcome heads, heads."
+            ]
+          },
+          "content": "## Introduction\n\nThe lecture reviews conditional probability, the total probability theorem and Bayes' rule through a coin-tossing example, then introduces **independence**. Intuitively, two events are independent when information that one occurred does not change our beliefs about the other.\n\n## A worked example: three coin tosses\n\nA coin lands heads with probability p on each toss, and the tosses do not affect each other. The sample space consists of the eight strings HHH, HHT, ..., TTT. The probability of an outcome is found by multiplying the conditional probabilities along its path in the tree. For example, P(HTT) = p(1 − p)^2.\n\nThe event \"exactly one head\" contains HTT, THT and TTH, so its probability is 3p(1 − p)^2. Given exactly one head, the probability that it was the first toss is p(1 − p)^2 / [3p(1 − p)^2] = 1/3.\n\n## Defining independence\n\nIf A has positive probability, independence can be expressed as P(B | A) = P(B): learning A does not change the probability of B. Using P(A ∩ B) = P(A) P(B | A), this becomes the product rule. The lecture prefers to take the product rule as the definition:\n\n```text\nA and B are independent  ⟺  P(A ∩ B) = P(A) P(B)\n```\n\nThis version is symmetric in A and B and still makes sense when P(A) = 0. In that case P(A ∩ B) = 0 as well, so the equality holds: an event of probability zero is independent of every event.\n\nIndependence can often be judged without calculation, when the mechanisms that determine A and B have nothing to do with each other, such as a coin tossed here today and another tossed elsewhere tomorrow. But physical separation is not required, and physical interaction does not always destroy independence; sometimes the numbers just happen to satisfy the product rule.\n\n### Independence is not disjointness\n\nIf A and B are disjoint and both have positive probability, then P(A ∩ B) = 0 but P(A) P(B) > 0, so they are **not** independent. Knowing that A occurred tells us that B did not. Independent events typically overlap.\n\n## Conditional independence\n\nConditional probabilities form a probability law, so independence can be defined inside a conditional model. A and B are **conditionally independent given C** if\n\n```text\nP(A ∩ B | C) = P(A | C) P(B | C)\n```\n\nIndependence in the original model does not imply conditional independence, and conditional independence does not imply unconditional independence.\n\n### Two coins\n\nCoin A has P(heads) = 0.9 and coin B has P(heads) = 0.1. One coin is picked at random and tossed repeatedly. Given which coin was picked, the tosses are independent. Without that information they are dependent: ten heads in a row make it very likely that coin A was chosen, so the probability that the eleventh toss is heads is close to 0.9, much higher than before any tosses were seen. Observing earlier tosses gives information about later ones.\n\n## Independence of several events\n\nEvents A1, A2, ..., An are **independent** if, for every subcollection, the probability of their joint occurrence is the product of their individual probabilities. For three events this requires\n\n```text\nP(A1 ∩ A2) = P(A1) P(A2),  P(A1 ∩ A3) = P(A1) P(A3),  P(A2 ∩ A3) = P(A2) P(A3),\nP(A1 ∩ A2 ∩ A3) = P(A1) P(A2) P(A3)\n```\n\n### Pairwise independence is not enough\n\nToss a fair coin twice. Let A be \"first toss heads\", B \"second toss heads\" and C \"both tosses the same\". Each outcome has probability 1/4.\n\n| Pair or triple | Joint probability | Product of probabilities |\n| --- | --- | --- |\n| A and C | 1/4 | (1/2)(1/2) = 1/4 |\n| B and C | 1/4 | 1/4 |\n| A and B | 1/4 | 1/4 |\n| A, B and C | 1/4 | 1/8 |\n\nThe events are **pairwise independent** but not independent as a collection: if A and B both occur, C is certain.\n\n## The king and sibling puzzle\n\nA royal family has two children, and we are told that there is a king, meaning at least one boy. What is the probability that the other child is a girl, that is, that the children are not both boys? Assume each child is a boy or a girl with probability 1/2, independently.\n\nThe outcomes BB, BG, GB and GG are equally likely. The information removes GG, leaving three equally likely outcomes, only one of which is BB. So the probability of two boys is 1/3, and the probability that the sibling is a girl is 2/3. The naive answer 1/2 ignores the conditioning.\n\nThe lecturer stresses that loosely worded problems hide assumptions. The answer depends on how the information was obtained, for example whether the family would have been described this way if it had two girls. Always check what a problem statement really means.\n\n## Common pitfalls\n\n- **Confusing independence with disjointness.** Disjoint events with positive probability are dependent.\n- **Checking only pairs.** Independence of several events also needs the product rule for larger subcollections.\n- **Assuming independence carries over to conditional models.** Conditioning on the chosen coin makes independent tosses dependent.\n- **Using conditional definitions when the conditioning event has probability zero.** Use the product definition.\n- **Ignoring hidden assumptions in word problems.** The royal family puzzle depends on how the information \"there is a boy\" arose.\n\n## Key takeaways\n\n- A and B are independent if P(A ∩ B) = P(A) P(B).\n- Independence means that knowing one event occurred does not change the probability of the other.\n- Disjoint events with positive probability are not independent.\n- Conditional independence is independence within a conditional model.\n- Several events are independent only if the product rule holds for every subcollection.\n",
+          "contentStatus": "full",
+          "videoId": "19Ql_Q3l0GA",
+          "sourceUrl": "https://ocw.mit.edu/courses/6-041-probabilistic-systems-analysis-and-applied-probability-fall-2010/resources/lecture-3-independence/",
+          "speaker": "Prof. John Tsitsiklis"
+        },
+        {
+          "id": "lecture-4-counting",
+          "title": "Lecture 4: Counting",
+          "startSeconds": 0,
+          "endSeconds": 3092,
+          "chapters": [
+            {
+              "title": "Why counting matters",
+              "startSeconds": 0
+            },
+            {
+              "title": "Uniform models and counting",
+              "startSeconds": 60
+            },
+            {
+              "title": "The counting principle",
+              "startSeconds": 180
+            },
+            {
+              "title": "Permutations",
+              "startSeconds": 360
+            },
+            {
+              "title": "Subsets of a set",
+              "startSeconds": 480
+            },
+            {
+              "title": "Six rolls of a die",
+              "startSeconds": 660
+            },
+            {
+              "title": "Combinations",
+              "startSeconds": 960
+            },
+            {
+              "title": "Properties of binomial coefficients",
+              "startSeconds": 1440
+            },
+            {
+              "title": "The binomial probabilities",
+              "startSeconds": 1680
+            },
+            {
+              "title": "A conditional probability with binomial outcomes",
+              "startSeconds": 2160
+            },
+            {
+              "title": "Partitions and dealing cards",
+              "startSeconds": 2580
+            },
+            {
+              "title": "Bridge hands with one ace each",
+              "startSeconds": 2880
+            }
+          ],
+          "summary": "This lecture develops counting methods for uniform probability models: the counting principle, permutations, subsets, combinations and partitions. It derives the binomial probabilities and applies multinomial counting to bridge hands.",
+          "quiz": [
+            {
+              "question": "How many permutations of n distinct objects are there?",
+              "choices": [
+                "n^2",
+                "n!",
+                "2^n"
+              ],
+              "correctIndex": 1,
+              "explanation": "There are n choices for the first position, n − 1 for the second, and so on down to 1."
+            },
+            {
+              "question": "How many subsets does a set with n elements have, including the empty set?",
+              "choices": [
+                "n!",
+                "n choose 2",
+                "2^n"
+              ],
+              "correctIndex": 2,
+              "explanation": "Each element is either in or out of a subset, giving two choices per element."
+            },
+            {
+              "question": "A coin with P(heads) = p is tossed n times independently. What is the probability of exactly k heads?",
+              "choices": [
+                "(n choose k) p^k (1 − p)^(n − k)",
+                "p^k (1 − p)^(n − k)",
+                "(n choose k) p^n"
+              ],
+              "correctIndex": 0,
+              "explanation": "Each sequence with k heads has probability p^k (1 − p)^(n − k), and there are n choose k such sequences."
+            },
+            {
+              "question": "In how many ways can 52 cards be dealt to four players, 13 cards each, when only the set of cards each player receives matters?",
+              "choices": [
+                "52 choose 13",
+                "52! / (13!)^4",
+                "52! / 13!"
+              ],
+              "correctIndex": 1,
+              "explanation": "This is the multinomial count 52! / (13! 13! 13! 13!)."
+            }
+          ],
+          "exercise": {
+            "prompt": "(a) How many licence plates are possible with two distinct letters followed by three digits, if letters and digits may otherwise repeat freely? Letters may not repeat. (b) A fair coin is tossed 8 times. Find the probability of exactly 3 heads. (c) In a bridge deal, find the probability that a given player receives all four aces.",
+            "hints": [
+              "For (a), there are 26 choices for the first letter and 25 for the second.",
+              "For (b), count the sequences with (8 choose 3).",
+              "For (c), choose the other 9 cards of that player from the 48 non-aces."
+            ]
+          },
+          "content": "## Introduction\n\nMany probability problems reduce to counting the elements of sets. This lecture introduces no new probabilistic concepts; it develops counting tools for **discrete uniform** models, where the sample space is finite and every outcome is equally likely. In that case, if an event A has |A| outcomes and the sample space has |Ω| outcomes,\n\n```text\nP(A) = |A| / |Ω|\n```\n\nso the work is to count |A| and |Ω|.\n\n## The counting principle\n\nThe main technique is to describe the construction of outcomes as a **sequential process** in stages. If stage 1 has n1 choices, stage 2 has n2 choices for every choice at stage 1, and so on, the total number of outcomes is n1 × n2 × ... × nr.\n\n## Permutations\n\nA **permutation** of n distinct objects is an ordering of them. Choosing the first position in n ways, the second in n − 1 ways, and so on gives\n\n```text\nn! = n × (n − 1) × ... × 2 × 1\n```\n\npermutations. By convention 0! = 1.\n\n## Subsets\n\nTo form a subset, decide for each of the n elements whether it is included. With two choices per element, a set has **2^n subsets**, including the empty set and the set itself.\n\n## Example: six rolls of a fair die\n\nEach sequence of six rolls has probability (1/6)^6, so all 6^6 outcomes are equally likely.\n\n- **All six faces different:** the outcome is a permutation of 1 to 6, so there are 6! such outcomes and the probability is 6! / 6^6.\n\n## Combinations\n\nHow many ways are there to choose a subset of k elements from n elements, for example a committee of 5 from 100 people? First count **ordered** lists of k distinct elements: n(n − 1)...(n − k + 1) = n! / (n − k)!. Each k-element subset corresponds to k! ordered lists, so the number of subsets is the **binomial coefficient**\n\n```text\n(n choose k) = n! / (k! (n − k)!)\n```\n\nProperties:\n\n- (n choose 0) = (n choose n) = 1.\n- (n choose k) = (n choose n − k).\n- The sum of (n choose k) over k = 0 to n equals 2^n, because it counts all subsets grouped by size.\n\n## The binomial probabilities\n\nToss a coin with P(heads) = p independently n times. Any particular sequence with k heads and n − k tails has probability p^k (1 − p)^(n − k). A sequence with exactly k heads is determined by choosing which k of the n toss positions are heads, so there are (n choose k) such sequences. Therefore\n\n```text\nP(exactly k heads) = (n choose k) p^k (1 − p)^(n − k),   k = 0, 1, ..., n\n```\n\nThese are the **binomial probabilities**. Since exactly one value of k occurs, they sum to 1 over k.\n\n### A conditional probability\n\nSuppose the coin is tossed 10 times, and we are told that exactly 3 heads occurred (event B). What is the probability that the first two tosses were heads (event A)? Given exactly 3 heads, the p factors cancel and all sequences in B are equally likely, even if the coin is biased. There are (10 choose 3) sequences in B. If the first two tosses are heads, the third head goes in one of the remaining 8 positions. So\n\n```text\nP(A | B) = 8 / (10 choose 3)\n```\n\nNear the end of this calculation the lecturer says the answer is \"(10 choose 3) divided by 8\", which is the reciprocal of the ratio just counted. The counts give 8 sequences in A ∩ B out of (10 choose 3) in B, so the probability is 8 / (10 choose 3). **Verify** against the lecture slides.\n\n## Partitions\n\nNow split n distinct objects into labelled groups of sizes n1, n2, ..., nr with n1 + ... + nr = n. Choose n1 objects for the first group, then n2 of the rest for the second, and so on. The factorials cancel to give the **multinomial coefficient**\n\n```text\nn! / (n1! n2! ... nr!)\n```\n\n### Bridge hands\n\nA deck of 52 cards is dealt to four players, 13 cards each. The number of deals is 52! / (13!)^4, and all deals are equally likely.\n\nWhat is the probability that each player gets exactly one ace? First give the four aces to the four players, one each: 4! ways. Then deal the remaining 48 cards, 12 to each player: 48! / (12!)^4 ways. Divide by the total number of deals:\n\n```text\nP(one ace each) = 4! × [48! / (12!)^4] / [52! / (13!)^4]\n```\n\nThe textbook gives an alternative derivation with a shortcut to the same value.\n\n## Common pitfalls\n\n- **Using counting in non-uniform models.** P(A) = |A| / |Ω| requires equally likely outcomes.\n- **Confusing ordered and unordered selections.** Ordered lists of k elements number n!/(n − k)!; unordered subsets number (n choose k).\n- **Forgetting that sequences with the same number of heads are different outcomes.** Multiply by (n choose k).\n- **Treating groups as unlabelled when they are labelled.** Players in bridge are distinct, so the multinomial count applies directly.\n- **Double counting when stages have varying numbers of choices.** The counting principle needs the number of choices at each stage to be the same along every path, or the paths must be counted separately.\n\n## Key takeaways\n\n- In a discrete uniform model, probabilities are ratios of counts.\n- The counting principle multiplies the numbers of choices in successive stages.\n- There are n! permutations and 2^n subsets of an n-element set.\n- (n choose k) counts k-element subsets and gives the binomial probabilities.\n- The multinomial coefficient n! / (n1! ... nr!) counts partitions into labelled groups.\n",
+          "contentStatus": "full",
+          "videoId": "6oV3pKLgW2I",
+          "sourceUrl": "https://ocw.mit.edu/courses/6-041-probabilistic-systems-analysis-and-applied-probability-fall-2010/resources/lecture-4-counting/",
+          "speaker": "Prof. John Tsitsiklis"
+        }
+      ]
+    },
+    {
+      "id": "part-b-discrete-random-variables",
+      "title": "Part B: Discrete random variables",
+      "lessons": [
+        {
+          "id": "lecture-5-discrete-random-variables-pmfs-expectations",
+          "title": "Lecture 5: Discrete Random Variables; Probability Mass Functions; Expectations",
+          "startSeconds": 0,
+          "endSeconds": 3034,
+          "chapters": [
+            {
+              "title": "A new unit: random variables",
+              "startSeconds": 0
+            },
+            {
+              "title": "Random variables as functions",
+              "startSeconds": 180
+            },
+            {
+              "title": "Functions of random variables",
+              "startSeconds": 300
+            },
+            {
+              "title": "Discrete and continuous random variables",
+              "startSeconds": 420
+            },
+            {
+              "title": "Probability mass functions",
+              "startSeconds": 600
+            },
+            {
+              "title": "The geometric PMF",
+              "startSeconds": 840
+            },
+            {
+              "title": "PMF of the minimum of two rolls",
+              "startSeconds": 1080
+            },
+            {
+              "title": "The binomial PMF",
+              "startSeconds": 1200
+            },
+            {
+              "title": "Expectation",
+              "startSeconds": 1500
+            },
+            {
+              "title": "Expected value rule",
+              "startSeconds": 1860
+            },
+            {
+              "title": "Linearity for linear functions",
+              "startSeconds": 2220
+            },
+            {
+              "title": "Variance",
+              "startSeconds": 2580
+            }
+          ],
+          "summary": "This lecture introduces discrete random variables as functions on the sample space, their probability mass functions, and the geometric and binomial PMFs. It then defines expectation and variance and presents the expected value rule for functions of a random variable.",
+          "quiz": [
+            {
+              "question": "What is a random variable, mathematically?",
+              "choices": [
+                "An event with positive probability",
+                "A variable whose value is always unknown after the experiment",
+                "A function that assigns a real number to each outcome of the sample space"
+              ],
+              "correctIndex": 2,
+              "explanation": "Once the outcome is known, the value of the random variable is determined."
+            },
+            {
+              "question": "A coin with P(heads) = p is tossed independently until the first heads. What is the PMF of the number of tosses X?",
+              "choices": [
+                "pX(k) = (1 − p)^(k − 1) p, for k = 1, 2, ...",
+                "pX(k) = p^k",
+                "pX(k) = (1 − p)^k p"
+              ],
+              "correctIndex": 0,
+              "explanation": "The first heads on toss k requires k − 1 tails followed by a heads."
+            },
+            {
+              "question": "Which statement about E[g(X)] is always true?",
+              "choices": [
+                "E[g(X)] = g(x) E[X]",
+                "E[g(X)] = sum over x of g(x) pX(x)",
+                "E[g(X)] = g(E[X])"
+              ],
+              "correctIndex": 1,
+              "explanation": "This is the expected value rule. E[g(X)] equals g(E[X]) only in special cases, such as linear g."
+            },
+            {
+              "question": "How does the variance change when X is replaced by aX + b?",
+              "choices": [
+                "var(aX + b) = a var(X) + b",
+                "var(aX + b) = a^2 var(X) + b",
+                "var(aX + b) = a^2 var(X)"
+              ],
+              "correctIndex": 2,
+              "explanation": "Adding a constant shifts every value and the mean equally, and scaling multiplies squared deviations by a^2."
+            }
+          ],
+          "exercise": {
+            "prompt": "(a) A fair four-sided die is rolled twice. Let X be the minimum of the two rolls. Find the PMF of X. (b) A random variable X takes values 1, 2 and 3 with probabilities 1/2, 1/3 and 1/6. Find E[X], E[X^2] and var(X). (c) For the same X, find E[2X + 5] and var(2X + 5).",
+            "hints": [
+              "For (a), count pairs whose smaller value is k, as in lecture 1.",
+              "For (b), use var(X) = E[X^2] − (E[X])^2.",
+              "For (c), use linearity for the expectation and the scaling rule for the variance."
+            ]
+          },
+          "content": "## Introduction: a new unit\n\nThe first lectures covered probability models, conditioning, independence and counting. This lecture begins the study of **random variables**, which associate numerical values with outcomes. The lecture covers discrete random variables first, because the discrete case is easier and the same ideas reappear for continuous random variables.\n\n## Random variables as functions\n\nPick a random student and record the student's height. The height is a number determined by which student was picked. A **random variable** is a function from the sample space to the real numbers: given an outcome, its numerical value is fixed.\n\nOther numerical quantities, such as the height in centimetres or the average height in a sample, are also random variables. A quantity computed from a random variable, such as a converted height, is a **function of a random variable**, and is itself a random variable.\n\nRandom variables can be **discrete**, taking values in a finite or countable set, or **continuous**, taking values over a range of real numbers.\n\n## Probability mass functions\n\nFor a discrete random variable X, the **probability mass function (PMF)** gives the probability of each possible value:\n\n```text\npX(x) = P(X = x)\n```\n\nHere {X = x} is shorthand for the event consisting of all outcomes at which X takes the value x. A PMF is nonnegative, and the values pX(x) summed over all x equal 1.\n\nTo find a PMF: for each x, collect the outcomes where X = x and add their probabilities.\n\n### The geometric PMF\n\nToss a coin with P(heads) = p independently until the first heads. Let X be the number of tosses. Then X = k means k − 1 tails followed by a heads:\n\n```text\npX(k) = (1 − p)^(k − 1) p,   k = 1, 2, 3, ...\n```\n\nThis is the **geometric PMF**. Its bar graph starts at k = 1 with height p and decreases by a factor of 1 − p at each step.\n\n### The minimum of two rolls\n\nRoll a fair four-sided die twice, and let X be the minimum of the two rolls. For example, P(X = 2) = 5/16, because five outcomes have minimum 2. Computing this for each value gives the PMF of X.\n\n### The binomial PMF\n\nToss a coin n times independently and let X be the number of heads. From the counting lecture,\n\n```text\npX(k) = (n choose k) p^k (1 − p)^(n − k),   k = 0, 1, ..., n\n```\n\nThe most likely values of k lie somewhere in the middle of the range.\n\n## Expectation\n\nThe **expected value** or **expectation** of X is the probability-weighted average of its values:\n\n```text\nE[X] = sum over x of x pX(x)\n```\n\nTwo interpretations help:\n\n- **Frequency:** over many repetitions, E[X] is roughly the average of the observed values.\n- **Centre of gravity:** if the PMF bars are weights on a seesaw, E[X] is the balance point.\n\nThe centre-of-gravity view gives quick answers. If a PMF is symmetric about a point c, then E[X] = c. For a binomial random variable with a fair coin, the PMF is symmetric about n/2, so E[X] = n/2.\n\n## The expected value rule\n\nLet Y = g(X). One way to find E[Y] is to compute the PMF of Y first. The **expected value rule** avoids this:\n\n```text\nE[g(X)] = sum over x of g(x) pX(x)\n```\n\nInstead of grouping outcomes by the value of Y, group them by the value of X and weight g(x) by pX(x).\n\n**Caution:** in general E[g(X)] is not equal to g(E[X]). The average of a function is not the function of the average.\n\n### Linear functions\n\nLinear functions are the exception. If a constant c is always the output, E[c] = c. Scaling and shifting give\n\n```text\nE[aX + b] = a E[X] + b\n```\n\nFor example, converting average height from inches to centimetres gives the same result whichever order you average and convert.\n\n## Variance\n\nThe expectation says where the distribution is centred, but not how spread out it is. The **variance** is the expected squared distance from the mean:\n\n```text\nvar(X) = E[(X − E[X])^2] = sum over x of (x − E[X])^2 pX(x)\n```\n\nSquaring makes all deviations positive and gives extra weight to large deviations. A large variance means the PMF is spread far from the mean. The variance is always nonnegative.\n\nA shortcut, proved in recitation, is\n\n```text\nvar(X) = E[X^2] − (E[X])^2\n```\n\nProperties:\n\n- Adding a constant does not change the variance: var(X + b) = var(X).\n- Scaling multiplies the variance by the square of the constant: var(aX) = a^2 var(X).\n\n## Common pitfalls\n\n- **Thinking of a random variable as random after the outcome is known.** It is a function; the randomness comes from the outcome.\n- **Forgetting that {X = x} is an event.** PMF values are probabilities of events and must sum to 1.\n- **Assuming E[g(X)] = g(E[X]).** This fails for nonlinear g in general.\n- **Using the average signed deviation to measure spread.** Positive and negative deviations cancel; the variance uses squares.\n- **Scaling variance by a instead of a^2.** Squared deviations scale by a^2.\n\n## Key takeaways\n\n- A random variable is a real-valued function on the sample space.\n- The PMF pX(x) = P(X = x) describes a discrete random variable.\n- The geometric and binomial PMFs come from independent coin tosses.\n- E[X] is a weighted average and the centre of gravity of the PMF.\n- The expected value rule computes E[g(X)] from the PMF of X; variance measures spread.\n",
+          "contentStatus": "full",
+          "videoId": "3MOahpLxj6A",
+          "sourceUrl": "https://ocw.mit.edu/courses/6-041-probabilistic-systems-analysis-and-applied-probability-fall-2010/resources/lecture-5-discrete-variables-probability-expectations/",
+          "speaker": "Prof. John Tsitsiklis"
+        },
+        {
+          "id": "lecture-6-discrete-random-variable-examples-joint-pmfs",
+          "title": "Lecture 6: Discrete Random Variable Examples; Joint PMFs",
+          "startSeconds": 0,
+          "endSeconds": 3053,
+          "chapters": [
+            {
+              "title": "Review of PMFs, expectation and variance",
+              "startSeconds": 0
+            },
+            {
+              "title": "Standard deviation and a speed example",
+              "startSeconds": 600
+            },
+            {
+              "title": "Conditional PMFs",
+              "startSeconds": 1080
+            },
+            {
+              "title": "Conditional expectation",
+              "startSeconds": 1260
+            },
+            {
+              "title": "The geometric distribution and memorylessness",
+              "startSeconds": 1440
+            },
+            {
+              "title": "Total probability and expectation by conditioning",
+              "startSeconds": 2040
+            },
+            {
+              "title": "Mean of the geometric distribution",
+              "startSeconds": 2220
+            },
+            {
+              "title": "Joint PMFs",
+              "startSeconds": 2520
+            },
+            {
+              "title": "Marginal PMFs",
+              "startSeconds": 2700
+            },
+            {
+              "title": "Conditional PMFs of one variable given another",
+              "startSeconds": 2760
+            }
+          ],
+          "summary": "This lecture reviews expectation and variance, introduces conditional PMFs and conditional expectations, and proves the memorylessness of the geometric distribution. It uses conditioning to find the geometric mean, and ends with joint, marginal and conditional PMFs of two random variables.",
+          "quiz": [
+            {
+              "question": "What is the standard deviation of X?",
+              "choices": [
+                "The square root of var(X)",
+                "The variance of X squared",
+                "E[X] divided by var(X)"
+              ],
+              "correctIndex": 0,
+              "explanation": "The standard deviation is in the same units as X, unlike the variance."
+            },
+            {
+              "question": "What does memorylessness of a geometric random variable X say?",
+              "choices": [
+                "Past tosses change the chance of heads on future tosses",
+                "Given X > n, the remaining number of tosses X − n has the same distribution as X",
+                "X is always equal to its mean"
+              ],
+              "correctIndex": 1,
+              "explanation": "After failures, the process starts over because the tosses are independent."
+            },
+            {
+              "question": "What is the expected value of a geometric random variable with success probability p?",
+              "choices": [
+                "p",
+                "(1 − p)/p",
+                "1/p"
+              ],
+              "correctIndex": 2,
+              "explanation": "Conditioning on the first toss gives E[X] = p × 1 + (1 − p)(1 + E[X]), so E[X] = 1/p."
+            },
+            {
+              "question": "How is the marginal PMF pX(x) obtained from the joint PMF pX,Y(x, y)?",
+              "choices": [
+                "Sum pX,Y(x, y) over all y",
+                "Sum pX,Y(x, y) over all x",
+                "Multiply pX,Y(x, y) by pY(y)"
+              ],
+              "correctIndex": 0,
+              "explanation": "The event X = x is split into the disjoint events {X = x, Y = y} over all y."
+            }
+          ],
+          "exercise": {
+            "prompt": "(a) A random variable X takes the values 2, 3, 4, 5 with probabilities 0.1, 0.2, 0.3, 0.4. Given that X ≥ 4, find the conditional PMF of X and the conditional expectation E[X | X ≥ 4]. (b) A coin has P(heads) = 0.25. Find the expected number of tosses until the first heads, and the probability that more than 3 tosses are needed. (c) Suppose pX,Y(1, 1) = 0.2, pX,Y(1, 2) = 0.3, pX,Y(2, 1) = 0.1 and pX,Y(2, 2) = 0.4. Find the marginal PMFs and the conditional PMF of X given Y = 2.",
+            "hints": [
+              "For (a), renormalise the probabilities of 4 and 5 by dividing by P(X ≥ 4) = 0.7.",
+              "For (b), P(X > 3) = (1 − p)^3.",
+              "For (c), pX|Y(x | 2) = pX,Y(x, 2) / pY(2)."
+            ]
+          },
+          "content": "## Introduction\n\nThis lecture continues with discrete random variables. Much of it is new notation for ideas from earlier lectures, applied to random variables. The new ideas are conditional PMFs, conditional expectations, and joint PMFs of two random variables.\n\n## Review: expectation, variance and standard deviation\n\nRecall E[X] = Σ x pX(x), the expected value rule E[g(X)] = Σ g(x) pX(x), and var(X) = E[(X − E[X])^2] = E[X^2] − (E[X])^2. The signed deviation X − E[X] has expectation zero, because positive and negative deviations cancel.\n\nThe **standard deviation** is the square root of the variance. It is measured in the same units as X, so it is easier to compare with the spread seen in a PMF plot.\n\n### Speed and travel time\n\nA car travels 200 units of distance at speed V, where V is 1 or 200 with probability 1/2 each. Then E[V] = 100.5. The travel time is T = 200 / V, which is 200 or 1. So E[T] = 100.5. Note that E[200 / V] is not 200 / E[V]: you cannot reason \"on the average\" with nonlinear functions. Also E[T V] = 200, which is not E[T] E[V].\n\n## Conditional PMFs\n\nSince PMFs are built from probabilities, conditioning carries over. The **conditional PMF** of X given an event A is\n\n```text\npX|A(x) = P(X = x | A)\n```\n\nIt is an ordinary PMF on the conditional model. Conditioning keeps relative probabilities, so values outside A get probability zero and the rest are scaled up to sum to 1.\n\nThe **conditional expectation** is the ordinary expectation computed with the conditional PMF:\n\n```text\nE[X | A] = sum over x of x pX|A(x)\n```\n\nEvery fact about expectations has a conditional counterpart.\n\n## The geometric distribution and memorylessness\n\nLet X be the number of independent tosses until the first heads, with P(heads) = p. Suppose the first two tosses were tails. The remaining tosses behave exactly like a fresh start, because tosses are independent. So given X > 2, the remaining number of tosses X − 2 has the same geometric distribution as X. This is **memorylessness**.\n\nFormally, the conditional PMF of X given X > 2, shifted back by 2, equals the original geometric PMF.\n\n## Total probability and expectation by conditioning\n\nIf A1, ..., An partition the sample space, the PMF version of the total probability theorem is\n\n```text\npX(x) = P(A1) pX|A1(x) + ... + P(An) pX|An(x)\n```\n\nMultiplying by x and summing over x gives the expectation version:\n\n```text\nE[X] = P(A1) E[X | A1] + ... + P(An) E[X | An]\n```\n\n### Mean of the geometric distribution\n\nCondition on the first toss:\n\n- With probability p the first toss is heads, and X = 1.\n- With probability 1 − p the first toss is tails, one toss is wasted, and the remaining tosses have the same expectation E[X].\n\nSo E[X] = p × 1 + (1 − p)(1 + E[X]). Solving gives **E[X] = 1/p**.\n\n## Joint PMFs\n\nTo study how two random variables relate, such as height and weight, use the **joint PMF**:\n\n```text\npX,Y(x, y) = P(X = x and Y = y)\n```\n\nIt is nonnegative, and summing over all pairs (x, y) gives 1.\n\nThe **marginal PMFs** are recovered by summing out the other variable:\n\n```text\npX(x) = sum over y of pX,Y(x, y),    pY(y) = sum over x of pX,Y(x, y)\n```\n\nThe **conditional PMF** of X given Y = y is\n\n```text\npX|Y(x | y) = pX,Y(x, y) / pY(y)\n```\n\nFor a fixed y, it is the joint PMF along the column Y = y, rescaled by pY(y). It is a function of both x and y. This is the chapter 1 definition of conditional probability written in random variable notation.\n\n## Common pitfalls\n\n- **Reasoning on the average with nonlinear functions.** E[200/V] differs from 200/E[V].\n- **Forgetting to renormalise after conditioning.** Conditional PMF values must sum to 1.\n- **Thinking a geometric process is \"due\" for success.** After failures, the remaining waiting time has the same distribution as at the start.\n- **Confusing joint and marginal PMFs.** Marginals describe one variable and are found by summing the joint PMF.\n- **Mixing up pX|Y(x | y) and pY|X(y | x).** They condition on different variables.\n\n## Key takeaways\n\n- The standard deviation is the square root of the variance and has the same units as X.\n- Conditional PMFs and conditional expectations are ordinary PMFs and expectations in a conditional model.\n- The geometric distribution is memoryless, and its mean is 1/p.\n- Expectations can be computed by conditioning on a partition.\n- Joint PMFs describe two random variables together; marginals and conditional PMFs are derived from them.\n",
+          "contentStatus": "full",
+          "videoId": "-qCEoqpwjf4",
+          "sourceUrl": "https://ocw.mit.edu/courses/6-041-probabilistic-systems-analysis-and-applied-probability-fall-2010/resources/lecture-6-discrete-random-variable-examples-joint-pmfs/",
+          "speaker": "Prof. John Tsitsiklis"
+        },
+        {
+          "id": "lecture-7-multiple-discrete-random-variables",
+          "title": "Lecture 7: Multiple Discrete Random Variables: Expectations, Conditioning, Independence",
+          "startSeconds": 0,
+          "endSeconds": 3040,
+          "chapters": [
+            {
+              "title": "Review of joint, marginal and conditional PMFs",
+              "startSeconds": 0
+            },
+            {
+              "title": "More than two random variables",
+              "startSeconds": 300
+            },
+            {
+              "title": "Independence of random variables",
+              "startSeconds": 540
+            },
+            {
+              "title": "Examples of dependent and independent PMFs",
+              "startSeconds": 780
+            },
+            {
+              "title": "Expectation of a function of several random variables",
+              "startSeconds": 1140
+            },
+            {
+              "title": "Linearity of expectations",
+              "startSeconds": 1260
+            },
+            {
+              "title": "Products of independent random variables",
+              "startSeconds": 1440
+            },
+            {
+              "title": "Variance of sums",
+              "startSeconds": 1620
+            },
+            {
+              "title": "Mean and variance of the binomial",
+              "startSeconds": 1860
+            },
+            {
+              "title": "The hat problem: mean",
+              "startSeconds": 2280
+            },
+            {
+              "title": "The hat problem: variance",
+              "startSeconds": 2580
+            }
+          ],
+          "summary": "This lecture extends joint PMFs to several random variables, defines independence of random variables, and develops linearity of expectations and the rules for variances of sums. Indicator variables give the binomial mean and variance, and the hat-check problem shows that linearity works without independence.",
+          "quiz": [
+            {
+              "question": "When are discrete random variables X, Y and Z independent?",
+              "choices": [
+                "When E[X + Y + Z] = E[X] + E[Y] + E[Z]",
+                "When pX,Y,Z(x, y, z) = pX(x) pY(y) pZ(z) for all x, y, z",
+                "When they have the same PMF"
+              ],
+              "correctIndex": 1,
+              "explanation": "Independence means the joint PMF factors into the product of the marginals."
+            },
+            {
+              "question": "Which statement is always true?",
+              "choices": [
+                "var(X + Y) = var(X) + var(Y)",
+                "E[XY] = E[X] E[Y]",
+                "E[X + Y] = E[X] + E[Y]"
+              ],
+              "correctIndex": 2,
+              "explanation": "Linearity of expectations needs no independence. The other two need independence (or a similar condition)."
+            },
+            {
+              "question": "If X and Y are independent, what is var(X + Y)?",
+              "choices": [
+                "var(X) + var(Y)",
+                "var(X) + var(Y) + 2 E[X] E[Y]",
+                "var(X) var(Y)"
+              ],
+              "correctIndex": 0,
+              "explanation": "For independent random variables the variances add."
+            },
+            {
+              "question": "In the hat problem, n people receive their hats in random order. What is the expected number of people who get their own hat?",
+              "choices": [
+                "1/n",
+                "1",
+                "n/2"
+              ],
+              "correctIndex": 1,
+              "explanation": "Each person gets their own hat with probability 1/n, and the n indicator expectations add to 1."
+            }
+          ],
+          "exercise": {
+            "prompt": "(a) X and Y are independent, with E[X] = 2, var(X) = 1, E[Y] = 3 and var(Y) = 4. Find E[X + Y], E[XY], var(X + Y) and var(X − Y). (b) A binomial random variable counts successes in 20 independent trials with success probability 0.3. Find its mean and variance. (c) For the hat problem with n = 4, explain why the indicators are not independent.",
+            "hints": [
+              "For (a), independence gives E[XY] = E[X]E[Y], and var(X − Y) = var(X) + var(Y).",
+              "For (b), use np and np(1 − p).",
+              "For (c), if the first three people all get their own hats, what must the fourth person receive?"
+            ]
+          },
+          "content": "## Introduction\n\nThis lecture deals with several discrete random variables. Much of the chapter on discrete random variables is an exercise in notation: the ideas of conditioning and independence from the first lectures are rewritten for random variables. The lecture then covers expectations of functions of several random variables, linearity, variances of sums, and two applications: the binomial distribution and the hat problem.\n\n## Review: joint, marginal and conditional PMFs\n\nThe joint PMF pX,Y(x, y) = P(X = x, Y = y) describes two random variables together. Marginals come from summing out one variable, and\n\n```text\npX,Y(x, y) = pX(x) pY|X(y | x) = pY(y) pX|Y(x | y)\n```\n\nwhich is the multiplication rule.\n\n## More than two random variables\n\nFor three random variables, the joint PMF is pX,Y,Z(x, y, z) = P(X = x, Y = y, Z = z). A marginal is found by summing over the other variables, and the multiplication rule extends:\n\n```text\npX,Y,Z(x, y, z) = pX(x) pY|X(y | x) pZ|X,Y(z | x, y)\n```\n\n## Independence of random variables\n\nDiscrete random variables X, Y, Z are **independent** if their joint PMF factors for all values:\n\n```text\npX,Y,Z(x, y, z) = pX(x) pY(y) pZ(z)\n```\n\nIntuitively, learning the value of some of them does not change the distribution of the others: for example pX|Y(x | y) = pX(x). Independence can sometimes be judged from the setting without checking the formula.\n\n### Examples\n\n- If a joint PMF table has a pattern in which the relative sizes of entries in a row change from column to column, knowing Y changes the distribution of X, so the variables are dependent.\n- If every column of the table is the same up to scaling, the conditional PMF of X given Y does not depend on y, and the variables are independent. Checking that the joint equals the product of the marginals confirms it.\n\n## Expectation of a function of several random variables\n\nThe expected value rule extends:\n\n```text\nE[g(X, Y)] = sum over x and y of g(x, y) pX,Y(x, y)\n```\n\nIn general E[g(X, Y)] is not g(E[X], E[Y]).\n\n## Linearity of expectations\n\nFor sums, the exception holds **always**:\n\n```text\nE[X + Y + Z] = E[X] + E[Y] + E[Z]\n```\n\nNo independence is needed. For example, the average total SAT score is the sum of the average section scores.\n\n## Products of independent random variables\n\nIf X and Y are independent, then\n\n```text\nE[XY] = E[X] E[Y]\n```\n\nMore generally, if X and Y are independent, so are g(X) and h(Y), because a function of X cannot carry information about Y that X itself does not carry. Hence E[g(X) h(Y)] = E[g(X)] E[h(Y)].\n\n## Variance of sums\n\n- var(aX) = a^2 var(X).\n- If X and Y are independent, var(X + Y) = var(X) + var(Y).\n\nWithout independence, variances need not add. For example var(X + X) = var(2X) = 4 var(X), not 2 var(X), and var(X + (−X)) = 0.\n\n## Mean and variance of the binomial\n\nLet X be the number of successes in n independent trials with success probability p. Write X = X1 + ... + Xn, where **Xi** is 1 if trial i succeeds and 0 otherwise. Such 0–1 variables are **indicator variables**. Each has E[Xi] = p and, since Xi^2 = Xi, var(Xi) = p(1 − p).\n\nBy linearity, **E[X] = np**. Since the trials are independent, **var(X) = np(1 − p)**. The variance is largest at p = 1/2 and is zero at p = 0 or p = 1, where the outcome is certain.\n\n## The hat problem\n\nEach of n people checks a hat and later receives a hat at random; every assignment is equally likely. Let X be the number of people who get their own hat, and Xi = 1 if person i gets their own hat. Then X = X1 + ... + Xn and P(Xi = 1) = 1/n.\n\nBy linearity, E[X] = n × (1/n) = **1**, for any n. The indicators are not independent, but linearity does not need independence.\n\nThe variance is harder because the indicators are dependent. Expanding E[X^2] gives terms E[Xi^2] = 1/n and, for i ≠ j, E[Xi Xj] = P(both get their own hat) = (1/n) × 1/(n − 1). For n ≥ 2 the cross terms contribute (n^2 − n) × 1/(n(n − 1)) = 1 and the diagonal terms contribute 1, so E[X^2] = 2 and var(X) = 2 − 1 = 1, the same as the mean. The captions at this point also say \"the expected value of X squared, which is 2 − 1\", which appears to be a slip for the variance. **Verify** against the lecture slides.\n\n## Common pitfalls\n\n- **Assuming variances add without independence.** Only expectations always add.\n- **Assuming E[XY] = E[X]E[Y] for dependent variables.** This needs independence.\n- **Thinking linearity needs independence.** The hat problem uses linearity with dependent indicators.\n- **Checking independence from one pair of values.** The joint PMF must factor for all values.\n- **Forgetting that var(X − Y) = var(X) + var(Y) for independent X and Y.** The minus sign disappears because of the square.\n\n## Key takeaways\n\n- Random variables are independent when their joint PMF is the product of their marginals.\n- E[X + Y] = E[X] + E[Y] always.\n- E[XY] = E[X]E[Y] and var(X + Y) = var(X) + var(Y) when X and Y are independent.\n- Indicator variables give binomial mean np and variance np(1 − p).\n- In the hat problem the expected number of fixed points is 1.\n",
+          "contentStatus": "full",
+          "videoId": "EObHWIEKGjA",
+          "sourceUrl": "https://ocw.mit.edu/courses/6-041-probabilistic-systems-analysis-and-applied-probability-fall-2010/resources/lecture-7-multiple-variables-expectations-independence/",
+          "speaker": "Prof. John Tsitsiklis"
+        }
+      ]
+    }
+  ],
+  "summarySource": "transcript"
+}

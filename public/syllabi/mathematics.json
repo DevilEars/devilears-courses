@@ -68,8 +68,10 @@
       "code": "6.041",
       "title": "Probabilistic Systems Analysis and Applied Probability",
       "instructor": "Prof. John Tsitsiklis",
-      "status": "coming-later",
-      "units": []
+      "status": "in-progress",
+      "units": [
+        { "courseId": "mit-6-041-unit-1-probability-models-and-discrete-random-variables", "label": "Unit 1: Probability Models and Discrete Random Variables" }
+      ]
     }
   ]
 }
