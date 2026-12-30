@@ -61,7 +61,8 @@
         { "courseId": "mit-6-042-unit-1-proofs", "label": "Unit 1: Proofs" },
         { "courseId": "mit-6-042-unit-2-structures", "label": "Unit 2: Structures" },
         { "courseId": "mit-6-042-unit-3-counting", "label": "Unit 3: Counting" },
-        { "courseId": "mit-6-042-unit-4-probability", "label": "Unit 4: Probability" }
+        { "courseId": "mit-6-042-unit-4-probability", "label": "Unit 4: Probability" },
+        { "courseId": "mit-6-042-unit-5-logic-sets-and-recursion", "label": "Unit 5: Supplementary Topics (Spring 2015)" }
       ]
     },
     {

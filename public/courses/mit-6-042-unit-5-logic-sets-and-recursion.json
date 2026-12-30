@@ -1,0 +1,570 @@
+{
+  "id": "mit-6-042-unit-5-logic-sets-and-recursion",
+  "title": "Mathematics for Computer Science, Unit 5: Supplementary Topics from the Spring 2015 Videos (MIT 6.042J)",
+  "description": "A supplementary unit for MIT's mathematics for computer science course, covering topics from the short videos of MIT OpenCourseWare's 6.042J Spring 2015 run (Prof. Albert R. Meyer and Prof. Adam Chlipala) that the Fall 2010 lectures do not cover: propositional and predicate logic, sets, relations and finite cardinality, state machines and invariants, recursive data and structural induction, infinite sets and Cantor's theorem, the pigeonhole principle, and the law of large numbers and sampling. Seven written lessons, each with notes, a quiz and an exercise.",
+  "level": "Intermediate",
+  "category": "Mathematics",
+  "source": {
+    "name": "MIT OpenCourseWare",
+    "channelUrl": "https://www.youtube.com/@mitocw",
+    "creator": "Prof. Albert R. Meyer and Prof. Adam Chlipala",
+    "videoTitle": "MIT 6.042J Mathematics for Computer Science (Spring 2015), short videos by Prof. Albert R. Meyer and Prof. Adam Chlipala",
+    "videoId": "0exBzsexUoI",
+    "videoUrl": "https://www.youtube.com/watch?v=0exBzsexUoI",
+    "duration": "5:19:47",
+    "durationSeconds": 19187,
+    "kind": "ocw",
+    "courseUrl": "https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/",
+    "license": {
+      "name": "CC BY-NC-SA 4.0",
+      "url": "https://creativecommons.org/licenses/by-nc-sa/4.0/"
+    }
+  },
+  "thumbnailUrl": "https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/6-042js15.jpeg",
+  "modules": [
+    {
+      "id": "part-a-logic",
+      "title": "Part A: Propositional and predicate logic",
+      "lessons": [
+        {
+          "id": "propositional-and-predicate-logic",
+          "title": "Propositional and Predicate Logic, and Truth Tables",
+          "startSeconds": 0,
+          "endSeconds": 561,
+          "chapters": [
+            {
+              "title": "Propositions and the meaning of or",
+              "startSeconds": 0
+            },
+            {
+              "title": "Truth tables for the connectives",
+              "startSeconds": 240
+            },
+            {
+              "title": "Logic in programs and circuits",
+              "startSeconds": 420
+            }
+          ],
+          "summary": "Propositions and the logical connectives, a binary adder built from logic gates, truth tables for equivalence, satisfiability and validity, and predicate logic with quantifiers.",
+          "quiz": [
+            {
+              "question": "When is the exclusive or P XOR Q true?",
+              "choices": [
+                "Exactly when one of P and Q is true",
+                "When at least one of P and Q is true",
+                "Only when both are true"
+              ],
+              "correctIndex": 0,
+              "explanation": "XOR is true exactly when one of the two is true, not both."
+            },
+            {
+              "question": "What does a half adder output for inputs a and b?",
+              "choices": [
+                "Low bit a XOR b, carry a AND b",
+                "Low bit a AND b, carry a XOR b",
+                "Low bit a OR b, carry a AND b"
+              ],
+              "correctIndex": 0,
+              "explanation": "The low bit is the XOR and the carry is 1 only when both inputs are 1."
+            },
+            {
+              "question": "Which formula is valid?",
+              "choices": [
+                "P OR NOT P",
+                "P AND NOT P",
+                "P"
+              ],
+              "correctIndex": 0,
+              "explanation": "P OR NOT P is true in every environment; P AND NOT P is unsatisfiable and P is only satisfiable."
+            },
+            {
+              "question": "'For every x there exists y with x < y' is false over which domain?",
+              "choices": [
+                "The negative integers",
+                "The non-negative integers",
+                "The negative reals"
+              ],
+              "correctIndex": 0,
+              "explanation": "Nothing in the negative integers is bigger than -1."
+            }
+          ],
+          "exercise": {
+            "prompt": "(a) Build the truth table for (P implies Q) and for (NOT P OR Q), and say whether they are equivalent. (b) Using the full-adder equations, compute d and c_out when a = 1, b = 1 and c_in = 1. (c) Give a counter-model showing that 'if every z has P or Q, then every x has P or every y has Q' is not valid.",
+            "hint": "(a) P implies Q is false only when P is true and Q is false. (b) s = a XOR b = 0. (c) The domain {1, 2} works."
+          },
+          "content": "## Introduction: propositions and the connectives\n\nMathematical reasoning needs a precise language, because ordinary English is often ambiguous. This lesson covers the propositional operators, their use in digital circuits, truth tables, and predicate logic with quantifiers. It draws on six short videos from MIT OpenCourseWare's 6.042J Mathematics for Computer Science (Spring 2015).\n\nA **proposition** is a statement that is either true or false, and whose truth value is fixed. \"There are five regular solids\" is a true proposition (and it means, for example, that you cannot place 100 fixed-position satellites uniformly around the Earth, because the largest regular solid has 20 vertices). \"There are six regular solids\" is a false proposition.\n\nSome sentences are not propositions: \"Wake up\" is a command, \"Where am I?\" is a question, and \"It's 3:00 PM\" changes truth value with time.\n\n### Inclusive or and exclusive or\n\nThe English word \"or\" is ambiguous. \"Greeks carry swords or javelins\" allows a soldier to carry both, because a javelin is good at long range and a sword at close range. That is the **inclusive or**: `P or Q` is true unless both are false. \"Greeks carry bronze or copper swords\" means exactly one, because bronze swords were far better and carrying a copper one as well was not worth the weight. That is the **exclusive or** (XOR): `P XOR Q` is true exactly when one of the two is true.\n\n| P | Q | P or Q | P XOR Q | P and Q |\n| --- | --- | --- | --- | --- |\n| T | T | T | F | T |\n| T | F | T | T | F |\n| F | T | T | T | F |\n| F | F | F | F | F |\n\n**And** is true only when both parts are true. **Not** flips a truth value. Logicians write disjunction as ∨ and implication as →, but the course mostly uses words.\n\nIn Java, `||` means inclusive or and `&&` means and, as in a test such as `if (x > 0 || (x <= 0 && y > 100))`. Digital designers write a bar over an expression for not, multiplication for and, and plus for or; in that notation 1 + 1 is 1, not 2, which is one reason the course avoids it.\n\n## Digital logic: a binary adder\n\nBinary works like decimal but uses powers of 2. For example 39 is 100111 in binary (32 + 4 + 2 + 1), and 28 is 011100. Adding them column by column, carrying when a column sums to 2, gives 1000011, which is 67.\n\nA six-bit adder takes bits a5…a0 and b5…b0 and outputs sum bits d5…d0 plus a possible seventh bit, the final carry c5. Each column may produce a carry that is passed to the next column, so the design is called a **ripple-carry** adder.\n\n- A **half adder** adds two bits. Its low bit is `d := a XOR b` and its carry is `c := a AND b`. The symbol `:=` marks a definition rather than a proved equality.\n- A **full adder** adds two bits and an incoming carry. Build it from two half adders: let `s := a XOR b`; then `d := c_in XOR s`, and `c_out := (c_in AND s) OR (a AND b)`.\n\nFor the whole circuit, the first column is a half adder: `d0 := a0 XOR b0` and `c0 := a0 AND b0`. Each later column is a full adder using the carry from the previous column. Writing the circuit as equations is better than relying on a drawing, because the logical behaviour depends only on the connectives, not on how the wires are laid out.\n\n## Truth tables for formulas\n\nAn **environment** (logicians say truth assignment) gives each propositional variable a truth value. To evaluate a formula in an environment, work from the inside out: write each variable's value, then evaluate each connective once both of its inputs are known, until the value sits under the main connective. A program would do the same recursively from the top down.\n\nTwo formulas are **equivalent** if they have the same truth value in every environment. Truth tables prove equivalence by listing all environments. For example, De Morgan's law says `NOT (P or Q)` is equivalent to `NOT P AND NOT Q`:\n\n| P | Q | P or Q | NOT (P or Q) | NOT P | NOT Q | NOT P AND NOT Q |\n| --- | --- | --- | --- | --- | --- | --- |\n| T | T | T | F | F | F | F |\n| T | F | T | F | F | T | F |\n| F | T | T | F | T | F | F |\n| F | F | F | T | T | T | T |\n\nThe last two result columns agree, so the formulas are equivalent.\n\nThe **if and only if** connective is true exactly when its two sides have the same truth value, so it is the complement of XOR.\n\n- A formula is **satisfiable** if it is true in some environment.\n- A formula is **valid** (a **tautology**) if it is true in every environment.\n\n`P` and `NOT P` are satisfiable but not valid. `P AND NOT P` is unsatisfiable. `P OR NOT P` is valid. Two formulas G and H are equivalent exactly when `G iff H` is valid.\n\nTruth tables are sound but impractical for large formulas: the number of rows doubles with each variable. Deciding whether a formula is satisfiable faster than by checking the whole table is the **SAT** problem, the abstract version of the P versus NP question, which is open. Validity and satisfiability stand or fall together, because G is valid exactly when `NOT G` is not satisfiable.\n\n## Predicate logic and quantifiers\n\nA **predicate** is a proposition with variables, such as `P(x, y)` meaning `x + 2 = y`. `P(1, 3)` is true and `P(1, 4)` is false.\n\nThe quantifiers are **for all** (∀) and **there exists** (∃). Over a finite domain, \"for all\" behaves like a big AND and \"there exists\" like a big OR. With x and y ranging over the non-negative integers, \"there exists x with x < y\" is true for y = 3 and y = 1 but false for y = 0. \"For every x, x < y\" is false for y = 1, for y = 8 and for y equal to a googol, because a large enough x is a counterexample.\n\n### Order of quantifiers\n\nOrder matters. \"For every virus there is a defence that protects against it\" allows a different defence for each virus. \"There is a defence that protects against every virus\" asks for one defence that works against all of them, which is much stronger.\n\nLet G be \"for every x there exists y with x < y\". Its truth depends on the **domain of discourse**:\n\n| Domain | G (∀x ∃y, x < y) |\n| --- | --- |\n| Non-negative integers | True: take y = x + 1 |\n| Negative integers | False: nothing bigger than −1 |\n| Negative reals | True: r/2 is bigger than r |\n\nLet H be \"there exists y such that for every x, x < y\", which claims a largest element. H is false in all three domains, because such a y would have to be bigger than itself. Changing < to ≤ makes it possible: among the negative integers, −1 is greater than or equal to every negative integer.\n\n### Validity in predicate logic\n\nA predicate formula is **valid** if it is true for every non-empty domain and every meaning of its predicates. For example, \"if every z has both property P and property Q, then every x has P and every y has Q\" is valid. The argument assumes the left side, takes an arbitrary element c of the domain, notes that c has Q, and concludes that every element has Q because nothing special was assumed about c. That step is the rule of **universal generalisation**. The lecturer notes that this reasoning is more an explanation than a formal proof, because the allowed rules are not fully specified; such a basic fact could instead be taken as an axiom.\n\nA similar-looking formula is not valid: \"if every z has P or Q, then every x has P or every y has Q\". A **counter-model** shows this. Take the domain {1, 2}, let Q(z) mean z = 1 and P(z) mean z = 2. Every element is 1 or 2, so the left side is true, but not every element is 2 and not every element is 1, so the right side is false.\n\nThe quantifier form of De Morgan's law says that \"not everything has property P\" is equivalent to \"something does not have property P\".\n\n### English and logic\n\nTranslation from English is not mechanical. \"All that glitters is not gold\" read literally would say that everything that glitters fails to be gold, which is nonsense. The intended meaning is \"not everything that glitters is gold\". \"There is a season to every purpose under heaven\" literally puts \"there exists\" first, but the intended meaning is \"for every purpose there is a season\".\n\nAn optional closing remark mentions two results from mathematical logic. Gödel's completeness theorem says a few axioms and rules, including modus ponens and universal generalisation, suffice in principle to prove every valid sentence of predicate calculus. On the other hand, validity in predicate calculus is undecidable: no computer program can decide, for every predicate formula, whether it is valid, unlike propositional logic where a truth table always works in principle.\n\n## Videos in this lesson\n\nThe embedded video is 2.4.2. The lesson also draws on the other videos below. Transcripts come from the caption files of MIT OpenCourseWare's upload at the Internet Archive.\n\n| Video | Archive copy | YouTube copy (MIT OpenCourseWare channel) |\n| --- | --- | --- |\n| 2.4.2 Propositional Operators | [archive.org](https://archive.org/details/MIT6.042JS15/MIT6_042JS15_props_and_ops_ipod.mp4) | [YouTube](https://www.youtube.com/watch?v=0exBzsexUoI) |\n| 2.4.4 Digital Logic | [archive.org](https://archive.org/details/MIT6.042JS15/MIT6_042JS15_digital_logic_ipod.mp4) | [YouTube](https://www.youtube.com/watch?v=eMWG-jTh-GE) |\n| 2.4.5 Truth Tables | [archive.org](https://archive.org/details/MIT6.042JS15/MIT6_042JS15_truth_tables_ipod.mp4) | [YouTube](https://www.youtube.com/watch?v=_3WDzxt5p8c) |\n| 2.5.2 Predicate Logic 1 | [archive.org](https://archive.org/details/MIT6.042JS15/MIT6_042JS15_predicatelogic1_ipod.mp4) | [YouTube](https://www.youtube.com/watch?v=UroprmQHTLc) |\n| 2.5.4 Predicate Logic 2 | [archive.org](https://archive.org/details/MIT6.042JS15/MIT6_042JS15_predicatelogic2_ipod.mp4) | [YouTube](https://www.youtube.com/watch?v=T1AtlGrCoU8) |\n| 2.5.6 Predicate Logic 3 | [archive.org](https://archive.org/details/MIT6.042JS15/MIT6_042JS15_predicatelogic3_ipod.mp4) | [YouTube](https://www.youtube.com/watch?v=L5uBeAGJV1k) |\n\nThe YouTube copies use a different numbering (for example 1.4.1 for Propositional Operators). The YouTube IDs were matched by title through web search results and were not opened from this computer, so treat them as `verify`.\n\n## Common pitfalls\n\n- **Reading \"or\" as exclusive.** In logic, \"or\" is inclusive unless XOR is stated.\n- **Mixing up set and logic symbols.** The same ideas appear with different symbols; keep them apart.\n- **Swapping quantifier order.** ∀x ∃y and ∃y ∀x usually say different things.\n- **Forgetting the domain.** A quantified statement can change truth value when the domain changes.\n- **Calling an explanation a formal proof.** For very basic valid formulas, the allowed rules may not be fixed.\n\n## Key takeaways\n\n- A proposition is a fixed statement that is true or false.\n- Truth tables define the connectives and prove equivalence, satisfiability and validity.\n- Half adders and full adders are built from XOR, AND and OR.\n- \"For all\" acts like AND and \"there exists\" like OR; order and domain matter.\n- Show a formula is not valid with a counter-model.\n",
+          "contentStatus": "full",
+          "videoId": "0exBzsexUoI",
+          "sourceUrl": "https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/resources/mit6_042js15_session4/"
+        }
+      ]
+    },
+    {
+      "id": "part-b-sets-and-relations",
+      "title": "Part B: Sets, relations and finite cardinality",
+      "lessons": [
+        {
+          "id": "sets-relations-and-finite-cardinality",
+          "title": "Sets, Relations, Functions and Finite Cardinality",
+          "startSeconds": 0,
+          "endSeconds": 720,
+          "chapters": [
+            {
+              "title": "What a set is",
+              "startSeconds": 0
+            },
+            {
+              "title": "Membership and subsets",
+              "startSeconds": 180
+            },
+            {
+              "title": "Defining sets and power sets",
+              "startSeconds": 480
+            }
+          ],
+          "summary": "Sets, membership, subsets and power sets, the set operations and proving set identities through logic, binary relations and their images, inverses and composition, and how injections, surjections and bijections compare sizes of finite sets.",
+          "quiz": [
+            {
+              "question": "Which statement is true for the set {3, 5, 7}?",
+              "choices": [
+                "{3} is a subset of it",
+                "3 is a subset of it",
+                "{3} is a member of it"
+              ],
+              "correctIndex": 0,
+              "explanation": "The set containing 3 is a subset; the element 3 is a member, not a subset."
+            },
+            {
+              "question": "How many elements does the power set of a finite set A have?",
+              "choices": [
+                "2^|A|",
+                "|A|^2",
+                "2|A|"
+              ],
+              "correctIndex": 0,
+              "explanation": "Subsets correspond to bit strings, one bit per element."
+            },
+            {
+              "question": "When is a relation from A to B a function?",
+              "choices": [
+                "When each element of A is related to at most one element of B",
+                "When each element of B is related to at least one element of A",
+                "When it is a bijection"
+              ],
+              "correctIndex": 0,
+              "explanation": "A function has at most one arrow out of each domain element."
+            },
+            {
+              "question": "If there is a surjective function from finite A to finite B, what follows?",
+              "choices": [
+                "|A| >= |B|",
+                "|A| <= |B|",
+                "|A| = |B|"
+              ],
+              "correctIndex": 0,
+              "explanation": "Every element of B is hit, and each element of A sends at most one arrow."
+            }
+          ],
+          "exercise": {
+            "prompt": "(a) List the power set of {a, b, c}. (b) Prove A ∩ (B ∪ C) = (A ∩ B) ∪ (A ∩ C) by translating membership into logic. (c) In the registered-for relation, explain what R⁻¹(J) means when J is the set of all subjects, and how to write 'every student is registered for some subject'.",
+            "hint": "(a) There are eight subsets. (b) Use that AND distributes over OR. (c) It is the set of students registered for at least one subject."
+          },
+          "content": "## Introduction: sets as the basic data type\n\nSets are the most fundamental mathematical data type. This lesson defines sets, membership, subsets and power sets, then covers the set operations, binary relations, functions, and how mapping properties relate to the sizes of finite sets. It draws on five short videos from 6.042J Spring 2015.\n\nInformally, a set is a collection of objects treated as one new object. That description is circular, so the videos build the idea through examples: the reals ℝ, the complex numbers ℂ, the integers ℤ and the empty set.\n\nA set such as {π/2, 7, \"Albert R\", true} may mix types. Two facts matter:\n\n- **Order does not matter.** Listing the elements in another order gives the same set.\n- **Repetition does not matter.** {7, π/2, 7} is the same set as {7, π/2}. Multisets, which count repetitions, are a secondary idea.\n\n## Membership, subsets and power sets\n\n`x ∈ A` means x is a member (or element) of A; `x ∉ A` means it is not. 14/2 is a member of the example set because it is another name for 7, while π/3 is not. Sets can contain sets: ℤ is a member of {true, ℤ, 7}.\n\n`A ⊆ B` means every element of A is an element of B, that is, for every x, `x ∈ A` implies `x ∈ B`. So ℤ ⊆ ℝ ⊆ ℂ. Keep an element apart from the set containing it: 3 is not a subset of {3, 5, 7}, but {3} is.\n\nEvery set is a subset of itself. The empty set is a subset of every set, because \"x is in the empty set\" is false for every x, and an implication with a false hypothesis is true.\n\nSets can be listed, even infinite ones such as ℤ = {0, 1, −1, 2, −2, …}. Otherwise a set is described by a property: `{x ∈ A | P(x)}` is the set of elements of A with property P, and the bar is read \"such that\". The even integers are `E = {n ∈ ℤ | n is even}`.\n\nThe **power set** of A is the set of all subsets of A. The power set of {true, false} has four members: ∅, {true}, {false} and {true, false}. B is a member of the power set of A exactly when B is a subset of A, which is a good exercise in separating \"member of\" from \"subset of\".\n\n## Operations on sets\n\nA Venn diagram shows two sets as overlapping circles and works reasonably for three sets, but not much beyond.\n\n| Operation | Definition | Logical counterpart |\n| --- | --- | --- |\n| Union A ∪ B | elements in A or in B | or |\n| Intersection A ∩ B | elements in A and in B | and |\n| Difference A − B | elements in A and not in B | and not |\n| Complement of A | elements of the domain not in A | not |\n\nThe set operations resemble the logical connectives, but they are different types: applying or to sets, or union to propositions, would be a type error.\n\nSet identities can be proved by translating membership into logic. To prove `A ∪ (B ∩ C) = (A ∪ B) ∩ (A ∪ C)`, take any x:\n\n1. `x ∈ A ∪ (B ∩ C)` iff `x ∈ A OR x ∈ B ∩ C` (definition of union).\n2. That holds iff `x ∈ A OR (x ∈ B AND x ∈ C)` (definition of intersection).\n3. Using the propositional equivalence \"OR distributes over AND\", this holds iff `(x ∈ A OR x ∈ B) AND (x ∈ A OR x ∈ C)`.\n4. Translating back, that holds iff `x ∈ (A ∪ B) ∩ (A ∪ C)`.\n\nThe same method handles identities with difference and complement, and is how tools such as Mathematica can check set identities automatically.\n\n## Binary relations\n\nA **binary relation** R from a set A (the **domain**) to a set B (the **codomain**) associates elements of A with elements of B. The \"registered for\" relation links students (Jason, Joan, Yihui, Adam) with subjects. It can be written in infix form (Jason R 6.042), as a predicate R(Jason, 6.042), or by saying the ordered pair (Jason, 6.042) belongs to the relation.\n\n- The **image** R(X) of a set X of domain elements is the set of codomain elements that X is related to: `R(X) = {j | there exists d ∈ X with d R j}`. Jason is registered for 6.042 and 6.012, and Jason and Yihui together are registered for 6.042, 6.012 and 6.004.\n- The **inverse** R⁻¹ reverses the arrows: d R j iff j R⁻¹ d. R⁻¹(6.012) is the set of students registered for 6.012.\n- \"Every student is registered for some subject\" can be written D ⊆ R⁻¹(J), where D is the set of students and J the set of subjects. In the example it is false, because Adam is registered for nothing.\n\nThe \"advises\" relation V goes from professors to students. The **composition** R ∘ V relates a professor to a subject when the professor has an advisee registered for that subject: `p (R ∘ V) j` iff there is a student d with p V d and d R j. As with functions, R ∘ V applies V first even though V is written on the right, while the logical statement naturally follows the arrows left to right.\n\nBecause a relation can be seen as a set of arrows (pairs), set operations apply to relations. \"No professor teaches a subject in which they have an advisee\" becomes `T ∩ (R ∘ V) = ∅`, or equivalently `R ∘ V ⊆ complement of T`, where T is the teaches relation.\n\nFormally, a relation has three parts: a domain, a codomain and a **graph**, the set of ordered pairs that describe its arrows. The **range** is the set of codomain elements that are hit by an arrow, that is R(A). The range need not be the whole codomain.\n\nA **function** F from A to B is a relation in which each domain element is associated with at most one codomain element. In an arrow diagram, no point on the left has more than one arrow out; points with no arrow out are allowed. Equivalently, if a F b and a F b′, then b = b′.\n\n## Mapping properties\n\nRelations can be classified by how many arrows leave each domain element and how many enter each codomain element.\n\n| Property | Meaning | Set form |\n| --- | --- | --- |\n| Function | at most one arrow out of each domain element | \\|F(a)\\| ≤ 1 |\n| Total | at least one arrow out of each domain element | R⁻¹(B) = A |\n| Total function | exactly one arrow out of each domain element | |\n| Surjection | at least one arrow into each codomain element | R(A) = B |\n| Injection | at most one arrow into each codomain element | |\n| Bijection | exactly one arrow out and exactly one arrow in | total function, injective and surjective |\n\nMany familiar functions are not total. `g(x, y) = 1/(x − y)` from ℝ² to ℝ is undefined when x = y. Restricting the domain to pairs with x ≠ y, keeping the same graph, gives a total function.\n\nIf there is a bijection between two finite sets, they have the same size, because the number of arrows equals the size of each set.\n\n## Finite cardinality and counting\n\nFor a finite set, |A| is its number of elements. The bijection idea counts subsets: if A has n elements a0, …, a(n−1), each subset corresponds to an n-bit string whose k-th bit is 1 exactly when ak is in the subset. This is a bijection, there are 2ⁿ such strings, so the power set of A has 2^|A| elements. For a three-element set that is 8 subsets.\n\nCounting arrows also gives inequalities, the **mapping rules**:\n\n- If there is a surjective function from A to B, then |A| ≥ |B|. A has at least as many elements as there are arrows, and there are at least as many arrows as elements of B.\n- If there is a total injective relation from A to B, then |A| ≤ |B|. (Whenever such a relation exists, a total injective function does too.)\n- A bij B iff |A| = |B|; A surj B iff |A| ≥ |B|; A inj B iff |A| ≤ |B|, for finite sets.\n\nSize comparisons translate into mapping statements: if A bij B and B bij C then A bij C; if A surj B and B surj C then A surj C; and if A surj B and B surj A then A bij B. The first two follow for infinite sets too, by composing bijections or surjections. The third is the **Schröder–Bernstein theorem**, which is not obvious and comes up again with infinite sets.\n\n## Videos in this lesson\n\nThe embedded video is 2.6.2. Transcripts come from the caption files of MIT OpenCourseWare's upload at the Internet Archive.\n\n| Video | Archive copy | YouTube copy (MIT OpenCourseWare channel) |\n| --- | --- | --- |\n| 2.6.2 Sets Definitions | [archive.org](https://archive.org/details/MIT6.042JS15/MIT6_042JS15_sets_def_ipod.mp4) | [YouTube](https://www.youtube.com/watch?v=KZ7jjLTQ9r4) |\n| 2.6.3 Sets Operations | [archive.org](https://archive.org/details/MIT6.042JS15/MIT6_042JS15_set_ops_ipod.mp4) | [YouTube](https://www.youtube.com/watch?v=Mhip1rljvRo) |\n| 2.7.2 Relations | [archive.org](https://archive.org/details/MIT6.042JS15/MIT6_042JS15_relations_ipod.mp4) | [YouTube](https://www.youtube.com/watch?v=FkfsmwAtDdY) |\n| 2.7.4 Relational Mappings | [archive.org](https://archive.org/details/MIT6.042JS15/MIT6_042JS15_mapping_lemma_ipod.mp4) | [YouTube](https://www.youtube.com/watch?v=gFD1Lp6zK3w) |\n| 2.7.6 Finite Cardinality | [archive.org](https://archive.org/details/MIT6.042JS15/MIT6_042JS15_finitecardinality_ipod.mp4) | [YouTube](https://www.youtube.com/watch?v=fpy5Hsz5t6E) |\n\nThe YouTube IDs were matched by title through web search results and were not opened from this computer, so treat them as `verify`.\n\n## Common pitfalls\n\n- **Confusing membership and subset.** 3 ∈ {3, 5, 7} but 3 is not a subset of it.\n- **Treating the empty set as not a subset.** It is a subset of every set.\n- **Assuming the range equals the codomain.** They are equal only for surjections.\n- **Assuming functions are total.** A function may be undefined on some domain elements.\n- **Reversing composition order.** R ∘ V applies V first.\n\n## Key takeaways\n\n- A set is determined by its members; order and repetition do not matter.\n- Union, intersection, difference and complement mirror or, and, and-not and not, and set identities can be proved by translating to logic.\n- A binary relation has a domain, a codomain and a graph of ordered pairs; images, inverses and composition express database-style statements compactly.\n- Functions, total relations, injections, surjections and bijections are classified by counting arrows.\n- For finite sets, bijections, surjections and injections compare sizes, and a power set has 2^|A| elements.\n",
+          "contentStatus": "full",
+          "videoId": "KZ7jjLTQ9r4",
+          "sourceUrl": "https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/resources/mit6_042js15_session6/"
+        }
+      ]
+    },
+    {
+      "id": "part-c-state-machines-and-recursion",
+      "title": "Part C: State machines and recursive data",
+      "lessons": [
+        {
+          "id": "state-machines-and-invariants",
+          "title": "State Machines, Invariants and Derived Variables",
+          "startSeconds": 0,
+          "endSeconds": 1560,
+          "chapters": [
+            {
+              "title": "A counter as a state machine",
+              "startSeconds": 0
+            },
+            {
+              "title": "The Die Hard puzzle",
+              "startSeconds": 120
+            },
+            {
+              "title": "States and moves of the jugs",
+              "startSeconds": 240
+            },
+            {
+              "title": "A solution",
+              "startSeconds": 420
+            },
+            {
+              "title": "Preserved invariants",
+              "startSeconds": 600
+            },
+            {
+              "title": "The robot on a grid",
+              "startSeconds": 840
+            },
+            {
+              "title": "Fast exponentiation",
+              "startSeconds": 1080
+            }
+          ],
+          "summary": "State machines as models of step-by-step processes, the Die Hard jug puzzle, preserved invariants and Floyd's Invariant Principle, the correctness of fast exponentiation, and derived variables for proving termination.",
+          "quiz": [
+            {
+              "question": "What is a preserved invariant?",
+              "choices": [
+                "A property that, if true in a state, is true in every state reached by one transition",
+                "A property that is true in every possible state",
+                "A variable that decreases at every step"
+              ],
+              "correctIndex": 0,
+              "explanation": "Preservation is about single transitions; if it holds at the start, it holds in all reachable states."
+            },
+            {
+              "question": "With a 3-gallon and a 9-gallon jug, why can't 4 gallons be measured?",
+              "choices": [
+                "Every reachable amount is a multiple of 3",
+                "The jugs are too large",
+                "The puzzle has no transitions"
+              ],
+              "correctIndex": 0,
+              "explanation": "Being a multiple of 3 is a preserved invariant, and 4 is not a multiple of 3."
+            },
+            {
+              "question": "Which invariant proves fast exponentiation partially correct?",
+              "choices": [
+                "y · x^z = a^b",
+                "z is even",
+                "x + y = a + b"
+              ],
+              "correctIndex": 0,
+              "explanation": "When z reaches 0, the invariant gives y = a^b."
+            },
+            {
+              "question": "What guarantees termination of a state machine?",
+              "choices": [
+                "A strictly decreasing derived variable with non-negative integer values",
+                "A weakly decreasing variable",
+                "A constant derived variable"
+              ],
+              "correctIndex": 0,
+              "explanation": "A strictly decreasing non-negative integer variable reaches a minimum, where the machine is stuck."
+            }
+          ],
+          "exercise": {
+            "prompt": "(a) Starting from (0, 0) with 3-gallon and 5-gallon jugs, give a sequence of moves that leaves 4 gallons in the 5-gallon jug. (b) A robot on the non-negative grid moves diagonally by one square. Show it cannot go from (0, 0) to (2, 1). (c) Trace fast exponentiation for b = 5, listing (x, y, z) at each step and checking the invariant.",
+            "hint": "(b) Look at the parity of the sum of coordinates. (c) 5 is odd, then the next z is even."
+          },
+          "content": "## Introduction: modelling step-by-step processes\n\nState machines model processes that move step by step, such as a computation executing instructions or a digital circuit moving through stages. This lesson defines state machines, uses the Die Hard jug puzzle and a robot on a grid to show preserved invariants, checks a fast exponentiation algorithm, and introduces derived variables for proving termination. It draws on two short videos from 6.042J Spring 2015.\n\nA state machine is described by a **set of states**, a **start state**, and a set of **transitions** saying which states can follow which. A simple counter has states 0 through 99 plus an overflow state. From i it moves to i + 1, from 99 it moves to overflow, and overflow goes back to itself. A useful real counter would add a reset from overflow to 0.\n\n## The Die Hard puzzle as a state machine\n\nIn the film, two jugs holding 3 and 5 gallons must be used to measure exactly 4 gallons. The allowed moves are filling a jug from the fountain, emptying a jug, and pouring one jug into the other until the source is empty or the target is full.\n\nThe state is the pair (b, l): the amount in the big jug (0 to 5) and in the little jug (0 to 3). The start state is (0, 0). The transitions include:\n\n- Fill the little jug: (b, l) → (b, 3) when l < 3.\n- Fill the big jug: (b, l) → (5, l) when b < 5.\n- Empty the little jug: (b, l) → (b, 0); empty the big jug: (b, l) → (0, l).\n- Pour the big jug into the little jug: if b + l ≤ 3, go to (0, b + l); otherwise go to (b − (3 − l), 3).\n- Pour the little jug into the big jug, with similar cases.\n\nMoves that pour arbitrary amounts are left out, because then you would lose track of exactly how much water each jug holds.\n\nOne solution: (0, 0) → fill big → (5, 0) → pour big into little → (2, 3) → empty little → (2, 0) → pour big into little → (0, 2) → fill big → (5, 2) → pour big into little → (4, 1). The big jug now holds 4 gallons.\n\n## Preserved invariants\n\nNow change the jugs to 3 and 9 gallons and ask whether 4 gallons can be measured. Starting from (0, 0), every move keeps the amount in each jug a multiple of 3. For example, pouring the big jug into the little one until it is full takes (b, l) to (b − (3 − l), 3). If 3 divides b and l, then 3 divides 3, and 3 divides b − 3 + l because it is a combination of multiples of 3. The other transitions check the same way. Since 4 is not a multiple of 3, no state with 4 gallons in the big jug is reachable.\n\nThis is **Floyd's Invariant Principle**. A **preserved invariant** is a property P of states such that whenever P holds in a state and a transition leads to another state, P also holds there. If a preserved invariant holds in the start state, it holds in every reachable state, which can be proved by induction on the number of steps. The word \"preserved\" distinguishes this from a property that merely happens to be true in all states. A property that is always false is technically a preserved invariant, but it is not useful.\n\n### A robot on a grid\n\nA robot sits on squares with non-negative integer coordinates and moves one step diagonally: northeast, southeast, northwest or southwest. Starting at (0, 0), can it reach (1, 0)? Each move changes both coordinates by +1 or −1, so x + y changes by +2, −2 or 0. The parity of x + y is preserved. At (0, 0) the sum is even, but 1 + 0 is odd, so (1, 0) is unreachable. The lecturer notes that the 15 puzzle, shown in the course logo, is analysed with a similar but more involved parity invariant.\n\n## Fast exponentiation\n\nTo compute a^b for a real number a and a non-negative integer b, repeated squaring is much faster than multiplying a by itself b − 1 times. Model the algorithm as a state machine with states (x, y, z) and start state (a, 1, b):\n\n- If z is positive and even: (x, y, z) → (x², y, z/2).\n- If z is positive and odd: (x, y, z) → (x², x·y, (z − 1)/2).\n\nThe preserved invariant is `y · x^z = a^b`. In the odd case, the new value is `(x·y) · (x²)^((z−1)/2) = x·y · x^(z−1) = y · x^z`, which equals a^b by the invariant. The even case is simpler. At the start, 1 · a^b = a^b. The machine stops when z = 0, and then the invariant gives y · x^0 = y = a^b, so y holds the answer.\n\nThis shows **partial correctness**: if the machine stops, the answer is right. It also stops, because z is a non-negative integer that at least halves at every step, so there are at most about log₂ b transitions. Floyd distinguished these two parts of correctness, and won the Turing Award for his work on program correctness and parsing.\n\n## Derived variables\n\nA **derived variable** is a function on the states of a state machine that is introduced for the analysis; it is not part of the machine's specification. For the robot, the sum σ = x + y is a non-negative integer valued derived variable, and its parity (0 for even, 1 for odd) is another.\n\n- A derived variable is **strictly decreasing** if it gets strictly smaller at every transition. If it takes non-negative integer values, the Well Ordering Principle says it reaches a minimum, and at that point the machine cannot move, so it terminates. In fast exponentiation, z is strictly decreasing.\n- A **weakly decreasing** variable goes down or stays the same. It need not prove termination, but can help analyse behaviour. The older term \"non-increasing\" caused confusion, because \"non-increasing\" is not the same as \"not increasing\".\n- A variable that is both weakly increasing and weakly decreasing is constant, like the parity variable of the robot.\n\nThe method generalises: if a strictly decreasing derived variable takes values in a **well-ordered** set, one with no infinite decreasing sequence, termination follows for the same reason.\n\n## Videos in this lesson\n\nThe embedded video is 2.9.2. Transcripts come from the caption files of MIT OpenCourseWare's upload at the Internet Archive.\n\n| Video | Archive copy | YouTube copy (MIT OpenCourseWare channel) |\n| --- | --- | --- |\n| 2.9.2 State Machines Invariants | [archive.org](https://archive.org/details/MIT6.042JS15/MIT6_042JS15_statemachines_ipod.mp4) | [YouTube](https://www.youtube.com/watch?v=VuG2JNcRXYg) |\n| 2.9.4 Derived Variables | [archive.org](https://archive.org/details/MIT6.042JS15/MIT6_042JS15_derivedvariables_ipod.mp4) | [YouTube](https://www.youtube.com/watch?v=a7JUH-EtHtI) |\n\nThe YouTube IDs were matched by title through web search results and were not opened from this computer, so treat them as `verify`.\n\nCaption notes: in the Die Hard solution the captions say \"until the one gallon jug is full\" where the three-gallon jug is meant, and the robot's unreachable target is given once as (0, 1) and once as (1, 0). Both are the same parity argument (`verify`).\n\n## Common pitfalls\n\n- **Checking only the start state.** An invariant must also be preserved by every transition.\n- **Confusing preserved invariants with properties true in all states.** Preservation is the method used to prove the latter.\n- **Proving partial correctness only.** Also show the machine terminates.\n- **Using a weakly decreasing variable for termination.** It may stay constant forever; it must strictly decrease.\n\n## Key takeaways\n\n- A state machine has states, a start state and transitions.\n- A preserved invariant that holds at the start holds in every reachable state (Floyd's Invariant Principle).\n- Multiples of 3 and parity are typical invariants that prove some states unreachable.\n- The invariant y · x^z = a^b proves fast exponentiation partially correct.\n- A strictly decreasing non-negative integer derived variable proves termination.\n",
+          "contentStatus": "full",
+          "videoId": "VuG2JNcRXYg",
+          "sourceUrl": "https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/resources/mit6_042js15_session9/"
+        },
+        {
+          "id": "recursive-data-and-structural-induction",
+          "title": "Recursive Data, Structural Induction and Recursive Functions",
+          "startSeconds": 0,
+          "endSeconds": 762,
+          "chapters": [
+            {
+              "title": "Recursive definitions",
+              "startSeconds": 0
+            },
+            {
+              "title": "The even integers",
+              "startSeconds": 60
+            },
+            {
+              "title": "Matched brackets",
+              "startSeconds": 180
+            },
+            {
+              "title": "The F18 functions",
+              "startSeconds": 540
+            }
+          ],
+          "summary": "Recursive definitions with base cases, constructors and the extremal clause, examples of even integers, matched brackets and F18 functions, structural induction, recursively defined functions, and ambiguity.",
+          "quiz": [
+            {
+              "question": "What does the extremal clause of a recursive definition say?",
+              "choices": [
+                "Nothing is in the set unless it is a base case or built by constructors",
+                "Every element is a base case",
+                "Constructors may be applied in any order"
+              ],
+              "correctIndex": 0,
+              "explanation": "The implicit 'that's all' clause rules out extra elements."
+            },
+            {
+              "question": "What must a structural induction proof check?",
+              "choices": [
+                "The base cases, and that each constructor preserves the property",
+                "Only the base cases",
+                "Only one constructor"
+              ],
+              "correctIndex": 0,
+              "explanation": "Both parts are needed to cover every element."
+            },
+            {
+              "question": "Why can a recursive function definition fail on an ambiguous data type?",
+              "choices": [
+                "An element built in more than one way may get different values",
+                "Ambiguous types have no base cases",
+                "Recursive functions cannot be defined on strings"
+              ],
+              "correctIndex": 0,
+              "explanation": "The loge example gives 16 both 9 and 7."
+            }
+          ],
+          "exercise": {
+            "prompt": "(a) Using the recursive definition of M, build the string [[]][] and say which choices of s and t produce it. (b) Prove by structural induction that every string in M has even length. (c) Compute the depth of [[]][] using depth([ s ] t) = max(1 + depth(s), depth(t)).",
+            "hint": "(a) Try s = [] and t = []. (b) The constructor adds two brackets. (c) Work from the inside."
+          },
+          "content": "## Introduction: defining data recursively\n\nRecursive data types define a class of objects from simpler objects of the same kind. This lesson covers recursive definitions, the extremal clause, structural induction, and recursively defined functions, including the problem of ambiguous definitions. It draws on three short videos from 6.042J Spring 2015.\n\nA recursive definition has **base cases**, which declare some starting objects to be in the type, and **constructor rules**, which build new objects from objects already built. Nothing is circular, because new objects are always built from earlier ones.\n\n## Example: the even integers\n\nDefine a set E of integers:\n\n- Base case: 0 ∈ E.\n- Constructor: if n ∈ E and n is not negative, then n + 2 ∈ E.\n- Constructor: if n ∈ E and n is positive, then −n ∈ E.\n\nStarting from 0 and adding 2 repeatedly gives 0, 2, 4, 6, …, and negating gives −2, −4, −6, …. So E contains all even integers. It contains nothing else, because of an implicit **extremal clause**: the only members are the base cases and objects built from them by constructors. This \"that's all\" clause is rarely written but always understood.\n\n## Example: matched brackets\n\nThe set M of strings of matched brackets (brackets are used instead of parentheses so they are not confused with grouping symbols) is defined by:\n\n- Base case: the empty string is in M.\n- Constructor: if s and t are in M, then `[ s ] t` is in M.\n\nFrom the empty string the constructor gives `[]`. Then it gives `[[]]`, `[][]`, `[[]][]` and so on. The lecturer takes for granted that this produces exactly the matched strings, and refers to the notes for the argument. Using only the definition, no string in M starts with a right bracket: the empty string does not, and every constructed string starts with a left bracket, and by the extremal clause there are no other members.\n\n## Example: the F18 functions\n\nThe **F18 functions** are meant to cover the functions of one real variable met in first-term calculus.\n\n- Base cases: the identity function, every constant function, and sin x.\n- Constructors: if f and g are in F18, so are f + g, f · g, 2^f, the inverse of f (where defined) and the composition of f and g.\n\nSome checks: −x is (−1) · x. √x is the inverse of x · x. cos x = sin(x + π/2), and x + π/2 is a sum of the identity and a constant, composed with sin. Students pointed out this route; another uses √(1 − sin² x). For log x, first get e^x = 2^(x · log₂ e), then take the inverse. The same function can often be built in several ways, which matters later.\n\n## Structural induction\n\nEvery recursive definition carries a proof method, **structural induction**. To prove that every element of a recursively defined type R has a property P:\n\n1. Show that every base case has property P.\n2. For each constructor, show that if its inputs have property P, then the constructed object has property P.\n\nFor E, 0 is even; if n is even then n + 2 is even and −n is even. So every member of E is even.\n\nFor M, let P(s) mean that s has equally many left and right brackets. The empty string has zero of each. If r and t have equally many of each, then `[ r ] t` has (right brackets in r) + (right brackets in t) + 1 right brackets, and the same count of left brackets, so the two counts are equal. Hence every string in M has equally many left and right brackets.\n\nThe lecturer also mentions that the F18 functions are closed under differentiation, which can be proved by structural induction as a class problem, and that this is one reason these functions are the ones studied in first-term calculus.\n\n## Recursive functions on recursive data\n\nA function f on a recursive type R is defined recursively by giving f directly on each base case, and defining f on a constructed object in terms of the object and the values of f on the parts it was built from.\n\n- **Depth of matched brackets.** depth(empty) = 0, and depth(`[ s ] t`) = max(1 + depth(s), depth(t)).\n- **Powers.** k^0 = 1 and k^(n+1) = k · k^n. This is structural recursion on the non-negative integers, defined by the base 0 and the constructor n → n + 1.\n\nProperties of such functions can be proved by structural induction. For example, |r| + 2 ≤ 2^(depth(r) + 1) for every r in M. For the empty string both sides are 2. If r = `[ s ] t`, then |r| + 2 = (|s| + 2) + (|t| + 2) ≤ 2^(depth(s)+1) + 2^(depth(t)+1) ≤ 2 · 2^(max(depth(s), depth(t)) + 1) = 2^(depth(r) + 1).\n\n## Ambiguous definitions\n\nDefine the positive powers of 2 recursively: 2 is one, and if x and y are positive powers of 2, so is x · y. Define log₂ recursively by log₂ 2 = 1 and log₂(x · y) = log₂ x + log₂ y. This gives log₂ 4 = 2 and log₂ 8 = 3, as expected.\n\nNow define a function loge with loge(2) = 1 and loge(x · y) = x + loge(y). Then loge(4) = 3, loge(8) = 5, and loge(16) = 8 + 1 = 9 using 16 = 8 · 2, but loge(16) = 2 + 5 = 7 using 16 = 2 · 8. The definition gives two different values.\n\nThe cause is **ambiguity**: 16 can be constructed in more than one way (8 · 2, 2 · 8, 4 · 4). When a recursive data type is ambiguous, a recursive function definition may not give a single value, and it must be proved carefully that it does. The log₂ definition does work, but that needs a proof. The single constructor chosen for M is unambiguous, so the depth function is well defined. F18 is very ambiguous.\n\n## Videos in this lesson\n\nThe embedded video is 2.10.2. Transcripts come from the caption files of MIT OpenCourseWare's upload at the Internet Archive.\n\n| Video | Archive copy | YouTube copy (MIT OpenCourseWare channel) |\n| --- | --- | --- |\n| 2.10.2 Recursive Data | [archive.org](https://archive.org/details/MIT6.042JS15/MIT6_042JS15_recursivedata_ipod.mp4) | [YouTube](https://www.youtube.com/watch?v=TXNXT3oBROw) |\n| 2.10.5 Structural Induction | [archive.org](https://archive.org/details/MIT6.042JS15/MIT6_042JS15_structuralinduction_ipod.mp4) | [YouTube](https://www.youtube.com/watch?v=VWIDwHCGJDQ) |\n| 2.10.8 Recursive Functions | [archive.org](https://archive.org/details/MIT6.042JS15/MIT6_042JS15_recursivefunctions_ipod.mp4) | [YouTube](https://www.youtube.com/watch?v=tOsdeaYDCMk) |\n\nThe YouTube IDs were matched by title through web search results and were not opened from this computer, so treat them as `verify`.\n\n## Common pitfalls\n\n- **Forgetting the extremal clause.** Without \"nothing else is included\", a recursive definition does not pin down the set.\n- **Skipping a constructor case.** Structural induction needs a case for every constructor.\n- **Assuming a recursive function is well defined.** On an ambiguous type it may assign several values.\n- **Using known properties of a function while defining it.** Prove properties from the recursive definition alone.\n\n## Key takeaways\n\n- Recursive definitions have base cases, constructors and an implicit extremal clause.\n- Structural induction proves properties of all elements of a recursive type by checking base cases and constructors.\n- Recursive functions are defined on base cases and then on constructed objects using the values on the parts.\n- Ambiguous constructions can make a recursive function definition inconsistent.\n",
+          "contentStatus": "full",
+          "videoId": "TXNXT3oBROw",
+          "sourceUrl": "https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/resources/mit6_042js15_session10/"
+        }
+      ]
+    },
+    {
+      "id": "part-d-infinite-sets",
+      "title": "Part D: Infinite sets and the limits of computation",
+      "lessons": [
+        {
+          "id": "infinite-sets-cantor-and-russell",
+          "title": "Cardinality, Countable Sets, Cantor's Theorem, the Halting Problem and Russell's Paradox",
+          "startSeconds": 0,
+          "endSeconds": 775,
+          "chapters": [
+            {
+              "title": "Why infinite sets matter",
+              "startSeconds": 0
+            },
+            {
+              "title": "Cantor's idea of comparing sizes",
+              "startSeconds": 120
+            },
+            {
+              "title": "Bijections and infinite bit strings",
+              "startSeconds": 240
+            },
+            {
+              "title": "Size properties",
+              "startSeconds": 360
+            },
+            {
+              "title": "Adding one element",
+              "startSeconds": 600
+            }
+          ],
+          "summary": "Comparing sizes of infinite sets with bijections and surjections, countable sets including the rationals, diagonal arguments and Cantor's theorem, the undecidability of the halting problem, and Russell's paradox.",
+          "quiz": [
+            {
+              "question": "Which set is countable?",
+              "choices": [
+                "The rational numbers",
+                "The real numbers",
+                "The infinite binary sequences"
+              ],
+              "correctIndex": 0,
+              "explanation": "The rationals are hit by a surjection from pairs of integers."
+            },
+            {
+              "question": "What does Cantor's theorem say?",
+              "choices": [
+                "There is no surjection from A onto its power set",
+                "Every set is countable",
+                "Every power set is finite"
+              ],
+              "correctIndex": 0,
+              "explanation": "The diagonal set D = {a | a not in f(a)} is always missed."
+            },
+            {
+              "question": "Why is there no procedure that decides whether a string halts on itself?",
+              "choices": [
+                "Assuming one lets you build a procedure that halts exactly when it does not",
+                "Programs are too long",
+                "All strings halt"
+              ],
+              "correctIndex": 0,
+              "explanation": "The modified procedure gives t halts iff t does not halt."
+            },
+            {
+              "question": "How is Russell's paradox resolved?",
+              "choices": [
+                "By not treating the collection of sets that are not members of themselves as a set",
+                "By denying that sets exist",
+                "By listing all sets"
+              ],
+              "correctIndex": 0,
+              "explanation": "The contradiction only arises if W is itself a set."
+            }
+          ],
+          "exercise": {
+            "prompt": "(a) Describe a bijection between the non-negative integers and all integers. (b) Suppose infinite binary sequences were listed as rows. Explain how to build a sequence missing from the list. (c) Explain why the existence of noncomputable infinite binary sequences follows from countability of procedures.",
+            "hint": "(a) Alternate non-negative and negative values. (b) Flip the diagonal bits. (c) There are countably many procedures but uncountably many sequences."
+          },
+          "content": "## Introduction: comparing infinite sets\n\nCardinality is the word used for the size of infinite sets. Infinite sets matter in computer science even though every stored object is finite: the set of all integers, or of all matrices, is infinite. Reasoning about them forces careful use of definitions, because some finite intuitions carry over and others do not, and it leads to limits on what computers can compute. This lesson covers cardinality, countable sets, Cantor's theorem, the halting problem and Russell's paradox, from five short videos of 6.042J Spring 2015.\n\nCantor, working on Fourier series in the late 19th century, was led to compare sizes of infinite sets. For finite sets, |A| ≥ |B| iff A surj B, and |A| = |B| iff A bij B. Cantor's idea is to use these mapping relations as the definition for infinite sets: A surj B means A is at least as big as B, and A bij B means A and B are the same size. The course compares sizes rather than assigning infinite cardinal numbers.\n\nThere is a bijection between the power set of the non-negative integers ℕ and the infinite binary sequences {0, 1}^ω: a subset is encoded by a sequence with a 1 in each position that belongs to the subset. This extends the earlier bijection between finite bit strings and subsets.\n\n## Size properties for infinite sets\n\n- If A bij B and B bij C, then A bij C, by composing the bijections.\n- If A surj B and B surj C, then A surj C, because the composition of surjections is a surjection.\n- If A surj B and B surj A, then A bij B. This is the Schröder–Bernstein theorem, which is true but not obvious.\n\nInfinite sets behave differently in one way: adding one element does not increase the size. The map n → n + 1 is a bijection from ℕ to the positive integers. Listing all integers as 0, 1, −1, 2, −2, … gives a bijection between ℕ and ℤ, so \"half\" of the integers is the same size as all of them.\n\n## Countable sets\n\nA set is **countable** if its elements can be listed a0, a1, a2, … so that every element appears. Formally, A is countable if it is finite or there is a bijection between A and ℕ (in the second case it is countably infinite). The positive integers and all integers are countable.\n\n- **Finite binary strings** {0, 1}\\* are countable: list the empty string, then the strings of length 1, length 2, and so on.\n- **Pairs of non-negative integers** are countable: list pairs by the sum of their coordinates, (0, 0); (0, 1), (1, 0); (0, 2), (1, 1), (2, 0); and so on.\n\nA useful lemma: A is countable iff there is a surjection from ℕ to A, that is, a listing that may repeat. If A is infinite, remove later repeats from left to right to get a bijection. As a corollary, to show A is countable it is enough to find a surjection onto A from any set known to be countable.\n\nThe **rational numbers** are countable. Map a pair (m, n) of non-negative integers to m/n, sending pairs with n = 0 to a fixed rational such as 1/2. This is a surjection from ℕ × ℕ onto the non-negative rationals, so they are countable, and the same idea covers all rationals.\n\n## Cantor's theorem and diagonal arguments\n\nThe infinite binary sequences are not countable. Suppose s0, s1, s2, … were a list of all of them, written as rows of a matrix. Build a new sequence whose i-th bit is the opposite of the i-th bit of si. This **diagonal** sequence differs from row i in position i, so it is missing from the list. Hence there is no surjection from ℕ onto {0, 1}^ω.\n\nDefine A strict B to mean there is no surjection from A to B, read as \"A is strictly smaller than B\". So ℕ strict {0, 1}^ω.\n\n**Cantor's theorem:** A strict P(A) for every set A, finite or infinite. Given any function f from A to the power set of A, define the diagonal set D = {a ∈ A | a ∉ f(a)}. For every a, D differs from f(a) on whether it contains a, so D is not in the range of f, and f is not a surjection. Taking A = ℕ, the power set of ℕ is uncountable.\n\nThe contrapositive of the countability corollary helps: if A is uncountable and there is a surjection from C onto A, then C is uncountable. Since {0, 1}^ω is in bijection with the power set of ℕ, this gives a second proof that the infinite binary sequences are uncountable.\n\nThe **real numbers** are uncountable because there is a surjection from ℝ onto {0, 1}^ω. Map a real to the binary digits of its binary expansion, ignoring the binary point. Expansions ending in infinite 1s equal expansions ending in infinite 0s, as with 0.999… = 1.000… in decimal; the negative reals are used to hit the versions that would otherwise be missed.\n\n## The halting problem\n\nA procedure can be typed as a finite ASCII string, and finite ASCII strings are countable, so there are only countably many procedures. An infinite binary sequence is **computable** if some procedure returns its n-th digit on input n. There are only countably many computable sequences, but uncountably many sequences in all, so noncomputable sequences exist; in fact most sequences are noncomputable.\n\nTo find a concrete uncomputable problem, consider string procedures. Say a string s **halts** if the procedure that s describes returns successfully when applied to s itself. This is the diagonal idea: apply the s-th procedure to s.\n\nSuppose a procedure Q decided this: Q(s) returns yes if s halts and no otherwise. Build Q′ that returns yes when Q returns no, and fails to halt when Q returns yes. Let t be the text of Q′. Then t halts iff Q′(t) returns, iff t does not halt, a contradiction. So no procedure decides whether a string halts on itself.\n\nAs a corollary, no type-checker can perfectly predict run-time type errors. If a perfect checker C existed, build H: on input s, construct s′ that simulates s, skips any step that would cause a type error, and deliberately causes a type error if s returns successfully. Then s halts iff s′ has a run-time type error, so applying C to s′ decides halting, which is impossible. Similar reasoning rules out perfect checkers for many other properties of program behaviour.\n\n## Russell's paradox\n\nSelf-reference can cause trouble. \"This statement is false\" cannot be true or false consistently. Yet computer science uses self-reference freely: a Scheme list can be made to contain itself by pointer manipulation, and functions can be composed with themselves, as when composing square with itself gives the fourth power.\n\nMathematicians were more cautious because of **Russell's paradox**. In the late 19th century, sets were seen as the foundation of mathematics, and Frege built a careful set theory in which numbers, reals and functions could be constructed. Russell defined W to be the collection of all sets s such that s ∉ s. Then s ∈ W iff s ∉ s, and putting s = W gives W ∈ W iff W ∉ W. From a contradiction, anything can be proved, so the system was broken.\n\nThe resolution is to deny that W is a set, even though it is clearly described. That raises the question of which well-defined collections are sets and which are too big (sometimes called classes). By the 1930s the Zermelo–Fraenkel axioms were widely accepted as the axioms of set theory.\n\n## Videos in this lesson\n\nThe embedded video is 2.11.2. Transcripts come from the caption files of MIT OpenCourseWare's upload at the Internet Archive. The optional video 2.11.12 on set theory axioms is not included.\n\n| Video | Archive copy | YouTube copy (MIT OpenCourseWare channel) |\n| --- | --- | --- |\n| 2.11.2 Cardinality | [archive.org](https://archive.org/details/MIT6.042JS15/MIT6_042JS15_cardinality_ipod.mp4) | [YouTube](https://www.youtube.com/watch?v=QzSCf62kzjE) |\n| 2.11.4 Countable Sets | [archive.org](https://archive.org/details/MIT6.042JS15/MIT6_042JS15_countable_ipod.mp4) | [YouTube](https://www.youtube.com/watch?v=AipSRi3CyLg) |\n| 2.11.5 Cantor's Theorem | [archive.org](https://archive.org/details/MIT6.042JS15/MIT6_042JS15_cantor_ipod.mp4) | [YouTube](https://www.youtube.com/watch?v=4dj1ogUwTEM) |\n| 2.11.8 The Halting Problem (optional) | [archive.org](https://archive.org/details/MIT6.042JS15/MIT6_042JS15_haltingproblem_s13_ipod.mp4) | [YouTube](https://www.youtube.com/watch?v=WQHOImO0pX0) |\n| 2.11.10 Russell's Paradox | [archive.org](https://archive.org/details/MIT6.042JS15/MIT6_042JS15_Russell_paradox_ipod.mp4) | [YouTube](https://www.youtube.com/watch?v=5hETv64GIuE) |\n\nThe YouTube IDs were matched by title through web search results and were not opened from this computer, so treat them as `verify`.\n\n## Common pitfalls\n\n- **Using finite intuition for infinite sets.** Adding an element can leave the size unchanged.\n- **Assuming every infinite set is countable.** The reals and infinite binary sequences are not.\n- **Thinking a listing must avoid repeats.** A listing with repeats still proves countability.\n- **Treating every definable collection as a set.** Russell's collection is not a set.\n\n## Key takeaways\n\n- Infinite sets are compared by bijections and surjections.\n- Countable sets can be listed; ℕ, ℤ, finite strings, ℕ × ℕ and the rationals are countable.\n- Diagonal arguments show {0, 1}^ω, the power set of ℕ and ℝ are uncountable, and A is strictly smaller than its power set.\n- No procedure decides whether a program halts on its own description, and no type-checker is perfect.\n- Russell's paradox shows that not every well-defined collection can be a set.\n",
+          "contentStatus": "full",
+          "videoId": "QzSCf62kzjE",
+          "sourceUrl": "https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/resources/mit6_042js15_session11/"
+        }
+      ]
+    },
+    {
+      "id": "part-e-counting-and-sampling",
+      "title": "Part E: The pigeonhole principle, large numbers and sampling",
+      "lessons": [
+        {
+          "id": "pigeonhole-principle",
+          "title": "The Pigeonhole Principle",
+          "startSeconds": 0,
+          "endSeconds": 253,
+          "chapters": [
+            {
+              "title": "The simple form",
+              "startSeconds": 0
+            },
+            {
+              "title": "Five cards and four suits",
+              "startSeconds": 60
+            },
+            {
+              "title": "Ten cards and the generalised form",
+              "startSeconds": 120
+            }
+          ],
+          "summary": "The pigeonhole principle as the contrapositive of a mapping rule, cards and suits as an example, and the generalised form that some hole has at least the average number of pigeons, rounded up.",
+          "quiz": [
+            {
+              "question": "In a hand of five cards, what is guaranteed?",
+              "choices": [
+                "At least two cards of the same suit",
+                "At least three cards of the same suit",
+                "All cards of different suits"
+              ],
+              "correctIndex": 0,
+              "explanation": "Five cards and four suits means at least two share a suit."
+            },
+            {
+              "question": "With n pigeons and h holes, some hole has at least how many pigeons?",
+              "choices": [
+                "The ceiling of n/h",
+                "The floor of n/h",
+                "n − h"
+              ],
+              "correctIndex": 0,
+              "explanation": "Some hole has at least the average, rounded up."
+            },
+            {
+              "question": "The pigeonhole principle is the contrapositive of which rule?",
+              "choices": [
+                "A total injection from A to B implies |A| <= |B|",
+                "A bijection preserves size",
+                "A surjection from A to B implies |A| >= |B|"
+              ],
+              "correctIndex": 0,
+              "explanation": "If |A| > |B|, no total injection exists, so two arrows share a target."
+            }
+          ],
+          "exercise": {
+            "prompt": "(a) How many cards guarantee at least four cards of the same suit? (b) Show that in any group of 13 people, at least two were born in the same month. (c) Explain why 10 cards guarantee three of one suit but not four.",
+            "hint": "(a) With at most three per suit there are at most 12 cards. (c) Compare with 4 suits times 3."
+          },
+          "content": "## Introduction: a simple counting principle\n\nThe pigeonhole principle is a counting principle so obvious that you may use it without noticing. In its simple form, if there are more pigeons than pigeonholes, at least two pigeons share a hole. This lesson comes from one short video, 4.5.2, of 6.042J Spring 2015, and explains the principle, its link to mapping rules, and its generalised form.\n\n## The principle as a mapping rule\n\nThe principle restates a mapping rule seen earlier: if there is a total injection from A to B, then |A| ≤ |B|. The contrapositive says that if |A| > |B|, then no total injection from A to B exists. If every element of A has an arrow out, and there is no total injection, at least two arrows must land on the same element of B. Those arrows are the pigeons, and the elements of B are the holes.\n\nThe lecturer mentions applications in the text, such as showing that some people in the Boston area have exactly the same number of hairs on their heads, or that two different subsets of a set of numbers have the same sum, but works only a modest example in the video.\n\n## Cards and suits\n\nTake five cards. There are four suits: spades, hearts, diamonds and clubs. The cards are the pigeons and the suits are the holes. Since there are more cards than suits, at least two of the five cards have the same suit.\n\nNow take ten cards. Can every suit appear at most twice? No, because four suits with at most two cards each give at most eight cards, but there are ten. So at least one suit appears at least three times, and three is the best guarantee possible, since the cards could be spread so that no suit appears more than three times.\n\nThe reasoning is about averages: 10 cards in 4 suits means some suit has at least the average number, 10/4 = 2.5, and since the count is a whole number it is at least 3, the ceiling of 2.5.\n\n## The generalised pigeonhole principle\n\nIf n pigeons are each assigned to one of h holes, then some hole contains at least ⌈n/h⌉ pigeons, where ⌈ ⌉ means rounding up. The value n/h is the average number of pigeons per hole, and not every hole can be below average.\n\n| Cards (pigeons) | Suits (holes) | Guaranteed cards of one suit |\n| --- | --- | --- |\n| 5 | 4 | ⌈5/4⌉ = 2 |\n| 10 | 4 | ⌈10/4⌉ = 3 |\n\n## Videos in this lesson\n\nThe embedded video is 4.5.2. The transcript comes from the caption file of MIT OpenCourseWare's upload at the Internet Archive.\n\n| Video | Archive copy | YouTube copy (MIT OpenCourseWare channel) |\n| --- | --- | --- |\n| 4.5.2 The Pigeonhole Principle | [archive.org](https://archive.org/details/MIT6.042JS15/MIT6_042JS15_pigeonhole_video_ipod.mp4) | [YouTube](https://www.youtube.com/watch?v=4Dz4vNUxnZM) |\n\nThe YouTube copy is titled \"3.5.1 The Pigeonhole Principle\" and its listed duration, 4:13, matches the archive file. The ID was matched through web search results and not opened from this computer, so treat it as `verify`.\n\n## Common pitfalls\n\n- **Forgetting that the injection must be total.** The mapping rule needs an arrow out of every pigeon.\n- **Rounding down.** The guaranteed number is the average rounded up, not down.\n- **Claiming more than the guarantee.** The principle gives a lower bound on the fullest hole, not an exact count.\n\n## Key takeaways\n\n- If more pigeons than holes, at least two pigeons share a hole.\n- The principle is the contrapositive of the rule that a total injection from A to B implies |A| ≤ |B|.\n- With n pigeons and h holes, some hole has at least ⌈n/h⌉ pigeons.\n- Five cards guarantee two of one suit; ten cards guarantee three of one suit.\n",
+          "contentStatus": "full",
+          "videoId": "4Dz4vNUxnZM",
+          "sourceUrl": "https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/resources/mit6_042js15_textbook_pdf/"
+        },
+        {
+          "id": "law-of-large-numbers-and-sampling",
+          "title": "The Law of Large Numbers, Sampling and Confidence",
+          "startSeconds": 0,
+          "endSeconds": 829,
+          "chapters": [
+            {
+              "title": "What the mean means",
+              "startSeconds": 0
+            },
+            {
+              "title": "Bernoulli on observations",
+              "startSeconds": 60
+            },
+            {
+              "title": "Numerical examples",
+              "startSeconds": 180
+            },
+            {
+              "title": "Stating the weak law",
+              "startSeconds": 480
+            },
+            {
+              "title": "The limit",
+              "startSeconds": 660
+            }
+          ],
+          "summary": "The weak law of large numbers, its proof from Chebyshev's bound, the pairwise independent sampling theorem, birthday matching as an example of pairwise independence, and the meaning of confidence in sampling.",
+          "quiz": [
+            {
+              "question": "What does the weak law of large numbers say?",
+              "choices": [
+                "The probability that the average of many trials is within any fixed tolerance of the mean tends to 1",
+                "The average always equals the mean",
+                "The mean is the most likely value"
+              ],
+              "correctIndex": 0,
+              "explanation": "For every delta > 0, the chance of being within delta of the mean tends to 1."
+            },
+            {
+              "question": "What is Var(An) for the average of n pairwise independent variables with variance σ²?",
+              "choices": [
+                "σ²/n",
+                "σ²/n²",
+                "nσ²"
+              ],
+              "correctIndex": 0,
+              "explanation": "Dividing the sum by n divides variance by n², and the sum has variance nσ²."
+            },
+            {
+              "question": "Why are birthday-match indicators not mutually independent?",
+              "choices": [
+                "If Albert matches Drew and Albert matches Mike, then Drew matches Mike",
+                "Birthdays are never uniform",
+                "They have different expectations"
+              ],
+              "correctIndex": 0,
+              "explanation": "Two overlapping matches determine the third."
+            },
+            {
+              "question": "Why is a sampling result stated as confidence rather than probability?",
+              "choices": [
+                "The unknown quantity is a fixed constant; only the sampling is random",
+                "Confidence is always larger",
+                "The sample size is unknown"
+              ],
+              "correctIndex": 0,
+              "explanation": "The true average is not a random variable."
+            }
+          ],
+          "exercise": {
+            "prompt": "(a) For pairwise independent variables with σ = 2, how large must n be so that the probability the average is more than 0.5 from the mean is at most 0.1? (b) Find the expected number of matching birthday pairs among 23 people. (c) Explain why saying 'the probability that the true river average is 180 ± 20 is 95%' misstates the sampling result.",
+            "hint": "(a) Use (1/n)(σ/δ)² <= 0.1. (b) C(23, 2)/365. (c) The true average is fixed."
+          },
+          "content": "## Introduction: what the mean means\n\nThe law of large numbers makes precise the idea behind probability and expectation. A fair die has mean 3.5, which never appears on a face, yet the average of many rolls is expected to be close to 3.5. Likewise, the probability 1/6 of rolling a six means that in many rolls the fraction of sixes should be close to 1/6. This lesson covers the law of large numbers, the pairwise independent sampling theorem, birthday matching, and sampling and confidence. It draws on four short videos from 6.042J Spring 2015.\n\nJacob Bernoulli (1659–1705) discovered the law of large numbers; his book *Ars Conjectandi* was published after his death. He wrote that even without instruction, people know that more observations reduce the danger of straying from the mark, and asked whether, with enough observations, the probability of getting the true ratio can exceed any given degree of certainty.\n\n## Numerical examples\n\nFor n rolls of a fair die, the lecturer computed the probability that the number of sixes is within 10% or within 5% of the expected number n/6.\n\n| Rolls n | Expected sixes | Within 10% | Within 5% |\n| --- | --- | --- | --- |\n| 6 | 1 | about 0.4 | 0.4 |\n| 60 | 10 | 0.26 | 0.14 |\n| 600 | 100 | 0.72 | not stated |\n| 3,000 | 500 | 0.98 | 0.78 |\n| 6,000 | 1,000 | above 0.999 | not stated |\n\nAs n grows, the chance of being close to the expected value rises. Tightening the tolerance lowers it. If 3,000 rolls give a number of sixes far from 500, that is evidence the die is loaded. Some of the interval endpoints in the captions are inconsistent with the stated percentages, so check them against the video (`verify`).\n\n## Statement of the weak law\n\nModel n repeated observations of a random variable R by **i.i.d.** random variables R1, …, Rn: mutually independent and identically distributed, each with the same distribution and mean μ as R. Let An be their average. Bernoulli's question becomes: is An probably close to μ when n is large? For any tolerance δ > 0, the probability that |An − μ| ≤ δ tends to 1 as n grows. Equivalently, the probability that the average is more than δ away from the mean tends to 0. This is the **weak law of large numbers**. It is a limiting statement, so applications need to know how fast the limit is approached.\n\n## Proof and the pairwise independent sampling theorem\n\nAssume the variables also have a finite variance σ². First, E[An] = μ, by linearity of expectation. Chebyshev's bound says the probability that An differs from its mean by more than δ is at most Var(An)/δ². So it is enough to show Var(An) → 0.\n\nVar(An) = Var((R1 + … + Rn)/n). Dividing by n divides the variance by n², and by independence the variance of the sum is the sum of the variances, nσ². So Var(An) = σ²/n, which tends to 0, proving the weak law.\n\nThe proof only used that the variables have the same mean and variance and that variances add, which needs only **pairwise independence**, not mutual independence, and not identical distributions. So the proof gives a quantitative result, the **pairwise independent sampling theorem**: if R1, …, Rn are pairwise independent with the same finite mean μ and variance σ², then\n\nPr[|An − μ| > δ] ≤ (1/n)(σ/δ)².\n\nGiven σ, δ and a target probability, this tells you how large a sample n is needed.\n\n## Birthday matching and pairwise independence\n\nWith 27 people, the probability that two share a birthday is almost 2/3, and the lecturer mentions a birthday attack on cryptosystems as an application. Suppose n people have birthdays chosen independently and uniformly from d days. Let P be the number of pairs of people with matching birthdays, and let Mij be the indicator that persons i and j match. Then P is the sum of the Mij over the C(n, 2) pairs, and E[Mij] = 1/d, so E[P] = C(n, 2)/d. For 110 students and 365 days this is about 16.4.\n\nThe indicators are pairwise independent. For two disjoint pairs this is clear. For two pairs that share a person, such as Albert–Drew and Albert–Mike, uniformity matters: whatever birthday Albert has, Mike has probability 1/d of matching it. The lecturer gives this as a plausible argument and refers to class problems for a rigorous proof. They are not mutually independent: if Albert matches Drew and Albert matches Mike, then Drew matches Mike.\n\nThe variance of an indicator is pq, here (1/365)(1 − 1/365), and by pairwise independence Var(P) is the sum of these, about 16.37, so σ is less than 4. Chebyshev gives at least a 3/4 chance that P is within 2σ of 16.4, roughly between 9 and 25 pairs. In the class of 110 with data, there were 21 pairs: 12 single pairs and three triples, and each triple counts as three pairs.\n\n## Sampling and confidence\n\nTo judge whether the Charles River is safe to swim in, the EPA requires the average coliform microbial density (CMD) to be below 200. Thirty-two measurements at random times and places averaged 180. If this estimate is within 20 of the true average c, the true average is below 200.\n\nEach measurement is a random variable with mean c, and A32 is their average. Plug n = 32 and δ = 20 into the sampling theorem. The standard deviation is unknown. If past measurements never differed by more than l = 50, then σ ≤ l/2 = 25. With σ = 25 the bound gives a probability below 0.05 that the average is more than 20 away from c.\n\nIt is tempting to say \"the probability that c is within 20 of 180 is at least 95%\", but that is wrong. The true average c is a fixed physical quantity, not a random variable; the randomness is in the sampling. The correct statement is that the sampling process produces an average within 20 of the truth at least 95% of the time, so the result is reported as a **confidence** statement: c is 180 ± 20 at the 95% confidence level.\n\nThe lecturer closes with a warning: a reported high-confidence result comes from some random experiment, and it is worth asking what that experiment was, whether you believe it, and how many experiments were tried but not reported. Results that are not interesting often go unpublished, while surprising results, which can be wrong, get published. He mentions GlaxoSmithKline's 2012 settlement and later release of clinical trial data, and an XKCD cartoon about green jelly beans.\n\n## Videos in this lesson\n\nThe embedded video is 5.8.2. Transcripts come from the caption files of MIT OpenCourseWare's upload at the Internet Archive.\n\n| Video | Archive copy | YouTube copy (MIT OpenCourseWare channel) |\n| --- | --- | --- |\n| 5.8.2 Law Of Large Numbers | [archive.org](https://archive.org/details/MIT6.042JS15/MIT6_042JS15_largenumbers_video_ipod.mp4) | [YouTube](https://www.youtube.com/watch?v=-yo3YxfY47g) |\n| 5.8.4 Independent Sampling Theorem | [archive.org](https://archive.org/details/MIT6.042JS15/MIT6_042JS15_pairwisesample_video_ipod.mp4) | [YouTube](https://www.youtube.com/watch?v=MMn7q1M7pGI) |\n| 5.8.6 Birthday Matching | [archive.org](https://archive.org/details/MIT6.042JS15/MIT6_042JS15_birthday_video_ipod.mp4) | [YouTube](https://www.youtube.com/watch?v=TWVntUfXsKs) |\n| 5.8.8 Sampling & Confidence | [archive.org](https://archive.org/details/MIT6.042JS15/MIT6_042JS15_confidence_video_ipod.mp4) | [YouTube](https://www.youtube.com/watch?v=Q-6Cw8tYVeY) |\n\nThe YouTube IDs were matched by title through web search results and were not opened from this computer, so treat them as `verify`. In the confidence video the captions say \"greater than 0.095\" where 0.95 is meant (`verify`).\n\n## Common pitfalls\n\n- **Expecting the mean to appear as a value.** The mean describes the long-run average.\n- **Assuming mutual independence is needed.** Pairwise independence is enough for variances to add.\n- **Treating pairwise independent events as mutually independent.** Birthday matches of overlapping pairs show the difference.\n- **Calling confidence a probability about the unknown constant.** The constant is fixed; the sampling process is random.\n- **Ignoring unreported experiments.** Published high-confidence results may be selected.\n\n## Key takeaways\n\n- The weak law of large numbers says the average of many i.i.d. trials is probably close to the mean.\n- Chebyshev's bound and Var(An) = σ²/n prove it.\n- The pairwise independent sampling theorem bounds the error probability by (1/n)(σ/δ)².\n- Birthday pair indicators are pairwise but not mutually independent.\n- Sampling results are confidence statements about a procedure, not probabilities about a fixed unknown value.\n",
+          "contentStatus": "full",
+          "videoId": "-yo3YxfY47g",
+          "sourceUrl": "https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/resources/mit6_042js15_textbook_pdf/"
+        }
+      ]
+    }
+  ],
+  "summarySource": "transcript"
+}
