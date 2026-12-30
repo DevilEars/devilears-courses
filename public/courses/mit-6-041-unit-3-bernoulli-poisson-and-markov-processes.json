@@ -1,0 +1,703 @@
+{
+  "id": "mit-6-041-unit-3-bernoulli-poisson-and-markov-processes",
+  "title": "Probabilistic Systems Analysis and Applied Probability, Unit 3: Bernoulli, Poisson and Markov Processes (MIT 6.041)",
+  "description": "Unit 3 of MIT’s probability course: the Bernoulli process, the Poisson process, and Markov chains. Six written lessons, one per lecture from MIT OpenCourseWare’s 6.041 Probabilistic Systems Analysis and Applied Probability video lectures by Prof. John Tsitsiklis (Fall 2010). Each lesson has notes, a quiz and an exercise, so you can learn without watching the video.",
+  "level": "Intermediate",
+  "category": "Mathematics",
+  "source": {
+    "name": "MIT OpenCourseWare",
+    "channelUrl": "https://www.youtube.com/@mitocw",
+    "creator": "Prof. John Tsitsiklis",
+    "videoTitle": "MIT 6.041 Probabilistic Systems Analysis and Applied Probability (Fall 2010), video lectures by Prof. John Tsitsiklis, lectures 13–18",
+    "videoId": "gMTiAeE0NCw",
+    "videoUrl": "https://www.youtube.com/watch?v=gMTiAeE0NCw",
+    "duration": "5:08:23",
+    "durationSeconds": 18503,
+    "kind": "ocw",
+    "courseUrl": "https://ocw.mit.edu/courses/6-041-probabilistic-systems-analysis-and-applied-probability-fall-2010/",
+    "license": {
+      "name": "CC BY-NC-SA 4.0",
+      "url": "https://creativecommons.org/licenses/by-nc-sa/4.0/"
+    }
+  },
+  "thumbnailUrl": "https://ocw.mit.edu/courses/6-041-probabilistic-systems-analysis-and-applied-probability-fall-2010/cfc114d5c85a0a7c7be2f638d18851ca_6-041f10.jpg",
+  "modules": [
+    {
+      "id": "part-a-bernoulli-and-poisson",
+      "title": "Part A: Bernoulli and Poisson processes",
+      "lessons": [
+        {
+          "id": "lecture-13-bernoulli-process",
+          "title": "Lecture 13: Bernoulli Process",
+          "startSeconds": 0,
+          "endSeconds": 3056,
+          "chapters": [
+            {
+              "title": "Random processes",
+              "startSeconds": 0
+            },
+            {
+              "title": "The Bernoulli process and examples",
+              "startSeconds": 120
+            },
+            {
+              "title": "Describing a random process",
+              "startSeconds": 360
+            },
+            {
+              "title": "Infinite sequences and zero-probability events",
+              "startSeconds": 540
+            },
+            {
+              "title": "Memorylessness",
+              "startSeconds": 960
+            },
+            {
+              "title": "Number of arrivals and time of the first arrival",
+              "startSeconds": 1080
+            },
+            {
+              "title": "Fresh starts and independence",
+              "startSeconds": 1320
+            },
+            {
+              "title": "Lengths of runs",
+              "startSeconds": 1620
+            },
+            {
+              "title": "Interarrival times and the k-th arrival",
+              "startSeconds": 1980
+            },
+            {
+              "title": "The Pascal PMF",
+              "startSeconds": 2220
+            },
+            {
+              "title": "Splitting a Bernoulli process",
+              "startSeconds": 2520
+            },
+            {
+              "title": "Merging Bernoulli processes",
+              "startSeconds": 2820
+            }
+          ],
+          "summary": "This lecture introduces random processes through the Bernoulli process, a sequence of independent Bernoulli trials. It covers memorylessness, geometric interarrival times, the Pascal distribution of the time of the k-th arrival, and splitting and merging of Bernoulli processes.",
+          "quiz": [
+            {
+              "question": "What is a Bernoulli process?",
+              "choices": [
+                "A single trial with two outcomes",
+                "A sequence of independent trials, each a success with the same probability p",
+                "A sequence of trials whose success probability grows with time"
+              ],
+              "correctIndex": 1,
+              "explanation": "The trials are independent and identically distributed."
+            },
+            {
+              "question": "In a Bernoulli process with success probability p, what is the distribution of the time T1 of the first success?",
+              "choices": [
+                "Binomial with parameters n and p",
+                "Uniform",
+                "Geometric with parameter p"
+              ],
+              "correctIndex": 2,
+              "explanation": "P(T1 = k) = (1 − p)^(k − 1) p."
+            },
+            {
+              "question": "What does memorylessness of the Bernoulli process mean?",
+              "choices": [
+                "The future after a time chosen without foresight is a fresh Bernoulli process, independent of the past",
+                "The process remembers how long it has waited",
+                "Successes become more likely after failures"
+              ],
+              "correctIndex": 0,
+              "explanation": "Independence of trials means the past does not affect the future, as long as the starting time is not chosen by looking ahead."
+            },
+            {
+              "question": "A Bernoulli process with parameter p is split: each arrival is sent to stream 1 with probability q, independently. What is stream 1?",
+              "choices": [
+                "Not a Bernoulli process",
+                "A Bernoulli process with parameter p q",
+                "A Bernoulli process with parameter p + q"
+              ],
+              "correctIndex": 1,
+              "explanation": "Each slot has an arrival in stream 1 with probability p q, independently of other slots."
+            }
+          ],
+          "exercise": {
+            "prompt": "(a) A Bernoulli process has p = 0.2. Find the probability that the first arrival occurs at time 3, and the expected time of the first arrival. (b) For the same process, find the probability that the second arrival occurs at time 5. (c) Two independent Bernoulli processes with parameters 0.3 and 0.4 are merged, recording an arrival in a slot if either process has one. Find the parameter of the merged process.",
+            "hints": [
+              "For (a), P(T1 = 3) = (1 − p)^2 p and E[T1] = 1/p.",
+              "For (b), use the Pascal PMF: exactly one arrival in the first 4 slots, and an arrival at slot 5.",
+              "For (c), the probability of no arrival in a slot is 0.7 × 0.6."
+            ]
+          },
+          "content": "## Introduction: random processes\n\nEarlier lectures covered the basic tools for computing distributions. This lecture begins **random processes**, also called **stochastic processes**: collections of random variables indexed by time. Discrete-time processes come first, and the ideas carry over to continuous time. The first example is the **Bernoulli process**.\n\n## The Bernoulli process\n\nA Bernoulli process is a sequence of independent **Bernoulli trials**, like coin flips, each a success (1) with probability p and a failure (0) with probability 1 − p. In arrival language, a success is an **arrival**.\n\nExamples:\n\n- whether a stock index goes up or down on a given day;\n- arrivals of jobs at a server, or requests to a service system, in short time slots.\n\nThe model assumes p is constant over time, although in reality arrivals at a bank may be more frequent around noon.\n\n## Describing a random process\n\nA discrete-time process can be seen as a sequence of random variables X1, X2, X3, ... Knowing the distribution of each Xt is not enough. We also need the **joint distributions** of any collection, such as (X2, X5, X7). For a Bernoulli process, independence makes every joint PMF a product of the individual PMFs.\n\nAnother view: the sample space is the set of all infinite sequences of zeros and ones.\n\n### Infinite sequences\n\nWhat is the probability that every trial is a success? The event is contained in the event that the first k trials are successes, which has probability p^k, for every k. If p < 1, p^k → 0, so the probability of infinitely many successes in a row is 0. Every particular infinite sequence likewise has probability 0, yet one sequence occurs. The space of infinite sequences behaves somewhat like a continuous space.\n\n## Memorylessness\n\nBoth the Bernoulli process and its continuous-time counterpart, the Poisson process, are **memoryless**: whatever happened in the past does not affect the future. Markov chains, studied later, allow some dependence across time.\n\n## Number of arrivals and the first arrival\n\n- The number of arrivals in n slots is **binomial** with parameters n and p.\n- The time T1 of the first arrival is **geometric**: P(T1 = k) = (1 − p)^(k − 1) p, with E[T1] = 1/p. The variance is (1 − p)/p^2, a formula given in the textbook.\n\n## Fresh starts\n\nSuppose someone starts watching the process at a certain time. If that time is chosen based only on the past, for example \"start at noon\" or \"start right after the third success\", the future is a fresh Bernoulli process, independent of the past. If the time is chosen with foresight, for example \"start just before three successes in a row\", the future is no longer a fresh process.\n\n### Lengths of runs\n\nA lottery ticket is bought every day, and L is the length of the first string of losing days. One might argue that L + 1 is geometric, but L cannot be 0, while a geometric variable minus 1 can be 0. The catch: being told to start watching at the beginning of the losing streak means knowing that the next day is a loss, which looks into the future.\n\nThe correct argument: start watching right *after* the first losing day. From then on the process is fresh, and the time until the first winning day is geometric with parameter p. That interval has the same length as the losing streak, so **L is geometric with parameter p**.\n\n## Interarrival times and the k-th arrival\n\nLet Tk be the time between the (k − 1)th and k-th arrivals, and Yk = T1 + ... + Tk the time of the k-th arrival. After each arrival, the process starts afresh, so the interarrival times T1, T2, ... are **independent geometric** random variables with parameter p.\n\nTherefore E[Yk] = k/p and var(Yk) = k(1 − p)/p^2. The distribution of Yk can be found by convolving the geometric PMF with itself k − 1 times.\n\n### The Pascal PMF\n\nDirectly: Yk = t means exactly k − 1 arrivals in the first t − 1 slots, and an arrival at slot t. So\n\n```text\nP(Yk = t) = (t − 1 choose k − 1) p^k (1 − p)^(t − k),   t = k, k + 1, ...\n```\n\nThis is the **Pascal PMF**.\n\n## Splitting\n\nArrivals come as a Bernoulli process with parameter p, and each arrival is sent to server 1 with probability q or to server 2 with probability 1 − q, independently. Each slot has an arrival at server 1 with probability p q, independently of other slots, so each stream is a Bernoulli process, with parameters p q and p(1 − q).\n\n## Merging\n\nTwo independent Bernoulli processes, such as arrivals of men and women, are merged: a slot records an arrival if either process has one. The probability of an arrival in a slot is 1 − (1 − p)(1 − q), and slots remain independent, so the merged process is Bernoulli with that parameter.\n\n## Common pitfalls\n\n- **Choosing a starting time with foresight.** Memorylessness requires that the starting time does not depend on the future.\n- **Treating the first losing streak as a geometric variable minus 1.** The streak length itself is geometric with parameter p.\n- **Confusing the number of arrivals with the arrival time.** The number in n slots is binomial; the time of the k-th arrival is Pascal.\n- **Adding parameters when merging.** The merged parameter is 1 − (1 − p)(1 − q), not p + q.\n- **Assuming p changes with time.** The Bernoulli process uses a constant p.\n\n## Key takeaways\n\n- A Bernoulli process is a sequence of independent trials with constant success probability p.\n- The number of arrivals in n slots is binomial; interarrival times are independent and geometric.\n- The time of the k-th arrival has the Pascal PMF and mean k/p.\n- The process is memoryless when the observation starts without foresight.\n- Splitting and merging independent Bernoulli processes give Bernoulli processes.\n",
+          "contentStatus": "full",
+          "videoId": "gMTiAeE0NCw",
+          "sourceUrl": "https://ocw.mit.edu/courses/6-041-probabilistic-systems-analysis-and-applied-probability-fall-2010/resources/lecture-13-bernoulli-process/",
+          "speaker": "Prof. John Tsitsiklis"
+        },
+        {
+          "id": "lecture-14-poisson-process-i",
+          "title": "Lecture 14: Poisson Process I",
+          "startSeconds": 0,
+          "endSeconds": 3162,
+          "chapters": [
+            {
+              "title": "Review of the Bernoulli process",
+              "startSeconds": 0
+            },
+            {
+              "title": "Memorylessness revisited",
+              "startSeconds": 240
+            },
+            {
+              "title": "From discrete slots to continuous time",
+              "startSeconds": 540
+            },
+            {
+              "title": "Definition of the Poisson process",
+              "startSeconds": 600
+            },
+            {
+              "title": "Small intervals",
+              "startSeconds": 840
+            },
+            {
+              "title": "The Poisson PMF as a limit",
+              "startSeconds": 1080
+            },
+            {
+              "title": "Mean and variance",
+              "startSeconds": 1620
+            },
+            {
+              "title": "Applications",
+              "startSeconds": 1740
+            },
+            {
+              "title": "Arrival times and the Erlang distribution",
+              "startSeconds": 1980
+            },
+            {
+              "title": "Interarrival times are exponential",
+              "startSeconds": 2280
+            },
+            {
+              "title": "Merging Poisson processes",
+              "startSeconds": 2580
+            },
+            {
+              "title": "Where did an arrival come from?",
+              "startSeconds": 3060
+            }
+          ],
+          "summary": "This lecture defines the Poisson process as a continuous-time limit of Bernoulli processes. It derives the Poisson distribution for the number of arrivals, the Erlang distribution for arrival times, and exponential interarrival times, and discusses merging and the origin of an arrival.",
+          "quiz": [
+            {
+              "question": "In a Poisson process with rate λ, what is the probability of exactly one arrival in a small interval of length δ?",
+              "choices": [
+                "Approximately λ / δ",
+                "Exactly λ",
+                "Approximately λ δ"
+              ],
+              "correctIndex": 2,
+              "explanation": "The probability is λ δ plus terms of order δ^2."
+            },
+            {
+              "question": "What is the distribution of the number of arrivals in an interval of length τ?",
+              "choices": [
+                "Poisson with parameter λ τ",
+                "Binomial with parameter λ",
+                "Exponential with parameter λ τ"
+              ],
+              "correctIndex": 0,
+              "explanation": "P(k arrivals) = (λ τ)^k e^(−λ τ) / k!."
+            },
+            {
+              "question": "What is the distribution of the time until the first arrival in a Poisson process?",
+              "choices": [
+                "Uniform",
+                "Exponential with parameter λ",
+                "Poisson with parameter λ"
+              ],
+              "correctIndex": 1,
+              "explanation": "P(T1 > t) = P(no arrivals in [0, t]) = e^(−λ t)."
+            },
+            {
+              "question": "Two independent Poisson processes with rates λ1 and λ2 are merged. What is the merged process?",
+              "choices": [
+                "A Poisson process with rate λ1 λ2",
+                "Not a Poisson process",
+                "A Poisson process with rate λ1 + λ2"
+              ],
+              "correctIndex": 2,
+              "explanation": "In a small interval the merged process has an arrival with probability about (λ1 + λ2) δ, and intervals remain independent."
+            }
+          ],
+          "exercise": {
+            "prompt": "(a) Emails arrive as a Poisson process at 5 per hour. Find the probability of no emails in half an hour and of exactly one email in half an hour. (b) For the same process, find the probability that the first email arrives after more than 30 minutes. (c) Two independent Poisson processes with rates 2 and 3 per hour are merged. Given that an arrival occurred, find the probability that it came from the first process.",
+            "hints": [
+              "For (a), λ τ = 2.5; P(0) = e^(−2.5) and P(1) = 2.5 e^(−2.5).",
+              "For (b), this equals the probability of no arrivals in half an hour.",
+              "For (c), the probability is λ1 / (λ1 + λ2)."
+            ]
+          },
+          "content": "## Introduction\n\nThe previous lecture introduced the Bernoulli process, a discrete-time process with infinitely many stages. This lecture moves to its continuous-time counterpart, the **Poisson process**. The language of **arrivals** is used instead of successes, because it is more natural in continuous time.\n\n## Review of the Bernoulli process\n\n- Each slot has an arrival with probability p, independently of other slots.\n- The time until the first arrival is geometric.\n- The interarrival times are independent and geometric.\n- The time Yk of the k-th arrival has the Pascal PMF, for t = k, k + 1, ...\n- Memorylessness: if observation starts at a time chosen without foresight, the future is a fresh Bernoulli process. Starting just before a particular pattern appears uses foresight and breaks this.\n- Splitting a Bernoulli process gives independent Bernoulli processes.\n\n## Defining the Poisson process\n\nImagine recording arrivals of people at a bank in very short slots. Instead of marking every slot, record only the arrival times. The Poisson process models arrivals in continuous time with these assumptions:\n\n1. **Time homogeneity:** the distribution of the number of arrivals in an interval depends only on its length, not on its location.\n2. **Independence:** the numbers of arrivals in disjoint intervals are independent.\n3. **Small intervals:** in an interval of small length δ,\n   - P(exactly one arrival) ≈ λ δ,\n   - P(no arrival) ≈ 1 − λ δ,\n   - P(two or more arrivals) is negligible (order δ^2).\n\nThe parameter λ is the **arrival rate**, the expected number of arrivals per unit time.\n\n## The Poisson PMF\n\nSplit an interval of length τ into n small slots of length δ = τ/n. The slots behave approximately like a Bernoulli process with p = λ δ = λ τ / n. The number of arrivals is approximately binomial, and letting n → ∞ gives\n\n```text\nP(k arrivals in an interval of length τ) = (λ τ)^k e^(−λ τ) / k!,   k = 0, 1, 2, ...\n```\n\nThis is the **Poisson PMF** with parameter λ τ. Its mean is λ τ, and its variance is also λ τ.\n\nThe Poisson process is a good model when events happen at completely random times with no other structure, such as messages arriving at random or decays of atoms in radioactive material.\n\n### Example\n\nMessages arrive at λ = 5 per hour, and τ = 1/2 hour, so λ τ = 2.5. Then P(0 messages) = e^(−2.5), and P(1 message) = 2.5 e^(−2.5).\n\n## Arrival times\n\nLet Yk be the time of the k-th arrival. It is continuous. The k-th arrival falls in a small interval around t if there are exactly k − 1 arrivals before t and one arrival in the small interval:\n\n```text\nfYk(t) = λ^k t^(k − 1) e^(−λ t) / (k − 1)!,   t ≥ 0\n```\n\nThis is the **Erlang distribution** of order k. For k = 1 it becomes the **exponential density** fY1(t) = λ e^(−λ t).\n\n## Interarrival times\n\nBecause the Poisson process is a limit of Bernoulli processes, it inherits memorylessness. After the first arrival, the time until the next arrival is again exponential with parameter λ, regardless of how long the first arrival took. So the interarrival times are **independent exponential** random variables with parameter λ, and Yk is the sum of k of them.\n\n## Merging Poisson processes\n\nTwo independent Poisson processes, such as flashes of a red and a green light bulb, are merged. In a small interval, the probability of an arrival in the merged process is about λ1 δ + λ2 δ, ignoring the chance that both arrive, which is of order δ^2. Independence across intervals is preserved. So the merged process is **Poisson with rate λ1 + λ2**.\n\nGiven that an arrival occurred in a small interval, the probability that it came from the first process is about (λ1 δ) / ((λ1 + λ2) δ) = λ1 / (λ1 + λ2). The next lecture continues with this and other applications.\n\n## Common pitfalls\n\n- **Treating λ δ as exact.** It is an approximation that ignores terms of order δ^2.\n- **Using λ instead of λ τ for an interval of length τ.** The Poisson parameter scales with the interval length.\n- **Confusing the number of arrivals with arrival times.** The count is Poisson; the k-th arrival time is Erlang; interarrival times are exponential.\n- **Assuming arrivals can bunch in a tiny interval.** Two or more arrivals in a small interval have negligible probability.\n- **Forgetting independence of the merged processes.** Merging gives a Poisson process when the processes are independent.\n\n## Key takeaways\n\n- The Poisson process is the continuous-time analogue of the Bernoulli process.\n- The number of arrivals in an interval of length τ is Poisson with parameter λ τ, with mean and variance λ τ.\n- The time of the k-th arrival has the Erlang distribution; interarrival times are independent and exponential with parameter λ.\n- The Poisson process is memoryless.\n- Merging independent Poisson processes gives a Poisson process with rate λ1 + λ2.\n",
+          "contentStatus": "full",
+          "videoId": "jsqSScywvMc",
+          "sourceUrl": "https://ocw.mit.edu/courses/6-041-probabilistic-systems-analysis-and-applied-probability-fall-2010/resources/lecture-14-poisson-process-i/",
+          "speaker": "Prof. John Tsitsiklis"
+        },
+        {
+          "id": "lecture-15-poisson-process-ii",
+          "title": "Lecture 15: Poisson Process II",
+          "startSeconds": 0,
+          "endSeconds": 2968,
+          "chapters": [
+            {
+              "title": "Review of the Poisson process",
+              "startSeconds": 0
+            },
+            {
+              "title": "Memorylessness and light bulbs",
+              "startSeconds": 420
+            },
+            {
+              "title": "Fishing: relating times and counts",
+              "startSeconds": 660
+            },
+            {
+              "title": "Expected catch under different stopping rules",
+              "startSeconds": 1020
+            },
+            {
+              "title": "Merging and the origin of arrivals",
+              "startSeconds": 1260
+            },
+            {
+              "title": "Three light bulbs: expected time to the last burnout",
+              "startSeconds": 1560
+            },
+            {
+              "title": "Splitting a Poisson process",
+              "startSeconds": 1980
+            },
+            {
+              "title": "The bus waiting paradox",
+              "startSeconds": 2160
+            },
+            {
+              "title": "Random incidence and length bias",
+              "startSeconds": 2520
+            },
+            {
+              "title": "Family sizes and cookies",
+              "startSeconds": 2820
+            }
+          ],
+          "summary": "This lecture continues the Poisson process with memorylessness, relations between arrival times and counts, merging and splitting, and the expected time until the last of several exponential events. It ends with the inspection paradox: an interval containing a random time tends to be longer than a typical interval.",
+          "quiz": [
+            {
+              "question": "The lifetime of a light bulb is exponential. What does memorylessness say about a used bulb that still works?",
+              "choices": [
+                "Its remaining lifetime has the same distribution as the lifetime of a new bulb",
+                "Its remaining lifetime is shorter than that of a new bulb",
+                "It will fail immediately"
+              ],
+              "correctIndex": 0,
+              "explanation": "For the exponential distribution, the past does not affect the remaining time."
+            },
+            {
+              "question": "Three bulbs have independent exponential lifetimes with parameter λ. What is the expected time until the first burnout?",
+              "choices": [
+                "1/λ",
+                "1/(3λ)",
+                "3/λ"
+              ],
+              "correctIndex": 1,
+              "explanation": "The first burnout is the first arrival of the merged process, which has rate 3λ."
+            },
+            {
+              "question": "A Poisson process with rate λ is split: each arrival is kept with probability p independently. What is the kept stream?",
+              "choices": [
+                "A Poisson process with rate λ + p",
+                "A Bernoulli process",
+                "A Poisson process with rate λ p"
+              ],
+              "correctIndex": 2,
+              "explanation": "In a small interval the kept stream has an arrival with probability about λ p δ."
+            },
+            {
+              "question": "Buses arrive as a Poisson process. A passenger arrives at a random time and measures the gap between the previous and next bus. How does this gap compare with a typical interarrival time?",
+              "choices": [
+                "It tends to be longer, because a random time is more likely to fall in a long interval",
+                "It is the same on average",
+                "It tends to be shorter"
+              ],
+              "correctIndex": 0,
+              "explanation": "Sampling intervals by picking a random time favours longer intervals."
+            }
+          ],
+          "exercise": {
+            "prompt": "(a) Fish are caught as a Poisson process at 2 per hour. Find the expected time until the first fish, and the probability of catching no fish in the first hour. (b) Three bulbs have independent exponential lifetimes with mean 1/λ = 600 hours. Find the expected time until all three have burned out. (c) Intervals between buses are 5 or 10 minutes, alternating. A passenger arrives at a random time. Find the probability that the passenger lands in a 10-minute interval, and the expected length of the interval the passenger sees.",
+            "hints": [
+              "For (a), the waiting time is exponential with mean 1/λ.",
+              "For (b), add 1/(3λ) + 1/(2λ) + 1/λ.",
+              "For (c), in each pair of intervals, 10 of the 15 minutes belong to the long interval."
+            ]
+          },
+          "content": "## Introduction\n\nThis lecture finishes the Poisson process. It reviews the definition, uses memorylessness, relates arrival times to counts, revisits merging and splitting, and ends with a paradox about randomly observed interarrival times.\n\n## Review\n\nIn a Poisson process, arrivals occur at completely random times: all times behave alike, and disjoint intervals are independent. In a small interval of length δ, the probability of one arrival is about λ δ, and of two or more is negligible. The number of arrivals in an interval of length τ is Poisson with parameter λ τ.\n\n## Memorylessness\n\nAs a limit of Bernoulli processes, the Poisson process has the same memorylessness properties. If the lifetime of a light bulb is exponential, then a used bulb that has not yet burned out is as good as a new one: its remaining lifetime has the same exponential distribution.\n\n## Relating times and counts: fishing\n\nFish are caught according to a Poisson process with rate λ. Let Y1 be the time of the first catch.\n\n- {Y1 > 2} is the same event as {no fish caught in the first 2 hours}, so P(Y1 > 2) = e^(−2λ).\n- P(2 < Y1 ≤ 5) = P(no fish in the first 2 hours) × P(at least one fish in the next 3 hours).\n\nEvents about arrival times can be rewritten as events about counts, and vice versa.\n\n### Stopping rules\n\nThe lecture uses λ = 0.6 fish per hour. In one scenario the fisher goes home when the first fish is caught. In another, the fisher fishes for 2 hours regardless, and if no fish was caught by then, continues until the first catch.\n\nIn the second scenario, the expected number of fish caught is the expected number in the first 2 hours, λ × 2 = 1.2, plus the expected number caught afterwards. Afterwards, one more fish is caught only if none was caught in the first 2 hours, which has probability e^(−1.2). So the expected number is 1.2 + e^(−1.2).\n\nThe expected fishing time is 2 plus e^(−1.2) × (1/λ), because after time 2 with no catch the remaining wait is exponential with mean 1/λ. The lecture calls this remaining wait \"geometric\", but in continuous time it is exponential. **Verify** against the lecture slides.\n\nIf 4 hours have passed with no catch, the expected remaining wait is still 1/λ: used is as good as new.\n\n## Merging and the origin of arrivals\n\nTwo independent Poisson processes with rates λ1 and λ2 merge into a Poisson process with rate λ1 + λ2. Given an arrival in the merged process, the probability that it came from the first process is λ1 / (λ1 + λ2). Because different times are independent, the origins of different arrivals are independent.\n\n## Three light bulbs\n\nThree bulbs have independent exponential lifetimes X, Y and Z with parameter λ. What is the expected time until the last burnout, E[max(X, Y, Z)]?\n\nThink of three Poisson processes running in parallel, and split the time into pieces:\n\n1. Time until the first burnout: the first arrival of the merged process of rate 3λ, with mean 1/(3λ).\n2. Time from the first to the second burnout: the remaining two bulbs act as a merged process of rate 2λ, with mean 1/(2λ).\n3. Time from the second to the third burnout: one bulb remains, with mean 1/λ.\n\nSo E[max(X, Y, Z)] = 1/(3λ) + 1/(2λ) + 1/λ.\n\n## Splitting\n\nEach arrival of a Poisson process with rate λ is kept with probability p, independently. In a small interval, the kept stream has an arrival with probability about λ p δ, and disjoint intervals remain independent. So the kept stream is a **Poisson process with rate λ p**, and the discarded stream is Poisson with rate λ(1 − p).\n\n## The bus waiting paradox\n\nA bus company claims that buses arrive as a Poisson process with mean interarrival time 15 minutes. An undercover agent arrives at the bus stop at a random time and measures the time since the last bus and the time until the next bus. Both are exponential with mean 15 minutes, so the gap containing the arrival time has expected length 30 minutes. The agent might wrongly conclude that buses come less often than promised.\n\nThe puzzle is what \"typical interarrival time\" means:\n\n- Picking a **bus** (or interval) at random gives the usual interarrival distribution.\n- Picking a **time** at random and looking at the interval containing it favours longer intervals, because a random time is more likely to land in a long interval.\n\n### A simpler example\n\nSuppose bus intervals alternate between 5 and 10 minutes. The average interval is 7.5 minutes. But in every 15 minutes, 10 minutes belong to a long interval, so a passenger arriving at a random time lands in a 10-minute interval with probability 2/3 and in a 5-minute interval with probability 1/3. The expected length of the interval seen is (2/3) × 10 + (1/3) × 5 = 25/3 ≈ 8.33 minutes, more than 7.5.\n\n### Other examples\n\n- Families have average size 4, but a person picked at random lives, on average, in a larger family, because larger families contain more people.\n- Asking \"did you ride the bus today?\" of random people differs from sampling buses.\n- Counting chocolate chips on a randomly chosen cookie differs from counting chips in randomly chosen bites.\n\nThe lesson: when speaking of a \"typical\" interval or group, specify how it is sampled.\n\n## Common pitfalls\n\n- **Thinking a used exponential bulb is worn out.** Its remaining lifetime is as if it were new.\n- **Adding expected lifetimes instead of rates for the first of several events.** The first burnout has mean 1/(3λ).\n- **Comparing a randomly observed gap with the average interarrival time.** Random incidence is biased towards longer intervals.\n- **Leaving \"typical\" undefined.** Different sampling methods give different averages.\n- **Assuming the split streams are not Poisson.** Independent random splitting keeps the Poisson property.\n\n## Key takeaways\n\n- The exponential distribution is memoryless.\n- Events about arrival times can be translated into events about counts.\n- Merged independent Poisson processes have rate λ1 + λ2; an arrival comes from the first with probability λ1/(λ1 + λ2).\n- Splitting with probability p gives a Poisson process with rate λ p.\n- The interval containing a random time is length-biased, which explains the bus paradox.\n",
+          "contentStatus": "full",
+          "videoId": "XsYXACeIklU",
+          "sourceUrl": "https://ocw.mit.edu/courses/6-041-probabilistic-systems-analysis-and-applied-probability-fall-2010/resources/lecture-15-poisson-process-ii/",
+          "speaker": "Prof. John Tsitsiklis"
+        }
+      ]
+    },
+    {
+      "id": "part-b-markov-chains",
+      "title": "Part B: Markov chains",
+      "lessons": [
+        {
+          "id": "lecture-16-markov-chains-i",
+          "title": "Lecture 16: Markov Chains I",
+          "startSeconds": 0,
+          "endSeconds": 3124,
+          "chapters": [
+            {
+              "title": "Markov processes and state",
+              "startSeconds": 0
+            },
+            {
+              "title": "A supermarket checkout queue",
+              "startSeconds": 120
+            },
+            {
+              "title": "Transition probabilities of the queue",
+              "startSeconds": 480
+            },
+            {
+              "title": "Definition and the Markov property",
+              "startSeconds": 660
+            },
+            {
+              "title": "Choosing the state",
+              "startSeconds": 960
+            },
+            {
+              "title": "n-step transition probabilities",
+              "startSeconds": 1140
+            },
+            {
+              "title": "The Chapman–Kolmogorov recursion",
+              "startSeconds": 1320
+            },
+            {
+              "title": "A two-state example",
+              "startSeconds": 1800
+            },
+            {
+              "title": "Convergence to steady state",
+              "startSeconds": 2160
+            },
+            {
+              "title": "When convergence fails: periodicity",
+              "startSeconds": 2460
+            },
+            {
+              "title": "When the initial state matters",
+              "startSeconds": 2640
+            },
+            {
+              "title": "Recurrent and transient states",
+              "startSeconds": 2820
+            }
+          ],
+          "summary": "This lecture introduces finite-state Markov chains through a checkout queue, defines transition probabilities and the Markov property, and derives a recursion for n-step transition probabilities. It shows convergence to steady state in an example and explains how periodicity and multiple recurrent classes can prevent it.",
+          "quiz": [
+            {
+              "question": "What does the Markov property say?",
+              "choices": [
+                "All states are equally likely",
+                "The probability of the next state depends only on the current state, not on how the chain got there",
+                "The next state is always different from the current state"
+              ],
+              "correctIndex": 1,
+              "explanation": "Given the present, the future is independent of the past."
+            },
+            {
+              "question": "What is the n-step transition probability rij(n)?",
+              "choices": [
+                "The probability of going from j to i in one step",
+                "The number of visits to j in n steps",
+                "The probability of being in state j after n steps, starting from state i"
+              ],
+              "correctIndex": 2,
+              "explanation": "The indices go from i to j."
+            },
+            {
+              "question": "Which recursion computes n-step transition probabilities?",
+              "choices": [
+                "rij(n) = sum over k of rik(n − 1) pkj",
+                "rij(n) = rij(n − 1) + pij",
+                "rij(n) = pij^n"
+              ],
+              "correctIndex": 0,
+              "explanation": "Condition on the state k visited at step n − 1."
+            },
+            {
+              "question": "A chain alternates deterministically between two states. Do the n-step transition probabilities converge?",
+              "choices": [
+                "Yes, to the initial state",
+                "No, because the chain is periodic",
+                "Yes, to 1/2 each"
+              ],
+              "correctIndex": 1,
+              "explanation": "The probability of being in a state oscillates between 0 and 1 depending on whether n is even or odd."
+            }
+          ],
+          "exercise": {
+            "prompt": "(a) A two-state chain has p11 = 0.5, p12 = 0.5, p21 = 0.2 and p22 = 0.8. Starting from state 1, compute r11(1), r11(2) and r11(3). (b) Solve π1 = π1 × 0.5 + π2 × 0.2 with π1 + π2 = 1. (c) Give an example of a chain with two recurrent classes, and explain why the long-run behaviour depends on the starting state.",
+            "hints": [
+              "For (a), use r11(n) = r11(n − 1) × 0.5 + r12(n − 1) × 0.2, and r12(n − 1) = 1 − r11(n − 1).",
+              "For (b), substitute π2 = 1 − π1.",
+              "For (c), two states that each lead only to themselves form two recurrent classes."
+            ]
+          },
+          "content": "## Introduction\n\nThis lecture starts a new chapter on **Markov chains**. In physics, the evolution of a system is often described by an equation giving the next state from the current one. Markov processes have the same flavour, with randomness added. Almost any useful random process can be described as a Markov process if the **state** is defined properly.\n\n## A supermarket checkout queue\n\nCustomers arrive at a checkout according to a Bernoulli process: in each time slot a customer arrives with probability b. Service is also random: while a customer is being served, the service ends in a slot with some probability, independently across slots.\n\nWhether the queue is empty at 7:10 depends on how many customers were there at 7:00. The **state** is the number of customers in the system, which holds everything relevant about the past. Assume the store holds at most 10 people, so the states are 0, 1, ..., 10.\n\nFrom a state, the number of customers can go down by one (a departure), stay the same, or go up by one (an arrival). At state 0 there is nobody to serve, so the state increases only if a customer arrives. Drawing all states with arrows labelled by probabilities gives the **transition diagram**.\n\n## Definition and the Markov property\n\nA Markov chain has a finite set of states and moves from state to state at discrete times. The **transition probability** pij is the probability of being in state j next, given that the chain is in state i now.\n\nThe **Markov property**: whenever the chain is in state i, the probability of moving to j next is pij, no matter how it got to i and no matter what time it is. Given the present state, the future does not depend on the past. So the state must include all information relevant to the future.\n\n### Choosing the state\n\nChoosing the state takes thought. For a ball flying through the air, the position alone is not enough to predict the future; the state is position together with velocity.\n\n## n-step transition probabilities\n\nThe **n-step transition probability** rij(n) is the probability of being in state j after n transitions, starting from state i. Then rij(0) = 1 if i = j and 0 otherwise, and rij(1) = pij.\n\n### The recursion\n\nCondition on the state k at time n − 1 and use the total probability theorem:\n\n```text\nrij(n) = sum over k of rik(n − 1) pkj\n```\n\nThese are the **Chapman–Kolmogorov** equations. A variant conditions on the first step instead: rij(n) = Σk pik rkj(n − 1). The recursion organises the computation so that it does not grow exponentially with n, unlike listing all trajectories.\n\n## A two-state example\n\nConsider states 1 and 2 with p11 = 0.5 and p21 = 0.2. Starting from state 1, r11(n) = r11(n − 1) × 0.5 + r12(n − 1) × 0.2. Computing step by step, r11(n) settles to 2/7, and r12(n) settles to 5/7. Starting from state 2 gives the same limits.\n\nThe chain **enters a steady state**: the probabilities settle, even though the state itself keeps moving. State 2 has the larger steady-state probability because the chain tends to leave state 1 faster.\n\n## When does convergence happen?\n\nTwo questions:\n\n1. Do the probabilities rij(n) converge as n grows?\n2. If so, is the limit independent of the starting state i?\n\n### Periodicity\n\nIf a chain moves deterministically back and forth between two states, the probability of being in the starting state is 1 for even n and 0 for odd n. It does not converge. Such a chain is **periodic**. The next lecture discusses why the absence of periodicity gives convergence.\n\n### The initial state can matter\n\nIf state 1 leads only to itself, and state 3 cannot reach state 1, then the long-run probability of being in state 1 depends on where the chain started. This depends on which states can reach which others, that is, on the structure of the transition diagram.\n\n## Recurrent and transient states\n\n- A state i is **recurrent** if, wherever the chain can go from i, it can eventually return to i.\n- A state i is **transient** if there is a state reachable from i from which the chain cannot return to i.\n\nRecurrent states form **recurrent classes**. Transient states are eventually left, and the chain ends up in a recurrent class. If there are several recurrent classes with no communication between them, the starting state affects where the chain ends up. A natural guess is that the initial state does not matter in the long run when there is only one recurrent class; the next lecture returns to this.\n\n## Common pitfalls\n\n- **Leaving relevant information out of the state.** The state must summarise everything that affects the future.\n- **Assuming transition probabilities depend on the past.** The Markov property rules this out.\n- **Confusing convergence of probabilities with the state becoming fixed.** The state keeps moving in steady state.\n- **Assuming convergence always holds.** Periodic chains do not converge.\n- **Ignoring multiple recurrent classes.** Then the starting state affects the long-run distribution.\n\n## Key takeaways\n\n- A Markov chain is described by states and transition probabilities pij.\n- The Markov property: the next state depends only on the current state.\n- n-step transition probabilities satisfy rij(n) = Σk rik(n − 1) pkj.\n- In many chains, rij(n) converges to steady-state probabilities that do not depend on i.\n- Periodicity and multiple recurrent classes can prevent convergence or make the limit depend on the start.\n",
+          "contentStatus": "full",
+          "videoId": "IkbkEtOOC1Y",
+          "sourceUrl": "https://ocw.mit.edu/courses/6-041-probabilistic-systems-analysis-and-applied-probability-fall-2010/resources/lecture-16-markov-chains-i/",
+          "speaker": "Prof. John Tsitsiklis"
+        },
+        {
+          "id": "lecture-17-markov-chains-ii",
+          "title": "Lecture 17: Markov Chains II",
+          "startSeconds": 0,
+          "endSeconds": 3085,
+          "chapters": [
+            {
+              "title": "Long-run behaviour of Markov chains",
+              "startSeconds": 0
+            },
+            {
+              "title": "Review: transition probabilities and recursion",
+              "startSeconds": 120
+            },
+            {
+              "title": "Trajectories and their probabilities",
+              "startSeconds": 300
+            },
+            {
+              "title": "Recurrent classes and periodicity",
+              "startSeconds": 660
+            },
+            {
+              "title": "The steady-state convergence theorem",
+              "startSeconds": 1080
+            },
+            {
+              "title": "Balance equations",
+              "startSeconds": 1320
+            },
+            {
+              "title": "A two-state example",
+              "startSeconds": 1740
+            },
+            {
+              "title": "Birth–death processes",
+              "startSeconds": 2040
+            },
+            {
+              "title": "Local balance",
+              "startSeconds": 2280
+            },
+            {
+              "title": "Steady state of a birth–death queue",
+              "startSeconds": 2520
+            },
+            {
+              "title": "The cases rho = 1 and rho < 1",
+              "startSeconds": 2760
+            },
+            {
+              "title": "Infinite queues",
+              "startSeconds": 2880
+            }
+          ],
+          "summary": "This lecture studies the long-run behaviour of Markov chains: the steady-state convergence theorem, the balance equations, and birth–death processes, whose steady-state distribution is found by local balance. A queue with a finite or infinite buffer gives a first look at queueing theory.",
+          "quiz": [
+            {
+              "question": "Under which conditions does rij(n) converge to a steady-state probability πj that does not depend on i?",
+              "choices": [
+                "The chain is periodic",
+                "The chain has several recurrent classes",
+                "The chain has a single recurrent class and is not periodic"
+              ],
+              "correctIndex": 2,
+              "explanation": "These are the conditions of the steady-state convergence theorem stated in the lecture."
+            },
+            {
+              "question": "Which are the balance equations?",
+              "choices": [
+                "πj = sum over k of πk pkj, together with the πj summing to 1",
+                "πj = pjj",
+                "πj = 1/n for every j"
+              ],
+              "correctIndex": 0,
+              "explanation": "The steady-state probabilities satisfy these equations, and with the normalisation they have a unique solution."
+            },
+            {
+              "question": "What is special about a birth–death process?",
+              "choices": [
+                "It is always periodic",
+                "From each state, the chain can only move up by one, down by one, or stay",
+                "It has only two states"
+              ],
+              "correctIndex": 1,
+              "explanation": "Birth–death chains move only between neighbouring states."
+            },
+            {
+              "question": "For a birth–death queue with constant birth probability p and death probability q, and ρ = p/q < 1, what happens as the buffer size grows?",
+              "choices": [
+                "All states become equally likely",
+                "The queue length grows without bound",
+                "The steady-state distribution approaches a geometric-like distribution πi = (1 − ρ) ρ^i"
+              ],
+              "correctIndex": 2,
+              "explanation": "With ρ < 1 the chain drifts down, and the steady-state probabilities decay geometrically."
+            }
+          ],
+          "exercise": {
+            "prompt": "(a) A two-state chain has p12 = 0.5 and p21 = 0.2. Write the balance equations and find π1 and π2. (b) A birth–death chain has states 0, 1, 2, with upward probability p = 1/3 from 0 and 1, and downward probability q = 1/2 from 1 and 2. Find the steady-state probabilities. (c) Explain why the balance equations alone do not determine the steady-state probabilities.",
+            "hints": [
+              "For (a), use π1 = π1 × 0.5 + π2 × 0.2.",
+              "For (b), local balance gives π1 = π0 p/q and π2 = π1 p/q.",
+              "For (c), the balance equations are linearly dependent; the normalisation is needed."
+            ]
+          },
+          "content": "## Introduction\n\nThis lecture looks at what a Markov chain does after running for a long time, and develops the general method for finding long-run probabilities. The course sticks to discrete time and discrete state spaces.\n\n## Review\n\nThe Markov property says that pij, the probability of moving from i to j, is the same whenever the chain is at i, regardless of how it got there and of the time. The n-step transition probability rij(n) is the probability of being in j after n steps starting from i, and\n\n```text\nrij(n) = sum over k of rik(n − 1) pkj\n```\n\nThe probability of a particular trajectory is the product of the transition probabilities along it. For example, the probability of the path 1 → 2 → 6 → 7 → 6 → 7 is p12... multiplied along the path. The probability of being at a state after several steps is the sum over all trajectories that end there. Listing trajectories becomes impractical for long horizons; the recursion organises the computation efficiently.\n\n## Structure: recurrent classes and periodicity\n\n- **Recurrent** states can always be returned to; **transient** states may be left for good. Recurrent states group into **recurrent classes**.\n- With two or more recurrent classes, the starting state matters in the long run.\n- A chain is **periodic** if the states can be divided into groups that the chain visits in a fixed cyclic order. Then the probability of being in a given state oscillates and does not converge.\n- If the states can be coloured so that the chain always alternates between two colours, it is periodic. A **self-transition** (pij > 0 for some i) rules out periodicity.\n\n## The steady-state convergence theorem\n\nIf a Markov chain has a **single recurrent class** and is **not periodic**, then for every j there is a **steady-state probability** πj such that\n\n```text\nrij(n) → πj   as n → ∞,   for every starting state i\n```\n\nThe lecture does not prove the theorem but gives intuition: two copies of the chain started in different states move randomly; once they meet, their futures are statistically the same, so the starting state is forgotten.\n\nThe steady-state probability πj can be interpreted as the long-run fraction of time spent in state j.\n\n## Balance equations\n\nTaking limits in the recursion gives equations satisfied by the steady-state probabilities:\n\n```text\nπj = sum over k of πk pkj,   for every j\nsum over j of πj = 1\n```\n\nThese are the **balance equations**. Without the normalisation, the system is singular; with it, there is a unique solution.\n\nInterpretation: the probability of being in j equals the total probability of transitions into j, and in the long run the frequency of transitions into j equals the frequency of transitions out of j.\n\n### Two-state example\n\nFor the two-state chain of the previous lecture, the two balance equations say the same thing, so they are dependent. Adding π1 + π2 = 1 gives π1 = 2/7 and π2 = 5/7. What settles is the probability of being in a state, not the state itself. For chains with many states, a computer can solve the linear system.\n\n## Birth–death processes\n\nIn a **birth–death process**, from each state the chain can only move up by one, down by one, or stay. Upward probabilities are written with p's and downward probabilities with q's. Queues, buffers of jobs, and epidemic models have this structure; in an epidemic the transition probabilities depend on the current state.\n\n### Local balance\n\nDraw a cut between states i and i + 1. In the long run, the frequency of upward crossings equals the frequency of downward crossings, because the two counts differ by at most one. This gives the **local balance equations**\n\n```text\nπi pi = π(i+1) q(i+1)\n```\n\nwhich give a recursion: knowing π0 determines π1, then π2, and so on. The normalisation then fixes all the probabilities.\n\n### Constant rates\n\nSuppose all upward probabilities equal p and all downward probabilities equal q, and let ρ = p/q, a measure of how loaded a service system is. Then πi = π0 ρ^i.\n\n| Case | Behaviour |\n| --- | --- |\n| ρ = 1 | All states equally likely: πi = 1/(m + 1) for states 0 to m. A drunkard's walk with equal chances left and right. |\n| ρ < 1 | Drift towards smaller states; the distribution decreases geometrically. |\n| ρ > 1 | Drift towards larger states. |\n\nFor a finite buffer with states 0 to m, π0 is the reciprocal of Σ ρ^i from 0 to m.\n\n### Infinite buffer\n\nIf the buffer is unlimited and ρ < 1, the sum of ρ^i is 1/(1 − ρ), so π0 = 1 − ρ and πi = (1 − ρ) ρ^i. This is a geometric distribution shifted to start at 0. The expected number of customers is finite when ρ < 1. This is a first look at **queueing theory**.\n\n## Common pitfalls\n\n- **Applying the convergence theorem to periodic chains.** Probabilities may oscillate.\n- **Forgetting the normalisation.** The balance equations alone have many solutions.\n- **Using global balance when local balance is simpler.** Birth–death chains are easiest with cuts between neighbours.\n- **Assuming a finite steady state for an infinite queue with ρ ≥ 1.** The geometric form needs ρ < 1.\n- **Thinking the state stops changing in steady state.** Only the probabilities settle.\n\n## Key takeaways\n\n- With one recurrent class and no periodicity, rij(n) converges to πj independent of i.\n- Steady-state probabilities solve the balance equations plus normalisation.\n- Birth–death processes satisfy local balance πi pi = π(i+1) q(i+1).\n- With constant rates and ρ = p/q, πi is proportional to ρ^i.\n- An infinite buffer with ρ < 1 has πi = (1 − ρ) ρ^i.\n",
+          "contentStatus": "full",
+          "videoId": "ZulMqrvP-Pk",
+          "sourceUrl": "https://ocw.mit.edu/courses/6-041-probabilistic-systems-analysis-and-applied-probability-fall-2010/resources/lecture-17-markov-chains-ii/",
+          "speaker": "Prof. John Tsitsiklis"
+        },
+        {
+          "id": "lecture-18-markov-chains-iii",
+          "title": "Lecture 18: Markov Chains III",
+          "startSeconds": 0,
+          "endSeconds": 3108,
+          "chapters": [
+            {
+              "title": "Review of steady state",
+              "startSeconds": 0
+            },
+            {
+              "title": "Multiple recurrent classes",
+              "startSeconds": 300
+            },
+            {
+              "title": "Steady-state approximations for distant times",
+              "startSeconds": 480
+            },
+            {
+              "title": "Mixing times",
+              "startSeconds": 720
+            },
+            {
+              "title": "Erlang's telephone problem",
+              "startSeconds": 900
+            },
+            {
+              "title": "A birth–death model for busy lines",
+              "startSeconds": 1200
+            },
+            {
+              "title": "Blocking probability",
+              "startSeconds": 1620
+            },
+            {
+              "title": "Absorption probabilities",
+              "startSeconds": 2040
+            },
+            {
+              "title": "Equations for absorption probabilities",
+              "startSeconds": 2160
+            },
+            {
+              "title": "Absorption by recurrent classes",
+              "startSeconds": 2400
+            },
+            {
+              "title": "Expected time to absorption",
+              "startSeconds": 2520
+            },
+            {
+              "title": "Mean recurrence time",
+              "startSeconds": 2880
+            }
+          ],
+          "summary": "This lecture reviews steady-state behaviour, including chains with several recurrent classes and the speed of convergence, and models Erlang's telephone line problem as a birth–death chain. It then derives equations for absorption probabilities, expected time to absorption, and mean recurrence times.",
+          "quiz": [
+            {
+              "question": "When can rij(n) for large n be approximated by the steady-state probability πj?",
+              "choices": [
+                "When n is large enough that the chain has mixed and forgotten its starting state",
+                "For every n",
+                "Only when n = 1"
+              ],
+              "correctIndex": 0,
+              "explanation": "How large n must be depends on how quickly the chain mixes."
+            },
+            {
+              "question": "In Erlang's model, calls arrive as a Poisson process and call durations are exponential. What kind of chain describes the number of busy lines?",
+              "choices": [
+                "A chain with several recurrent classes",
+                "A birth–death chain",
+                "A periodic chain"
+              ],
+              "correctIndex": 1,
+              "explanation": "The number of busy lines changes by at most one in a small time slot."
+            },
+            {
+              "question": "For an absorbing state s, what is the absorption probability as starting from s?",
+              "choices": [
+                "0",
+                "πs",
+                "1"
+              ],
+              "correctIndex": 2,
+              "explanation": "Starting at s, the chain is already absorbed there."
+            },
+            {
+              "question": "How is the mean recurrence time of a recurrent state s related to its steady-state probability?",
+              "choices": [
+                "It equals 1/πs",
+                "It equals πs",
+                "It equals 1 − πs"
+              ],
+              "correctIndex": 0,
+              "explanation": "A state visited a fraction πs of the time is revisited on average every 1/πs steps."
+            }
+          ],
+          "exercise": {
+            "prompt": "(a) A chain has absorbing states 4 and 5, and from state 2 it moves to 4 with probability 0.2 and to 1 with probability 0.8. Write the equation for a2, the probability of being absorbed at 4 starting from 2. (b) A chain has states 1, 2, 3 and absorbing state 4. From 1 it goes to 2 with probability 1; from 2 it goes to 3 or 1; from 3 it goes to 4. Write equations for the expected times μ1, μ2, μ3 to absorption. (c) In the two-state chain with π1 = 2/7, find the mean recurrence time of state 1.",
+            "hints": [
+              "For (a), a2 = 0.2 × 1 + 0.8 × a1.",
+              "For (b), each expected time is 1 plus the expected time from the next state.",
+              "For (c), use 1/π1."
+            ]
+          },
+          "content": "## Introduction\n\nThis lecture finishes Markov chains. It reviews steady-state behaviour, discusses how quickly a chain reaches steady state, applies birth–death chains to a classic telephone problem, and introduces absorption probabilities, expected absorption times and mean recurrence times.\n\n## Review of steady state\n\nIn a chain with a single recurrent class that is not periodic, rij(n) → πj as n → ∞, independently of i. Averaging over a random initial state gives the same limit. The balance equations say that the probability of being in j equals the total probability of transitions into j.\n\n### Multiple recurrent classes\n\nIf there are several recurrent classes, the long-run behaviour depends on which class the chain enters. Within each class, the steady-state equations can be solved separately, and absorption probabilities describe which class is reached.\n\n## Steady-state approximations and mixing\n\nFor large n, probabilities involving distant times can be approximated by steady-state probabilities. For example, the probability of being in state 1 at step 99 and moving to state 2 is approximately π1 p12, and the probability of being in state 1 at steps 100 and 200 is approximately π1 × π1.\n\nHow large must n be? If the chain moves slowly, for example with self-transition probabilities like 0.999, the starting state still matters after about a thousand steps. The time needed for the initial state to be forgotten is the **mixing time**, and a whole subfield studies it.\n\n## Erlang's telephone problem\n\nMore than a century ago, Erlang studied how many telephone lines B a village needs to the outside world. Lines are expensive, but B should be large enough that callers rarely get a busy signal.\n\nModel assumptions:\n\n- Call attempts arrive as a Poisson process with rate λ, estimated by observing the village.\n- Call durations are exponential with parameter μ. The lecturer notes this is not fully realistic, since very short calls are uncommon.\n\nTime is discretised into small slots of length δ, as for the Poisson process. The **state** is the number of busy lines, from 0 to B. In a slot, the state can go up by one (a new call), down by one (a call ends), or stay the same. The upward probability is about λ δ. With i active calls, the downward probability is about i μ δ. This is a **birth–death chain**.\n\nLocal balance across a cut gives πi in terms of π(i − 1), and the steady-state probabilities follow, with normalisation. The **blocking probability** is πB, the probability that all lines are busy. A rough estimate: if B were infinite and each call lasted on average 1/μ, the average number of active calls is the arrival rate times the average duration. In the lecture's numbers this is about 90, so B should be somewhat larger than 90. Computing πB for each B shows which B makes blocking about 1%, for example. Erlang's formulas were tabulated in handbooks used by telephone engineers.\n\n## Absorption probabilities\n\nSuppose a chain has transient states and absorbing states, such as states 4 and 5, or recurrent classes that trap the chain. Starting from a transient state i, let ai be the probability of eventually being absorbed in a particular state, say state 4.\n\nCondition on the first transition:\n\n```text\nai = sum over j of pij aj\n```\n\nwith as = 1 for the target absorbing state and a = 0 for the other absorbing states. This gives a system of linear equations. In the lecture's example, from state 2 the chain goes to 4 with probability 0.2 or to 1 with probability 0.8, so a2 = 0.2 + 0.8 a1.\n\nIf the trapping sets contain several states, lump each recurrent class into one entity and record the total probability of moving into it.\n\n## Expected time to absorption\n\nLet μi be the expected number of steps until absorption, starting from i. After one step, the chain is at some j, so\n\n```text\nμi = 1 + sum over j of pij μj\n```\n\nwith μ = 0 at absorbing states. The system has a unique solution. Several absorbing states can be lumped together if only the time to absorption matters.\n\n## Mean recurrence time\n\nFor a recurrent state s in a single recurrent class, the **mean recurrence time** is the expected time to return to s, starting from s. Let ti be the expected time to reach s starting from i. Then\n\n```text\nti = 1 + sum over j of pij tj,   ts = 0\n```\n\nand the mean recurrence time is\n\n```text\nt*s = 1 + sum over j of psj tj = 1 / πs\n```\n\nThe difference from absorption times is that the chain starts at s and must leave and come back. Rather than memorising all the equations, the lecturer recommends understanding the first-step idea.\n\n## Common pitfalls\n\n- **Using steady-state approximations before the chain has mixed.** Slowly mixing chains need many steps.\n- **Setting wrong boundary values for absorption probabilities.** The target has probability 1 and other absorbing states 0.\n- **Forgetting the \"+1\" for the first step** in expected-time equations.\n- **Confusing the time to reach s from s with the time to return to s.** The mean recurrence time counts leaving and returning.\n- **Treating exponential call durations as exact.** The lecturer notes the model is approximate.\n\n## Key takeaways\n\n- Steady-state probabilities approximate behaviour at distant times once the chain has mixed.\n- Erlang's telephone model is a birth–death chain whose blocking probability is πB.\n- Absorption probabilities and expected absorption times satisfy linear equations from conditioning on the first step.\n- The mean recurrence time of state s is 1/πs.\n",
+          "contentStatus": "full",
+          "videoId": "HIMxdWDLEK8",
+          "sourceUrl": "https://ocw.mit.edu/courses/6-041-probabilistic-systems-analysis-and-applied-probability-fall-2010/resources/lecture-18-markov-chains-iii/",
+          "speaker": "Prof. John Tsitsiklis"
+        }
+      ]
+    }
+  ],
+  "summarySource": "transcript"
+}

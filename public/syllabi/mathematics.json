@@ -71,7 +71,8 @@
       "status": "in-progress",
       "units": [
         { "courseId": "mit-6-041-unit-1-probability-models-and-discrete-random-variables", "label": "Unit 1: Probability Models and Discrete Random Variables" },
-        { "courseId": "mit-6-041-unit-2-continuous-random-variables", "label": "Unit 2: Continuous Random Variables" }
+        { "courseId": "mit-6-041-unit-2-continuous-random-variables", "label": "Unit 2: Continuous Random Variables" },
+        { "courseId": "mit-6-041-unit-3-bernoulli-poisson-and-markov-processes", "label": "Unit 3: Bernoulli, Poisson and Markov Processes" }
       ]
     }
   ]
