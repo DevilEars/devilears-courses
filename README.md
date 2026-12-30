@@ -59,6 +59,8 @@ The MIT course, **Single Variable Calculus, Unit 1: Differentiation** (`mit-18-0
 
 See [BACKLOG.md](BACKLOG.md) for courses queued to be built.
 
+Only build a course from the exact source link in its BACKLOG.md row. That link must be confirmed by De Villiers before building; a row marked `not confirmed` isn't ready. For MIT OCW, default to the newest version of the subject. Put any reasoning about the chosen version in the PR description, not in BACKLOG.md.
+
 1. Create a new JSON file in `public/courses/`, for example `public/courses/my-course-id.json`.
 2. Add the course id to `public/courses/index.json`:
 
