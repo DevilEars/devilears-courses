@@ -57,6 +57,8 @@ The MIT course, **Single Variable Calculus, Unit 1: Differentiation** (`mit-18-0
 
 ## How to add a course
 
+See [BACKLOG.md](BACKLOG.md) for courses queued to be built.
+
 1. Create a new JSON file in `public/courses/`, for example `public/courses/my-course-id.json`.
 2. Add the course id to `public/courses/index.json`:
 
