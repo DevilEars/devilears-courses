@@ -1,0 +1,335 @@
+{
+  "id": "mit-6-041-unit-5-estimation-and-supplements",
+  "title": "Probabilistic Systems Analysis and Applied Probability, Unit 5: Supplementary Topics from the Spring 2018 Videos (MIT RES.6-012)",
+  "description": "A supplementary unit for MIT's probability course, covering topics from the short videos of MIT OpenCourseWare's RES.6-012 Introduction to Probability Spring 2018 run (Prof. John Tsitsiklis and Prof. Patrick Jaillet) that the Fall 2010 lectures do not cover in depth: least mean squares and linear least mean squares estimation, inferring a coin's bias with the beta distribution, absorption and gambler's ruin, and the mathematical background supplements with inclusion–exclusion, Jensen's inequality and Hoeffding's inequality. Four written lessons, each with notes, a quiz and an exercise.",
+  "level": "Intermediate",
+  "category": "Mathematics",
+  "source": {
+    "name": "MIT OpenCourseWare",
+    "channelUrl": "https://www.youtube.com/@mitocw",
+    "creator": "Prof. John Tsitsiklis and Prof. Patrick Jaillet",
+    "videoTitle": "MIT RES.6-012 Introduction to Probability (Spring 2018), short videos by Prof. John Tsitsiklis and Prof. Patrick Jaillet",
+    "videoId": "gH_OmTJ9vQs",
+    "videoUrl": "https://www.youtube.com/watch?v=gH_OmTJ9vQs",
+    "duration": "4:58:41",
+    "durationSeconds": 17921,
+    "kind": "ocw",
+    "courseUrl": "https://ocw.mit.edu/courses/res-6-012-introduction-to-probability-spring-2018/",
+    "license": {
+      "name": "CC BY-NC-SA 4.0",
+      "url": "https://creativecommons.org/licenses/by-nc-sa/4.0/"
+    }
+  },
+  "thumbnailUrl": "https://ocw.mit.edu/courses/res-6-012-introduction-to-probability-spring-2018/15f66b6f0289f4b4f3e9577b7c264182_res-6-012s18.jpg",
+  "modules": [
+    {
+      "id": "part-a-estimation",
+      "title": "Part A: LMS and LLMS estimation",
+      "lessons": [
+        {
+          "id": "lms-and-llms-estimation",
+          "title": "Least Mean Squares and Linear Least Mean Squares Estimation",
+          "startSeconds": 0,
+          "endSeconds": 407,
+          "chapters": [
+            {
+              "title": "Why a performance criterion",
+              "startSeconds": 0
+            },
+            {
+              "title": "The mean squared error",
+              "startSeconds": 120
+            },
+            {
+              "title": "Minimising it",
+              "startSeconds": 240
+            }
+          ],
+          "summary": "Estimating an unknown random variable by minimising the mean squared error, with and without observations, the performance of the LMS estimator, a uniform unknown with noisy observations, error properties, and linear least mean squares estimation with one or several observations.",
+          "quiz": [
+            {
+              "question": "Without observations, which estimate of Θ minimises the mean squared error?",
+              "choices": [
+                "E[Θ]",
+                "The MAP estimate, always uniquely",
+                "0"
+              ],
+              "correctIndex": 0,
+              "explanation": "The mean squared error equals Var(Θ) + (E[Θ] − estimate)², smallest at the expectation."
+            },
+            {
+              "question": "With an observation X = x, what is the LMS estimate?",
+              "choices": [
+                "E[Θ | X = x]",
+                "E[X | Θ = x]",
+                "The median of the posterior"
+              ],
+              "correctIndex": 0,
+              "explanation": "The same argument in the conditional universe gives the conditional expectation."
+            },
+            {
+              "question": "What does the LLMS estimator need to know?",
+              "choices": [
+                "Means, variances and covariances",
+                "The full joint distribution",
+                "Nothing about X"
+              ],
+              "correctIndex": 0,
+              "explanation": "The coefficients depend only on means, variances and covariances."
+            },
+            {
+              "question": "What is the mean squared error of the LLMS estimator?",
+              "choices": [
+                "(1 − ρ²) Var(Θ)",
+                "ρ² Var(Θ)",
+                "Var(X)"
+              ],
+              "correctIndex": 0,
+              "explanation": "The correlation coefficient determines how much the uncertainty is reduced."
+            }
+          ],
+          "exercise": {
+            "prompt": "(a) Θ is uniform on [4, 10] and X = Θ + U with U uniform on [−1, 1], independent of Θ. Compute the LLMS estimator. (b) For the same example, give the conditional variance of Θ given X = x when x is between 5 and 9. (c) A coin has bias Θ uniform on [0, 1], and X is the number of heads in n flips. Explain why the LLMS estimator equals the LMS estimator, and write it down.",
+            "hint": "(a) The slope is 9/10. (b) The posterior is uniform on an interval of length 2. (c) The LMS estimator (X + 1)/(n + 2) is linear in X."
+          },
+          "content": "## Introduction: estimating with the mean squared error\n\nLeast mean squares (LMS) estimation chooses a point estimate that makes the average squared error as small as possible. This lesson covers LMS estimation with and without observations, its performance, the example of a uniform unknown with noisy observations, multiple observations and unknowns, properties of the estimation error, and linear least mean squares (LLMS) estimation, including multiple observations and the effect of how the data are represented. It draws on the lecture 16 and lecture 17 videos of MIT OpenCourseWare's RES.6-012 Introduction to Probability (Spring 2018).\n\n## LMS estimation without observations\n\nSuppose we want a point estimate of a random variable Θ and know only its distribution. If Θ is uniform on [4, 10], the maximum a posteriori (MAP) rule is not helpful: the posterior equals the prior, which is flat, so every value in the interval is equally good. The conditional expectation, with no observations, is just the expectation, which is the midpoint 7.\n\nTo choose between rules, fix a performance criterion: the **mean squared error**, the expected squared distance between the estimate and the true value. Choose the number θ̂ that minimises E[(Θ − θ̂)²]. Expanding gives E[Θ²] − 2θ̂ E[Θ] + θ̂². Setting the derivative with respect to θ̂ to zero gives θ̂ = E[Θ].\n\nA second derivation writes E[(Θ − θ̂)²] = Var(Θ − θ̂) + (E[Θ] − θ̂)² = Var(Θ) + (E[Θ] − θ̂)². The variance does not depend on θ̂, and the squared term is smallest, namely zero, when θ̂ = E[Θ]. With this choice the mean squared error equals Var(Θ), the smallest possible for any fixed estimate.\n\n## LMS estimation with an observation\n\nNow an observation X is available, with a model for X given Θ. Bayes' rule gives the posterior distribution of Θ given the observed value x. The same argument, applied in the conditional universe where X = x, shows that the estimate minimising the conditional mean squared error is the **conditional expectation** E[Θ | X = x].\n\nViewed as a function of the random observation X, the estimator E[Θ | X] is itself a random variable, called the **LMS estimator**. For every possible value x, and for every other estimate g(x), the conditional mean squared error of E[Θ | X = x] is no larger. Taking expectations of both sides and using the law of iterated expectations shows that the LMS estimator minimises the overall mean squared error over all estimators, that is, over all functions of the observation.\n\n## Performance of the LMS estimator\n\n- After a particular observation x, the mean squared error of the LMS estimate is the **conditional variance** of Θ given X = x. This is the figure to report for that particular estimate.\n- Before any observation, the overall mean squared error is the expectation of the conditional variance, averaged over the possible values of X.\n\nLMS estimation applies to estimation problems, not to hypothesis testing, where the probability of error is the usual criterion. When the posterior has a single peak and is symmetric about it, the MAP and LMS estimates coincide, because the peak and the mean are at the centre of symmetry. This happens in linear-normal models, where the posterior is normal.\n\n## Example: uniform unknown with bounded noise\n\nLet Θ be uniform on [4, 10], and let X be uniform on [Θ − 1, Θ + 1], as if X = Θ + U with noise U uniform on [−1, 1] and independent of Θ.\n\n1. The possible pairs (x, θ) lie between the lines θ = x + 1 and θ = x − 1, with 4 ≤ θ ≤ 10. This region has area 12.\n2. The prior and the observation model are both uniform, so the joint PDF is constant, 1/12, on that region.\n3. For a fixed x, the posterior is a slice of the joint, so it is uniform on the possible values of θ.\n4. The LMS estimate is the midpoint of that interval.\n\nPlotting the midpoint against x gives a piecewise linear curve, with different slopes in different ranges of x. That curve is the estimator g.\n\nFor performance, the conditional variance of a uniform on an interval of length b − a is (b − a)²/12. For x between 5 and 9 the interval has length 2, so the conditional variance is 1/3. At x = 3 the interval shrinks to a point, Θ must be 4, and the variance is 0; the length grows linearly as x moves away from 3, so the variance grows quadratically. The same happens near x = 11. The overall mean squared error is the conditional variance averaged with the marginal PDF of X, which can be found from the joint; it is some number between 0 and 1/3, closer to 1/3.\n\n## Multiple observations or unknowns, and error properties\n\nIf there are several observations, or several unknown parameters, the same argument applies: the LMS estimate of each unknown is its conditional expectation given all the observations. In practice there are difficulties. A good model of the observations may not be available, especially in several dimensions. The conditional expectation may be a complicated nonlinear function. Computing it can require multidimensional integrals, both for the denominator of Bayes' rule and for the expectation itself. This motivates the simpler linear estimators below.\n\nLet the error be the estimator minus the unknown (the captions write it as the estimate minus Θ). Its expectation is 0, by the law of iterated expectations, and even conditional on a particular observation X = x the expected error is 0, because the estimate is then a known number equal to E[Θ | X = x]. The error is also uncorrelated with the estimator: the covariance is 0. Since Θ equals the estimator minus the error, and the two are uncorrelated, Var(Θ) = Var(estimator) + Var(error). This is a form of the law of total variance.\n\n## Linear least mean squares estimation\n\nLLMS estimation restricts the estimate to a linear function aX + b and chooses a and b to minimise the mean squared error.\n\n1. For fixed a, choosing b is the problem of estimating the random variable Θ − aX by a constant, so b = E[Θ] − a E[X].\n2. Substituting, the mean squared error becomes Var(Θ − aX) = Var(Θ) + a² Var(X) − 2a Cov(Θ, X).\n3. Setting the derivative with respect to a to zero gives a = Cov(Θ, X) / Var(X).\n\nSo the LLMS estimator is\n\n`E[Θ] + (Cov(Θ, X) / Var(X)) (X − E[X])`.\n\nWith the correlation coefficient ρ = Cov(Θ, X) / (σ_Θ σ_X), the slope is a = ρ σ_Θ / σ_X.\n\nOnly the means, the variance of X and the covariance are needed, not the full distributions, which makes LLMS practical. The estimate starts from the baseline E[Θ] and adds a correction based on how far X is from its mean: if ρ > 0, a large X raises the estimate; if ρ < 0, a large X lowers it. If ρ = 0, the data are not used and the estimate is E[Θ].\n\nThe mean squared error of the LLMS estimator is (1 − ρ²) Var(Θ). If ρ = 0 there is no reduction; if |ρ| is close to 1 the error is small; and if |ρ| = 1 the error is 0 and Θ is determined exactly by a linear function of X.\n\n### LLMS example\n\nFor the uniform example above, E[Θ] = 7, E[U] = 0 and E[X] = 7. Var(Θ) = 6²/12 = 3 and Var(U) = 2²/12 = 1/3, so Var(X) = 10/3 because Θ and U are independent. Cov(Θ, X) = Var(Θ) + Cov(Θ, U) = 3. The slope is 3 / (10/3) = 9/10, so the estimator is 7 + (9/10)(X − 7). It is a straight line that approximates the piecewise linear LMS estimator, and the positive slope reflects the positive correlation.\n\n### Inferring a coin's bias\n\nA coin has unknown bias Θ, uniform on [0, 1], and X is the number of heads in n flips. The LMS estimator found earlier is linear in X, so it is also the LLMS estimator. Deriving it directly: E[Θ] = 1/2, Var(Θ) = 1/12, E[X] = n/2, Var(X) = n(n + 2)/12 and Cov(Θ, X) = n/12. The slope is (n/12) / (n(n+2)/12) = 1/(n + 2), and the estimator is (X + 1)/(n + 2).\n\n## Multiple observations and the representation of the data\n\nWith several observations, an LLMS estimator has the form a1 X1 + … + an Xn + b. If the conditional expectation happens to be linear in the observations, as in linear-normal models, it is also the best linear estimator. Otherwise, expanding the mean squared error gives a quadratic function of the coefficients; setting derivatives to zero gives a system of linear equations, which is easy to solve on a computer. Only means, variances and covariances are needed. Several unknowns are handled one at a time.\n\nIn the simplest multiple-observation example, each observation is Θ plus a zero-mean noise term, and Θ and the noises are uncorrelated. If they were also independent and normal, the MAP and conditional expectation estimator would be known and linear. Because the linear estimator depends only on means, variances and covariances, the same formula holds without normality or independence, as long as the variables are uncorrelated.\n\nFor unrestricted LMS estimation, observing X or X³ gives the same posterior and the same estimate, because they carry the same information. For linear estimators it matters: a linear function of X³ is a different class from a linear function of X, and which is better depends on the problem. Estimators such as a0 + a1 X + a2 X² + a3 X³ are still called linear because they are linear in the coefficients; they can be treated as linear estimators based on the \"observations\" X, X² and X³. More complex classes can do better but need higher-order moments and more computation. Choosing the class is partly a matter of judgement about the problem.\n\n## Videos in this lesson\n\nThe embedded video is 16.2. The transcripts are the English caption files linked from each video's page on ocw.mit.edu. There is no 17.2 in the course's video list.\n\n| Video | OCW page |\n| --- | --- |\n| 16.1 Lecture Overview | [OCW](https://ocw.mit.edu/courses/res-6-012-introduction-to-probability-spring-2018/resources/lecture-overview-2-1/) |\n| 16.2 LMS Estimation in the Absence of Observations | [OCW](https://ocw.mit.edu/courses/res-6-012-introduction-to-probability-spring-2018/resources/lms-estimation-in-the-absence-of-observations/) |\n| 16.3 LMS Estimation of One Random Variable Based on Another | [OCW](https://ocw.mit.edu/courses/res-6-012-introduction-to-probability-spring-2018/resources/lms-estimation-of-one-random-variable-based-on-another/) |\n| 16.4 LMS Performance Evaluation | [OCW](https://ocw.mit.edu/courses/res-6-012-introduction-to-probability-spring-2018/resources/lms-performance-evaluation/) |\n| 16.5 Example: The LMS Estimate | [OCW](https://ocw.mit.edu/courses/res-6-012-introduction-to-probability-spring-2018/resources/example-the-lms-estimate/) |\n| 16.6 Example Continued: LMS Performance Evaluation | [OCW](https://ocw.mit.edu/courses/res-6-012-introduction-to-probability-spring-2018/resources/example-continued-lms-performance-evaluation/) |\n| 16.7 LMS Estimation with Multiple Observations or Unknowns | [OCW](https://ocw.mit.edu/courses/res-6-012-introduction-to-probability-spring-2018/resources/lms-estimation-with-multiple-observations-or-unknowns/) |\n| 16.8 Properties of the LMS Estimation Error | [OCW](https://ocw.mit.edu/courses/res-6-012-introduction-to-probability-spring-2018/resources/properties-of-the-lms-estimation-error/) |\n| 17.1 Lecture Overview | [OCW](https://ocw.mit.edu/courses/res-6-012-introduction-to-probability-spring-2018/resources/lecture-overview-3-1/) |\n| 17.3 Solution to the LLMS Problem | [OCW](https://ocw.mit.edu/courses/res-6-012-introduction-to-probability-spring-2018/resources/solution-to-the-llms-problem/) |\n| 17.4 Remarks on the LLMS Solution and on the Error Variance | [OCW](https://ocw.mit.edu/courses/res-6-012-introduction-to-probability-spring-2018/resources/remarks-on-the-llms-solution-and-on-the-error-variance/) |\n| 17.5 LLMS Example | [OCW](https://ocw.mit.edu/courses/res-6-012-introduction-to-probability-spring-2018/resources/llms-example/) |\n| 17.6 LLMS for Inferring the Parameter of a Coin | [OCW](https://ocw.mit.edu/courses/res-6-012-introduction-to-probability-spring-2018/resources/llms-for-inferring-the-parameter-of-a-coin/) |\n| 17.7 LLMS with Multiple Observations | [OCW](https://ocw.mit.edu/courses/res-6-012-introduction-to-probability-spring-2018/resources/llms-with-multiple-observations/) |\n| 17.8 The Simplest LLMS Example with Multiple Observations | [OCW](https://ocw.mit.edu/courses/res-6-012-introduction-to-probability-spring-2018/resources/the-simplest-llms-example-with-multiple-observations/) |\n| 17.9 The Representation of the Data Matters in LLMS | [OCW](https://ocw.mit.edu/courses/res-6-012-introduction-to-probability-spring-2018/resources/the-representation-of-the-data-matters-in-llms/) |\n\n## Common pitfalls\n\n- **Using MAP when the distribution is flat.** Without a criterion it may not give a unique answer.\n- **Confusing the estimate with the estimator.** The estimate is a number for a given observation; the estimator is a function of the random observation.\n- **Expecting LLMS to need full distributions.** It needs only means, variances and covariances.\n- **Assuming linear means linear in X.** In LLMS, linear refers to the coefficients.\n\n## Key takeaways\n\n- Without observations, the LMS estimate is E[Θ] and its mean squared error is Var(Θ).\n- With observations, the LMS estimator is the conditional expectation E[Θ | X].\n- Its error is the conditional variance; overall, the expected conditional variance.\n- The LLMS estimator is E[Θ] + (Cov(Θ, X)/Var(X))(X − E[X]), with mean squared error (1 − ρ²)Var(Θ).\n- With multiple observations, LLMS coefficients come from solving linear equations.\n",
+          "contentStatus": "full",
+          "videoId": "gH_OmTJ9vQs",
+          "sourceUrl": "https://ocw.mit.edu/courses/res-6-012-introduction-to-probability-spring-2018/resources/lms-estimation-in-the-absence-of-observations/"
+        }
+      ]
+    },
+    {
+      "id": "part-b-beta",
+      "title": "Part B: Inferring a coin's bias",
+      "lessons": [
+        {
+          "id": "coin-bias-and-the-beta-distribution",
+          "title": "Inferring a Coin's Bias and the Beta Distribution",
+          "startSeconds": 0,
+          "endSeconds": 454,
+          "chapters": [
+            {
+              "title": "The coin and the prior",
+              "startSeconds": 0
+            },
+            {
+              "title": "Bayes' rule for a mixed case",
+              "startSeconds": 120
+            },
+            {
+              "title": "The beta form",
+              "startSeconds": 240
+            }
+          ],
+          "summary": "The posterior distribution of an unknown coin bias given the number of heads, the beta family and its closure under updating, the MAP and LMS point estimates, and a probabilistic proof of the beta formula.",
+          "quiz": [
+            {
+              "question": "With a uniform prior and k heads in n flips, what is the posterior proportional to on [0, 1]?",
+              "choices": [
+                "θ^k (1 − θ)^(n − k)",
+                "θ^n (1 − θ)^k",
+                "θ^(k+1)"
+              ],
+              "correctIndex": 0,
+              "explanation": "The prior is 1 and the binomial likelihood contributes θ^k (1 − θ)^(n − k)."
+            },
+            {
+              "question": "If the prior is beta with exponents α and β, what are the posterior exponents after k heads in n flips?",
+              "choices": [
+                "α + k and β + n − k",
+                "α + n and β + k",
+                "α and β"
+              ],
+              "correctIndex": 0,
+              "explanation": "A beta prior gives a beta posterior with updated exponents."
+            },
+            {
+              "question": "What is the MAP estimate of the bias?",
+              "choices": [
+                "k/n",
+                "(k + 1)/(n + 2)",
+                "1/2"
+              ],
+              "correctIndex": 0,
+              "explanation": "Maximising the log posterior gives k/n."
+            },
+            {
+              "question": "What is the LMS estimate of the bias?",
+              "choices": [
+                "(k + 1)/(n + 2)",
+                "k/n",
+                "(k + 1)/(n + 1)"
+              ],
+              "correctIndex": 0,
+              "explanation": "Integrating θ times the posterior and using the beta formula gives (k + 1)/(n + 2)."
+            }
+          ],
+          "exercise": {
+            "prompt": "(a) A coin with uniform prior gives 7 heads in 10 flips. Compute the MAP and LMS estimates. (b) A beta prior with exponents α = 2 and β = 3 is updated with 4 heads in 6 flips. Give the posterior exponents. (c) Outline why the two ways of computing P(A) in the beta formula proof give the same value.",
+            "hint": "(a) 7/10 and 8/12. (b) Add k and n − k. (c) Both are the probability of the same event A."
+          },
+          "content": "## Introduction: a continuous unknown and discrete data\n\nThis lesson covers inferring the unknown bias of a coin from the number of heads in a sequence of flips, the beta distribution that arises as the posterior, the maximum a posteriori (MAP) and least mean squares (LMS) point estimates, and a probabilistic proof of the beta formula used to compute the LMS estimate. It draws on videos 14.8, 14.9 and S14.1 of MIT OpenCourseWare's RES.6-012 Introduction to Probability (Spring 2018).\n\n## The coin and its posterior\n\nA coin has an unknown bias Θ between 0 and 1. In the Bayesian approach the unknown bias is treated as a random variable with a prior distribution. The coin is flipped n times independently, and K, the number of heads, is recorded. The aim is to infer Θ from the observed value k.\n\nAssume first that the prior is uniform on [0, 1], which reflects complete ignorance about the bias. Because Θ is continuous and K is discrete, Bayes' rule uses densities for Θ and a probability mass function for K:\n\n- the prior density of Θ is 1 on [0, 1];\n- given Θ = θ, the probability of exactly k heads is the binomial probability;\n- the denominator is the integral of the numerator over θ, chosen so that the posterior integrates to 1.\n\nThe binomial coefficient and the denominator do not depend on θ, so they can be lumped into one normalising constant. The posterior is then proportional to θ^k (1 − θ)^(n − k) on [0, 1], and is 0 outside that interval.\n\n## The beta distribution\n\nA density on [0, 1] whose dependence on θ has the form θ to some power times (1 − θ) to some power is called a **beta distribution**. By convention, the parameters of the beta distribution are the exponents plus 1, for historical reasons. What matters is recognising the form.\n\nNow suppose the prior is itself a beta distribution, proportional to θ^α (1 − θ)^β, with α and β non-negative. Repeating the calculation, the posterior is proportional to θ^(α + k) (1 − θ)^(β + n − k). So a beta prior gives a beta posterior: α is replaced by α + k, and β by β + n − k. This lets the posterior be updated recursively as more observations arrive. The uniform prior is the special case with both exponents 0.\n\n## Point estimates: MAP\n\nThe posterior describes the uncertainty about Θ, but a point estimate picks one value.\n\nThe **MAP estimate** is the value of θ that maximises the posterior. It is easier to maximise the logarithm, k log θ + (n − k) log(1 − θ). Its derivative is k/θ − (n − k)/(1 − θ); the minus sign in the second term comes from the chain rule. Setting the derivative to 0 gives the estimate **k/n**. This is natural: a reasonable estimate of the probability of heads is the fraction of flips that came up heads.\n\nThe estimate is a number computed from the observed k. The **estimator** is the random variable K/n, which becomes that number once K takes the value k.\n\n## Point estimates: LMS\n\nThe **LMS estimate** is the conditional expectation E[Θ | K = k]. It is the integral from 0 to 1 of θ times the posterior density. The normalising constant d(n, k) comes out of the integral, and multiplying by θ raises the exponent of θ from k to k + 1.\n\nThe normalising constant is the reciprocal of the integral of θ^k (1 − θ)^(n − k) from 0 to 1. The video uses the **beta formula**: the integral from 0 to 1 of θ^α (1 − θ)^β dθ equals α! β! / (α + β + 1)!, for non-negative integers α and β. Applying it:\n\n- the integral for d(n, k) has α = k and β = n − k, so the denominator is (n + 1)!;\n- the integral with the extra factor of θ has α = k + 1, so the denominator is (n + 2)!.\n\nAfter cancelling, (k + 1)! / k! contributes a factor k + 1, and (n + 1)! / (n + 2)! contributes 1/(n + 2). The LMS estimate is therefore **(k + 1)/(n + 2)**.\n\nThe MAP estimate k/n and the LMS estimate (k + 1)/(n + 2) are similar but not the same, so the mean of a beta distribution differs from its peak. When n is large the two are approximately equal.\n\n## The beta formula by a probabilistic argument\n\nThe supplement S14.1 derives the beta formula without a long calculus computation. Take α + β + 1 independent random variables, uniform on [0, 1]. Let Z be one of them, let the X's be α of the others and the Y's the remaining β. Let A be the event that the X's are all below Z, the Y's are all above Z, and the X's and the Y's are each in increasing order.\n\n**First way.** There are α + β + 1 variables, and by symmetry every ordering is equally likely. So P(A) = 1 / (α + β + 1)!.\n\n**Second way.** Condition on Z = θ and use the total probability theorem. Given Z = θ, the event requires all the X's to be below θ, all the Y's to be above θ, and each group to be sorted. By independence, the probability that all α X's are below θ is θ^α, and the probability that all β Y's are above θ is (1 − θ)^β. Given that the X's fall below θ, symmetry makes every ordering equally likely, so the probability of the sorted order is 1/α!; similarly the Y's contribute 1/β!. Since Z is uniform, its density is 1. Integrating over θ gives the integral of θ^α (1 − θ)^β, divided by α! β!.\n\nThe two answers are probabilities of the same event, so they agree. Moving α! β! to the other side gives the beta formula. The video presents this as an example of a formula whose calculus derivation is unintuitive, but which becomes easy once its terms are interpreted probabilistically.\n\n## Videos in this lesson\n\nThe embedded video is 14.8. The transcripts are the English caption files linked from each video's page on ocw.mit.edu.\n\n| Video | OCW page |\n| --- | --- |\n| 14.8 Inferring the Unknown Bias of a Coin and the Beta Distribution | [OCW](https://ocw.mit.edu/courses/res-6-012-introduction-to-probability-spring-2018/resources/inferring-the-unknown-bias-of-a-coin-and-the-beta-distribution/) |\n| 14.9 Inferring the Unknown Bias of a Coin—Point Estimates | [OCW](https://ocw.mit.edu/courses/res-6-012-introduction-to-probability-spring-2018/resources/inferring-the-unknown-bias-of-a-coin2014point-estimates/) |\n| S14.1 The Beta Formula | [OCW](https://ocw.mit.edu/courses/res-6-012-introduction-to-probability-spring-2018/resources/the-beta-formula/) |\n\n## Common pitfalls\n\n- **Mixing densities and mass functions.** In this mixed case, Bayes' rule uses a density for Θ and a mass function for K.\n- **Forgetting the parameter convention.** The beta parameters are the exponents plus 1; the exponents themselves are what appear in the density.\n- **Treating an estimate as an estimator.** k/n is a number; K/n is a random variable.\n- **Expecting MAP and LMS to agree.** They differ for finite n and only become close for large n.\n\n## Key takeaways\n\n- With a uniform prior, the posterior of the coin's bias is proportional to θ^k (1 − θ)^(n − k), a beta distribution.\n- A beta prior gives a beta posterior, with α becoming α + k and β becoming β + n − k.\n- The MAP estimate is k/n; the LMS estimate is (k + 1)/(n + 2).\n- The beta formula can be proved by computing one probability in two ways.\n",
+          "contentStatus": "full",
+          "videoId": "46Ym07yKf4A",
+          "sourceUrl": "https://ocw.mit.edu/courses/res-6-012-introduction-to-probability-spring-2018/resources/inferring-the-unknown-bias-of-a-coin-and-the-beta-distribution/"
+        }
+      ]
+    },
+    {
+      "id": "part-c-absorption",
+      "title": "Part C: Absorption and gambler's ruin",
+      "lessons": [
+        {
+          "id": "absorption-and-gamblers-ruin",
+          "title": "Absorption Probabilities, First Passage Times and Gambler's Ruin",
+          "startSeconds": 0,
+          "endSeconds": 596,
+          "chapters": [
+            {
+              "title": "Absorbing states",
+              "startSeconds": 0
+            },
+            {
+              "title": "Absorption probabilities",
+              "startSeconds": 120
+            },
+            {
+              "title": "Setting up the equations",
+              "startSeconds": 240
+            }
+          ],
+          "summary": "Absorbing states, absorption probabilities, expected time to absorption with one or several absorbing states, mean first passage and recurrence times, and the gambler's ruin problem for fair and unfair games.",
+          "quiz": [
+            {
+              "question": "In the absorption example, what is a_2, the probability of ending in 4 starting from 2?",
+              "choices": [
+                "20/28",
+                "18/28",
+                "15/28"
+              ],
+              "correctIndex": 0,
+              "explanation": "Solving the three equations gives a_1 = 18/28, a_2 = 20/28 and a_3 = 15/28."
+            },
+            {
+              "question": "With two absorbing states, what is the expected time to reach one specific absorbing state?",
+              "choices": [
+                "Infinite, so the time to any absorbing state is used instead",
+                "Always finite",
+                "Zero"
+              ],
+              "correctIndex": 0,
+              "explanation": "There is a positive probability of being absorbed elsewhere and never reaching it."
+            },
+            {
+              "question": "In a fair gambler's ruin, starting with i dollars and goal n, what is the probability of reaching n?",
+              "choices": [
+                "i/n",
+                "1/2",
+                "(n − i)/n"
+              ],
+              "correctIndex": 0,
+              "explanation": "Solving the system gives a_i = i/n."
+            },
+            {
+              "question": "In a fair gambler's ruin, what is the expected number of plays?",
+              "choices": [
+                "i(n − i)",
+                "i/n",
+                "n"
+              ],
+              "correctIndex": 0,
+              "explanation": "The expected duration is i(n − i)."
+            }
+          ],
+          "exercise": {
+            "prompt": "(a) In the absorption example, find the probability of ending in 5 starting from 3. (b) Explain how to turn a mean first passage problem into an expected time to absorption problem. (c) In a fair gambler's ruin with i = 3 and n = 10, find the probability of reaching the goal, the expected final wealth and the expected duration.",
+            "hint": "(a) Use b_i = 1 − a_i. (b) Make the target state absorbing. (c) 3/10, 3 and 21."
+          },
+          "content": "## Introduction: finite-horizon behaviour of Markov chains\n\nSteady-state analysis describes a Markov chain in the long run. This lesson looks at behaviour over a finite time horizon: which absorbing state or recurrent class the chain ends up in, how long absorption takes, mean first passage and recurrence times, and the gambler's ruin problem. It draws on the lecture 26 videos of MIT OpenCourseWare's RES.6-012 Introduction to Probability (Spring 2018). The lecture also includes a review of steady-state behaviour and a phone-system design example, which are listed below but not written up here.\n\n## Absorbing states and absorption probabilities\n\nAn **absorbing state** is a recurrent state that cannot be left: the probability of staying there is 1.\n\nIn the example chain, states 4 and 5 are absorbing, and states 1, 2 and 3 are transient. A chain that starts in 1, 2 or 3 eventually moves around and is absorbed in 4 or in 5. Let a_i be the probability of eventually ending in 4, starting from i. Clearly a_4 = 1 and a_5 = 0.\n\nFor the other states, look one step ahead and use the total probability theorem:\n\n- from 2, the chain goes to 4 with probability 0.2 or to 1 with probability 0.8, so a_2 = 0.2 · a_4 + 0.8 · a_1;\n- from 1, it goes to 2 with probability 0.6 or to 3 with probability 0.4, so a_1 = 0.6 · a_2 + 0.4 · a_3;\n- from 3, it goes to 2 with probability 0.3, to 1 with probability 0.5, or to 5 with probability 0.2, so a_3 = 0.3 · a_2 + 0.5 · a_1.\n\nSubstituting a_4 = 1 and a_5 = 0 leaves three linear equations in three unknowns. The video gives the solution a_1 = 18/28, a_2 = 20/28 and a_3 = 15/28. As expected, starting from 2 gives a higher probability of reaching 4 than starting from 3, and a_1 lies in between.\n\nThe probability b_i of ending in 5 does not need a new calculation: the chain ends in 4 or in 5 with probability 1, so b_i = 1 − a_i.\n\nIn general, for a chain with m states, the absorption probabilities for a chosen absorbing state s are the unique solution of m equations, with a_s = 1 and a = 0 at every other absorbing state. To find the probability of ending in a particular recurrent class, treat that class as one big absorbing state and ignore its internal transitions.\n\n## Expected time to absorption\n\nWith a single absorbing state, the absorption probability is 1, but the time to get there is random. Let μ_i be the expected number of transitions until the absorbing state is reached, starting from i.\n\nIn the example, states 1, 2 and 3 are transient and state 4 is absorbing. If state 2 instead looped back to itself with probability 0.8, the time to reach 4 would be geometric with success probability 0.2, with expectation 1/0.2 = 5. In the actual chain, μ_2 should be larger than 5, because the chain can wander away.\n\nClearly μ_4 = 0. From 2, one transition leads to 4 with probability 0.2 or to 1 with probability 0.8, so μ_2 = 1 + 0.8 μ_1. Similar one-step arguments give equations for μ_1 and μ_3. The video gives the solution μ_1 = 110/8, μ_2 = 96/8 = 12 and μ_3 = 111/8. Indeed 12 is bigger than 5, and μ_2 is the smallest of the three, since state 2 is the only transient state linked directly to 4.\n\nIn general, with one absorbing state, the expected times to absorption are the unique solution of a linear system: μ is 0 at the absorbing state, and for each other state μ_i = 1 + Σ_j p_ij μ_j.\n\nWith two absorbing states, the expected time to reach one specific absorbing state is infinite, because there is a positive probability of being absorbed in the other one and never reaching it. The meaningful quantity is the expected time until **some** absorbing state is reached. To compute it, merge the absorbing states into one big absorbing state, adding the transition probabilities of arcs that now lead to the same merged state, and apply the single-absorbing-state method.\n\n## Mean first passage and recurrence times\n\nThe **mean first passage time** from i to s is the expected number of steps until the chain first visits s, starting from i. In the video's example, s = 9 lies in a single recurrent class, and the chain starts at i = 1.\n\nWhat happens after the first visit to s does not affect this time. So remove the outgoing arcs from s and give s a self-transition of probability 1. Then s becomes an absorbing state, and the mean first passage time is the expected time to absorption in this modified chain, found with the system above.\n\nThe **mean recurrence time** of s is the expected number of steps to return to s, starting from s, counting only times n ≥ 1. Take one step from s: with probability p_sj the chain moves to j, and from there the expected time to reach s is the mean first passage time t_j. So the mean recurrence time is 1 + Σ_j p_sj t_j. In the example, from 9 the chain goes to 3, to 5, or back to itself, and the formula combines those possibilities.\n\n## Gambler's ruin\n\nA gambler bets $1 each play and wins $1 with probability 1/2 in a fair game. She starts with i dollars and plays until she reaches n dollars or has nothing left. The amount of money is a Markov chain with states 0 to n, and states 0 and n are absorbing.\n\n**Probability of reaching the goal.** Let a_i be the probability of reaching n starting from i. Then a_0 = 0, a_n = 1, and for i strictly between them, a_i = (1/2) a_(i+1) + (1/2) a_(i−1). The video refers to the textbook for solving this system and states the result: **a_i = i/n**. If the goal n is very large compared with i, this probability goes to 0, so a very greedy gambler is almost sure to be ruined.\n\n**Expected wealth at the end.** The final wealth is 0 with probability 1 − a_i and n with probability a_i, so its expectation is n · (i/n) = i, the starting amount. In expectation, the fair game gives nothing.\n\n**Expected duration.** Let μ_i be the expected number of plays starting from i. Then μ_0 = μ_n = 0, and otherwise μ_i = 1 + (1/2) μ_(i+1) + (1/2) μ_(i−1). The solution is **μ_i = i(n − i)**.\n\n**Unfair game.** If the probability of winning is p ≠ 1/2, let r = (1 − p)/p. Then a_i = (1 − r^i)/(1 − r^n). The video also gives the expected duration: μ_i = ((r + 1)/(r − 1)) (i − n (1 − r^i)/(1 − r^n)). If p < 1/2, the probability of reaching the goal still goes to 0 as n goes to infinity. If p > 1/2, then r < 1 and r^n goes to 0, so the probability of reaching the goal tends to 1 − r^i, which the video describes as the probability of becoming infinitely rich.\n\n## Videos in this lesson\n\nThe embedded video is 26.6 Absorption Probabilities. The transcripts are the English caption files linked from each video's page on ocw.mit.edu. Two different videos are numbered 26.6.\n\n| Video | Used in this lesson | OCW page |\n| --- | --- | --- |\n| 26.2 Lecture Overview | Listed only | [OCW](https://ocw.mit.edu/courses/res-6-012-introduction-to-probability-spring-2018/resources/lecture-overview-4-2/) |\n| 26.3 Review of Steady-State Behavior | Listed only | [OCW](https://ocw.mit.edu/courses/res-6-012-introduction-to-probability-spring-2018/resources/review-of-steady-state-behavior/) |\n| 26.6 Absorption Probabilities | Yes | [OCW](https://ocw.mit.edu/courses/res-6-012-introduction-to-probability-spring-2018/resources/absorption-probabilities/) |\n| 26.6 Design of a Phone System | Listed only | [OCW](https://ocw.mit.edu/courses/res-6-012-introduction-to-probability-spring-2018/resources/design-of-a-phone-system/) |\n| 26.7 Expected Time to Absorption | Yes | [OCW](https://ocw.mit.edu/courses/res-6-012-introduction-to-probability-spring-2018/resources/expected-time-to-absorption/) |\n| 26.8 Mean First Passage Time | Yes | [OCW](https://ocw.mit.edu/courses/res-6-012-introduction-to-probability-spring-2018/resources/mean-first-passage-time/) |\n| 26.9 Gambler's Ruin | Yes | [OCW](https://ocw.mit.edu/courses/res-6-012-introduction-to-probability-spring-2018/resources/gamblers-ruin/) |\n\n## Common pitfalls\n\n- **Asking for the time to one particular absorbing state when there are several.** That expectation is infinite; ask for the time to any absorbing state.\n- **Leaving the outgoing arcs from s** when turning a first passage problem into an absorption problem.\n- **Confusing first passage and recurrence.** Recurrence counts returns after leaving, so it starts counting from n ≥ 1.\n- **Assuming the gambler's expected wealth grows.** In the fair game it stays equal to the starting amount.\n\n## Key takeaways\n\n- Absorption probabilities solve a linear system with value 1 at the target absorbing state and 0 at the others.\n- Expected times to absorption solve μ_i = 1 + Σ_j p_ij μ_j, with μ = 0 at absorbing states.\n- Mean first passage times reduce to expected absorption times by making the target absorbing.\n- In a fair gambler's ruin, the probability of reaching n is i/n and the expected duration is i(n − i).\n",
+          "contentStatus": "full",
+          "videoId": "vEsUsaK1HBk",
+          "sourceUrl": "https://ocw.mit.edu/courses/res-6-012-introduction-to-probability-spring-2018/resources/absorption-probabilities/"
+        }
+      ]
+    },
+    {
+      "id": "part-d-background",
+      "title": "Part D: Mathematical background and inequalities",
+      "lessons": [
+        {
+          "id": "mathematical-background-and-inequalities",
+          "title": "Mathematical Background, Inclusion–Exclusion, Jensen and Hoeffding",
+          "startSeconds": 0,
+          "endSeconds": 651,
+          "chapters": [
+            {
+              "title": "What a set is",
+              "startSeconds": 0
+            },
+            {
+              "title": "Specifying sets",
+              "startSeconds": 120
+            },
+            {
+              "title": "Complements and subsets",
+              "startSeconds": 240
+            }
+          ],
+          "summary": "Sets and De Morgan's laws, sequences and series, the geometric series, order of summation, countable and uncountable sets, Bonferroni's inequality, the inclusion–exclusion formula, and Jensen's and Hoeffding's inequalities.",
+          "quiz": [
+            {
+              "question": "What is the complement of S ∩ T?",
+              "choices": [
+                "The union of the complements",
+                "The intersection of the complements",
+                "S ∪ T"
+              ],
+              "correctIndex": 0,
+              "explanation": "This is the first of De Morgan's laws."
+            },
+            {
+              "question": "What is the sum of the geometric series Σ α^i for |α| < 1?",
+              "choices": [
+                "1/(1 − α)",
+                "1/(1 + α)",
+                "α/(1 − α)"
+              ],
+              "correctIndex": 0,
+              "explanation": "The partial-sum identity gives 1/(1 − α)."
+            },
+            {
+              "question": "Which set is uncountable?",
+              "choices": [
+                "The real numbers in [0, 1]",
+                "The rational numbers in [0, 1]",
+                "The integers"
+              ],
+              "correctIndex": 0,
+              "explanation": "Cantor's diagonal argument shows the unit interval is uncountable; the rationals can be listed."
+            },
+            {
+              "question": "For a convex function g, what does Jensen's inequality say?",
+              "choices": [
+                "E[g(X)] ≥ g(E[X])",
+                "E[g(X)] ≤ g(E[X])",
+                "E[g(X)] = g(E[X])"
+              ],
+              "correctIndex": 0,
+              "explanation": "A convex function lies above its tangents, which gives the inequality."
+            }
+          ],
+          "exercise": {
+            "prompt": "(a) Use De Morgan's law to rewrite the complement of A ∪ B ∪ C. (b) Write the inclusion–exclusion formula for three events. (c) For n independent ±1 random variables, compare the Chebyshev bound 1/(n a²) with the Hoeffding bound e^(−n a²/2) for n = 100 and a = 0.2.",
+            "hint": "(a) It is the intersection of the complements. (b) Singles minus pairs plus the triple. (c) Chebyshev gives 0.25; Hoeffding gives about 0.135."
+          },
+          "content": "## Introduction: background refreshers and two inequalities\n\nThis lesson collects the mathematical background supplements of MIT OpenCourseWare's RES.6-012 Introduction to Probability (Spring 2018): sets and De Morgan's laws, sequences and their limits, infinite series, the geometric series, the order of summation with several indices, countable and uncountable sets, and Bonferroni's inequality. It also covers the inclusion–exclusion formula (S07.1) and Jensen's and Hoeffding's inequalities (S18.2 and S18.3). The overview describes these segments as a refresher, not a complete treatment.\n\n## Sets and De Morgan's laws\n\nA **set** is a collection of distinct elements. It can be listed in braces, such as {a, b, c, d}, or described as the elements of a larger set that satisfy a property, such as the real numbers x with cos x > 1/2. Sets are finite or infinite. The notation x ∈ S means x belongs to S.\n\nA fixed collection of all objects under consideration is the **universal set**, often Ω. The **complement** of S contains the elements of the universal set that are not in S, and the complement of the complement is S. The **empty set** has no elements and is the complement of the universal set. S is a **subset** of T if every element of S is in T; equality is allowed. The **union** contains elements in either set, and the **intersection** contains elements in both. Unions and intersections extend to infinitely many sets: an element is in the union if it is in some set, and in the intersection if it is in every set.\n\nUnion and intersection are commutative and associative, so parentheses can be dropped. Intersection distributes over union, and union distributes over intersection. Two sets are equal if each is a subset of the other.\n\n**De Morgan's laws** relate complements to unions and intersections:\n\n- the complement of S ∩ T is the complement of S union the complement of T;\n- the complement of S ∪ T is the complement of S intersected with the complement of T.\n\nThe first is proved by tracing membership: x is outside S ∩ T exactly when x is outside S or outside T. The second follows by replacing each set by its complement and then complementing both sides. Both laws extend to any collection of sets, even infinitely many.\n\n## Sequences and their limits\n\nA **sequence** is a collection of elements indexed by the positive integers, formally a function from the positive integers to a set. The elements may be real numbers, vectors, or objects of any other kind.\n\nThe sequence a_i converges to a if, for every positive ε, there is an index i_0 after which every a_i is within ε of a. In plain words: no matter how narrow a band is drawn around a, the sequence eventually enters the band and stays there.\n\nIf a_i → a and b_i → b, then a_i + b_i → a + b and a_i b_i → a b. If g is continuous, g(a_i) → g(a).\n\nWays to establish convergence:\n\n- A non-decreasing sequence that does not grow without bound converges to a finite number; if it grows without bound, it converges to infinity.\n- If the distance from a_i to a is bounded by a quantity that goes to 0, then a_i → a.\n- **Sandwich argument:** if a sequence lies between two sequences that both converge to a, it also converges to a.\n\n## Infinite series\n\nAn infinite series adds the terms of a sequence. It is defined as the limit of the partial sums of the first n terms, provided that limit exists.\n\n- If all terms are non-negative, the partial sums are non-decreasing, so they converge to a finite number or to infinity, and the series is well defined.\n- If terms have different signs, the limit may not exist. If the sum of the absolute values is finite, the series has a finite sum that does not change when the terms are rearranged.\n\nThe **geometric series** sums α^i from i = 0 to infinity, with |α| < 1. Multiplying (1 − α) by the partial sum up to α^n leaves 1 − α^(n+1). Letting n go to infinity gives the sum **1/(1 − α)**. A second derivation writes the series as 1 + α times itself, but it assumes in advance that the sum is finite, which the first derivation does not.\n\n## Order of summation with several indices\n\nTerms a_ij indexed by two positive integers can be pictured on a grid. If the sum of the absolute values of all terms is finite, the order of summation does not matter, and summing over one index first and then the other gives the same result either way.\n\nThe condition matters. In the video's example, one column has a single 1, and every other row has a 1 and a −1 that cancel. Summing row by row gives 0, while summing column by column gives 1. The sum of absolute values is infinite, so the condition fails.\n\nFor a restricted range, such as pairs with j ≤ i, the two orders become Σ_i Σ_(j=1 to i) and Σ_j Σ_(i=j to ∞). They agree when the sum of absolute values is finite.\n\n## Countable and uncountable sets\n\nA set is **countable** if its elements can be put in one-to-one correspondence with the positive integers, that is, arranged in a sequence that exhausts the set.\n\n- The positive integers are countable.\n- All integers are countable, by alternating non-negative and negative values.\n- Pairs of positive integers are countable, by tracing a path through the grid; the same holds for triples and longer tuples.\n- The rational numbers between 0 and 1 are countable: list those with denominator 2, then 3, then 4, and so on, skipping repeats.\n\nA set that is not countable is **uncountable**. Intervals of positive length, the real line, and spaces of two or more dimensions are uncountable. Countable sample spaces correspond to discrete models and uncountable ones to continuous models.\n\nThe optional proof uses **Cantor's diagonal argument** on numbers in (0, 1) whose decimal expansions use only the digits 3 and 4. If they formed a sequence, build a number whose i-th digit differs from the i-th digit of the i-th number. It is in the set but not in the sequence, a contradiction. Since this subset is uncountable, so are the reals. The video notes that the course does not need this argument.\n\n## Bonferroni's inequality\n\nThe **union bound** says the probability of a union is at most the sum of the probabilities. If each event is unlikely, their union is unlikely.\n\nBonferroni's inequality turns this around. For two events, P(A_1 ∩ A_2) ≥ P(A_1) + P(A_2) − 1. If both probabilities are close to 1, the right side is close to 1, so the intersection is likely. For n events, P(A_1 ∩ … ∩ A_n) ≥ P(A_1) + … + P(A_n) − (n − 1).\n\nThe proof looks at the complement of the intersection, rewrites it with De Morgan's law as the union of the complements, applies the union bound, replaces each complement probability by 1 minus the probability, and rearranges.\n\n## The inclusion–exclusion formula\n\nFor two events, P(A_1 ∪ A_2) = P(A_1) + P(A_2) − P(A_1 ∩ A_2). For three events, add the single probabilities, subtract the three pairwise intersections, and add the triple intersection, which would otherwise not be counted at all.\n\nThe derivation uses **indicator functions**: the indicator of A_i is 1 on A_i and 0 outside. The indicator of a complement is 1 minus the indicator, the indicator of an intersection is a product, and De Morgan's law gives the indicator of a union as 1 minus the product of the indicators of the complements. The probability of an event equals the expected value of its indicator. Expanding the product and taking expectations gives the three-event formula.\n\nThe same method works for any number of events: add single probabilities, subtract pairwise intersections, add triple intersections, and continue with alternating signs, ending with (−1)^(n−1) times the probability of the intersection of all n events.\n\n## Jensen's inequality\n\nIf g is linear, E[g(X)] = g(E[X]). **Jensen's inequality** applies when g is **convex**: E[g(X)] ≥ g(E[X]).\n\nA function is convex if, for any x and y and p between 0 and 1, g(px + (1 − p)y) ≤ p g(x) + (1 − p) g(y): the function lies below the segment joining two points on its graph. For twice differentiable functions this is equivalent to a non-negative second derivative. Another equivalent form, for differentiable functions, is that the function lies above each of its tangent lines. The first definition also covers non-smooth functions such as |x|.\n\nProof: the tangent condition at c = E[X] gives g(X) ≥ g(E[X]) + g′(E[X]) (X − E[X]). Taking expectations, the last term has expectation 0.\n\nExamples:\n\n- g(x) = x² gives E[X²] ≥ (E[X])², which also follows because the variance is non-negative.\n- g(x) = x⁴ gives E[X⁴] ≥ (E[X])⁴.\n- The logarithm is concave, so the inequality reverses: log E[X] ≥ E[log X].\n\n## Hoeffding's inequality\n\nLet X_1, …, X_n be independent, each equal to +1 or −1 with probability 1/2, and let Y be their sum. Then E[Y] = 0 and Var(Y) = n. The central limit theorem says Y is approximately normal, so values of order √n are fairly likely. The question is the far tail, P(Y ≥ na) for a > 0.\n\nChebyshev's inequality bounds this by 1/(n a²), which goes to 0 but slowly. Hoeffding's inequality shows the tail falls exponentially.\n\nDerivation: for s > 0, Y ≥ na exactly when e^(sY) ≥ e^(sna). Markov's inequality bounds the probability by E[e^(sY)] / e^(sna). Independence turns the expectation of the exponential of the sum into a product, giving ρ^n where ρ = E[e^(sX_1)] / e^(sa). The numerator is (e^s + e^(−s))/2, which equals 1 at s = 0 with zero derivative, while the denominator has positive derivative at 0. So for small s, ρ < 1 and the bound decays exponentially. Choosing s = a gives\n\n**P(Y ≥ na) ≤ e^(−n a² / 2)**.\n\nThe algebra uses the Taylor series of the exponential: odd powers cancel, and the even terms are bounded by the series for e^(s²/2). The video notes that the argument up to the choice of s extends to other zero-mean distributions, leading to the more general Chernoff bound, which it does not develop.\n\n## Videos in this lesson\n\nThe embedded video is S01.1 Sets. The transcripts are the English caption files linked from each video's page on ocw.mit.edu.\n\n| Video | OCW page |\n| --- | --- |\n| S01.0 Mathematical Background Overview | [OCW](https://ocw.mit.edu/courses/res-6-012-introduction-to-probability-spring-2018/resources/mathematical-background-overview/) |\n| S01.1 Sets | [OCW](https://ocw.mit.edu/courses/res-6-012-introduction-to-probability-spring-2018/resources/sets/) |\n| S01.2 De Morgan's Laws | [OCW](https://ocw.mit.edu/courses/res-6-012-introduction-to-probability-spring-2018/resources/de-morgans-laws/) |\n| S01.3 Sequences and their Limits | [OCW](https://ocw.mit.edu/courses/res-6-012-introduction-to-probability-spring-2018/resources/sequences-and-their-limits/) |\n| S01.4 When Does a Sequence Converge? | [OCW](https://ocw.mit.edu/courses/res-6-012-introduction-to-probability-spring-2018/resources/when-does-a-sequence-converge/) |\n| S01.5 Infinite Series | [OCW](https://ocw.mit.edu/courses/res-6-012-introduction-to-probability-spring-2018/resources/infinite-series/) |\n| S01.6 The Geometric Series | [OCW](https://ocw.mit.edu/courses/res-6-012-introduction-to-probability-spring-2018/resources/the-geometric-series/) |\n| S01.7 About the Order of Summation in Series with Multiple Indices | [OCW](https://ocw.mit.edu/courses/res-6-012-introduction-to-probability-spring-2018/resources/about-the-order-of-summation-in-series-with-multiple-indices/) |\n| S01.8 Countable and Uncountable Sets | [OCW](https://ocw.mit.edu/courses/res-6-012-introduction-to-probability-spring-2018/resources/countable-and-uncountable-sets/) |\n| S01.9 Proof that a Set of Real Numbers is Uncountable | [OCW](https://ocw.mit.edu/courses/res-6-012-introduction-to-probability-spring-2018/resources/proof-that-a-set-of-real-numbers-is-uncountable/) |\n| S01.10 Bonferroni's Inequality | [OCW](https://ocw.mit.edu/courses/res-6-012-introduction-to-probability-spring-2018/resources/bonferronis-inequality/) |\n| S07.1 The Inclusion-Exclusion Formula | [OCW](https://ocw.mit.edu/courses/res-6-012-introduction-to-probability-spring-2018/resources/the-inclusion-exclusion-formula/) |\n| S18.2 Jensen's Inequality | [OCW](https://ocw.mit.edu/courses/res-6-012-introduction-to-probability-spring-2018/resources/jensens-inequality/) |\n| S18.3 Hoeffding's Inequality | [OCW](https://ocw.mit.edu/courses/res-6-012-introduction-to-probability-spring-2018/resources/hoeffdings-inequality/) |\n\n## Common pitfalls\n\n- **Reordering a series freely.** Order does not matter only when the sum of absolute values is finite.\n- **Calling the rationals uncountable** because they are dense; they can be listed in a sequence.\n- **Applying Jensen in the wrong direction.** For concave functions the inequality reverses.\n- **Reading Chebyshev as the best tail bound.** Hoeffding's bound decays exponentially instead of like 1/n.\n\n## Key takeaways\n\n- De Morgan's laws swap unions and intersections when taking complements.\n- The geometric series sums to 1/(1 − α) when |α| < 1.\n- The rationals are countable; any interval of positive length is uncountable.\n- Inclusion–exclusion alternates signs over intersections of increasing size.\n- For convex g, E[g(X)] ≥ g(E[X]); for ±1 sums, P(Y ≥ na) ≤ e^(−na²/2).\n",
+          "contentStatus": "full",
+          "videoId": "47W1ApSRUqs",
+          "sourceUrl": "https://ocw.mit.edu/courses/res-6-012-introduction-to-probability-spring-2018/resources/sets/"
+        }
+      ]
+    }
+  ],
+  "summarySource": "transcript"
+}

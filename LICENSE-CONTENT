@@ -38,6 +38,7 @@ This repository has two licences.
    - public/courses/mit-6-041-unit-2-continuous-random-variables.json
    - public/courses/mit-6-041-unit-3-bernoulli-poisson-and-markov-processes.json
    - public/courses/mit-6-041-unit-4-limit-theorems-and-inference.json
+   - public/courses/mit-6-041-unit-5-estimation-and-supplements.json
 
    Any future course file whose `source.kind` is "ocw" is covered the same
    way, and must be added to this list.
@@ -81,6 +82,8 @@ Attribution for the MIT OpenCourseWare-derived content
   https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/
 - Original work: "6.041 Probabilistic Systems Analysis and Applied Probability", Fall 2010 (video lectures 1 to 7 for Unit 1, lectures 8 to 12 for Unit 2, lectures 13 to 18 for Unit 3, lectures 19 to 25 for Unit 4; video lectures by Prof. John Tsitsiklis; units follow the textbook chapters on OCW's Readings page and the quiz coverage on its Calendar: lectures 1 to 7, 8 to 12, 13 to 18, 19 to 25), MIT OpenCourseWare, Massachusetts Institute of Technology.
   https://ocw.mit.edu/courses/6-041-probabilistic-systems-analysis-and-applied-probability-fall-2010/
+- Original work: "RES.6-012 Introduction to Probability", Spring 2018 (short videos S01.0 to S01.10, S07.1, 14.8, 14.9, S14.1, 16.1 to 16.8, 17.1 and 17.3 to 17.9, S18.2, S18.3 and 26.2 to 26.9 for Unit 5, a supplementary unit; instructors Prof. John Tsitsiklis and Prof. Patrick Jaillet), MIT OpenCourseWare, Massachusetts Institute of Technology.
+  https://ocw.mit.edu/courses/res-6-012-introduction-to-probability-spring-2018/
 - Licence: CC BY-NC-SA 4.0, https://creativecommons.org/licenses/by-nc-sa/4.0/
 - Changes made: the written lessons, summaries, quiz questions, exercises and
   timestamps are new text written for this site, adapted from the lecture

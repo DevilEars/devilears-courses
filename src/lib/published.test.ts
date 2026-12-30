@@ -110,6 +110,7 @@ describe("isPublishedCourse", () => {
       "mit-6-041-unit-2-continuous-random-variables",
       "mit-6-041-unit-3-bernoulli-poisson-and-markov-processes",
       "mit-6-041-unit-4-limit-theorems-and-inference",
+      "mit-6-041-unit-5-estimation-and-supplements",
       "parallel-ai-agents-mobile-apps",
       "hands-on-cybersecurity-ethical-hacking-kali",
     ]);
