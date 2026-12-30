@@ -56,8 +56,10 @@
       "code": "6.042",
       "title": "Mathematics for Computer Science",
       "instructor": "Prof. F. Thomson Leighton",
-      "status": "coming-later",
-      "units": []
+      "status": "in-progress",
+      "units": [
+        { "courseId": "mit-6-042-unit-1-proofs", "label": "Unit 1: Proofs" }
+      ]
     },
     {
       "code": "6.041",

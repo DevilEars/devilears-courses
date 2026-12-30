@@ -101,6 +101,7 @@ describe("isPublishedCourse", () => {
       "mit-18-03-unit-2-second-order-linear-equations",
       "mit-18-03-unit-3-fourier-series-and-laplace-transform",
       "mit-18-03-unit-4-first-order-systems",
+      "mit-6-042-unit-1-proofs",
       "parallel-ai-agents-mobile-apps",
       "hands-on-cybersecurity-ethical-hacking-kali",
     ]);
