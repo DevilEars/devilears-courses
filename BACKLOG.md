@@ -1,5 +1,7 @@
 # Course backlog
 
+Before building, follow the source rule in [README: How to add a course](README.md#how-to-add-a-course).
+
 Created: 30 Dec 2026
 
 This file is the single source of truth for courses queued to be built. Update it in the same PR that builds or drops a course. Each course waits for Devilliers' go-ahead before building.
@@ -11,11 +13,11 @@ This file is the single source of truth for courses queued to be built. Update i
 
 ## Queued
 
-| Course | Source | Length | Topic | Transcript | Notes |
+| Course | Source link | Length | Topic | Transcript | Notes |
 | --- | --- | --- | --- | --- | --- |
-| CS50 Cybersecurity | David J. Malan, CS50 (Harvard), [YouTube](https://www.youtube.com/watch?v=9HOpanT0GRs) | 7 h 44 m | Security | Devilliers uploads | — |
-| Introduction to Linux | Beau Carnes, freeCodeCamp.org, [YouTube](https://www.youtube.com/watch?v=sWbUDq4S6Y8) ([text version](https://www.freecodecamp.org/news/introduction-to-linux/)) | 6 h 07 m | Programming (verify topic fit) | Devilliers uploads | Based on Linux Foundation LFS101x |
-| MIT 18.S096 Topics in Mathematics with Applications in Finance (Fall 2013) | MIT OCW, Kempthorne, Lee, Strela, Xia, [18.S096](https://ocw.mit.edu/courses/18-s096-topics-in-mathematics-with-applications-in-finance-fall-2013/) | 24 lectures | Mathematics | ocw.mit.edu | Likely split into unit courses like 18.03. Alternative newer version: [18.642 Fall 2024](https://ocw.mit.edu/courses/18-642-topics-in-mathematics-with-applications-in-finance-fall-2024/) (22 videos, lectures 3 and 22 missing) |
+| CS50 Cybersecurity | https://www.youtube.com/watch?v=9HOpanT0GRs | 7 h 44 m | Security | Devilliers uploads | — |
+| Introduction to Linux | https://www.youtube.com/watch?v=sWbUDq4S6Y8 | 6 h 07 m | Programming (verify topic fit) | Devilliers uploads | Based on Linux Foundation LFS101x |
+| MIT Financial Mathematics | not confirmed | 24 lectures | Mathematics | ocw.mit.edu | Likely split into unit courses like 18.03. |
 
 ## Considered, not added
 
