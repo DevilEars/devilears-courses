@@ -17,7 +17,7 @@ This file is the single source of truth for courses queued to be built. Update i
 | --- | --- | --- | --- | --- | --- |
 | CS50 Cybersecurity | https://www.youtube.com/watch?v=9HOpanT0GRs | 7 h 44 m | Security | Devilliers uploads | — |
 | Introduction to Linux | https://www.youtube.com/watch?v=sWbUDq4S6Y8 | 6 h 07 m | Programming (verify topic fit) | Devilliers uploads | Based on Linux Foundation LFS101x |
-| MIT Financial Mathematics | not confirmed | 24 lectures | Mathematics | ocw.mit.edu | Likely split into unit courses like 18.03. |
+| MIT 18.642 Topics in Mathematics with Applications in Finance (Fall 2024) | https://ocw.mit.edu/courses/18-642-topics-in-mathematics-with-applications-in-finance-fall-2024/ | 22 videos | Mathematics | ocw.mit.edu | Lectures 3 and 22 not published on OCW. |
 
 ## Considered, not added
 
